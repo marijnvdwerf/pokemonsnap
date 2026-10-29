@@ -23098,6 +23098,9 @@ segments:
   - start: 0x4F0610
     type: c
     name: player
+  - start: 0x4F7870
+    type: c
+    name: main_camera
   - start: 0x4F8B20
     type: pad
     name: padding_4F8B20
@@ -23332,6 +23335,10 @@ segments:
   - start: 0x52A470
     type: .rodata
     name: player
+    linker_section_order: .data
+  - start: 0x52A700
+    type: .rodata
+    name: main_camera
     linker_section_order: .data
   - start: 0x52A710
     type: .rodata
