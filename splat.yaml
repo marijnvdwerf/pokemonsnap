@@ -36771,6 +36771,9 @@ segments:
   - start: 0x98C330
     type: c
     name: 98C330
+  - start: 0x98C750
+    type: c
+    name: 98C750
   - start: auto
     type: c
     name: 98D0F0
@@ -36825,7 +36828,7 @@ segments:
       header_rom: 0x9A2540
   - start: 0x9A2590
     type: .data
-    name: 98C330
+    name: 98C750
     subsegments:
     - start: 0x9A2590
       type: snap_sprite
@@ -36836,7 +36839,7 @@ segments:
     name: 98D0F0
   - start: 0x9A3C10
     type: .rodata
-    name: 98C330
+    name: 98C750
   - start: 0x9A5AA0
     type: .rodata
     name: 98D0F0

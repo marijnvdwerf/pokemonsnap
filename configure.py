@@ -480,6 +480,7 @@ def create_build_script(linker_entries: List[LinkerEntry]):
 
                 if c_path.stem in [
                     "98C330",
+                    "98C750",
                     "98D0F0",
                     "993F80",
                     "993C50",
