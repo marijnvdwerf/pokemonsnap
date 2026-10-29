@@ -198,15 +198,15 @@ void func_801DD164_9D3AD4(s32 arg0, s32 arg1) {
         UIText_SetSpacing(0, 4);
         UIElement_SetFont(D_80230C38_A275A8, FONT_12);
         sprintf(sp2C, "%s", getPokemonName(arg1));
-        UIElement_SetTextPos(D_80230C38_A275A8, (84 - UIText_GetStringWidth(sp2C)) / 2, 0);
+        UIElement_SetTextPos(D_80230C38_A275A8, (90 - UIText_GetStringWidth(sp2C)) / 2, 0);
         UIElement_PrintText(D_80230C38_A275A8, sp2C);
         UIElement_SetFont(D_80230C30_A275A0, FONT_12);
         UIElement_SetTextPos(D_80230C30_A275A0, 22, 0);
-        func_8037519C_84894C(D_80230C30_A275A0, "Course");
+        func_8037519C_84894C(D_80230C30_A275A0, "Strecke");
         UIElement_SetTextPos(D_80230C30_A275A0, 22, 16);
-        func_8037519C_84894C(D_80230C30_A275A0, "Photo by");
+        func_8037519C_84894C(D_80230C30_A275A0, "Foto von");
         UIElement_SetTextPos(D_80230C30_A275A0, 22, 32);
-        func_8037519C_84894C(D_80230C30_A275A0, "Score");
+        func_8037519C_84894C(D_80230C30_A275A0, "Punkte");
         sprintf(sp2C, "%s", getLevelName(func_800BF710_5C5B0(arg1)->levelID));
         UIElement_SetTextPos(D_80230C30_A275A0, 162 - UIText_GetStringWidth(sp2C), 0);
         func_8037519C_84894C(D_80230C30_A275A0, sp2C);
@@ -228,26 +228,26 @@ void func_801DD164_9D3AD4(s32 arg0, s32 arg1) {
         UIText_SetSpacing(0, 4);
         UIElement_SetFont(D_80230C38_A275A8, FONT_12);
         sprintf(sp2C, "%s", getPokemonName(arg1));
-        UIElement_SetTextPos(D_80230C38_A275A8, (84 - UIText_GetStringWidth(sp2C)) / 2, 0);
+        UIElement_SetTextPos(D_80230C38_A275A8, (90 - UIText_GetStringWidth(sp2C)) / 2, 0);
         UIElement_PrintText(D_80230C38_A275A8, sp2C);
         UIElement_SetFont(D_80230C30_A275A0, FONT_8);
         if (D_80230DC0_A27730 == 0) {
             UIElement_SetTextPos(D_80230C30_A275A0, 0, 0);
-            UIElement_PrintText(D_80230C30_A275A0, "Special");
+            UIElement_PrintText(D_80230C30_A275A0, "Bonus");
             sprintf(sp2C, "%s", func_8037501C_8487CC("%5d", D_80230C20_A27590->score.specialBonus));
             UIElement_SetTextPos(D_80230C30_A275A0, 40 - UIText_GetStringWidth(sp2C), 12);
             UIElement_PrintText(D_80230C30_A275A0, sp2C);
             UIElement_SetTextPos(D_80230C30_A275A0, 135, 0);
-            UIElement_PrintText(D_80230C30_A275A0, "Technique");
+            UIElement_PrintText(D_80230C30_A275A0, "Technik");
             if (D_80230C20_A27590->score.isWellFramed != 0) {
-                sprintf(sp2C, "That's nice.");
+                sprintf(sp2C, "Prima!");
             } else {
-                sprintf(sp2C, "Oh, dear...");
+                sprintf(sp2C, "Oh jeh...");
             }
             UIElement_SetTextPos(D_80230C30_A275A0, 188 - UIText_GetStringWidth(sp2C), 12);
             UIElement_PrintText(D_80230C30_A275A0, sp2C);
             UIElement_SetTextPos(D_80230C30_A275A0, 45, 0);
-            UIElement_PrintText(D_80230C30_A275A0, "Size");
+            UIElement_PrintText(D_80230C30_A275A0, "Gr\xF6\xDF" "e");
             sp4C = (D_80230C20_A27590->score.completenessScore / 10000.0f);
             sprintf(sp2C, "%s", func_8037501C_8487CC("%5d", (s32) (((D_80230C20_A27590->score.proximityScore * sp4C) + 5.0f) / 10.0f) * 10));
             UIElement_SetTextPos(D_80230C30_A275A0, 85 - UIText_GetStringWidth(sp2C), 12);
@@ -259,7 +259,7 @@ void func_801DD164_9D3AD4(s32 arg0, s32 arg1) {
             UIElement_PrintText(D_80230C30_A275A0, sp2C);
             if (D_80230C20_A27590->score.samePkmnNumber != 0) {
                 UIElement_SetTextPos(D_80230C30_A275A0, 135, 24);
-                UIElement_PrintText(D_80230C30_A275A0, "Same PKMN");
+                UIElement_PrintText(D_80230C30_A275A0, "x Bonus");
                 sprintf(sp2C, "%s", func_8037501C_8487CC("%5d", D_80230C20_A27590->score.samePkmnBonus));
                 UIElement_SetTextPos(D_80230C30_A275A0, 188 - UIText_GetStringWidth(sp2C), 36);
                 UIElement_PrintText(D_80230C30_A275A0, sp2C);
@@ -351,7 +351,11 @@ void func_801DDD58_9D46C8(void) {
             UIElement_SetTextPos(D_80230C80_A275F0[i], 28, 0);
             func_8037519C_84894C(D_80230C80_A275F0[i], "%s", getPokemonName(sp48));
             UIElement_SetTextPos(D_80230C80_A275F0[i], 92, 0);
-            func_8037519C_84894C(D_80230C80_A275F0[i], "%s", getLevelName(func_800BF710_5C5B0(sp48)->levelID));
+            if (func_800BF710_5C5B0(sp48)->levelID == 6) {
+                func_8037519C_84894C(D_80230C80_A275F0[i], "%s", "Farben-W.");
+            } else {
+                func_8037519C_84894C(D_80230C80_A275F0[i], "%s", getLevelName(func_800BF710_5C5B0(sp48)->levelID));
+            }
             func_8036D4B4_840C64(1, 0);
             sprintf(sp28, "%s", func_8037501C_8487CC("%5d", func_800BF818_5C6B8(sp48)));
             UIElement_SetTextPos(D_80230C80_A275F0[i], 166 - UIText_GetStringWidth(sp28), 0);
@@ -447,44 +451,44 @@ s32 func_801DE318_9D4C88(const void* arg0, const void* arg1) {
 
 void func_801DE414_9D4D84(s32 arg0) {
     UIElement_SetTextPos(D_80230C1C_A2758C, 0, 0);
-    UIElement_PrintText(D_80230C1C_A2758C, ((arg0 - 13) ^ 0) ? "No." : "\\eNo.");
+    UIElement_PrintText(D_80230C1C_A2758C, ((arg0 - 13) ^ 0) ? "Nr." : "\\eNr.");
     UIElement_SetTextPos(D_80230C1C_A2758C, 28, 0);
-    UIElement_PrintText(D_80230C1C_A2758C, ((arg0 - 14) ^ 0) ? "NAME" : "\\eNAME");
+    UIElement_PrintText(D_80230C1C_A2758C, ((arg0 - 14) ^ 0) ? "Name" : "\\eName");
     UIElement_SetTextPos(D_80230C1C_A2758C, 92, 0);
     if (arg0 == 15) {
         UIElement_PrintText(D_80230C1C_A2758C, "\\e");
     }
-    UIElement_PrintText(D_80230C1C_A2758C, ((arg0 - 15) ^ 0) ? "COURSE" : "\\eCOURSE");
+    UIElement_PrintText(D_80230C1C_A2758C, ((arg0 - 15) ^ 0) ? "Strecke" : "\\eStrecke");
     UIElement_SetTextPos(D_80230C1C_A2758C, 137, 0);
     if (arg0 == 16) {
         UIElement_PrintText(D_80230C1C_A2758C, "\\e");
     }
-    UIElement_PrintText(D_80230C1C_A2758C, ((arg0 - 16) ^ 0) ? "SCORE" : "\\eSCORE");
+    UIElement_PrintText(D_80230C1C_A2758C, ((arg0 - 16) ^ 0) ? "Punkte" : "\\ePunkte");
 }
 
-const char otherText[] = "It is said that somewhere on\nthis island is a mysterious\ngroup of huge rocks.";
-const char otherText2[] = "Surprisingly, if you look at it\nfrom a certain angle, it appears\nto be a Pok\xE9mon shape.";
-const char otherText3[] = "When light shines on an\nobject, its shadow will appear\non the wall behind it.";
-const char otherText4[] = "Somewhere there is a\nshadow that looks\nlike a Pok\xE9mon!";
-const char otherText5[] = "Smoke changes its shape, and\nsome shapes look like Pok\xE9mon.";
-const char otherText6[] = "Where can you find smoke...?\nYou already know!";
-const char otherText7[] = "Have you heard of a tree near\nthe river in the jungle that\nlooks like CUBONE? No one";
-const char otherText8[] = "knows who planted it, but I have\nheard that someone has seen\nthe tree... It's a mystery!";
-const char otherText9[] = "Shining brightly somewhere...\nThat's all I know about this.";
-const char otherText10[] = "Somewhere in the middle of\nsteep mountains is a mountain\nthat looks like a Pok\xE9mon.";
-const char otherText11[] = "I went to the Valley to find\nthis mountain.";
-const char otherText12[] = "Isn't it amazing that a simple\nrock like this turned out to be a\nPKMN Sign?";
-const char otherText13[] = "If you look at it from this\nangle, it looks like KINGLER. I\nwill call this KINGLER ROCK!";
-const char otherText14[] = "It was very clever of you to\nactivate the generator with\nZAPDOS's electric shock.";
-const char otherText15[] = "This shadow looks like\nPINSIR... I will call this\nthe PINSIR SHADOW!";
-const char otherText16[] = "You hit it with a\nPESTER BALL?\nHa, ha, ha! This smoke";
-const char otherText17[] = "looks like KOFFING.\nI will call this\nKOFFING SMOKE!";
-const char otherText18[] = "The tree looked dim because of\nVILEPLUME's powder.";
-const char otherText19[] = "Hmm...\nIt looks like CUBONE. I will\ncall this the CUBONE TREE!";
-const char otherText20[] = "I had no idea what this was all\nabout until I saw your picture.";
-const char otherText21[] = "I think this looks like MEWTWO!\nCould this be the constellation\ncalled MEWTWO?";
-const char otherText22[] = "This mountain looks like a\nPok\xE9mon... This is it!\nThis is the PKMN Sign!";
-const char otherText23[] = "Is this DIGLETT...?\nNo, it's DUGTRIO! I will\ncall this MT. DUGTRIO!";
+const char otherText[] = "Man sagt, irgendwo auf dieser\nInsel gibt es eine geheimnisvolle\nAnordnung von Steinen.";
+const char otherText2[] = "Betrachtet man dieses Gebilde\naus dem richtigen Winkel, so hat\nes die Form eines Pok\xE9mon.";
+const char otherText3[] = "Wenn Licht auf ein Objekt\nscheint, wirft dieses einen\nSchatten an die Wand.";
+const char otherText4[] = "An einer bestimmten Stelle gibt\nes einen Schatten, der wie ein\nPok\xE9mon aussieht!";
+const char otherText5[] = "Rauch hat zwar keine feste\nForm, aber er kann die Umrisse\neines Pok\xE9mon nachbilden.";
+const char otherText6[] = "Wo Du Rauch findest...?\nDenk ein bisschen nach, Du\nkennst den Ort!";
+const char otherText7[] = "Hast Du schon von dem Baum\nam Ufer des Flusses geh\xF6rt?\nEr soll wie Tragosso aussehen!";
+const char otherText8[] = "Niemand wei\xDF, wer ihn gepflanzt\nhat. Und nur wenige haben ihn\nje gesehen! Sehr r\xE4tselhaft!";
+const char otherText9[] = "Ein helles Funkeln im Dunkeln ...\nDas ist alles, was ich Dir\nberichten kann!";
+const char otherText10[] = "In einer Gebirgskette steht ein\nBerg, der wie ein Pok\xE9mon\naussieht.";
+const char otherText11[] = "Ich glaube, Du solltest Dein\nGl\xFC" "ck im Tal versuchen.";
+const char otherText12[] = "Verbl\xFC" "ffend, ein paar Steine\nbilden ein PKMN-Zeichen! Aus\neinem bestimmten Winkel";
+const char otherText13[] = "betrachtet, sehen sie aus wie\nKINGLER. Ich werde diesen Ort\nKINGLER ROCK nennen!";
+const char otherText14[] = "Sehr geschickt von Dir, den\nGenerator mit ZAPDOS'\nElektro-Schock zu aktivieren!";
+const char otherText15[] = "Der Schatten sieht aus wie der\neines PINSIR... Ich nenne ihn\nPINSIR-SCHATTEN!";
+const char otherText16[] = "Du hast mit dem R\xC4UCHERBALL\ngetroffen! Ha Ha Ha!";
+const char otherText17[] = "Die Rauchwolke \xE4hnelt einem\nSMOGON. Ich werde sie die\nSMOGON-WOLKE nennen!";
+const char otherText18[] = "Der Baum war nicht leicht zu\nerkennen, weil GIFLORS Puder\nihn vernebelt hat.";
+const char otherText19[] = "Hmm... Das sieht aus wie ein\nTRAGOSSO. Ich werde ihn\nTRAGOSSO-BAUM nennen.";
+const char otherText20[] = "Ich hatte keine Ahnung, was das\nalles zu bedeuten hatte, bis ich\nDein Foto gesehen habe!";
+const char otherText21[] = "Dieses Sternbild sieht wie\nMEWTU aus. Ist es etwa das\nlegend\xE4re MEWTU-Sternbild?";
+const char otherText22[] = "Diese Felsen sehen aus wie ein\nPok\xE9mon ... Tats\xE4" "chlich! Das ist\nein PKMN-Zeichen!";
+const char otherText23[] = "Ein DIGDA? Nein, es ist DIGDRI!\nIch werde die Felsen DIGDRI-\nMASSIV nennen!";
 
 void func_801DE5A8_9D4F18(s32 arg0) {
     UIElement_Draw(D_80230C1C_A2758C);
@@ -570,7 +574,7 @@ void func_801DE898_9D5208(s32 arg0) {
         }
 
         func_801DFBD0_9D6540(1);
-        D_80230C38_A275A8 = UIElement_Create(158, 157, 84, 12, UI_FLAG_32BIT);
+        D_80230C38_A275A8 = UIElement_Create(158, 157, 90, 12, UI_FLAG_32BIT);
         UIElement_SetColor(D_80230C38_A275A8, UI_FOREGROUND, 0, 0, 0, 255);
         UIElement_SetColor(D_80230C38_A275A8, UI_BACKGROUND, 0, 0, 0, 0);
         UIElement_DrawBackground(D_80230C38_A275A8);
@@ -1227,9 +1231,9 @@ void func_801E0C3C_9D75AC(s32 arg0) {
     UIText_SetPrintDelay(0);
     func_801DCF5C_9D38CC(&sp1C);
     UIElement_SetTextPos(D_80230C30_A275A0, 0, 0);
-    UIElement_PrintText(D_80230C30_A275A0, "You have collected");
+    UIElement_PrintText(D_80230C30_A275A0, "Gesammelt:");
     UIElement_SetTextPos(D_80230C30_A275A0, 0, 18);
-    func_8037519C_84894C(D_80230C30_A275A0, "%d PKMN Sign(s).", sp1C);
+    func_8037519C_84894C(D_80230C30_A275A0, "%d PKMN-Zeichen", sp1C);
 }
 
 void func_801E0D54_9D76C4(void) {
@@ -1250,67 +1254,67 @@ void func_801E0DB4_9D7724(UIElement* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg
 
     if (checkPlayerFlag(PFID_HAS_DASH_ENGINE)) {
         UIElement_SetTextPos(arg0, 8, 0);
-        UIElement_PrintText(arg0, "No. of PKMN seen");
+        UIElement_PrintText(arg0, "Pok\xE9mon gesehen:");
         UIElement_SetTextPos(arg0, 88, 0);
-        func_8037519C_84894C(arg0, "\\i%7d\\g kind%s", arg1, (arg1 >= 2) ? "s" : "");
+        func_8037519C_84894C(arg0, "\\i%7d\\g Art%s", arg1, (arg1 >= 2) ? "en" : "");
         UIElement_SetTextPos(arg0, 8, 16);
-        func_8037519C_84894C(arg0, "No. of PKMN Signs seen", (arg2 != 1) ? "s" : "");
+        func_8037519C_84894C(arg0, "Pok\xE9mon-Zeichen gesehen:", (arg2 >= 2) ? "s" : "");
         UIElement_SetTextPos(arg0, 88, 16);
-        func_8037519C_84894C(arg0, "\\i%7d\\g Sign%s", arg2, (arg2 != 1) ? "s" : "");
+        func_8037519C_84894C(arg0, "\\i%7d\\g Zeichen", arg2, (arg2 >= 2) ? "en" : "");
         UIElement_SetTextPos(arg0, 8, 32);
-        UIElement_PrintText(arg0, "Report Score");
+        UIElement_PrintText(arg0, "Report-Punktzahl:");
         UIElement_SetTextPos(arg0, 88, 32);
-        func_8037519C_84894C(arg0, "\\i%7d\\g points", arg3);
+        func_8037519C_84894C(arg0, "\\i%7d\\g Punkte", arg3);
     } else {
         UIElement_SetTextPos(arg0, 8, 16);
-        UIElement_PrintText(arg0, "No. of PKMN seen");
+        UIElement_PrintText(arg0, "Pok\xE9mon gesehen:");
         UIElement_SetTextPos(arg0, 88, 16);
-        func_8037519C_84894C(arg0, "\\i%7d\\g kind%s", arg1, (arg1 != 1) ? "s" : "");
+        func_8037519C_84894C(arg0, "\\i%7d\\g Art%s", arg1, (arg1 >= 2) ? "en" : "");
         UIElement_SetTextPos(arg0, 8, 32);
-        UIElement_PrintText(arg0, "Report Score");
+        UIElement_PrintText(arg0, "Report-Punktzahl:");
         UIElement_SetTextPos(arg0, 88, 32);
-        func_8037519C_84894C(arg0, "\\i%7d\\g points", arg3);
+        func_8037519C_84894C(arg0, "\\i%7d\\g Punkte", arg3);
     }
     if (checkPlayerFlag(PFID_14)) {
-        sprintf(sp28, "%s", "Boost your PKMN Report Score!");
+        sprintf(sp28, "%s", "Verbessere  Deine  Punktzahl");
     } else if (func_800BF3D4_5C274(PokemonID_MEW)) {
-        sprintf(sp28, "%s", "Complete your PKMN Report!");
+        sprintf(sp28, "%s", "Vervollst\xE4ndige  den  PKMN-Report!");
     } else if (func_800BFC5C_5CAFC() == 6) {
-        sprintf(sp28, "%s", "Find rare Pok\xE9mon!");
+        sprintf(sp28, "%s", "Finde  seltene  Pok\xE9mon!");
     } else if (func_800BFC5C_5CAFC() == 5) {
         if (checkPlayerFlag(PFID_HAS_FLUTE)) {
             if (func_800BF3D4_5C274(PokemonID_1004) && func_800BF3D4_5C274(PokemonID_1010) && func_800BF3D4_5C274(PokemonID_KOFFING_SMOKE) &&
                 func_800BF3D4_5C274(PokemonID_1022) && func_800BF3D4_5C274(PokemonID_1018) && func_800BF3D4_5C274(PokemonID_1035)) {
-                UIElement_SetTextPos(arg0, 82 - (UIText_GetStringWidth("Well, this is the final course!") / 2), 51);
-                sprintf(sp28, "%s", "Well, this is the final course!");
+                UIElement_SetTextPos(arg0, 82 - (UIText_GetStringWidth("Prima!  Das  ist  die  letzte  Strecke!") / 2), 51);
+                sprintf(sp28, "%s", "Prima!  Das  ist  die  letzte  Strecke!");
             } else {
-                sprintf(sp28, "%s", "Collect all the PKMN Signs!");
+                sprintf(sp28, "%s", "Sammle  alle  PKMN-Zeichen!");
             }
         } else if (checkPlayerFlag(PFID_HAS_DASH_ENGINE)) {
             if (arg3 < 130000) {
-                sprintf(sp28, "%s", "Boost your PKMN Report Score!");
+                sprintf(sp28, "%s", "Verbessere  Deine  Punktzahl");
             }
         } else {
-            sprintf(sp28, "%s", "Solve the secret of the Switch!");
+            sprintf(sp28, "%s", "L\xFC" "fte  das  Geheimnis  des  Schalters!");
         }
     } else if (func_800BFC5C_5CAFC() == 4) {
-        sprintf(sp28, "%s", "Collect more Pok\xE9mon for the Report!");
+        sprintf(sp28, "%s", "Sammle  mehr  Pok\xE9mon  f\xFCr  den  Report!");
     } else if (func_800BFC5C_5CAFC() == 3) {
         if (checkPlayerFlag(PFID_HAS_PESTER_BALL)) {
-            sprintf(sp28, "%s", "Solve the secret of the Switch!");
+            sprintf(sp28, "%s", "L\xFC" "fte  das  Geheimnis  des  Schalters!");
         } else if (arg3 < 72500) {
-            sprintf(sp28, "%s", "Boost your PKMN Report Score!");
+            sprintf(sp28, "%s", "Verbessere  Deine  Punktzahl");
         }
     } else if (func_800BFC5C_5CAFC() == 2) {
-        sprintf(sp28, "%s", "Collect more Pok\xE9mon for the Report!");
+        sprintf(sp28, "%s", "Sammle  mehr  Pok\xE9mon  f\xFCr  den  Report!");
     } else if (func_800BFC5C_5CAFC() == 1) {
         if (checkPlayerFlag(PFID_HAS_APPLE)) {
-            sprintf(sp28, "%s", "Solve the mystery of the Tunnel!");
+            sprintf(sp28, "%s", "L\xF6se  das  R\xE4tsel  des  Tunnels!");
         } else if (arg3 < 24000) {
-            sprintf(sp28, "%s", "Boost your PKMN Report Score!");
+            sprintf(sp28, "%s", "Verbessere  Deine  Punktzahl");
         }
     } else {
-        sprintf(sp28, "%s", "Collect more Pok\xE9mon for the Report!");
+        sprintf(sp28, "%s", "Sammle  mehr  Pok\xE9mon  f\xFCr  den  Report!");
     }
     UIElement_SetTextPos(arg0, 82 - (UIText_GetStringWidth(sp28) / 2), 51);
     func_8037519C_84894C(arg0, "%s", sp28);
@@ -1412,8 +1416,8 @@ void func_801E16DC_9D804C(void) {
         UIElement_SetFont(sp2C, FONT_12);
         UIText_SetShadowOffset(1);
         UIText_SetSpacing(-1, 3);
-        UIElement_SetTextPos(sp2C, (108 - UIText_GetStringWidth("PKMN Report")) / 2, 0);
-        UIElement_PrintText(sp2C, "PKMN Report");
+        UIElement_SetTextPos(sp2C, (108 - UIText_GetStringWidth("PKMN-Report")) / 2, 0);
+        UIElement_PrintText(sp2C, "PKMN-Report");
         UIElement_SetState(sp2C, UI_HIDDEN);
         D_80230C34_A275A4 = sp2C;
         sp2C = UIElement_Create(112, 50, 176, 15, 0);
@@ -1517,8 +1521,8 @@ void func_801E1BEC_9D855C(void) {
         UIElement_SetFont(sp2C, FONT_12);
         UIText_SetShadowOffset(1);
         UIText_SetSpacing(-1, 3);
-        UIElement_SetTextPos(sp2C, (108 - UIText_GetStringWidth("PKMN Signs")) / 2, 0);
-        UIElement_PrintText(sp2C, "PKMN Signs");
+        UIElement_SetTextPos(sp2C, (108 - UIText_GetStringWidth("PKMN-Zeichen")) / 2, 0);
+        UIElement_PrintText(sp2C, "PKMN-Zeichen");
         UIElement_SetState(sp2C, UI_HIDDEN);
         D_80230C34_A275A4 = sp2C;
         sp2C = UIElement_Create(104, 173, 192, 47, 0);
@@ -1552,9 +1556,9 @@ void func_801E1BEC_9D855C(void) {
         UIText_SetPrintDelay(0);
         func_801DCF5C_9D38CC(&sp38);
         UIElement_SetTextPos(sp2C, 0, 0);
-        UIElement_PrintText(sp2C, "You have collected");
+        UIElement_PrintText(sp2C, "Gesammelt:");
         UIElement_SetTextPos(sp2C, 0, 18);
-        func_8037519C_84894C(sp2C, "%d PKMN Sign(s).", sp38);
+        func_8037519C_84894C(sp2C, "%d PKMN-Zeichen", sp38);
     }
 }
 
@@ -1600,7 +1604,7 @@ void func_801E20B4_9D8A24(void) {
         func_801E07C0_9D7130();
         func_801DCD78_9D36E8(0);
         func_801DFD24_9D6694(0);
-        D_80230C38_A275A8 = UIElement_Create(158, 147, 84, 12, UI_FLAG_32BIT);
+        D_80230C38_A275A8 = UIElement_Create(158, 147, 90, 12, UI_FLAG_32BIT);
         UIElement_SetColor(D_80230C38_A275A8, UI_FOREGROUND, 0, 0, 0, 255);
         UIElement_SetColor(D_80230C38_A275A8, UI_BACKGROUND, 0, 0, 0, 0);
         UIElement_DrawBackground(D_80230C38_A275A8);
