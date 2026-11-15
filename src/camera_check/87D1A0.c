@@ -6,26 +6,26 @@ extern s32 D_camera_check_80208964 = 0;
 extern f32 D_camera_check_80208968 = 1.0f; // unused
 
 UIButton D_camera_check_8020896C[] = {
-    { BUTTON_23, "I'll choose which pictures to\nshow to Prof. Oak!" },
+    { BUTTON_23, "Je vais choisir les photos \xE0 \nmontrer au Prof. Chen." },
     { BUTTON_SPLITTER, NULL },
-    { BUTTON_24, "First, choose the pictures\nwith \"\\hOak's Mark\\p \\m.\"\n" },
-    { BUTTON_22, "Let's show the marked\npicture(s) to Prof. Oak." },
+    { BUTTON_24, "Il faut d'abord choisir\nles photos avec une\n\"\\hMarque Chen\\p \\m.\"" },
+    { BUTTON_22, "Montrons la (les) photo(s)\nmarqu\xE9" "e(s) au Prof. Chen." },
     { BUTTON_NONE, NULL },
 };
 
 UIButton D_camera_check_80208994[] = {
-    { BUTTON_23, "I'll choose which pictures to\nshow to Prof. Oak!" },
+    { BUTTON_23, "Je vais choisir les photos \xE0 \nmontrer au Prof. Chen." },
     { BUTTON_SPLITTER, NULL },
-    { BUTTON_24, "First, choose the pictures\nwith \"\\hOak's Mark\\p \\m.\"\n" },
-    { BUTTON_22, "Let's show the marked\npicture(s) to Prof. Oak." },
+    { BUTTON_24, "Il faut d'abord choisir\nles photos avec une\n\"\\hMarque Chen\\p \\m.\"" },
+    { BUTTON_22, "Montrons la (les) photo(s)\nmarqu\xE9" "e(s) au Prof. Chen." },
     { BUTTON_NONE, NULL },
 };
 
 UIButton D_camera_check_802089BC[] = {
-    { BUTTON_23, "I'll choose which pictures to\nshow to Prof. Oak!" },
+    { BUTTON_23, "Je vais choisir les photos \xE0 \nmontrer au Prof. Chen." },
     { BUTTON_SPLITTER, NULL },
-    { BUTTON_24, "I'll choose which pictures to\nsave in my PKMN Album." },
-    { BUTTON_22, "Let's show the marked\npicture(s) to Prof. Oak." },
+    { BUTTON_24, "Je vais choisir les photos \xE0 \nmettre dans mon Album PKMN." },
+    { BUTTON_22, "Montrons la (les) photo(s)\nmarqu\xE9" "e(s) au Prof. Chen." },
     { BUTTON_NONE, NULL },
 };
 
@@ -39,16 +39,16 @@ UIButton* func_camera_check_801DF9B0(void) {
         return D_camera_check_80208994;
     }
     // clang-format off
-    if (!func_camera_check_801E3140()) D_camera_check_802089BC[0].text = "There's no picture to show to\nProf. Oak.";
+    if (!func_camera_check_801E3140()) D_camera_check_802089BC[0].text = "Il n'y a aucune photo \xE0 \nmontrer au Prof. Chen.";
     // clang-format on
     else {
-        D_camera_check_802089BC[0].text = "I'll choose which pictures to\nshow to Prof. Oak!";
+        D_camera_check_802089BC[0].text = "Je vais choisir les photos \xE0 \nmontrer au Prof. Chen.";
     }
 
     if (func_camera_check_801E2E04() != 0) {
-        D_camera_check_802089BC[2].text = "I'll choose which pictures to\nsave in my PKMN Album.";
+        D_camera_check_802089BC[2].text = "Je vais choisir les photos \xE0 \nmettre dans mon Album PKMN.";
     } else {
-        D_camera_check_802089BC[2].text = "The Album is full.\nNo picture can be saved.";
+        D_camera_check_802089BC[2].text = "L'Album est plein.\nAucune photo ne peut \xEAtre \nenregistr\xE9" "e.";
     }
     return D_camera_check_802089BC;
 }
@@ -383,58 +383,58 @@ s32 func_camera_check_801E04F4(s32 arg0) {
                     case 2:
                         if (prevMode != mode) {
                             UIElement_Draw(func_camera_check_801DCB40());
-                            UIElement_PrintText(func_camera_check_801DCB40(), "No Pok\xE9mon are in this picture.\nPress \\a or \\b to return.");
+                            UIElement_PrintText(func_camera_check_801DCB40(), "Il n'y a aucun Pok\xE9mon sur\ncette photo.\nAppuyez sur \\a ou \\b.");
                         }
                         break;
                     case 3:
                         if (prevMode != mode) {
                             UIElement_Draw(func_camera_check_801DCB40());
-                            UIElement_PrintText(func_camera_check_801DCB40(), "Mmm?\nThis is not clear.\nPress \\a or \\b to return.");
+                            UIElement_PrintText(func_camera_check_801DCB40(), "Mmm?\nCe n'est pas clair.\nAppuyez sur \\a ou \\b.");
                         }
                         break;
                     case 4:
                     case 13:
                         if (prevMode != mode) {
                             UIElement_Draw(func_camera_check_801DCB40());
-                            UIElement_PrintText(func_camera_check_801DCB40(), "I've shown that one to\nProf. Oak, but is this better?\nPress \\z to compare.");
+                            UIElement_PrintText(func_camera_check_801DCB40(), "J'ai montr\xE9 celle-ci au Prof.\nChen mais est-elle mieux?\nAppuyez sur \\z pour comparer.");
                         }
                         break;
                     case 5:
                     case 10:
                         if (prevMode != mode) {
                             UIElement_Draw(func_camera_check_801DCB40());
-                            UIElement_PrintText(func_camera_check_801DCB40(), "Should I show this to Prof. Oak?\n\\a Yeah, this is it!\n\\b No, I don't think so...");
+                            UIElement_PrintText(func_camera_check_801DCB40(), "Montrer ceci au Prof. Chen?\n\\a Ouais! C'est super!\n\\b Non, pas trop l\xE0...");
                         }
                         break;
                     case 6:
                         if (prevMode != mode || prevPokemonName != pokemonName) {
                             UIElement_Draw(func_camera_check_801DCB40());
-                            func_8037519C_84894C(func_camera_check_801DCB40(), "I've decided on %s.\nWell, what should I do?\n\\a Try again.   \\b Keep it!", pokemonName);
+                            func_8037519C_84894C(func_camera_check_801DCB40(), "C'est d\xE9" "cid\xE9: %s.\nBen...qu'est-ce que je fais?\n\\a R\xE9" "essayer.   \\b Garder!", pokemonName);
                         }
                         break;
                     case 7:
                     case 8:
                         if (prevMode != mode || prevPokemonName != pokemonName) {
                             UIElement_Draw(func_camera_check_801DCB40());
-                            func_8037519C_84894C(func_camera_check_801DCB40(), "%s's picture\nlooks pretty cool, doesn't it?\nPress \\z to compare.", pokemonName);
+                            func_8037519C_84894C(func_camera_check_801DCB40(), "La photo de %s est\nplut\xF4t cool, hein?\nAppuyez sur \\z pour comparer.", pokemonName);
                         }
                         break;
                     case 9:
                         if (prevMode != mode) {
                             UIElement_Draw(func_camera_check_801DCB40());
-                            UIElement_PrintText(func_camera_check_801DCB40(), "I chose this Sign, but should\nI choose something else?\n\\a Yes!   \\b No thanks!");
+                            UIElement_PrintText(func_camera_check_801DCB40(), "Je choisis ce paysage mais\ndevrais-je choisir autre chose?\n\\a Oui!   \\b Non merci!");
                         }
                         break;
                     case 11:
                         if (prevMode != mode) {
                             UIElement_Draw(func_camera_check_801DCB40());
-                            UIElement_PrintText(func_camera_check_801DCB40(), "This Sign picture is also\npretty good.\nPress \\z to compare.");
+                            UIElement_PrintText(func_camera_check_801DCB40(), "Cette photo de paysage est\nplut\xF4t r\xE9ussie!\nAppuyez sur \\z pour comparer.");
                         }
                         break;
                     case 12:
                         if (prevMode != mode) {
                             UIElement_Draw(func_camera_check_801DCB40());
-                            UIElement_PrintText(func_camera_check_801DCB40(), "I chose this Sign, but should\nI choose something else?\n\\a Yes!   \\b No thanks!");
+                            UIElement_PrintText(func_camera_check_801DCB40(), "Je choisis ce Paysage, dois-je\nen choisir un autre?\n\\a Oui!   \\b Non merci!");
                         }
                         break;
                 }
@@ -463,9 +463,9 @@ s32 func_camera_check_801E04F4(s32 arg0) {
         if ((temp_s4->pressedButtons & A_BUTTON) && temp_s1 != NULL) {
             UIElement_Draw(func_camera_check_801DCB40());
             if (!(temp_s1->unk_18_0x20000000) && !(temp_s1->unk_18_0x10000000)) {
-                UIElement_PrintText(func_camera_check_801DCB40(), "I choose this!");
+                UIElement_PrintText(func_camera_check_801DCB40(), "Je choisis \xE7" "a!");
             } else {
-                UIElement_PrintText(func_camera_check_801DCB40(), "I don't want to use this one.\0\0\0(unidentified)");
+                UIElement_PrintText(func_camera_check_801DCB40(), "Je ne veux pas de \xE7" "a.\0\0\0(unidentified)");
             }
             if (func_camera_check_801E04B0(temp_s1)) {
                 func_camera_check_801E0118(1);
@@ -491,9 +491,9 @@ s32 func_camera_check_801E04F4(s32 arg0) {
             UIElement_Draw(func_camera_check_801DCB40());
 
             if (func_camera_check_801E2540(temp_s1->unk_08)) {
-                UIElement_PrintText(func_camera_check_801DCB40(), "This is the one I chose\nbefore...");
+                UIElement_PrintText(func_camera_check_801DCB40(), "J'ai d\xE9j\xE0 choisi \xE7" "a...");
             } else {
-                UIElement_PrintText(func_camera_check_801DCB40(), "This is the picture I showed to\nProf. Oak.");
+                UIElement_PrintText(func_camera_check_801DCB40(), "C'est la photo que j'ai\nmontr\xE9" "e au Prof. Chen.");
             }
 
             ohWait(6);
@@ -714,80 +714,80 @@ s32 func_camera_check_801E0F10(void) {
                             case 1:
                                 if (prevMode != mode) {
                                     UIElement_Draw(func_camera_check_801DCB40());
-                                    UIElement_PrintText(func_camera_check_801DCB40(), "I've chosen pictures to show to\nProf. Oak! Press \\b to return\nand choose \"\\hTo Prof. Oak\\p.\"");
+                                    UIElement_PrintText(func_camera_check_801DCB40(), "J'ai choisi des photos \xE0 montrer\nau Prof. Chen! Appuyez sur \\b\net s\xE9lectionnez \"\\hProf. Chen\\p.\"");
                                 }
                                 break;
                             case 2:
                                 if (prevMode != mode) {
                                     UIElement_Draw(func_camera_check_801DCB40());
-                                    UIElement_PrintText(func_camera_check_801DCB40(), "Umm... It looks like there are\nno Pok\xE9mon.");
+                                    UIElement_PrintText(func_camera_check_801DCB40(), "Hum... On dirait qu'il n'y a pas\nde Pok\xE9mon.");
                                 }
                                 break;
                             case 3:
                                 if (prevMode != mode) {
                                     UIElement_Draw(func_camera_check_801DCB40());
-                                    UIElement_PrintText(func_camera_check_801DCB40(), "What's this?\nIt's kind of odd...");
+                                    UIElement_PrintText(func_camera_check_801DCB40(), "Qu'est-ce que c'est?\nC'est tr\xE8s bizarre...");
                                 }
                                 break;
                             case 4:
                                 if (numPics < 2) {
                                     if (prevMode != mode || prevPokemonName != pokemonName || prevNumPics != numPics) {
                                         UIElement_Draw(func_camera_check_801DCB40());
-                                        func_8037519C_84894C(func_camera_check_801DCB40(), "\\h%d\\p picture of %s\nhas been taken! Prof. Oak has\nseen it already. Check with \\a.", numPics, pokemonName);
+                                        func_8037519C_84894C(func_camera_check_801DCB40(), "\\h%d\\p photo de %s a\n\xE9t\xE9 prise! Le Prof. Chen l'a\nd\xE9j\xE0 vue. Voir avec \\a.", numPics, pokemonName);
                                     }
                                 } else if (prevMode != mode || prevPokemonName != pokemonName || prevNumPics != numPics) {
                                     UIElement_Draw(func_camera_check_801DCB40());
-                                    func_8037519C_84894C(func_camera_check_801DCB40(), "\\h%d\\p pictures of %s\nhave been taken! Prof. Oak has\nseen this one. Check with \\a.", numPics, pokemonName);
+                                    func_8037519C_84894C(func_camera_check_801DCB40(), "\\h%d\\p photos de %s\nont \xE9t\xE9 prises! Le Prof. Chen a\nvu celle-ci. Voir avec \\a.", numPics, pokemonName);
                                 }
                                 break;
                             case 5:
                                 if (numPics < 2) {
                                     if (prevMode != mode || prevPokemonName != pokemonName || prevNumPics != numPics) {
                                         UIElement_Draw(func_camera_check_801DCB40());
-                                        func_8037519C_84894C(func_camera_check_801DCB40(), "\\h%d\\p picture of %s\nhas been taken! Press \\a.", numPics, pokemonName);
+                                        func_8037519C_84894C(func_camera_check_801DCB40(), "\\h%d\\p photo de %s a\n\xE9t\xE9 prise! Appuyez sur \\a.", numPics, pokemonName);
                                     }
                                 } else if (prevMode != mode || prevPokemonName != pokemonName || prevNumPics != numPics) {
                                     UIElement_Draw(func_camera_check_801DCB40());
-                                    func_8037519C_84894C(func_camera_check_801DCB40(), "\\h%d\\p pictures of %s\nhave been taken! Press \\a.", numPics, pokemonName);
+                                    func_8037519C_84894C(func_camera_check_801DCB40(), "\\h%d\\p photos de %s\nont \xE9t\xE9 prises!\nAppuyez sur \\a.", numPics, pokemonName);
                                 }
                                 break;
                             case 6:
                             case 7:
                                 if (prevMode != mode || prevPokemonName != pokemonName) {
                                     UIElement_Draw(func_camera_check_801DCB40());
-                                    func_8037519C_84894C(func_camera_check_801DCB40(), "I have decided to show\n%s's picture.", pokemonName);
+                                    func_8037519C_84894C(func_camera_check_801DCB40(), "Je vais montrer la\nphoto de %s.", pokemonName);
                                 }
                                 break;
                             case 8:
                             case 9:
                                 if (prevMode != mode) {
                                     UIElement_Draw(func_camera_check_801DCB40());
-                                    UIElement_PrintText(func_camera_check_801DCB40(), "I have decided which picture to\nshow for this Sign.");
+                                    UIElement_PrintText(func_camera_check_801DCB40(), "J'ai choisi la photo de ce\nPaysage \xE0 montrer.");
                                 }
                                 break;
                             case 10:
                                 if (prevMode != mode) {
                                     UIElement_Draw(func_camera_check_801DCB40());
-                                    UIElement_PrintText(func_camera_check_801DCB40(), "Is this the PKMN Sign Prof. Oak\nwas talking about?\nPress \\a.");
+                                    UIElement_PrintText(func_camera_check_801DCB40(), "Est-ce le Paysage PKMN dont\nle Prof. Chen m'a parl\xE9?\nAppuyez sur \\a.");
                                 }
                                 break;
                             case 11:
                             case 12:
                                 if (prevMode != mode) {
                                     UIElement_Draw(func_camera_check_801DCB40());
-                                    UIElement_PrintText(func_camera_check_801DCB40(), "I have decided on the Sign\npicture.");
+                                    UIElement_PrintText(func_camera_check_801DCB40(), "J'ai choisi la photo de\nce Paysage.");
                                 }
                                 break;
                             case 13:
                                 if (numPics <= 1) {
                                     if (prevMode != mode || prevNumPics != numPics) {
                                         UIElement_Draw(func_camera_check_801DCB40());
-                                        func_8037519C_84894C(func_camera_check_801DCB40(), "There is \\h%d\\p Sign picture. I\nshowed it to Prof. Oak already.\nCheck with \\a.", numPics);
+                                        func_8037519C_84894C(func_camera_check_801DCB40(), "Il y a \\h%d\\p photo de Paysage.\nJe l'ai d\xE9j\xE0 montr\xE9" "e au Prof.\nVoir avec \\a.", numPics);
                                     }
                                 } else {
                                     if (prevMode != mode || prevNumPics != numPics) {
                                         UIElement_Draw(func_camera_check_801DCB40());
-                                        func_8037519C_84894C(func_camera_check_801DCB40(), "There are \\h%d\\p Sign pictures.\nProf. Oak has seen this one.\nCheck with \\a.", numPics);
+                                        func_8037519C_84894C(func_camera_check_801DCB40(), "Il y a \\h%d\\p photos de Paysage.\nLe Prof. Chen a vu celle-ci.\nVoir avec \\a.", numPics);
                                     }
                                 }
                                 break;
@@ -836,18 +836,18 @@ s32 func_camera_check_801E15B4(s32 arg0) {
             func_camera_check_801DEA20(D_camera_check_80208960, (temp_s0 << 8) | 0xC);
             func_camera_check_801E0374();
             if (temp_s4 == 0) {
-                UIElement_PrintText(func_camera_check_801DCB40(), "The Album is full.\nI can't save any more pictures.\nPress \\b to return.");
+                UIElement_PrintText(func_camera_check_801DCB40(), "L'Album est plein.\nJe ne peux plus sauvegarder de\nphotos. Appuyez sur \\b.");
             } else if (temp_v0->unk_18_0x08000000) {
-                func_8037519C_84894C(func_camera_check_801DCB40(), "Should I drop this picture?\n\\a Pick again.   \\b Keep it.\n");
+                func_8037519C_84894C(func_camera_check_801DCB40(), "Dois-je \xE9liminer cette photo?\n\\a Nouveau choix.   \\b Garder.\n");
                 if (temp_s0) {
-                    UIElement_PrintText(func_camera_check_801DCB40(), "\\hThe Album is full\\p.");
+                    UIElement_PrintText(func_camera_check_801DCB40(), "\\hL'Album est plein\\p.");
                 } else {
-                    func_8037519C_84894C(func_camera_check_801DCB40(), "I can save %d more.", temp_s4 - temp_s2);
+                    func_8037519C_84894C(func_camera_check_801DCB40(), "Il reste %d place(s).", temp_s4 - temp_s2);
                 }
             } else if (temp_s0) {
-                UIElement_PrintText(func_camera_check_801DCB40(), "To save this picture, I have to\ndelete the \"\\hAlbum Mark\\p \\u.\"\nPress \\a or \\b to return.");
+                UIElement_PrintText(func_camera_check_801DCB40(), "Pour garder cette image, il faut\neffacer les \"\\hMarque Album\\p \\u\".\nAppuyez sur \\a ou \\b.");
             } else {
-                func_8037519C_84894C(func_camera_check_801DCB40(), "Shall I save this in the Album?\n\\a Yes!   \\b No thanks!\nI can save %d more.", temp_s4 - temp_s2);
+                func_8037519C_84894C(func_camera_check_801DCB40(), "Dois-je l'enregistrer?\n\\a Oui!   \\b Non merci!\nIl reste encore %d place(s).", temp_s4 - temp_s2);
             }
         }
 
@@ -863,9 +863,9 @@ s32 func_camera_check_801E15B4(s32 arg0) {
         if ((temp_v1 & 0x8000) && temp_v0 != NULL) {
             UIElement_Draw(func_camera_check_801DCB40());
             if (!(temp_v0->unk_18_0x08000000)) {
-                UIElement_PrintText(func_camera_check_801DCB40(), "I choose this!");
+                UIElement_PrintText(func_camera_check_801DCB40(), "Je choisis \xE7" "a!");
             } else {
-                UIElement_PrintText(func_camera_check_801DCB40(), "I don't want to use this one.");
+                UIElement_PrintText(func_camera_check_801DCB40(), "Je ne veux pas de \xE7" "a.");
             }
             func_camera_check_801E0034(1);
             func_camera_check_801DE80C(1, D_camera_check_80208960, 4);
@@ -931,13 +931,13 @@ s32 func_camera_check_801E1918(void) {
             temp_s0 = func_camera_check_801E2CC0();
             UIElement_Draw(func_camera_check_801DCB40());
             if (temp_s3 == 0) {
-                UIElement_PrintText(func_camera_check_801DCB40(), "I can't save any more pictures.\nThe Album is full.");
+                UIElement_PrintText(func_camera_check_801DCB40(), "Je ne peux plus enregistrer de\nphotos. L'Album est plein.");
             } else if (temp_s3 == temp_s0) {
-                UIElement_PrintText(func_camera_check_801DCB40(), "Delete \"\\hAlbum Marks\\p \\u\" to\nsave other pictures.");
+                UIElement_PrintText(func_camera_check_801DCB40(), "Effacer \"\\hMarques Album\\p \\u\"\npour enregistrer d'autres\nphotos.");
             } else {
                 spaceLeft = temp_s3 - temp_s0;
                 temp_a0 = func_camera_check_801DCB40();
-                func_8037519C_84894C(temp_a0, "Which picture should I save in\nthe Album? Check with \\a.\nYou can save %d more picture%s.", spaceLeft, spaceLeft != 1 ? "s" : "");
+                func_8037519C_84894C(temp_a0, "Quelles photos enregistrer dans\nl'Album? Voir avec \\a.\nIl reste encore %d place%s.", spaceLeft, spaceLeft >= 2 ? "s" : "");
             }
         }
 
@@ -1039,12 +1039,12 @@ u32 func_camera_check_801E1EA4(void) {
     UILayout_DisableAllButtonsExcept(1, 0x16);
     UIElement_Draw(func_camera_check_801DCB40());
     if (!func_camera_check_801E27FC()) {
-        UIElement_PrintText(func_camera_check_801DCB40(), "No pictures to show to\nProf. Oak?\n\\a No.   \\b I have some.");
+        UIElement_PrintText(func_camera_check_801DCB40(), "Des images \xE0 montrer au\nProf. Chen?\n\\a Non.   \\b J'en ai.");
     } else {
         if ((func_camera_check_801E2A00() + func_camera_check_801E2B60()) != 0) {
-            UIElement_PrintText(func_camera_check_801DCB40(), "Show picture(s) to Prof. Oak?\n\\a Yeah!\n\\b Maybe not...");
+            UIElement_PrintText(func_camera_check_801DCB40(), "Montrer des photo(s) au Prof.?\n\\a Ouaip!\n\\b Ben non...");
         } else {
-            UIElement_PrintText(func_camera_check_801DCB40(), "Save this picture in the Album?\n\\a Yeah!\n\\b Maybe not...");
+            UIElement_PrintText(func_camera_check_801DCB40(), "Enregistrer dans l'Album?\n\\a Ouaip!\n\\b Ben non...");
         }
     }
     func_camera_check_801E03EC();

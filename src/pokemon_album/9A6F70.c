@@ -918,21 +918,21 @@ void album_PrintPhotoDescription(s32 descType, s32 entryIndex) {
 
         UIText_SetFont(FONT_8);
         UIElement_SetTextPos(album_UiRows[0], 0, 0);
-        UIElement_PrintText(album_UiRows[0], "Course");
+        UIElement_PrintText(album_UiRows[0], "Parcours");
 
         sprintf(str, "%s", getLevelName(getAlbumPhoto(entryIndex)->levelID));
         UIElement_SetTextPos(album_UiRows[1], 60 - UIText_GetStringWidth(str), 0);
         func_8037519C_84894C(album_UiRows[1], "%s", str);
 
         UIElement_SetTextPos(album_UiRows[2], 0, 0);
-        UIElement_PrintText(album_UiRows[2], "Photo by");
+        UIElement_PrintText(album_UiRows[2], "Photo de");
 
         sprintf(str, "%s", getPlayerName());
         UIElement_SetTextPos(album_UiRows[3], 60 - UIText_GetStringWidth(str), 0);
         func_8037519C_84894C(album_UiRows[3], "%s", str);
 
         UIElement_SetTextPos(album_UiRows[4], 0, 0);
-        UIElement_PrintText(album_UiRows[4], "Focus");
+        UIElement_PrintText(album_UiRows[4], "Sujet");
 
         sprintf(str, "%s", (sp4C->score.pokemonInFocus > 0 && sp4C->score.pokemonInFocus <= POKEDEX_MAX) ? getPokemonName(sp4C->score.pokemonInFocus) : "-----");
         UIElement_SetTextPos(album_UiRows[5], 60 - UIText_GetStringWidth(str), 0);
@@ -1017,8 +1017,8 @@ void func_801DF744_9A9994(s32 arg0, s32 arg1) {
             UIElement_SetFont(album_UiAlbumHeader, FONT_12);
             UIText_SetShadowOffset(1);
             UIText_SetSpacing(-1, 3);
-            UIElement_SetTextPos(album_UiAlbumHeader, (108 - UIText_GetStringWidth("PKMN Album")) / 2, 0);
-            UIElement_PrintText(album_UiAlbumHeader, "PKMN Album");
+            UIElement_SetTextPos(album_UiAlbumHeader, (108 - UIText_GetStringWidth("Album PKMN")) / 2, 0);
+            UIElement_PrintText(album_UiAlbumHeader, "Album PKMN");
             UIElement_SetState(album_UiAlbumHeader, UI_NORMAL);
             break;
     }
@@ -1274,12 +1274,12 @@ void album_CreateCoverPage(void) {
     UIText_SetShadowOffset(0);
     UIText_SetSpacing(0, 4);
     UIElement_DrawBackground(sp4C);
-    sp30 = 10;
+    sp30 = 0;
     UIElement_SetFont(sp4C, FONT_8);
     UIElement_SetTextPos(sp4C, sp30, 0);
-    func_8037519C_84894C(sp4C, "\\i%2d \\gTaken", album_GetPhotoCount());
+    func_8037519C_84894C(sp4C, "\\i%2d \\gprise(s)", album_GetPhotoCount());
     UIElement_SetTextPos(sp4C, sp30, 9);
-    func_8037519C_84894C(sp4C, "\\i%2d \\gLeft", 60 - album_GetPhotoCount());
+    func_8037519C_84894C(sp4C, "\\i%2d \\g\xE0 prendre", 60 - album_GetPhotoCount());
     UIElement_SetState(sp4C, UI_HIDDEN);
     album_UiAlbumStats = sp4C;
 
@@ -1370,8 +1370,8 @@ void func_801E0AF0_9AAD40(void) {
     UIElement_SetFont(el, FONT_12);
     UIText_SetShadowOffset(1);
     UIText_SetSpacing(-1, 3);
-    UIElement_SetTextPos(el, (108 - UIText_GetStringWidth("PKMN Album")) / 2, 0);
-    UIElement_PrintText(el, "PKMN Album");
+    UIElement_SetTextPos(el, (108 - UIText_GetStringWidth("Album PKMN")) / 2, 0);
+    UIElement_PrintText(el, "Album PKMN");
     UIElement_SetState(el, UI_HIDDEN);
     album_UiAlbumHeader = el;
 
@@ -1509,13 +1509,13 @@ void album_DrawDeletePhotoPrompt(bool show) {
         UIText_SetShadowOffset(1);
         UIText_SetSpacing(-1, 3);
         UIElement_SetTextPos(message, 0, 0);
-        UIElement_PrintText(message, "Delete this picture?\n\n");
+        UIElement_PrintText(message, "Effacer cette photo?\n\n");
         ohWait(1);
         UIFrame_FadeIn(frame, FRAME_STYLE_0);
         UIElement_SetState(message, UI_NORMAL);
         UIText_SetPrintDelay((0, 0));
         UIElement_SetTextPos(message, 0, 32);
-        UIElement_PrintText(message, "\\a Yes   \\b No");
+        UIElement_PrintText(message, "\\a Oui   \\b Non");
     } else {
         UIElement_Draw(album_D_80250000_A1A250);
         UIElement_Delete(album_D_80250000_A1A250);
@@ -1606,12 +1606,12 @@ void album_CreateAlbumUI(GObj* arg0) {
     UIText_SetShadowOffset(0);
     UIText_SetSpacing(0, 4);
     UIElement_DrawBackground(sp64);
-    sp2C = 10;
+    sp2C = 0;
     UIElement_SetFont(sp64, FONT_8);
     UIElement_SetTextPos(sp64, sp2C, 0);
-    func_8037519C_84894C(sp64, "\\i%2d \\gTaken", album_GetPhotoCount());
+    func_8037519C_84894C(sp64, "\\i%2d \\gprise(s)", album_GetPhotoCount());
     UIElement_SetTextPos(sp64, sp2C, 9);
-    func_8037519C_84894C(sp64, "\\i%2d \\gLeft", 60 - album_GetPhotoCount());
+    func_8037519C_84894C(sp64, "\\i%2d \\g\xE0 prendre", 60 - album_GetPhotoCount());
     UIElement_SetState(sp64, UI_HIDDEN);
     ohWait(1);
     album_UiAlbumStats = sp64;
