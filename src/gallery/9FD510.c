@@ -2,6 +2,31 @@
 #include "../window/window.h"
 #include "gallery.h"
 
+// Gallery controls include Print in both Station button layouts.
+s32 D_801EA200_A07EC0 = -1;
+s32 D_801EA204_A07EC4 = 0;
+// Preserve the original table's eight-byte alignment gap.
+static s32 buttonTablePadding[2] = { 0, 0 };
+UIButton D_801EA210_A07ED0[] = {
+    { 2, NULL }, { 3, NULL }, { BUTTON_ARRANGE, NULL }, { BUTTON_ENLARGE, NULL },
+    { BUTTON_SPLITTER, NULL }, { 32, NULL }, { 4, NULL }, { BUTTON_NONE, NULL },
+};
+UIButton D_801EA248_A07F08[] = {
+    { 2, NULL }, { 3, NULL }, { BUTTON_ARRANGE, NULL }, { BUTTON_ENLARGE, NULL },
+    { BUTTON_SPLITTER, NULL }, { 32, NULL }, { 4, NULL }, { BUTTON_NONE, NULL },
+};
+s32 D_801EA288_A07F48 = 0;
+s32 D_801EA28C_A07F4C = 0;
+s32 D_801EA290_A07F50 = 0;
+s32 D_801EA294_A07F54 = 0;
+s32 D_801EA298_A07F58 = -1;
+s32 D_801EA29C_A07F5C = -1;
+s32 D_801EA2A0_A07F60 = -1;
+s32 D_801EA2A4_A07F64 = -1;
+s32 D_801EA2A8_A07F68 = -1;
+s32 D_801EA2AC_A07F6C = -1;
+s32 D_801EA2B0_A07F70 = -1;
+
 // .bss
 UIButton* D_802308A0_A4E560;
 s32 D_802308A4_A4E564;
@@ -196,6 +221,11 @@ u32 func_801E0328_9FDFE8(void) {
         if (sp24->pressedButtons & A_BUTTON) {
             switch (D_802308A0_A4E560[D_802308A4_A4E564].id) {
                 case 2:
+                    if (func_800BF864_5C704() == 0) {
+                        auPlaySound(SOUND_ID_66);
+                        ohWait(0xA);
+                        continue;
+                    }
                     auPlaySound(SOUND_ID_66);
                     return 1;
                 case 3:

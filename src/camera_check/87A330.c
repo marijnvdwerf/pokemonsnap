@@ -1077,16 +1077,6 @@ void func_camera_check_801DF2D8(GObj* arg0) {
         func_camera_check_801DF0D4(temp_s0, new_var, temp_s1, true);
     }
 
-    if (!checkPlayerFlag(PFID_18) && func_800BF864_5C704() >= 4) {
-        setPlayerFlag(PFID_18, 1);
-        func_80374F30_8486E0(temp_s0, true);
-        UIElement_Draw(temp_s0);
-        func_8036EB80_842330(0);
-        UIText_SetPrintDelay(2);
-        UIElement_PrintText(temp_s0, "I can use the \"\\hAlbum Mark\\p \\u\"\nto save my favorite pictures\nin the Album.");
-        func_8036EB80_842330(1);
-    }
-
     func_80374F30_8486E0(temp_s0, true);
     UIElement_SetState(new_var, UI_HIDDEN);
     ohWait(1);

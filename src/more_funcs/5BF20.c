@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ld_addrs.h"
 #include "more_funcs.h"
 
 typedef struct Unk800E1510 {
@@ -652,6 +653,9 @@ s32 func_800C042C_5D2CC(void) {
     D_800C21B0_5F050->data.unk_2C = (uintptr_t) D_800C21B0_5F050->data.albumPhotos - (uintptr_t) D_800C21B0_5F050;
     D_800C21B0_5F050->data.unk_30 = osGetTime();
     func_800BF1F0_5C090();
+    // The ROM holds the initial gallery photos and album portion of the save image.
+    dmaReadRom(AE0510_ROM_START, D_800C21B0_5F050->data.unk_FBA0,
+               (uintptr_t) AE0510_ROM_END - (uintptr_t) AE0510_ROM_START);
     return 0;
 }
 

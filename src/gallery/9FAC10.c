@@ -29,6 +29,7 @@ void func_801DCF50_9FAC10(GObj* arg0) {
                 UILayout_CreateButtons(func_801DF850_9FD510());
 
                 UILayout_DisableButton(contIsPrinterAvailable() ? 0 : 1, 0x20);
+                UILayout_DisableButton(func_800BF864_5C704() == 0 ? 1 : 0, 2);
             } else {
                 D_801EA1F8_A07EB8 &= ~2;
             }
@@ -305,6 +306,10 @@ void func_801DDCA8_9FB968(s32 arg0) {
     switch (arg0) {
         case 0:
             sp28 = -1;
+            if (func_800BF864_5C704() == 0) {
+                func_8037519C_84894C(D_80230880_A4E540, "Here are four ready-made\npictures.");
+                break;
+            }
             sp30 = func_800BF864_5C704();
             if (func_800BF3D4_5C274(PokemonID_1004)) {
                 sp30++;
@@ -368,10 +373,14 @@ void func_801DDCA8_9FB968(s32 arg0) {
             UIElement_PrintText(D_80230880_A4E540, "What an amazing picture!\n\\a Continue.   \\b I'm done.\n\\z Shows the full picture.");
             break;
         case 10:
-            UIElement_PrintText(D_80230880_A4E540, "Choose ”\\hSave\\p” to return to\nthe Title Screen.");
+            UIElement_PrintText(D_80230880_A4E540, "Choose ”\\hSave/Exit\\p” to return\nto the Title Screen.");
             break;
         case 6:
-            UIElement_PrintText(D_80230880_A4E540, "If you like these pictures, please\nmake sure a print credit exists\nthen press \\a to print.");
+            if (contIsPrinterAvailable()) {
+                UIElement_PrintText(D_80230880_A4E540, "If you like these pictures, please\nmake sure a print credit exists\nthen press \\a to print.");
+            } else {
+                UIElement_PrintText(D_80230880_A4E540, "Please make sure a print credit\nexists.");
+            }
             break;
         default:
             UIElement_PrintText(D_80230880_A4E540, "Return to the Title Screen\nby saving.");
@@ -683,6 +692,7 @@ void func_801DE87C_9FC53C(void) {
     UILayout_ShowHeaderElement(HEADER_TITLE);
     UILayout_CreateButtons(func_801DF850_9FD510());
     UILayout_DisableButton(contIsPrinterAvailable() ? 0 : 1, 0x20);
+    UILayout_DisableButton(func_800BF864_5C704() == 0 ? 1 : 0, 2);
     ohWait(18);
     UIElement_SetState(D_8023087C_A4E53C, UI_NORMAL);
     UILayout_WaitPanelTransitionComplete();
@@ -819,13 +829,11 @@ void func_801DF078_9FCD38(GObj* arg0) {
     }
 
     UILayout_DisableButton(contIsPrinterAvailable() ? 0 : 1, 0x20);
+    UILayout_DisableButton(func_800BF864_5C704() == 0 ? 1 : 0, 2);
     UILayout_WaitPanelTransitionComplete();
     D_801EA1F4_A07EB4 = 1;
 
     if (D_80230890_A4E550 != 0) {
-        UIElement_SetTextPos(D_80230880_A4E540, 0, 0);
-        func_8037519C_84894C(D_80230880_A4E540, "Pick your four best shots!");
-        func_80374F30_8486E0(D_80230880_A4E540, true);
         UIElement_SetTextPos(D_80230880_A4E540, 0, 0);
         func_8037519C_84894C(D_80230880_A4E540, "Choose your favorite shots\nfrom the Report and Album.");
         func_80374F30_8486E0(D_80230880_A4E540, true);

@@ -154,11 +154,11 @@ s32 func_800E3774_8A8F94(void) {
 }
 
 const char D_801C5650_98AE70[] = "Press \\a to do it!";
-const char D_801C5664_98AE84[] = "Do you want to save\ntoday's trip?";
+const char D_801C5664_98AE84[] = "Do you want to exit?";
 const char D_801C5688_98AEA8[] = "Press \\a to do it!";
-const char D_801C569C_98AEBC[] = "Do you want to save\ntoday's trip?";
+const char D_801C569C_98AEBC[] = "Do you want to exit?";
 const char D_801C56C0_98AEE0[] = "Press \\a to do it!";
-const char D_801C56D4_98AEF4[] = "Do you want to save\ntoday's trip?";
+const char D_801C56D4_98AEF4[] = "Do you want to exit?";
 
 s32 func_800E37CC_8A8FEC(void) {
     s32 i;
@@ -297,7 +297,7 @@ s32 func_800E3CE8_8A9508(void) {
     sp2C = func_800E1B40_8A7360();
     UIElement_Draw(sp2C);
     ohWait(1);
-    UIElement_PrintText(sp2C, "Shall I save your progress?\n\\a Yes!   \\b No!");
+    UIElement_PrintText(sp2C, "Go back to the Title Screen?\n\\a Yes!   \\b No!");
     func_800E3264_8A8A84(func_800AA740(0), &sp38);
     FocusMark_Show(false);
 
@@ -321,10 +321,10 @@ s32 func_800E3CE8_8A9508(void) {
             auSetBGMVolumeSmooth(0, 0x7F00, 0x12);
             ohWait(21);
             UIElement_Draw(sp2C);
-            UIElement_PrintText(sp2C, "Would you like to keep going?\n\\a Yes!  \\b No!");
+            UIElement_PrintText(sp2C, "Are you sure?\n\\a Yes!  \\b No!");
             while (1) {
                 temp_v1_2 = func_800AA38C(0)->pressedButtons;
-                if (temp_v1_2 & 0x4000) {
+                if (temp_v1_2 & A_BUTTON) {
                     auPlaySound(0x53);
                     UIElement_Draw(sp2C);
                     UIElement_PrintText(sp2C, "I'm looking forward to seeing\nyour new shots!");
@@ -332,7 +332,7 @@ s32 func_800E3CE8_8A9508(void) {
                     D_80195894_95B0B4 = 8;
                     return 4;
                 }
-                if (temp_v1_2 & 0x8000) {
+                if (temp_v1_2 & B_BUTTON) {
                     auPlaySound(0x4D);
                     return 0;
                 }

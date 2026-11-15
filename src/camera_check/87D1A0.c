@@ -8,7 +8,6 @@ extern f32 D_camera_check_80208968 = 1.0f; // unused
 UIButton D_camera_check_8020896C[] = {
     { BUTTON_23, "I'll choose which pictures to\nshow to Prof. Oak!" },
     { BUTTON_SPLITTER, NULL },
-    { BUTTON_24, "First choose the pictures with\n\"\\hOak's Mark\\p \\m.\"\n" },
     { BUTTON_22, "Let's show the marked\npicture(s) to Prof. Oak." },
     { BUTTON_NONE, NULL },
 };
@@ -16,7 +15,6 @@ UIButton D_camera_check_8020896C[] = {
 UIButton D_camera_check_80208994[] = {
     { BUTTON_23, "I'll choose which pictures to\nshow to Prof. Oak!" },
     { BUTTON_SPLITTER, NULL },
-    { BUTTON_24, "First choose the pictures with\n\"\\hOak's Mark\\p \\m.\"\n" },
     { BUTTON_22, "Let's show the marked\npicture(s) to Prof. Oak." },
     { BUTTON_NONE, NULL },
 };
@@ -24,7 +22,6 @@ UIButton D_camera_check_80208994[] = {
 UIButton D_camera_check_802089BC[] = {
     { BUTTON_23, "I'll choose which pictures to\nshow to Prof. Oak!" },
     { BUTTON_SPLITTER, NULL },
-    { BUTTON_24, "I'll choose which pictures to\nsave in my PKMN Album." },
     { BUTTON_22, "Let's show the marked\npicture(s) to Prof. Oak." },
     { BUTTON_NONE, NULL },
 };
@@ -45,11 +42,6 @@ UIButton* func_camera_check_801DF9B0(void) {
         D_camera_check_802089BC[0].text = "I'll choose which pictures to\nshow to Prof. Oak!";
     }
 
-    if (func_camera_check_801E2E04() != 0) {
-        D_camera_check_802089BC[2].text = "I'll choose which pictures to\nsave in my PKMN Album.";
-    } else {
-        D_camera_check_802089BC[2].text = "The Album is full.\nNo picture can be saved.";
-    }
     return D_camera_check_802089BC;
 }
 
