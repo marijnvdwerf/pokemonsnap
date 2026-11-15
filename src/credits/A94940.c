@@ -15,6 +15,8 @@ Credit D_credits_801E8BA0[] = {
     { 50, 320.0f, "", 0 },
     { 50, 320.0f, "", 0 },
     { 50, 320.0f, "", 0 },
+    { 50, 320.0f, "", 0 },
+    { 50, 320.0f, "", 0 },
     { 50, 320.0f, "JACK and BEANS", 0 },
     { 50, 320.0f, "", 0 },
     { 50, 320.0f, "", 0 },
@@ -25,19 +27,21 @@ Credit D_credits_801E8BA0[] = {
     { 50, 320.0f, "Akira Takeshima", 0 },
     { 50, 320.0f, "", 0 },
     { 50, 320.0f, "", 0 },
+    { 50, 320.0f, "", 0 },
     { 50, 320.0f, "Designer", 0 },
     { 50, 320.0f, "", 0 },
     { 50, 320.0f, "Shigezo Kawase", 0 },
     { 50, 320.0f, "Takeyuki Machida", 0 },
     { 50, 320.0f, "Masanobu Yamamoto", 0 },
     { 50, 320.0f, "Shizu Higashiyama", 0 },
-    { 0, 0, NULL, 0 },
+    { 0, 0.0f, NULL, 0 },
 };
 
 Credit D_credits_801E8D00[] = {
     { 50, 320.0f, "Sound Designer", 0 },
     { 50, 320.0f, "", 0 },
     { 50, 320.0f, "Ikuko Mimori", 0 },
+    { 50, 320.0f, "", 0 },
     { 50, 320.0f, "", 0 },
     { 50, 320.0f, "", 0 },
     { 50, 320.0f, "Programmer", 0 },
@@ -50,10 +54,11 @@ Credit D_credits_801E8D00[] = {
     { 50, 320.0f, "Hideaki Kiko", 0 },
     { 50, 320.0f, "", 0 },
     { 50, 320.0f, "", 0 },
+    { 50, 320.0f, "", 0 },
     { 50, 320.0f, "Technical Support", 0 },
     { 50, 320.0f, "", 0 },
     { 50, 320.0f, "Makoto Kanai", 0 },
-    { 0, 0, NULL, 0 },
+    { 0, 0.0f, NULL, 0 },
 };
 
 Credit D_credits_801E8E30[] = {
@@ -62,9 +67,13 @@ Credit D_credits_801E8E30[] = {
     { 50, 320.0f, "Kensuke Tanabe", 0 },
     { 50, 320.0f, "", 0 },
     { 50, 320.0f, "", 0 },
+    { 50, 320.0f, "", 0 },
     { 50, 320.0f, "US Coordination", 0 },
     { 50, 320.0f, "", 0 },
     { 50, 320.0f, "Hiro Nakamura", 0 },
+    { 50, 320.0f, "", 0 },
+    { 50, 320.0f, "", 0 },
+    { 50, 320.0f, "", 0 },
     { 50, 320.0f, "", 0 },
     { 50, 320.0f, "", 0 },
     { 50, 320.0f, "", 0 },
@@ -93,7 +102,7 @@ Credit D_credits_801E8E30[] = {
     { 50, 320.0f, "Kazuo Yazawa", 0 },
     { 50, 320.0f, "Akira Yamazaki", 0 },
     { 50, 320.0f, "Shinichi Yoshikawa", 0 },
-    { 0, 0, NULL, 0 },
+    { 0, 0.0f, NULL, 0 },
 };
 
 Credit D_credits_801E9080[] = {
@@ -104,6 +113,7 @@ Credit D_credits_801E9080[] = {
     { 50, 320.0f, "Ikue Otani", 0 },
     { 50, 320.0f, "and", 0 },
     { 50, 320.0f, "Others...", 0 },
+    { 50, 320.0f, "", 0 },
     { 50, 320.0f, "", 0 },
     { 50, 320.0f, "", 0 },
     { 50, 320.0f, "", 0 },
@@ -126,7 +136,7 @@ Credit D_credits_801E9080[] = {
     { 50, 320.0f, "Super Mario Club", 0 },
     { 50, 320.0f, "Creatures inc.", 0 },
     { 50, 320.0f, "GAME FREAK inc.", 0 },
-    { 0, 0, NULL, 0 },
+    { 0, 0.0f, NULL, 0 },
 };
 
 Credit D_credits_801E9260[] = {
@@ -135,14 +145,17 @@ Credit D_credits_801E9260[] = {
     { 50, 320.0f, "Yoichi Kotabe", 0 },
     { 50, 320.0f, "", 0 },
     { 50, 320.0f, "", 0 },
+    { 50, 320.0f, "", 0 },
     { 50, 320.0f, "Pokεmon Created by", 0 },
     { 50, 320.0f, "", 0 },
     { 50, 320.0f, "Satoshi Tajiri", 0 },
     { 50, 320.0f, "", 0 },
     { 50, 320.0f, "", 0 },
+    { 50, 320.0f, "", 0 },
     { 50, 320.0f, "Pokεmon Producer", 0 },
     { 50, 320.0f, "", 0 },
     { 50, 320.0f, "Tsunekaz Ishihara", 0 },
+    { 50, 320.0f, "", 0 },
     { 50, 320.0f, "", 0 },
     { 50, 320.0f, "", 0 },
     { 50, 320.0f, "Producer", 0 },
@@ -152,10 +165,11 @@ Credit D_credits_801E9260[] = {
     { 50, 320.0f, "Shigeru Miyamoto", 0 },
     { 50, 320.0f, "", 0 },
     { 50, 320.0f, "", 0 },
+    { 50, 320.0f, "", 0 },
     { 50, 320.0f, "Executive Producer", 0 },
     { 50, 320.0f, "", 0 },
     { 50, 320.0f, "Hiroshi Yamauchi", 0 },
-    { 0, 0, NULL, 0 },
+    { 0, 0.0f, NULL, 0 },
 };
 
 Credit* D_credits_801E9400[] = {
@@ -378,7 +392,7 @@ void func_credits_801DE35C(void) {
     }
 
     func_credits_801DD980();
-    ohWait(180);
+    ohWait(120);
     func_credits_801DD744();
     ohWait(180);
 

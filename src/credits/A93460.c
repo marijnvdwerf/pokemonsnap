@@ -2,6 +2,9 @@
 #include "ld_addrs.h"
 #include "../window/window.h"
 #include "credits.h"
+#include "app_render/gateway.h"
+
+extern s32 credits_gatewayRunning;
 
 // .bss
 OSThread D_credits_801E9A90;
@@ -35,6 +38,24 @@ void func_credits_801DC8C4(void) {
 
 void func_credits_801DC9FC(void* arg1) {
     UIMem_Deallocate(arg1);
+}
+
+void credits_gatewayPauseHandler(void) {
+    s32 running = credits_gatewayRunning;
+
+    if (running && (gContInputCurrentButtons & U_JPAD) && (gContInputCurrentButtons & D_JPAD)) {
+        gatewayPause();
+        running = false;
+    }
+    if (!running && (gContInputCurrentButtons & L_JPAD) && (gContInputCurrentButtons & R_JPAD)) {
+        credits_gatewayRunning = running;
+        gatewayResume();
+        running = true;
+    }
+    credits_gatewayRunning = running;
+    if (running) {
+        omUpdateAll();
+    }
 }
 
 void func_credits_801DCA1C(void* arg0) {

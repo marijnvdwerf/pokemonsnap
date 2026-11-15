@@ -255,8 +255,9 @@ s16 auSampleCount[] = { 0, 0, 0, 0 };
 u8 auGlobalSoundVolume = 127;
 u8 auGlobalSoundReverbAmt = 0;
 u32 D_800423E0 = 0x7F00;
+u8 auPaused = 0;
 
-u8 auHeapBuffer[0x4B000];
+u8 auHeapBuffer[0x4B000 + 0xC00];
 u32 D_80096250;
 ALHeap auHeap;
 void* auHeapBase;
@@ -977,6 +978,12 @@ void auThreadMain(UNUSED void* arg) {
             }
         }
 
+        if (auPaused) {
+            for (i = 0; i < 2 * auSampleCount[bufferIndex]; i++) {
+                auDataBuffers[bufferIndex][i] = 0;
+            }
+        }
+
         osWritebackDCacheAll();
         osAiSetNextBuffer(auDataBuffers[bufferIndex], auSampleCount[bufferIndex] << 2);
 
@@ -1453,6 +1460,10 @@ void func_8002311C(void) {
     osRecvMesg(&gThreadingQueue, NULL, OS_MESG_NOBLOCK);
     auSettingsUpdated = 1;
     osRecvMesg(&gThreadingQueue, NULL, OS_MESG_BLOCK);
+}
+
+void auSetPaused(u8 paused) {
+    auPaused = paused;
 }
 
 s32 func_80023168(u32 soundID, u32 reverbAmt) {

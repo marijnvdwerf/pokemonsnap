@@ -2,6 +2,9 @@
 #include "ld_addrs.h"
 
 #include "main_menu.h"
+#include "app_render/gateway.h"
+
+extern s32 main_menu_gatewayRunning;
 
 typedef struct PanData {
     /* 0x00 */ s32 data[4];
@@ -812,12 +815,6 @@ u8 func_800E33C8_A0A958(GObj** gobjs) {
             func_800E18AC_A08E3C(gobjs[ret]->data.sobj, true);
             func_800E18E0_A08E70(gobjs[ret]->data.sobj, 0xC0, 0xC0, 0);
             ret++;
-
-            gobjs[ret] = D_800E82D8_A0F868;
-            func_800E18FC_A08E8C(gobjs[ret]->data.sobj, 128, yVals.data[sp4E][ret]);
-            func_800E18AC_A08E3C(gobjs[ret]->data.sobj, true);
-            func_800E18E0_A08E70(gobjs[ret]->data.sobj, 0xC0, 0xC0, 0);
-            ret++;
             break;
         case 1:
             gobjs[ret] = D_800E82CC_A0F85C;
@@ -827,12 +824,6 @@ u8 func_800E33C8_A0A958(GObj** gobjs) {
             ret++;
 
             gobjs[ret] = D_800E82D0_A0F860;
-            func_800E18FC_A08E8C(gobjs[ret]->data.sobj, 128, yVals.data[sp4E][ret]);
-            func_800E18AC_A08E3C(gobjs[ret]->data.sobj, true);
-            func_800E18E0_A08E70(gobjs[ret]->data.sobj, 0xC0, 0xC0, 0);
-            ret++;
-
-            gobjs[ret] = D_800E82D8_A0F868;
             func_800E18FC_A08E8C(gobjs[ret]->data.sobj, 128, yVals.data[sp4E][ret]);
             func_800E18AC_A08E3C(gobjs[ret]->data.sobj, true);
             func_800E18E0_A08E70(gobjs[ret]->data.sobj, 0xC0, 0xC0, 0);
@@ -853,12 +844,6 @@ u8 func_800E33C8_A0A958(GObj** gobjs) {
 
             gobjs[ret] = D_800E82D4_A0F864;
             func_800E18FC_A08E8C(gobjs[ret]->data.sobj, 116, yVals.data[sp4E][ret]);
-            func_800E18AC_A08E3C(gobjs[ret]->data.sobj, true);
-            func_800E18E0_A08E70(gobjs[ret]->data.sobj, 0xC0, 0xC0, 0);
-            ret++;
-
-            gobjs[ret] = D_800E82D8_A0F868;
-            func_800E18FC_A08E8C(gobjs[ret]->data.sobj, 128, yVals.data[sp4E][ret]);
             func_800E18AC_A08E3C(gobjs[ret]->data.sobj, true);
             func_800E18E0_A08E70(gobjs[ret]->data.sobj, 0xC0, 0xC0, 0);
             ret++;
@@ -1308,6 +1293,24 @@ void func_800E4634_A0BBC4(void) {
     omCreateProcess(gobj, func_800E455C_A0BAEC, 0, 1);
 }
 
+void main_menu_gatewayPauseHandler(void) {
+    s32 running = main_menu_gatewayRunning;
+
+    if (running && (gContInputCurrentButtons & U_JPAD) && (gContInputCurrentButtons & D_JPAD)) {
+        gatewayPause();
+        running = false;
+    }
+    if (!running && (gContInputCurrentButtons & L_JPAD) && (gContInputCurrentButtons & R_JPAD)) {
+        main_menu_gatewayRunning = running;
+        gatewayResume();
+        running = true;
+    }
+    main_menu_gatewayRunning = running;
+    if (running) {
+        omUpdateAll();
+    }
+}
+
 s32 func_800E4830_A0BDC0(s32 sceneId) {
     D_800E8198_A0F728 = VPK_VRAM - (s32) main_menu_VRAM_END;
     gtlDisableNearClipping(1);
@@ -1332,3 +1335,4 @@ s32 func_800E4830_A0BDC0(s32 sceneId) {
     return 0;
 #endif
 }
+

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "app_render/gateway.h"
 #include "ld_addrs.h"
 #include "sys.h"
 
@@ -37,10 +38,13 @@ Gfx D_800E1CE8_AA0A98[] = {
 void func_800E1B30_AA08E0(Gfx**);
 void func_800E1B54_AA0904(void);
 
+void intro_gatewayPauseHandler(void);
+s32 intro_gatewayRunning = 1;
+
 SceneSetup D_800E1D40_AA0AF0 = {
     {
         0,
-        omUpdateAll,
+        intro_gatewayPauseHandler,
         omDrawAll,
         intro_code_VRAM_END,
         0,
@@ -153,6 +157,24 @@ void func_800E1B54_AA0904(void) {
     omCreateProcess(objE, (void*) func_800E1A94_AA0844, 0, 1);
     omCreateProcess(objE_Clone, (void*) func_800E1A34_AA07E4, 0, 1);
     D_800E1DD4_AA0B84 = 0;
+}
+
+void intro_gatewayPauseHandler(void) {
+    s32 running = intro_gatewayRunning;
+
+    if (running && (gContInputCurrentButtons & U_JPAD) && (gContInputCurrentButtons & D_JPAD)) {
+        gatewayPause();
+        running = false;
+    }
+    if (!running && (gContInputCurrentButtons & L_JPAD) && (gContInputCurrentButtons & R_JPAD)) {
+        intro_gatewayRunning = running;
+        gatewayResume();
+        running = true;
+    }
+    intro_gatewayRunning = running;
+    if (running) {
+        omUpdateAll();
+    }
 }
 
 void func_800E1C5C_AA0A0C(void) {

@@ -1,6 +1,7 @@
 #include "common.h"
 #include "ld_addrs.h"
 #include "camera_check.h"
+#include "app_render/gateway.h"
 
 void func_camera_check_801DCA60(void);
 
@@ -28,10 +29,13 @@ ScreenSettings D_camera_check_801E4060 = {
     0x16A99,
 };
 
+void camera_check_gatewayPauseHandler(void);
+s32 camera_check_gatewayRunning = 1;
+
 SceneSetup D_camera_check_801E407C = {
     {
         0,
-        omUpdateAll,
+        camera_check_gatewayPauseHandler,
         omDrawAll,
         camera_check_VRAM_END,
         0,
@@ -116,6 +120,24 @@ void func_camera_check_801DCA60(void) {
     func_80375284_848A34(2);
     auSetBGMVolume(0, 0x7F00);
     func_camera_check_801DF938();
+}
+
+void camera_check_gatewayPauseHandler(void) {
+    s32 running = camera_check_gatewayRunning;
+
+    if (running && (gContInputCurrentButtons & U_JPAD) && (gContInputCurrentButtons & D_JPAD)) {
+        gatewayPause();
+        running = false;
+    }
+    if (!running && (gContInputCurrentButtons & L_JPAD) && (gContInputCurrentButtons & R_JPAD)) {
+        camera_check_gatewayRunning = running;
+        gatewayResume();
+        running = true;
+    }
+    camera_check_gatewayRunning = running;
+    if (running) {
+        omUpdateAll();
+    }
 }
 
 s32 func_camera_check_801DCACC(s32 arg0) {

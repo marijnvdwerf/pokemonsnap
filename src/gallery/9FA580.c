@@ -2,6 +2,9 @@
 #include "common.h"
 #include "../window/window.h"
 #include "gallery.h"
+#include "app_render/gateway.h"
+
+extern s32 gallery_gatewayRunning;
 
 // .bss
 s32 D_801EA7F0_A084B0;
@@ -117,6 +120,20 @@ void func_801DCDDC_9FAA9C(void) {
 
 void func_801DCE90_9FAB50(void* arg0) {
     UIMem_Deallocate(arg0);
+}
+
+void gallery_gatewayPauseHandler(void) {
+    if (gallery_gatewayRunning && (gContInputCurrentButtons & U_JPAD) && (gContInputCurrentButtons & D_JPAD)) {
+        gatewayPause();
+        gallery_gatewayRunning = false;
+    }
+    if (!gallery_gatewayRunning && (gContInputCurrentButtons & L_JPAD) && (gContInputCurrentButtons & R_JPAD)) {
+        gatewayResume();
+        gallery_gatewayRunning = true;
+    }
+    if (gallery_gatewayRunning) {
+        omUpdateAll();
+    }
 }
 
 s32 func_801DCEBC_9FAB7C(s32 arg0) {

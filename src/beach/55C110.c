@@ -1,4 +1,6 @@
 #include "common.h"
+#include "app_render/gateway.h"
+
 #include "sys/om.h"
 #include "beach.h"
 #include "world/world.h"
@@ -6,6 +8,8 @@
 #include "app_level/app_level.h"
 #include "app_render/app_render.h"
 #include "app_render/effect.h"
+
+extern s32 beach_gatewayRunning;
 
 void beachSpawnMagikarpAtGObj(GObj* obj) {
     DObj* a0;
@@ -167,6 +171,24 @@ void func_beach_802C45C0(void) {
 }
 
 void func_beach_802C4738(s32 arg0) {
+}
+
+void beach_gatewayPauseHandler(void) {
+    s32 running = beach_gatewayRunning;
+
+    if (running && (gContInputCurrentButtons & U_JPAD) && (gContInputCurrentButtons & D_JPAD)) {
+        gatewayPause();
+        running = false;
+    }
+    if (!running && (gContInputCurrentButtons & L_JPAD) && (gContInputCurrentButtons & R_JPAD)) {
+        beach_gatewayRunning = running;
+        gatewayResume();
+        running = true;
+    }
+    beach_gatewayRunning = running;
+    if (running) {
+        omUpdateAll();
+    }
 }
 
 s32 func_beach_802C4740(s32 sceneID) {

@@ -3,6 +3,7 @@
 #include "sys/vi.h"
 #include "sys/gtl.h"
 #include "../window/window.h"
+#include "app_render/gateway.h"
 
 extern Sprite new_game_card_sprite; // card
 extern Sprite new_game_bg_sprite;   // background
@@ -316,10 +317,13 @@ void new_game_init(void) {
     omCreateProcess(omAddGObj(0xE, NULL, 0, 0x80000000), func_800E1F58_A5D308, 0, 1);
 }
 
+void new_game_gatewayPauseHandler(void);
+s32 new_game_gatewayRunning = 1;
+
 SceneSetup menu_new_game_setup = {
     {
         0,                      /* unk_00*/
-        omUpdateAll,            /* fnUpdate */
+        new_game_gatewayPauseHandler,            /* fnUpdate */
         omDrawAll,              /* fnDraw */
         menu_new_game_VRAM_END, /* heapBase */
         0,                      /* heapSize */
@@ -355,6 +359,24 @@ SceneSetup menu_new_game_setup = {
     sizeof(OMCamera), /* omCameraSize */
     new_game_init     /* postInitFunc */
 };
+
+void new_game_gatewayPauseHandler(void) {
+    s32 running = new_game_gatewayRunning;
+
+    if (running && (gContInputCurrentButtons & U_JPAD) && (gContInputCurrentButtons & D_JPAD)) {
+        gatewayPause();
+        running = false;
+    }
+    if (!running && (gContInputCurrentButtons & L_JPAD) && (gContInputCurrentButtons & R_JPAD)) {
+        new_game_gatewayRunning = running;
+        gatewayResume();
+        running = true;
+    }
+    new_game_gatewayRunning = running;
+    if (running) {
+        omUpdateAll();
+    }
+}
 
 s32 menu_new_game_entry(s32 arg0) {
     viApplyScreenSettings(&menu_new_game_video_settings);

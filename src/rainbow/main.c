@@ -1,6 +1,7 @@
 #include "rainbow.h"
 #include "ld_addrs.h"
 #include "app_render/effect.h"
+#include "app_render/gateway.h"
 
 extern f32 D_800F5DB0_4A8180;
 
@@ -299,10 +300,13 @@ void func_80346D50_8264C0(void) {
 void func_80346EE8_826658(s32 arg0) {
 }
 
+void rainbow_gatewayPauseHandler(void);
+s32 rainbow_gatewayRunning = 1;
+
 SceneSetup D_8034ABF8_82A368 = {
     {
         0,                       /* unk_00*/
-        omUpdateAll,             /* fnUpdate */
+        rainbow_gatewayPauseHandler,             /* fnUpdate */
         omDrawAll,               /* fnDraw */
         rainbow_assets_VRAM_END, /* heapBase */
         0,                       /* heapSize */
@@ -338,6 +342,24 @@ SceneSetup D_8034ABF8_82A368 = {
     sizeof(OMCamera),     /* omCameraSize */
     func_80346D50_8264C0  /* postInitFunc */
 };
+
+void rainbow_gatewayPauseHandler(void) {
+    s32 running = rainbow_gatewayRunning;
+
+    if (running && (gContInputCurrentButtons & U_JPAD) && (gContInputCurrentButtons & D_JPAD)) {
+        gatewayPause();
+        running = false;
+    }
+    if (!running && (gContInputCurrentButtons & L_JPAD) && (gContInputCurrentButtons & R_JPAD)) {
+        rainbow_gatewayRunning = running;
+        gatewayResume();
+        running = true;
+    }
+    rainbow_gatewayRunning = running;
+    if (running) {
+        omUpdateAll();
+    }
+}
 
 s32 func_80346EF0_826660(s32 arg0) {
     D_8034ABF8_82A368.gtlSetup.heapSize = (uintptr_t) rainbow_code_VRAM - (uintptr_t) rainbow_assets_VRAM_END;

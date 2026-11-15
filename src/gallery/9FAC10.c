@@ -371,7 +371,7 @@ void func_801DDCA8_9FB968(s32 arg0) {
             UIElement_PrintText(D_80230880_A4E540, "Choose ”\\hSave\\p” to return to\nthe Title Screen.");
             break;
         case 6:
-            UIElement_PrintText(D_80230880_A4E540, "If you like these pictures, please\nmake sure a print credit exists\nthen press \\a to print.");
+            UIElement_PrintText(D_80230880_A4E540, "If you like these pictures, please\nmake sure a print credit exists.\nThen press \\a to print.");
             break;
         default:
             UIElement_PrintText(D_80230880_A4E540, "Return to the Title Screen\nby saving.");

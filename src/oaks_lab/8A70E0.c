@@ -1,6 +1,7 @@
 #include "common.h"
 #include "ld_addrs.h"
 #include "oaks_lab.h"
+#include "app_render/gateway.h"
 
 // .bss
 u8 D_801C6B10_98C330[0x40000];
@@ -29,10 +30,13 @@ ScreenSettings D_800E6740_8ABF60 = {
     0x16A99,
 };
 
+void oaks_lab_gatewayPauseHandler(void);
+s32 oaks_lab_gatewayRunning = 1;
+
 SceneSetup D_800E675C_8ABF7C = {
     {
         0,
-        omUpdateAll,
+        oaks_lab_gatewayPauseHandler,
         omDrawAll,
         oaks_lab_VRAM_END,
         0,
@@ -116,6 +120,24 @@ void func_800E1A60_8A7280(void) {
     func_800E3190_8A89B0();
 }
 
+void oaks_lab_gatewayPauseHandler(void) {
+    s32 running = oaks_lab_gatewayRunning;
+
+    if (running && (gContInputCurrentButtons & U_JPAD) && (gContInputCurrentButtons & D_JPAD)) {
+        gatewayPause();
+        running = false;
+    }
+    if (!running && (gContInputCurrentButtons & L_JPAD) && (gContInputCurrentButtons & R_JPAD)) {
+        oaks_lab_gatewayRunning = running;
+        gatewayResume();
+        running = true;
+    }
+    oaks_lab_gatewayRunning = running;
+    if (running) {
+        omUpdateAll();
+    }
+}
+
 void func_800E1AD0_8A72F0(void) {
 }
 
@@ -127,3 +149,4 @@ s32 func_oaks_lab_800E1AD8(s32 sceneId) {
     omSetupScene(&D_800E675C_8ABF7C);
     return D_800AF3C0;
 }
+

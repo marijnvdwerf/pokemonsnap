@@ -1,4 +1,5 @@
 #include "common.h"
+#include "gateway.h"
 #include "os_cache.h"
 #include "camera_check/camera_check.h"
 #include "gallery/gallery.h"
@@ -20,6 +21,7 @@ Overlay overlayMainMenu = OVERLAY(main_menu);
 Overlay overlayMenuNewGame = OVERLAY(menu_new_game);
 Overlay overlayCredits = OVERLAY(credits);
 Overlay D_800ABDA4 = OVERLAY(intro_code);
+Overlay overlayGateway = OVERLAY(rental_screen);
 Overlay D_800ABDC8 = OVERLAY(app_level);
 Overlay overlayWorld = OVERLAY(world);
 Overlay overlayBeachAssets = OVERLAY(beach_assets);
@@ -43,7 +45,6 @@ s32 D_800AC010 = 0;
 
 static s32 padding2[2];
 IdleScript* D_800B0578;
-static s32 padding3[2];
 
 void setIdleScript(IdleScript* arg0) {
     D_800B0578 = arg0;
@@ -235,17 +236,22 @@ void func_8009B40C(void) {
     PANIC();
 }
 
+void rentalScreenEntry(void);
+
 void start_scene_manager(s32 arg0) {
     u32 sceneId;
     s32 sp38;
     s32 sp34;
 
+    gatewayResetState();
     auSetReverbType(AL_FX_CUSTOM);
     func_800AAF20();
     dmaLoadOverlay(&D_800ABD14);
     dmaLoadOverlay(&D_800ABDA4);
     dmaReadVPK0((u32*) intro_code_vpk0_ROM_START, VPK_VRAM);
     func_800E1C5C_AA0A0C();
+    dmaLoadOverlay(&overlayGateway);
+    rentalScreenEntry();
     if (func_8009B2BC() == 0) {
         func_8009B40C();
     }

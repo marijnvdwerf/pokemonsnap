@@ -1,3 +1,4 @@
+#include "app_render/gateway.h"
 #include "volcano.h"
 #include "app_render/effect.h"
 
@@ -164,10 +165,13 @@ ScreenSettings volcano_ScreenSettings = {
     0x00000A99     /* flags*/
 };
 
+void volcano_gatewayPauseHandler(void);
+s32 volcano_gatewayRunning = 1;
+
 SceneSetup volcano_SceneSetup = {
     {
         0,                       /* unk_00*/
-        omUpdateAll,             /* fnUpdate */
+        volcano_gatewayPauseHandler,             /* fnUpdate */
         omDrawAll,               /* fnDraw */
         volcano_assets_VRAM_END, /* heapBase */
         0,                       /* heapSize */
@@ -396,6 +400,24 @@ void volcano_Init(void) {
 }
 
 void volcano_func_802D6780_727980(s32 arg0) {
+}
+
+void volcano_gatewayPauseHandler(void) {
+    s32 running = volcano_gatewayRunning;
+
+    if (running && (gContInputCurrentButtons & U_JPAD) && (gContInputCurrentButtons & D_JPAD)) {
+        gatewayPause();
+        running = false;
+    }
+    if (!running && (gContInputCurrentButtons & L_JPAD) && (gContInputCurrentButtons & R_JPAD)) {
+        volcano_gatewayRunning = running;
+        gatewayResume();
+        running = true;
+    }
+    volcano_gatewayRunning = running;
+    if (running) {
+        omUpdateAll();
+    }
 }
 
 void volcano_CheckIllegalCopy(void) {

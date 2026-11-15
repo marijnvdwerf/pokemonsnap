@@ -1,5 +1,10 @@
+#include "common.h"
+#include "app_render/gateway.h"
+
 #include "valley.h"
 #include "app_render/effect.h"
+
+extern s32 valley_gatewayRunning;
 
 extern EnvSoundData D_802D2740_7ABCD0[0x3A];
 extern f32 D_802D2828_7ABDB8;
@@ -262,6 +267,24 @@ void func_802C63EC_79F97C(void) {
 }
 
 void func_802C653C_79FACC(s32 arg0) {
+}
+
+void valley_gatewayPauseHandler(void) {
+    s32 running = valley_gatewayRunning;
+
+    if (running && (gContInputCurrentButtons & U_JPAD) && (gContInputCurrentButtons & D_JPAD)) {
+        gatewayPause();
+        running = false;
+    }
+    if (!running && (gContInputCurrentButtons & L_JPAD) && (gContInputCurrentButtons & R_JPAD)) {
+        valley_gatewayRunning = running;
+        gatewayResume();
+        running = true;
+    }
+    valley_gatewayRunning = running;
+    if (running) {
+        omUpdateAll();
+    }
 }
 
 s32 func_802C6544_79FAD4(s32 arg0) {

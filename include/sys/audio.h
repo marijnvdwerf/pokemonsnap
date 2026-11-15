@@ -11,6 +11,7 @@ enum PlayerIds {
 };
 
 void auThreadMain(void* arg);
+void auSetPaused(u8 paused);
 void auSetSoundQuality(s32 quality);
 void auSetReverbType(s32 fxType);
 void auStopBGM(void);

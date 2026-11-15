@@ -6,6 +6,9 @@
 #include "../window/window.h"
 
 #include "photo_check.h"
+#include "app_render/gateway.h"
+
+extern s32 photo_check_gatewayRunning;
 
 
 // data
@@ -179,6 +182,20 @@ void func_801DCBF4_98C664(void) {
     auPlaySong(0, 0x10);
     auSetBGMVolume(0, 0x7F00);
     func_801E3FFC_993A6C();
+}
+
+void photo_check_gatewayPauseHandler(void) {
+    if (photo_check_gatewayRunning && (gContInputCurrentButtons & U_JPAD) && (gContInputCurrentButtons & D_JPAD)) {
+        gatewayPause();
+        photo_check_gatewayRunning = false;
+    }
+    if (!photo_check_gatewayRunning && (gContInputCurrentButtons & L_JPAD) && (gContInputCurrentButtons & R_JPAD)) {
+        gatewayResume();
+        photo_check_gatewayRunning = true;
+    }
+    if (photo_check_gatewayRunning) {
+        omUpdateAll();
+    }
 }
 
 s32 func_801DCC74_98C6E4(s32 arg0) {

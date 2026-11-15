@@ -2,6 +2,7 @@
 #include "ld_addrs.h"
 
 #include "../window/window.h"
+#include "app_render/gateway.h"
 
 // .bss
 GObj* D_801DD240_A08E30;
@@ -35,10 +36,13 @@ ScreenSettings D_801DD130_A08D20 = {
     0x16A99,
 };
 
+void end_level_gatewayPauseHandler(void);
+s32 end_level_gatewayRunning = 1;
+
 SceneSetup D_801DD14C_A08D3C = {
     {
         0,
-        omUpdateAll,
+        end_level_gatewayPauseHandler,
         omDrawAll,
         unk_end_level_8_VRAM_END,
         0,
@@ -244,6 +248,20 @@ void func_801DCFE0_A08BD0(void) {
 
 void func_801DD070_A08C60(UNK_PTR arg0) {
     UIMem_Deallocate(arg0);
+}
+
+void end_level_gatewayPauseHandler(void) {
+    if (end_level_gatewayRunning && (gContInputCurrentButtons & U_JPAD) && (gContInputCurrentButtons & D_JPAD)) {
+        gatewayPause();
+        end_level_gatewayRunning = false;
+    }
+    if (!end_level_gatewayRunning && (gContInputCurrentButtons & L_JPAD) && (gContInputCurrentButtons & R_JPAD)) {
+        gatewayResume();
+        end_level_gatewayRunning = true;
+    }
+    if (end_level_gatewayRunning) {
+        omUpdateAll();
+    }
 }
 
 s32 func_801DD09C_A08C8C(s32 arg0) {

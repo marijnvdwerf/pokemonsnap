@@ -1,4 +1,5 @@
 #include "tunnel.h"
+#include "app_render/gateway.h"
 #include "app_render/effect.h"
 
 // .bss
@@ -165,10 +166,13 @@ ScreenSettings tunnel_ScreenSettings = {
     0x00000A99     /* flags*/
 };
 
+void tunnel_gatewayPauseHandler(void);
+s32 tunnel_gatewayRunning = 1;
+
 SceneSetup tunnel_SceneSetup = {
     {
         0,                      /* unk_00*/
-        omUpdateAll,            /* fnUpdate */
+        tunnel_gatewayPauseHandler,            /* fnUpdate */
         omDrawAll,              /* fnDraw */
         tunnel_assets_VRAM_END, /* heapBase */
         0,                      /* heapSize */
@@ -367,6 +371,24 @@ void tunnel_Init(void) {
 }
 
 void func_802E2BB0_5DFC80(s32 arg0) {
+}
+
+void tunnel_gatewayPauseHandler(void) {
+    s32 running = tunnel_gatewayRunning;
+
+    if (running && (gContInputCurrentButtons & U_JPAD) && (gContInputCurrentButtons & D_JPAD)) {
+        gatewayPause();
+        running = false;
+    }
+    if (!running && (gContInputCurrentButtons & L_JPAD) && (gContInputCurrentButtons & R_JPAD)) {
+        tunnel_gatewayRunning = running;
+        gatewayResume();
+        running = true;
+    }
+    tunnel_gatewayRunning = running;
+    if (running) {
+        omUpdateAll();
+    }
 }
 
 s32 tunnel_Start(s32 arg0) {

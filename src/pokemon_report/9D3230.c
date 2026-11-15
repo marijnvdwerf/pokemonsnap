@@ -1,6 +1,7 @@
 #include "common.h"
 #include "ld_addrs.h"
 #include "window/window.h"
+#include "app_render/gateway.h"
 
 // .bss
 u8 D_80203C10_9FA580[0x2D000];
@@ -33,10 +34,13 @@ ScreenSettings D_801E3C80_9DA5F0 = {
     0x16A99,
 };
 
+void report_gatewayPauseHandler(void);
+s32 report_gatewayRunning = 1;
+
 SceneSetup D_801E3C9C_9DA60C = {
     {
         0,
-        omUpdateAll,
+        report_gatewayPauseHandler,
         omDrawAll,
         pokemon_report_VRAM_END,
         0,
@@ -136,6 +140,20 @@ void func_801DCBF4_9D3564(void) {
     auPlaySong(0, 0x1D);
     auSetBGMVolume(0, 0x7F00);
     func_801E2790_9D9100();
+}
+
+void report_gatewayPauseHandler(void) {
+    if (report_gatewayRunning && (gContInputCurrentButtons & U_JPAD) && (gContInputCurrentButtons & D_JPAD)) {
+        gatewayPause();
+        report_gatewayRunning = false;
+    }
+    if (!report_gatewayRunning && (gContInputCurrentButtons & L_JPAD) && (gContInputCurrentButtons & R_JPAD)) {
+        gatewayResume();
+        report_gatewayRunning = true;
+    }
+    if (report_gatewayRunning) {
+        omUpdateAll();
+    }
 }
 
 s32 func_801DCC74_9D35E4(s32 sceneId) {

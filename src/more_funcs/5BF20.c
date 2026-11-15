@@ -1,6 +1,11 @@
 #include "common.h"
 #include "more_funcs.h"
 
+// Gateway reserves one UnkBigBoy save slot at the end of the 16 MiB cartridge.
+// The ROM ships with this entire slot erased (0xFF); initialization supplies the
+// HAL_SNAP_V1.0-1 signature, settings and photos; writes calculate the MD4 state.
+#define RENTAL_SAVE_ROM_ADDR ((16 * 1024 * 1024) - sizeof(UnkBigBoy))
+
 typedef struct Unk800E1510 {
     PhotoData* unk_0;
     u32 unk_04_23 : 1;
@@ -101,9 +106,7 @@ s32 func_800BF244_5C0E4(void) {
     sp24 = D_800C21B0_5F050;
     D_800C21B0_5F050->data.unk_30 = osGetTime();
     func_800BF10C_5BFAC();
-    if (func_800C09C0_5D860((uintptr_t) sp24, sizeof(*sp24)) != 0) {
-        return 1;
-    }
+    dmaWriteRom(sp24, RENTAL_SAVE_ROM_ADDR, sizeof(*sp24));
     if (contIsPrinterAvailable()) {
         while (contPrinterGetStatus() == 8) {
             ohWait(1);
@@ -118,12 +121,11 @@ s32 func_800BF244_5C0E4(void) {
 
 void func_800BF37C_5C21C(void) {
     UnkBigBoy* arg0 = D_800C21B0_5F050;
-    func_800C06A8_5D548((uintptr_t) arg0, sizeof(UnkBigBoy));
+    dmaReadRom((void*) RENTAL_SAVE_ROM_ADDR, arg0, sizeof(UnkBigBoy));
 }
 
-void func_800BF3A8_5C248(void) {
-    UnkBigBoy* arg0 = D_800C21B0_5F050;
-    func_800C0AB4_5D954((uintptr_t) arg0, sizeof(UnkBigBoy));
+s32 func_800BF3A8_5C248(void) {
+    return 0;
 }
 
 bool func_800BF3D4_5C274(s32 pkmnID) {
@@ -661,7 +663,6 @@ s32 func_800C05D4_5D474(void) {
     // Align to a multiple of 16
     D_800C21B0_5F050 = (UnkBigBoy*) ((s32) (&D_800C21B8_5F058) + 0xF & ~0xF);
 
-    func_800C0B48_5D9E8();
     func_800BF37C_5C21C();
     temp_v0 = func_800BF178_5C018();
     if (temp_v0 != 0) {

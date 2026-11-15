@@ -1,10 +1,14 @@
 #include "common.h"
+#include "app_render/gateway.h"
+
 #include "ld_addrs.h"
 #include "world/world.h"
 #include "app_level/app_level.h"
 #include "app_render/app_render.h"
 #include "cave.h"
 #include "app_render/effect.h"
+
+extern s32 cave_gatewayRunning;
 
 // .bss
 u8 D_8033E130_6C05E0[0x8];
@@ -182,6 +186,24 @@ void func_802BE22C_6406DC(void) {
 }
 
 void func_802BE3A8_640858(s32 arg0) {
+}
+
+void cave_gatewayPauseHandler(void) {
+    s32 running = cave_gatewayRunning;
+
+    if (running && (gContInputCurrentButtons & U_JPAD) && (gContInputCurrentButtons & D_JPAD)) {
+        gatewayPause();
+        running = false;
+    }
+    if (!running && (gContInputCurrentButtons & L_JPAD) && (gContInputCurrentButtons & R_JPAD)) {
+        cave_gatewayRunning = running;
+        gatewayResume();
+        running = true;
+    }
+    cave_gatewayRunning = running;
+    if (running) {
+        omUpdateAll();
+    }
 }
 
 s32 func_802BE3B0_640860(s32 arg0) {

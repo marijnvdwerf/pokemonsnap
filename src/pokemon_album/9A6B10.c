@@ -1,6 +1,7 @@
 #include "common.h"
 #include "ld_addrs.h"
 #include "window/window.h"
+#include "app_render/gateway.h"
 
 u8 album_Heap[0x46000];
 
@@ -32,10 +33,13 @@ ScreenSettings album_ScreenSettings = {
     0x16A99,
 };
 
+void album_gatewayPauseHandler(void);
+s32 album_gatewayRunning = 1;
+
 SceneSetup album_SceneSetup = {
     {
         0,
-        omUpdateAll,
+        album_gatewayPauseHandler,
         omDrawAll,
         pokemon_album_VRAM_END,
         0,
@@ -139,6 +143,20 @@ void album_Init(void) {
 
 void func_801DCC74_9A6EC4(void* arg0) {
     UIMem_Deallocate(arg0);
+}
+
+void album_gatewayPauseHandler(void) {
+    if (album_gatewayRunning && (gContInputCurrentButtons & U_JPAD) && (gContInputCurrentButtons & D_JPAD)) {
+        gatewayPause();
+        album_gatewayRunning = false;
+    }
+    if (!album_gatewayRunning && (gContInputCurrentButtons & L_JPAD) && (gContInputCurrentButtons & R_JPAD)) {
+        gatewayResume();
+        album_gatewayRunning = true;
+    }
+    if (album_gatewayRunning) {
+        omUpdateAll();
+    }
 }
 
 s32 album_Start(s32 sceneId) {

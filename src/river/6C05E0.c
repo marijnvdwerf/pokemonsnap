@@ -1,10 +1,14 @@
 #include "common.h"
+#include "app_render/gateway.h"
+
 #include "ld_addrs.h"
 #include "world/world.h"
 #include "app_level/app_level.h"
 #include "app_render/app_render.h"
 #include "river.h"
 #include "app_render/effect.h"
+
+extern s32 river_gatewayRunning;
 
 extern u8 D_802E2620_6CA400;
 extern EnvSoundData D_802E2624_6CA404[62];
@@ -305,6 +309,24 @@ void func_802D90B8_6C0E98(void) {
 }
 
 void func_802D9208_6C0FE8(s32 arg0) {
+}
+
+void river_gatewayPauseHandler(void) {
+    s32 running = river_gatewayRunning;
+
+    if (running && (gContInputCurrentButtons & U_JPAD) && (gContInputCurrentButtons & D_JPAD)) {
+        gatewayPause();
+        running = false;
+    }
+    if (!running && (gContInputCurrentButtons & L_JPAD) && (gContInputCurrentButtons & R_JPAD)) {
+        river_gatewayRunning = running;
+        gatewayResume();
+        running = true;
+    }
+    river_gatewayRunning = running;
+    if (running) {
+        omUpdateAll();
+    }
 }
 
 s32 func_802D9210_6C0FF0(s32 sceneId) {
