@@ -474,17 +474,17 @@ const char otherText9[] = "Shining brightly somewhere...\nThat's all I know abou
 const char otherText10[] = "Somewhere in the middle of\nsteep mountains is a mountain\nthat looks like a Pokεmon.";
 const char otherText11[] = "I went to the Valley to find\nthis mountain.";
 const char otherText12[] = "Isn't it amazing that a simple\nrock like this turned out to be a\nPKMN Sign?";
-const char otherText13[] = "If you look at it from this\nangle, it looks like KINGLER. I\nwill call this ”KINGLER ROCK!”";
+const char otherText13[] = "If you look at it from this\nangle, it looks like KINGLER. I\nwill call this KINGLER ROCK!";
 const char otherText14[] = "It was very clever of you to\nactivate the generator with\nZAPDOS's electric shock.";
-const char otherText15[] = "This shadow looks like\nPINSIR... I will call this\nthe ”PINSIR SHADOW!”";
+const char otherText15[] = "This shadow looks like\nPINSIR... I will call this\nthe PINSIR SHADOW!";
 const char otherText16[] = "You hit it with a\nPESTER BALL?\nHa, ha, ha! This smoke";
-const char otherText17[] = "looks like KOFFING.\nI will call this\n”KOFFING SMOKE!”";
+const char otherText17[] = "looks like KOFFING.\nI will call this\nKOFFING SMOKE!";
 const char otherText18[] = "The tree looked dim because of\nVILEPLUME's powder.";
-const char otherText19[] = "Hmm...\nIt looks like CUBONE. I will\ncall this the ”CUBONE TREE!”";
+const char otherText19[] = "Hmm...\nIt looks like CUBONE. I will\ncall this the CUBONE TREE!";
 const char otherText20[] = "I had no idea what this was all\nabout until I saw your picture.";
 const char otherText21[] = "I think this looks like MEWTWO!\nCould this be the constellation\ncalled MEWTWO?";
 const char otherText22[] = "This mountain looks like a\nPokεmon... This is it!\nThis is the PKMN Sign!";
-const char otherText23[] = "Is this DIGLETT...?\nNo, it's DUGTRIO! I will\ncall this ”MT. DUGTRIO!”";
+const char otherText23[] = "Is this DIGLETT...?\nNo, it's DUGTRIO! I will\ncall this MT. DUGTRIO!";
 
 void func_801DE5A8_9D4F18(s32 arg0) {
     UIElement_Draw(D_80230C1C_A2758C);
@@ -1229,7 +1229,7 @@ void func_801E0C3C_9D75AC(s32 arg0) {
     UIElement_SetTextPos(D_80230C30_A275A0, 0, 0);
     UIElement_PrintText(D_80230C30_A275A0, "You have collected");
     UIElement_SetTextPos(D_80230C30_A275A0, 0, 18);
-    func_8037519C_84894C(D_80230C30_A275A0, "%d PKMN Signs.", sp1C);
+    func_8037519C_84894C(D_80230C30_A275A0, "%d PKMN Sign(s).", sp1C);
 }
 
 void func_801E0D54_9D76C4(void) {
@@ -1550,7 +1550,7 @@ void func_801E1BEC_9D855C(void) {
         UIElement_SetTextPos(sp2C, 0, 0);
         UIElement_PrintText(sp2C, "You have collected");
         UIElement_SetTextPos(sp2C, 0, 18);
-        func_8037519C_84894C(sp2C, "%d PKMN Signs.", sp38);
+        func_8037519C_84894C(sp2C, "%d PKMN Sign(s).", sp38);
     }
 }
 
