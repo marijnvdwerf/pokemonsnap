@@ -330,51 +330,51 @@ void func_801DDCA8_9FB968(s32 arg0) {
                     bestShotID = i;
                 }
             }
-            func_8037519C_84894C(D_80230880_A4E540, "Choosing from the PKMN\nReport? You took %s pictures.\n%s's your best shot.",
+            func_8037519C_84894C(D_80230880_A4E540, "Vuoi vedere la Relazione?\nHai scelto %s foto: la migliore\n\xE8 quella di %s!",
                                  func_8037501C_8487CC("%2d", sp30), getPokemonName(bestShotID));
             break;
         case 1:
             switch (func_801E0F50_9FEC10()) {
                 case 0:
-                    UIElement_PrintText(D_80230880_A4E540, "Go to the course and take a lot\nof pictures!\nFile them in your Album.");
+                    UIElement_PrintText(D_80230880_A4E540, "Vai ai percorsi e scatta\ntutte le foto che vuoi! Poi\narchiviale nel tuo Album!");
                     break;
                 case 1:
-                    func_8037519C_84894C(D_80230880_A4E540, "Are you choosing from the\nAlbum? There is a total of\n%d saved picture.", 1, "");
+                    func_8037519C_84894C(D_80230880_A4E540, "Vuoi vedere l'Album? Hai\nsalvato una foto!", 1, "");
                     break;
                 default:
-                    func_8037519C_84894C(D_80230880_A4E540, "Are you choosing from the\nAlbum? There are a total of\n%d saved picture%s.", func_801E0F50_9FEC10(), "s");
+                    func_8037519C_84894C(D_80230880_A4E540, "Vuoi vedere l'Album? Hai\nsalvato %d foto!", func_801E0F50_9FEC10(), "s");
                     break;
             }
             break;
         case 2:
-            UIElement_PrintText(D_80230880_A4E540, "Arrange the photos\nany way you want!\n");
+            UIElement_PrintText(D_80230880_A4E540, "Puoi sistemare le foto\nnell'ordine che preferisci!");
             break;
         case 3:
-            UIElement_PrintText(D_80230880_A4E540, "Enlarge your favorite picture.");
+            UIElement_PrintText(D_80230880_A4E540, "Ingrandisci le tue foto!");
             break;
         case 11:
-            UIElement_PrintText(D_80230880_A4E540, "Choose the picture you'd like\nto enlarge with the Control\nStick. Press \\a to decide.");
+            UIElement_PrintText(D_80230880_A4E540, "Scegli la foto da inserire nella\nGalleria con il Control Stick\ne poi premi \\a!");
             break;
         case 12:
-            UIElement_PrintText(D_80230880_A4E540, "Where shall I put this?\nPress \\a to decide.");
+            UIElement_PrintText(D_80230880_A4E540, "Dove la devo mettere?\nPremi \\a per confermare.");
             break;
         case 13:
-            UIElement_PrintText(D_80230880_A4E540, "How's this?\n\\a Cool!   \\b Not so good...");
+            UIElement_PrintText(D_80230880_A4E540, "Cosa te ne pare?\n\\a Perfetto!   \\b Insomma...");
             break;
         case 8:
-            UIElement_PrintText(D_80230880_A4E540, "Where shall I put this?\nPress \\a to decide.");
+            UIElement_PrintText(D_80230880_A4E540, "Dove la devo mettere?\nPremi \\a per confermare.");
             break;
         case 9:
-            UIElement_PrintText(D_80230880_A4E540, "What an amazing picture!\n\\a Continue.   \\b I'm done.\n\\z Shows the full picture.");
+            UIElement_PrintText(D_80230880_A4E540, "Che foto incredibile!\n\\a Continua   \\b Fatto\n\\z Mostra la foto");
             break;
         case 10:
-            UIElement_PrintText(D_80230880_A4E540, "Choose \"\\hSave\\p\" to return to\nthe Title Screen.");
+            UIElement_PrintText(D_80230880_A4E540, "Scegli \"\\hSalva\\p\" per tornare\nallo schermo del titolo!");
             break;
         case 6:
-            UIElement_PrintText(D_80230880_A4E540, "If you like these pictures, please\nmake sure a print credit exists.\nThen press \\a to print.");
+            UIElement_PrintText(D_80230880_A4E540, "Se vuoi stampare queste foto,\nassicurati di avere un credito\nstampa. Poi premi \\a.");
             break;
         default:
-            UIElement_PrintText(D_80230880_A4E540, "Return to the Title Screen\nby saving.");
+            UIElement_PrintText(D_80230880_A4E540, "Salvando ritornerai\nallo schermo del titolo.");
             break;
     }
 }
@@ -504,8 +504,8 @@ void func_801DE5D0_9FC290(s32 arg0) {
             func_801DD8F8_9FB5B8(0, 0);
             UIText_SetShadowOffset(1);
             UIText_SetSpacing(-1, 3);
-            UIElement_SetTextPos(D_8023087C_A4E53C, (108 - UIText_GetStringWidth("Gallery")) / 2, 0);
-            UIElement_PrintText(D_8023087C_A4E53C, "Gallery");
+            UIElement_SetTextPos(D_8023087C_A4E53C, (108 - UIText_GetStringWidth("Galleria")) / 2, 0);
+            UIElement_PrintText(D_8023087C_A4E53C, "Galleria");
             break;
         case 1:
             func_801DE318_9FBFD8(1);
@@ -513,8 +513,8 @@ void func_801DE5D0_9FC290(s32 arg0) {
             UIText_SetShadowOffset(1);
             UIText_SetSpacing(-1, 3);
             UIText_SetFont(FONT_12);
-            UIElement_SetTextPos(D_8023087C_A4E53C, (108 - UIText_GetStringWidth("PKMN Album")) / 2, 0);
-            UIElement_PrintText(D_8023087C_A4E53C, "PKMN Album");
+            UIElement_SetTextPos(D_8023087C_A4E53C, (108 - UIText_GetStringWidth("Album PKMN.")) / 2, 0);
+            UIElement_PrintText(D_8023087C_A4E53C, "Album PKMN.");
             break;
         case 2:
             func_801DE318_9FBFD8(2);
@@ -522,8 +522,8 @@ void func_801DE5D0_9FC290(s32 arg0) {
             UIText_SetShadowOffset(1);
             UIText_SetSpacing(-1, 3);
             UIText_SetFont(FONT_12);
-            UIElement_SetTextPos(D_8023087C_A4E53C, (108 - UIText_GetStringWidth("PKMN Report")) / 2, 0);
-            UIElement_PrintText(D_8023087C_A4E53C, "PKMN Report");
+            UIElement_SetTextPos(D_8023087C_A4E53C, (108 - UIText_GetStringWidth("Relazione PKMN")) / 2, 0);
+            UIElement_PrintText(D_8023087C_A4E53C, "Relazione PKMN");
             break;
     }
 
@@ -699,7 +699,7 @@ void func_801DEE88_9FCB48(void) {
         UILayout_DisableButton(1, 0x20);
         UIElement_Draw(D_80230880_A4E540);
         UIElement_SetTextPos(D_80230880_A4E540, 0, 0);
-        UIElement_PrintText(D_80230880_A4E540, "\\eNow Saving...\\p\n\\hCaution: Do not \"Power Off\"\\p\n\\hor press the \"Reset Button\"!!!\\p");
+        UIElement_PrintText(D_80230880_A4E540, "\\eSalvataggio in corso...\\p\n\\hN.B. Non spegnere!\\p\n\\hNon premere RESET!\\p");
         if (func_801E1504_9FF1C4(1) != 0) {
             sp28 = func_80371D14_8454C4(NULL, 6, &gallery_save_error_sprite);
             sp28->data.sobj->sprite.x = 40;
@@ -779,8 +779,8 @@ void func_801DF078_9FCD38(GObj* arg0) {
     UIElement_SetFont(sp34, FONT_12);
     UIText_SetShadowOffset(1);
     UIText_SetSpacing(-1, 3);
-    UIElement_SetTextPos(sp34, (108 - UIText_GetStringWidth("Gallery")) / 2, 0);
-    UIElement_PrintText(sp34, "Gallery");
+    UIElement_SetTextPos(sp34, (108 - UIText_GetStringWidth("Galleria")) / 2, 0);
+    UIElement_PrintText(sp34, "Galleria");
     UIElement_SetState(sp34, UI_HIDDEN);
     D_8023087C_A4E53C = sp34;
     sp34 = UIElement_Create(104, 173, 192, 47, 0);
@@ -824,10 +824,10 @@ void func_801DF078_9FCD38(GObj* arg0) {
 
     if (D_80230890_A4E550 != 0) {
         UIElement_SetTextPos(D_80230880_A4E540, 0, 0);
-        func_8037519C_84894C(D_80230880_A4E540, "Pick your four best shots!");
+        func_8037519C_84894C(D_80230880_A4E540, "Scegli le tue 4 foto migliori!");
         func_80374F30_8486E0(D_80230880_A4E540, true);
         UIElement_SetTextPos(D_80230880_A4E540, 0, 0);
-        func_8037519C_84894C(D_80230880_A4E540, "Choose your favorite shots\nfrom the Report and Album.");
+        func_8037519C_84894C(D_80230880_A4E540, "Scegli le tue foto preferite\ndalla Relazione e dall'Album!");
         func_80374F30_8486E0(D_80230880_A4E540, true);
         func_801DDCA8_9FB968(0);
         FocusMark_SetTargetPos(0x16, 0x1D);
@@ -847,7 +847,7 @@ void func_801DF078_9FCD38(GObj* arg0) {
         } else {
             UIElement_Draw(D_80230880_A4E540);
             UIElement_SetTextPos(D_80230880_A4E540, 0, 0);
-            UIElement_PrintText(D_80230880_A4E540, "\\eNow Saving...\\p\n\\hCaution: Do not \"Power Off\"\\p\n\\hor press the \"Reset Button\"!!!\\p");
+            UIElement_PrintText(D_80230880_A4E540, "\\eSalvataggio in corso...\\p\n\\hN.B. Non spegnere!\\p\n\\hNon premere RESET!\\p");
             if (func_801E1504_9FF1C4(1) != 0) {
                 gobj = func_80371D14_8454C4(NULL, 6, &gallery_save_error_sprite);
                 gobj->data.sobj->sprite.x = 40;

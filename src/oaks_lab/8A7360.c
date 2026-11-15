@@ -1,6 +1,9 @@
 #include "common.h"
 #include "oaks_lab.h"
 
+// Shown when a new course is unlocked (referenced by the 95B070 data).
+const char D_801C5530_98AD50[] = "%s pu\xF2 passare\nal prossimo percorso!";
+
 // .bss
 SObj* D_80206B10_9CC330;
 SObj* D_80206B14_9CC334;
@@ -757,7 +760,7 @@ void func_800E30B8_8A88D8(void) {
     UIText_SetShadowOffset(1);
     UIText_SetSpacing(-1, 3);
     UIElement_Draw(D_80206B1C_9CC33C);
-    UIElement_PrintText(D_80206B1C_9CC33C, "\n\\OThis is... awful!");
+    UIElement_PrintText(D_80206B1C_9CC33C, "\n\\OMa \xE8... tremendo!");
 
     while (1) {
         ohWait(1);

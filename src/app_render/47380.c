@@ -296,7 +296,7 @@ char* getPokemonName(s32 pkmnID) {
     if (pkmnID == PokemonID_1004 || pkmnID == PokemonID_1010 || pkmnID == PokemonID_1018 || pkmnID == PokemonID_1022 ||
         pkmnID == PokemonID_KOFFING_SMOKE || pkmnID == PokemonID_1035) {
         if (!func_800BF3D4_5C274(pkmnID)) {
-            return "Sign?";
+            return "Immagine?";
         }
     }
     switch (pkmnID) {
@@ -308,7 +308,7 @@ char* getPokemonName(s32 pkmnID) {
         case PokemonID_1022:
         case PokemonID_KOFFING_SMOKE:
         case PokemonID_1035:
-            return "Sign";
+            return "Immagine";
         case PokemonID_500:
         case PokemonID_MOLTRES_EGG:
         case PokemonID_601:
