@@ -159,9 +159,7 @@ void func_800E1A0C_A5CDBC(void) {
     UIText_SetShadowOffset(1);
     UIText_SetSpacing(-1, 3);
     UIElement_SetFont(id, FONT_12);
-    UIElement_PrintText(id, "Enter your name on the card.\n"
-                            "Choose with the Control Stick\n"
-                            "and select with the \\a Button!");
+    UIElement_PrintText(id, "Introduce tu nombre.\n\xA1" "Elige con el Stick de Control\ny marca con el Bot\xF3n \\a!");
 
     // character grid
     for (i = 0; i < ARRAY_COUNT(D_801180C0); i++) {

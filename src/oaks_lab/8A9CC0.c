@@ -73,26 +73,26 @@ void func_800E467C_8A9E9C(void) {
     UIElement* temp_v0;
 
     char* sp54[] = {
-        "\\w\\1\\LHello there\\t, %s!\nI'm Oak, the Pok\xE9mon professor.",
+        "\\w\\1\\L\xA1Qu\xE9 tal, %s!\\t\nSoy Oak, el profesor Pok\xE9mon.",
         NULL,
     };
 
     char* sp3C[] = {
-        "\\2The reason I invited you here\nis \\Mthis PKMN Report.",
-        "I'd like for you to take\npictures of Pok\xE9mon\nfor the PKMN Report.",
-        "H\\3\\Mere on Pok\xE9mon Island,\nwild Pok\xE9mon can be\nfound everywhere.",
-        "T\\4his is my new invention:\nthe \\MZERO-ONE Vehicle. You\ncan take this on your trip.",
-        "\\6The ZERO-ONE Vehicle\nconstantly moves toward \\Mthe\nGOAL GATE!",
+        "\\2La raz\xF3n por la que te invit\xE9\nes \\Meste Informe PKMN.",
+        "Me gustar\xED" "a que tomaras\nfotos de Pok\xE9mon\npara el Informe PKMN.",
+        "\\3Aqu\xED \\Men Isla Pok\xE9mon,\nPok\xE9mon salvajes pueden ser\nhallados por doquier.",
+        "\\4Este es mi nuevo invento:\n\\Mel Veh\xED" "culo ZERO-ONE.\nT\xF3malo para viajar.",
+        "\\6\xA1" "El Veh\xED" "culo ZERO-ONE\navanza constante hacia\n\\Mla LLEGADA!",
         NULL,
     };
 
     char* sp34[] = {
-        "Shall I repeat this information?\n\\a Yes, please.\n\\b No, thank you.",
+        "\xBF" "Debo repet\xEDrtelo de nuevo?\n\\a S\xED, por favor.\n\\b No, gracias.",
         NULL,
     };
 
     char* sp2C[] = {
-        "\\5I'll teach you how to take\npictures in the first course. I'm\ncounting on you, %s!",
+        "\\5Te ense\xF1" "ar\xE9 c\xF3mo tomar\nfotos en la primera ruta.\n\xA1" "Cuento contigo, %s!",
         NULL,
     };
 
@@ -116,11 +116,11 @@ void func_800E467C_8A9E9C(void) {
 void func_800E47C0_8A9FE0(void) {
     char* unused;
     char* sp1C[] = {
-        "I've been expecting you,\n%s! The Pok\xE9mon\nAcademy has officially\n",
-        "announced the record for the\nhighest photo score!",
-        "Now you can compete to see\nhow many total points you\ncan get.",
-        "I have arranged it so that you\ncan see the \\hChallenge Score\\p\nfor each course.",
-        "Good luck, %s!\nDo your best to beat all of the\n\\hCHALLENGE SCORES\\p!",
+        "\xA1Te estaba esperando,\n%s! \xA1La Academia\nPok\xE9mon ha anunciado",
+        "oficialmente el r\xE9" "cord de\npuntos para la mejor foto!",
+        "Ahora puedes competir para\nver qu\xE9 total de puntos\npuedes conseguir.",
+        "Lo he preparado para que\npuedas ver la \\hPuntuaci\xF3n\\p\n\\hReto\\p de cada ruta.",
+        "\xA1" "Buena suerte, %s!\n\xA1No te ser\xE1 f\xE1" "cil superar todas\nlas \\hPUNTUACIONES RETO\\p!",
         NULL,
     };
     func_800E4578_8A9D98(func_800E1B40_8A7360(), sp1C, 0, true);
@@ -129,7 +129,7 @@ void func_800E47C0_8A9FE0(void) {
 void func_800E482C_8AA04C(void) {
     char* unused;
     char* sp1C[] = {
-        "I have been waiting for\nyou, %s. I expect\nyou to take good pictures.",
+        "Te estaba esperando,\n%s. Conf\xEDo en que\ntomar\xE1s buenas fotos.",
         0x00000000,
     };
     func_800E4578_8A9D98(func_800E1B40_8A7360(), sp1C, 0, true);
@@ -138,7 +138,7 @@ void func_800E482C_8AA04C(void) {
 void func_800E4878_8AA098(void) {
     UIElement* var;
     char* sp1C[] = {
-        "Are you going to take\nPok\xE9mon pictures?\nGood luck, %s!",
+        "\xBFVas a tomar\nfotos de Pok\xE9mon?\n\xA1" "Buena suerte, %s!",
         0x00000000,
     };
 
@@ -168,12 +168,12 @@ void func_800E4974_8AA194(void) {
     UIElement* sp2C;
 
     char* sp20[] = {
-        "How have you been, %s?\nI have completed part of\nmy research.",
-        "This Album is a gift for you!",
+        "\xBF" "C\xF3mo te ha ido, %s?\nYo he completado parte\nde mi investigaci\xF3n.",
+        "\xA1" "Este \xC1lbum es un regalo!",
         0x00000000,
     };
     char* sp18[] = {
-        "You can put any picture in\nthis Album. It's just for you!",
+        "Puedes guardar cualquier foto\nen este \xC1lbum. \xA1" "Es para ti!",
         0x00000000,
     };
 
@@ -205,10 +205,10 @@ void func_800E4A10_8AA230(void) {
 void func_800E4AC0_8AA2E0(void) {
     UIElement* var;
     char* sp18[] = {
-        "I saw the pictures taken\nby %s.",
-        "I saved those pictures in\nthe PKMN Report.",
-        "I'll help you out once you have\nmore Pok\xE9mon pictures.",
-        "Good luck, %s!\nOh! I have arranged it so that\nyou can see the PKMN Report.",
+        "Observ\xE9 las fotos tomadas\npor %s.",
+        "Guard\xE9 esas fotos en\nel Informe PKMN.",
+        "Te ayudar\xE9 cuando tengas\nm\xE1s fotos de Pok\xE9mon.",
+        "\xA1" "Buena suerte, %s!\n\xA1Oh! Lo he preparado para que\npuedas ver el Informe PKMN.",
         NULL,
     };
 
@@ -220,12 +220,12 @@ void func_800E4AC0_8AA2E0(void) {
 void func_800E4B2C_8AA34C(void) {
     UIElement* sp24;
     char* sp1C[] = {
-        "\\w\\EWelcome back!\\t",
+        "\\w\\E\xA1" "Bienvenido de nuevo!\\t",
         0x00000000,
     };
     sp24 = func_800E1B40_8A7360();
     UIElement_Draw(sp24);
-    func_8037519C_84894C(sp24, "\\w\\EWelcome back!\\t", getPlayerName());
+    func_8037519C_84894C(sp24, "\\w\\E\xA1" "Bienvenido de nuevo!\\t", getPlayerName());
     ohWait(0x36);
     func_80374F30_8486E0(sp24, false);
 }
@@ -234,24 +234,24 @@ void func_800E4BA0_8AA3C0(void) {
     UIElement* temp_v0;
 
     char* sp4C[] = {
-        "\\w\\1Here's something to make your\\t\nsearch for PKMN Signs easier!",
+        "\\w\\1Aqu\xED tienes algo que facilitar\xE1\\t\nla b\xFAsqueda de Se\xF1" "ales PKMN.",
         0x00000000,
     };
 
     char* sp3C[] = {
-        "Wouldn't it be great if the\nZERO-ONE moved faster?\n",
-        "\\w\\AWell, now you can use \\Mthis\n\\hDash Engine\\p\\t if you want to\ngo faster.\n",
-        "It's easy to use. Press \\r\nto make the ZERO-ONE\nmove faster.",
+        "\xBFNo ser\xED" "a genial que el\nZERO-ONE avanzara m\xE1s\nr\xE1pido?",
+        "\\w\\AAhora puedes usar \\Meste\\t\n\\hAcelerador\\p si quieres\nir m\xE1s r\xE1pido.",
+        "Es f\xE1" "cil de usar. Pulsa \\r\npara que el ZERO-ONE\nincremente la velocidad.",
         0x00000000,
     };
 
     char* sp34[] = {
-        "Shall I repeat this information?\n\\a Yes, please.\n\\b No, thank you.",
+        "\xBF" "Debo repet\xEDrtelo de nuevo?\n\\a S\xED, por favor.\n\\b No, gracias.",
         0x00000000,
     };
 
     char* sp2C[] = {
-        "First of all, see the\n\\hPKMN Sign\\p page!",
+        "\xA1Primero, mira la p\xE1gina\nde \\hSe\xF1" "ales PKMN\\p!",
         0x00000000,
     };
 
@@ -273,7 +273,7 @@ void func_800E4BA0_8AA3C0(void) {
 void func_800E4CCC_8AA4EC(void) {
     UIElement* var;
     char* sp1C[] = {
-        "You are doing a fine\njob, %s.\nChoose \"\\hGo to Course\\p.\"",
+        "Est\xE1s haciendo un buen\ntrabajo, %s.\nElige \"\\hIr a Ruta\\p\".",
         0x00000000,
     };
 
@@ -284,8 +284,8 @@ void func_800E4CCC_8AA4EC(void) {
 void func_800E4D18_8AA538(void) {
     UIElement* i;
     char* sp18[] = {
-        "%s, you found a split\nin the path! According\nto my research, that split\n",
-        "should link to a new course.\nI've also made a link from my\nlab. You should go right away!",
+        "\xA1%s, hallaste una\nbifurcaci\xF3n! De acuerdo a mis\ninvestigaciones, debe llevar",
+        "a una nueva ruta. Tambi\xE9n he\ncreado un enlace desde el Lab.\n\xA1" "Deber\xED" "as ir a la nueva ruta!",
         0x00000000,
     };
 
@@ -296,14 +296,14 @@ void func_800E4D18_8AA538(void) {
 void func_800E4D6C_8AA58C(void) {
     UIElement* i;
     char* sp18[] = {
-        "You finally got all of\nthe \\hPKMN Sign\\p pictures!",
-        "\\JHmm... After looking at these\nsix pictures, I've noticed that\nthe Signs are just like the",
-        "constellations that can be\nseen from Pok\xE9mon Island!",
-        "That's the key to this mystery!\nNow it all makes sense!\n\\PIt's the sky!",
-        "Rainbow Cloud, floating in the\nsky, is the secret course!",
-        "Someone in the clouds must\nhave created the PKMN Signs.",
-        "I have made a new path\nto the Rainbow Cloud.",
-        "This could prove very important\nfor Pok\xE9mon research.\nGood luck, %s!",
+        "\xA1" "Finalmente has fotografiado\ntodas las \\hSe\xF1" "ales PKMN\\p!",
+        "\\JHmm... Despu\xE9s de ver estas\nseis fotos, \xA1me he dado cuenta\nde que las Se\xF1" "ales son como",
+        "las constelaciones que pueden\nser vistas desde Isla Pok\xE9mon!",
+        "\xA1\xC9sta es la soluci\xF3n al\nmisterio! \xA1" "Ahora todo\nconcuerda! \\P\xA1" "Es el cielo!",
+        "\xA1Nube Arcoiris, flotando en\nel cielo, es la ruta secreta!",
+        "Alguien en la nube debe haber\ncreado las Se\xF1" "ales PKMN.",
+        "He creado una nueva ruta\nhacia la Nube Arcoiris.\nEsto supondr\xED" "a",
+        "un avance crucial\nen el estudio de los Pok\xE9mon.\n\xA1" "Buena suerte, %s!",
         0x00000000,
     };
 
@@ -314,8 +314,8 @@ void func_800E4D6C_8AA58C(void) {
 void func_800E4DD4_8AA5F4(void) {
     UIElement* i;
     char* sp18[] = {
-        "I've seen your \\hPKMN Sign\\p in\npictures!",
-        "\\OWe have solved a Pok\xE9mon\nIsland mystery.\nKeep going!",
+        "\xA1He visto tu \\hSe\xF1" "al PKMN\\p en\nfotos!",
+        "\\OHemos resuelto un misterio\nde Isla Pok\xE9mon.\n\xA1Sigue as\xED!",
         0x00000000,
     };
 
@@ -326,35 +326,35 @@ void func_800E4DD4_8AA5F4(void) {
 void func_800E4E28_8AA648(s32 arg0) {
     UIElement* temp_v0;
     char* sp88[] = {
-        "You take pictures at a good\npace. To make your work easier,\n\\Dhere is a present for you.\n",
-        "It will come in handy for taking\nPok\xE9mon pictures.",
+        "Tomas fotos a buen ritmo.\nPara facilitar tu trabajo,\n\\Daqu\xED tienes un regalo.",
+        "Te vendr\xE1 bien para tomar\nfotos de Pok\xE9mon.",
         0x00000000,
     };
     char* sp68[] = {
-        "Would you like to be\ncloser with Pok\xE9mon?",
-        "\\w\\1Then use \\Mthis \\7apple-shaped\\t\n\\hPOK\xE9MON FOOD\\p.",
-        "It's easy to use! When you are\nnot focusing your camera,\npress \\a to throw it.",
-        "Pok\xE9mon in the distance will\nhappily come closer when you\nuse this item.",
-        "If you want to throw farther,\nlook up slightly, then throw!\nHere's a hint for you:",
-        "Throw some Pok\xE9mon Food\nto an \\hELECTRODE that's not\\p\n\\hmoving\\p and see what happens!",
-        "Good luck, %s!",
+        "\xBFTe gustar\xED" "a estar m\xE1s\ncerca de los Pok\xE9mon?",
+        "\\w\\1Pues\\7 usa \\Mesta\\t\n\\hCOMIDA POK\xE9MON\\p\ncon forma de manzana.",
+        "\xA1" "Es f\xE1" "cil de usar! Cuando no\nest\xE9s enfocando el objetivo,\npulsa \\a para lanzarla.",
+        "Los Pok\xE9mon distantes se\nacercar\xE1n alegres cuando\nuses este objeto.",
+        "Si quieres lanzar m\xE1s lejos,\nalza la vista, \xA1y lanza!\nUn consejo:",
+        "\xA1" "Arroja Comida Pok\xE9mon a un\n\\hELECTRODE que est\xE9 inm\xF3vil\\p\ny observa qu\xE9 ocurre!",
+        "\xA1" "Buena suerte, %s!",
         0x00000000,
     };
     char* sp58[] = {
-        "\\w\\1If you see a place where you\nthink Pok\xE9mon might be hiding,\nuse \\Mthis \\8\\hPESTER BALL\\p\\t.",
-        "It's easy! Press \\b when you\nare not focusing your camera.",
-        "This will make hidden Pok\xE9mon\ncome out into the open.",
+        "\\w\\1Si crees que un Pok\xE9mon se\nesconde en un lugar, \\8prueba\na usar \\Mesta \\hPESTER BALL\\p.\\t",
+        "\xA1" "Es f\xE1" "cil! Pulsa \\b cuando\nno est\xE9s enfocando.",
+        "Esto har\xE1 que los Pok\xE9mon\nocultos salgan a tu paso.",
         0x00000000,
     };
     char* sp44[] = {
-        "Would you like to see rare\nPok\xE9mon poses?",
-        "\\w\\1Play \\Mthis \\9\\hPOK\xE9 FLUTE\\p\\t to\nmake it happen!\nIt's easy to use!",
-        "The \\d C Button allows\nyou to play the\n\\hPok\xE9 Flute\\p.",
-        "You can listen to different\nmusic by using \\d.\nTry playing it often!",
+        "\xBFQuieres ver a los Pok\xE9mon\nposando de forma extra\xF1" "a?",
+        "\\w\\1\xA1Tocar \\Mesta \\9\\hPOK\xE9 FLAUTA\\p\\t\nhace que ocurra!\n\xA1" "Es f\xE1" "cil de usar!",
+        "El Bot\xF3n C \\d\npermite tocar la\n\\hPok\xE9 Flauta\\p.",
+        "Puedes tocar diferentes\nmelod\xED" "as usando \\d.\n\xA1T\xF3" "cala siempre que puedas!",
         0x00000000,
     };
     char* sp3C[] = {
-        "Shall I repeat this information?\n\\a Yes, please.\n\\b No, thank you.",
+        "\xBF" "Debo repet\xEDrtelo de nuevo?\n\\a S\xED, por favor.\n\\b No, gracias.",
         0x00000000,
     };
 
@@ -387,12 +387,12 @@ void func_800E4E28_8AA648(s32 arg0) {
 void func_800E502C_8AA84C(void) {
     UIElement* i;
     char* sp18[] = {
-        "You have completed the\nPKMN Report!",
-        "%s is a genuine Pok\xE9mon\nphotographer.\n\\KCongratulations!",
-        "I have nothing left to\nteach you.",
-        "Listen to your instincts\nand click the shutter when you\nsee something that looks cool.",
-        "Pok\xE9mon research on this island\nseemed long at first,\nbut it really went by fast.",
-        "I appreciate all of your help.\nWell then, see you later!",
+        "\xA1Has completado el\nInforme PKMN!",
+        "%s es un aut\xE9ntico\nfot\xF3grafo Pok\xE9mon.\n\\K\xA1" "Enhorabuena!",
+        "No me queda nada por\nense\xF1" "arte.",
+        "Escucha a tu instinto\ny aprieta el bot\xF3n cuando\nveas algo guay.",
+        "La investigaci\xF3n Pok\xE9mon\nen la isla parec\xED" "a larga\npero se pas\xF3 muy r\xE1pida.",
+        "Aprecio toda tu ayuda.\nBien, \xA1nos vemos!",
         0x00000000,
     };
 
@@ -403,11 +403,11 @@ void func_800E502C_8AA84C(void) {
 void func_800E50A0_8AA8C0(void) {
     UIElement* i;
     char* sp1C[] = {
-        "\\UYou made it, %s!\nI never believed that MEW lived\non this island!",
-        "Our PKMN Report now has a\nvery memorable picture.",
-        "Thank you, %s.\nThis is all because of your\nhard work.",
-        "It was so nice to find a\nphotographer as good as you.",
-        "Bye for now, but I'll see you\nlater, %s!",
+        "\\U\xA1Lo hiciste, %s!\n\xA1Nunca cre\xED que MEW\nviviera en esta isla!",
+        "Nuestro Informe PKMN tiene\nahora una foto memorable.",
+        "Gracias, %s.\nHa sido todo por tu\ngran esfuerzo.",
+        "Fue una suerte encontrar un\nfot\xF3grafo tan bueno como t\xFA.",
+        "\xA1" "Adi\xF3s por ahora, aunque nos\nveremos m\xE1s tarde, %s!",
         0x00000000,
     };
 
@@ -427,10 +427,10 @@ void func_800E5120_8AA940(void) {
     sp1C = func_800E1B40_8A7360();
     func_8036EB80_842330(0);
     UIText_SetPrintDelay(2);
-    UIElement_PrintText(sp1C, "Well then, \\Tsee you!");
+    UIElement_PrintText(sp1C, "Vale, \\T\xA1nos vemos!");
     UIText_SetPrintDelay(0);
-    UIElement_SetTextPos(sp1C, 0, 32);
-    UIElement_PrintText(sp1C, "Press \\a or \\b to save.");
+    UIElement_SetTextPos(sp1C, 0, 16);
+    UIElement_PrintText(sp1C, "Pulsa \\a o \\b para guardar.");
     ohWait(1);
 
     while (!(func_800AA38C(0)->pressedButtons & (A_BUTTON | B_BUTTON))) {
@@ -440,11 +440,11 @@ void func_800E5120_8AA940(void) {
     auPlaySound(0x53);
     UIElement_Draw(sp1C);
     UIElement_SetTextPos(sp1C, 0, 0);
-    UIElement_PrintText(sp1C, "Well then, see you later!");
+    UIElement_PrintText(sp1C, "Vale, \xA1nos vemos despu\xE9s!");
     ohWait(0x78);
     UIElement_Draw(sp1C);
     UIElement_SetTextPos(sp1C, 0, 0);
-    UIElement_PrintText(sp1C, "\\eSaving...\\p\n\\hCaution: Do not \"Power Off\"\\p\n\\hor press the \"Reset Button\"!!!\\p");
+    UIElement_PrintText(sp1C, "\\eGuardando...\\p\n\\hAviso: \xA1No apagues, ni pulses\\p\n\\hReset, mientras est\xE9s salvando!\\p");
     auSetBGMVolumeSmooth(0, 0, 30);
     ohWait(0x21);
     if (func_800BF244_5C0E4() != 0) {

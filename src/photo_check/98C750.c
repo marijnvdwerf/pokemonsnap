@@ -118,185 +118,185 @@ void func_801E5030_994AA0(void);
 
 char* SpecialPokemonNames[] = {
     NULL,
-    "Surfing PIKACHU",
-    "PIKACHU on a Ball",
-    "Balloon PIKACHU",
-    "Speed PIKACHU",
-    "PIKACHU on a Stump",
-    "Flying PIKACHU",
-    "Gust-using PIDGEY",
-    "JIGGLYPUFF on Stage",
-    "GRAVELER's Group Dance",
-    "The Rare Pok\xE9mon MEW",
-    "Fighting MAGMAR",
-    "JIGGLYPUFF TRIO on Stage",
+    "PIKACHU Surfista",
+    "PIKACHU sobre una Pelota",
+    "PIKACHU con Globos",
+    "PIKACHU Veloz",
+    "PIKACHU sobre un Tronco",
+    "PIKACHU Volador",
+    "PIDGEY Tornado",
+    "JIGGLYPUFF en Escenario",
+    "GRAVELER Bailando",
+    "MEW (el Pok\xE9mon Raro)",
+    "MAGMAR al Ataque",
+    "Tr\xEDo JIGGLYPUFF en Escena",
 };
 
 char* PhotoComments[] = {
-    "wrong number!",
-    "\\BOh! It seems to be screeching.",
-    "\\BOh! This is a fighting pose.",
-    "\\BOh! It's happy.",
-    "This is a relaxed pose.",
-    "\\BOh! It's neighing.",
-    "\\BOh! So many embers!",
-    "\\BOh! Tons of embers!",
-    "\\BOh! It's shining.",
-    "\\BOh! It's shining.",
-    "\\BOh! It's about to leap out!",
-    "\\BOh! It's enjoying the food.",
-    "\\BOh! It's DRAGONITE!",
-    "\\BOh! What a Thunder Jolt!",
-    "\\BOh! It's happy.",
-    "It looks happy.",
-    "\\BOh! It's happy.",
-    "\\BOh! What a jolly dance!",
-    "\\BOh! How beautiful!",
-    "\\BOh! How powerful!",
-    "It just showed its face.",
-    "Umm... looks scary!",
-    "\\BOh! It's furious!",
-    "\\BOh! It looks astonished!",
-    "JIGGLYPUFF's dance is great!",
-    "\\BOh! That's a shame...",
-    "\\BOh! It's singing cheerfully.",
-    "It's rolling...",
-    "\\BOh! It exploded!",
-    "It's a blast!",
-    "Oh dear, it fainted.",
-    "You've thrown a PESTER BALL.",
-    "It must be angry.",
-    "\\BOh! It's surprised!",
-    "It sure is happy!",
-    "It's trying to go underground.",
-    "I can barely see it.",
-    "It's trying to go underground.",
-    "\\BOh! What an amazing jump!",
-    "That's a pretty good jump.",
-    "It's jumping.",
-    "\\BOh! It's falling.",
-    "\\BOh! It's falling.",
-    "\\BOh! It fell.",
-    "\\BOh! It's MANKEY in the sky!",
-    "\\BOh! MANKEY got blasted!",
-    "You've thrown a PESTER BALL.",
-    "You've thrown a PESTER BALL.",
-    "\\BOh! What a splash!",
-    "It splashed!",
-    "That's a good splash.",
-    "\\BOh! It's splashing.",
-    "Nice jump.",
-    "It's jumping.",
-    "\\BOh! What a jump!",
-    "It's dizzy.",
-    "Oh dear, it fainted.",
-    "\\BOh! It's about to wake up.",
-    "\\BOh! It's about to jump in!",
-    "You've thrown a PESTER BALL.",
-    "You've thrown a PESTER BALL.",
-    "You've thrown a PESTER BALL.",
-    "\\BOh! It's about to pop up.",
-    "It's about to go underground.",
-    "Hmm... It looks jolly.",
-    "It stumbled.",
-    "It stumbled.",
-    "It stumbled.",
-    "\\BOh! It's about to pop up.",
-    "It's about to go underground.",
-    "\\BOh! It's happy.",
-    "That's a good splash!",
-    "It's splashing.",
-    "\\BOh! What a splash!",
-    "You've thrown a PESTER BALL.",
-    "You've thrown a PESTER BALL.",
-    "You've thrown a PESTER BALL.",
-    "It's about to withdraw.",
-    "I only see its shell.",
-    "It's about to come out.",
-    "\\BOh! It's happy!",
-    "Hmm... It looks happy.",
-    "Hmm... It looks jolly.",
-    "\\BOh! It sure is jolly!",
-    "Isn't the Pok\xE9mon dance fun?",
-    "\\BOh! It's rockin'!",
-    "\\BOh! It's about to wake up!",
-    "\\BOh! It's been caught!",
-    "\\BOh! It's snapping!",
-    "It looks like it's going to fish.",
-    "Nice jump.",
-    "It jumped.",
-    "\\BOh! What a jump!",
-    "It's about to fall.",
-    "Quite unique!",
-    "It's submerging.",
-    "You've thrown a PESTER BALL.",
-    "You've thrown a PESTER BALL.",
-    "You've thrown a PESTER BALL.",
-    "\\BOh! What a happy face!",
-    "\\BOh! What a wonderful pose!",
-    "It looks like it's shocked.",
-    "\\BOh! What a flame!",
-    "It's unstable...",
+    "\xA1" "erroneo!",
+    "\\B\xA1Oh! Parece estar chillando.",
+    "\\B\xA1Oh! Es una pose de ataque.",
+    "\\B\xA1Oh! Est\xE1 feliz.",
+    "Es una pose relajada.",
+    "\\B\xA1Oh! Est\xE1 relinchando.",
+    "\\B\xA1Oh! \xA1" "Cu\xE1ntas ascuas!",
+    "\\B\xA1Oh! \xA1Montones de ascuas!",
+    "\\B\xA1Oh! Est\xE1 brillando.",
+    "\\B\xA1Oh! Est\xE1 brillando.",
+    "\\B\xA1Oh! \xA1" "Est\xE1 a punto de saltar!",
+    "\\B\xA1Oh! Disfruta de la comida.",
+    "\\B\xA1Oh! \xA1" "Es DRAGONITE!",
+    "\\B\xA1Oh! \xA1Qu\xE9 Sacudida El\xE9" "ctrica!",
+    "\\B\xA1Oh! Est\xE1 feliz.",
+    "Parece feliz.",
+    "\\B\xA1Oh! Est\xE1 feliz.",
+    "\\B\xA1Oh! \xA1Qu\xE9 baile tan animado!",
+    "\\B\xA1Oh! \xA1Qu\xE9 bello!",
+    "\\B\xA1Oh! \xA1Qu\xE9 fuerte!",
+    "S\xF3lo mostr\xF3 su cara.",
+    "Umm... \xA1" "Da miedo!",
+    "\\B\xA1Oh! \xA1" "Est\xE1 furioso!",
+    "\\B\xA1Oh! \xA1Parece asombrado!",
+    "\xA1Qu\xE9 bailongo, JIGGLYPUFF!",
+    "\\B\xA1Oh! Es una pena...",
+    "\\B\xA1Oh! Est\xE1 cantando alegre.",
+    "Est\xE1 rodando...",
+    "\\B\xA1Oh! \xA1" "Explot\xF3!",
+    "\xA1" "Es una explosi\xF3n!",
+    "Vaya, se debilit\xF3.",
+    "Has tirado una PESTER BALL.",
+    "Debe estar hambriento.",
+    "\\B\xA1Oh! \xA1" "Est\xE1 sorprendido!",
+    "\xA1Sin duda, est\xE1 feliz!",
+    "Intenta ir bajo tierra.",
+    "Apenas puedo verlo.",
+    "Intenta ir bajo tierra.",
+    "\\B\xA1Oh! \xA1Qu\xE9 asombroso salto!",
+    "Es un buen salto.",
+    "Est\xE1 saltando.",
+    "\\B\xA1Oh! Est\xE1 cayendo.",
+    "\\B\xA1Oh! Est\xE1 cayendo.",
+    "\\B\xA1Oh! Se cay\xF3.",
+    "\\B\xA1Oh! \xA1" "Es MANKEY en el cielo!",
+    "\\B\xA1Oh! \xA1MANKEY sali\xF3 volando!",
+    "Has tirado una PESTER BALL.",
+    "Has tirado una PESTER BALL.",
+    "\\B\xA1Oh! \xA1Qu\xE9 chapuz\xF3n!",
+    "\xA1Salpic\xF3!",
+    "\xA1Un buen chapuz\xF3n!",
+    "\\B\xA1Oh! Est\xE1 salpicando.",
+    "Buen salto.",
+    "Est\xE1 saltando.",
+    "\\B\xA1Oh! \xA1Qu\xE9 salto!",
+    "Est\xE1 mareado.",
+    "Vaya, se debilit\xF3.",
+    "\\B\xA1Oh! A punto de despertar.",
+    "\\B\xA1Oh! Est\xE1 a punto de saltar.",
+    "Has tirado una PESTER BALL.",
+    "Has tirado una PESTER BALL.",
+    "Has tirado una PESTER BALL.",
+    "\\B\xA1Oh! Est\xE1 a punto de abrise.",
+    "Est\xE1 a punto de excavar.",
+    "Hmm... Parece animado.",
+    "Se tropez\xF3.",
+    "Se tropez\xF3.",
+    "Se tropez\xF3.",
+    "\\B\xA1Oh! Est\xE1 a punto de abrise.",
+    "Est\xE1 a punto de excavar.",
+    "\\B\xA1Oh! Est\xE1 feliz.",
+    "\xA1Un buen chapuz\xF3n!",
+    "Est\xE1 salpicando.",
+    "\\B\xA1Oh! \xA1Qu\xE9 chapuz\xF3n!",
+    "Has tirado una PESTER BALL.",
+    "Has tirado una PESTER BALL.",
+    "Has tirado una PESTER BALL.",
+    "Est\xE1 a punto de rendirse.",
+    "S\xF3lo veo su concha.",
+    "Est\xE1 a punto de salir.",
+    "\\B\xA1Oh! \xA1" "Est\xE1 feliz!",
+    "Hmm... Parece feliz.",
+    "Hmm... Parece animado.",
+    "\\B\xA1Oh! \xA1Parece animado!",
+    "Divertido baile PKMN, \xBFno?",
+    "\\B\xA1Oh! \xA1" "Est\xE1 rompedor!",
+    "\\B\xA1Oh! \xA1" "Casi se levanta!",
+    "\\B\xA1Oh! \xA1Ha sido capturado!",
+    "\\B\xA1Oh! \xA1" "Est\xE1 mordisqueando!",
+    "Parece que va a pescar.",
+    "Buen salto.",
+    "Salt\xF3.",
+    "\\B\xA1Oh! \xA1Qu\xE9 salto!",
+    "Est\xE1 a punto de caer.",
+    "\xA1" "Es \xFAnico!",
+    "Se est\xE1 sumergiendo.",
+    "Has tirado una PESTER BALL.",
+    "Has tirado una PESTER BALL.",
+    "Has tirado una PESTER BALL.",
+    "\\B\xA1Oh! \xA1Qu\xE9 cara m\xE1s feliz!",
+    "\\B\xA1Oh! \xA1Maravillosa pose!",
+    "Parece afectado.",
+    "\\B\xA1Oh! \xA1Qu\xE9 llamarada!",
+    "Est\xE1 inestable...",
     "Hmm...",
-    "You've thrown a PESTER BALL.",
-    "\\BOh! It looks happy!",
-    "Interesting! It's dizzy!",
-    "It's unstable...",
-    "This is pretty funny!",
-    "Ha, ha, ha! This is so funny!",
-    "\\BOh! It looks hot!",
-    "It's about to fall.",
-    "It seems to have fainted.",
-    "It seems to have woken up.",
-    "\\BOh! It's roaring!",
-    "You've thrown a PESTER BALL.",
-    "You've thrown a PESTER BALL.",
-    "You've thrown a PESTER BALL.",
-    "Hmm... It looks happy.",
-    "wrong number!",
-    "wrong number!",
-    "\\BOh! It looks jolly.",
-    "\\BOh! You hit 'em!",
-    "\\BOh! It just fainted.",
-    "\\BOh! It's about to wake up.",
-    "This angry shot is pretty cool.",
-    "\\BOh! What an interesting pose!",
-    "It's pretty funny.",
-    "It seems to have fainted.",
-    "You've thrown a PESTER BALL.",
-    "\\BOh! A dancing MEOWTH!",
-    "That's SNORLAX for sure!",
-    "\\BOh! What a jolly dance!",
-    "This pose zaps even me!",
-    "\\BOh! This is very lively!",
-    "wrong number!",
-    "wrong number!",
-    "wrong number!",
-    "wrong number!",
-    "wrong number!",
-    "wrong number!",
-    "wrong number!",
-    "wrong number!",
-    "wrong number!",
-    "\\BOh! That's PIKA!",
-    "wrong number!",
-    "wrong number!",
-    "wrong number!",
-    "If only it were facing you...",
-    "If only it were facing you...",
-    "\\BOh! Well done!",
-    "\\BOh! It's spinning.",
-    "Why, it's \\Vperfect!",
-    "\\BOh! It looks yummy!",
-    "\\BOh! What a weird dance.",
-    "Gone fishing...",
-    "\\BOh! It got a bite!",
-    "It's about to pop up.",
-    "I can barely see it.",
-    "It's about to pop up.",
-    "What a funny pose.",
-    "It's about to get up.",
-    "It's scratching its tummy.",
+    "Has tirado una PESTER BALL.",
+    "\\B\xA1Oh! \xA1Parece feliz!",
+    "\xA1Interesante! \xA1" "Est\xE1 mareado!",
+    "Est\xE1 inestable...",
+    "\xA1" "Esto es muy divertido!",
+    "\xA1Ja, ja, ja! \xA1Muy divertido!",
+    "\\B\xA1Oh! \xA1Parece caliente!",
+    "Est\xE1 a punto de caer.",
+    "Parece haberse debilitado.",
+    "Parece haberse despertado.",
+    "\\B\xA1Oh! \xA1" "Est\xE1 rugiendo!",
+    "Has tirado una PESTER BALL.",
+    "Has tirado una PESTER BALL.",
+    "Has tirado una PESTER BALL.",
+    "Hmm... Parece feliz.",
+    "\xA1" "erroneo!",
+    "\xA1" "erroneo!",
+    "\\B\xA1Oh! Parece animado.",
+    "\\B\xA1Oh! \xA1Les golpeaste!",
+    "\\B\xA1Oh! Se debilit\xF3.",
+    "\\B\xA1Oh! A punto de despertar.",
+    "\xA1Guau, un PKMN enfadado!",
+    "\\B\xA1Oh! \xA1Interesante pose!",
+    "\xA1" "Es divertid\xEDsima!",
+    "Parece haberse debilitado.",
+    "Has tirado una PESTER BALL.",
+    "\\B\xA1Oh! \xA1Un MEOWTH bailando!",
+    "\xA1Seguro que es SNORLAX!",
+    "\\B\xA1Oh! \xA1Qu\xE9 baile m\xE1s animado!",
+    "\xA1Incluso a m\xED me asombra!",
+    "\\B\xA1Oh! \xA1Qu\xE9 vivaracho!",
+    "\xA1" "erroneo!",
+    "\xA1" "erroneo!",
+    "\xA1" "erroneo!",
+    "\xA1" "erroneo!",
+    "\xA1" "erroneo!",
+    "\xA1" "erroneo!",
+    "\xA1" "erroneo!",
+    "\xA1" "erroneo!",
+    "\xA1" "erroneo!",
+    "\\B\xA1Oh! \xA1" "Ese es PIKA!",
+    "\xA1" "erroneo!",
+    "\xA1" "erroneo!",
+    "\xA1" "erroneo!",
+    "Si s\xF3lo te estuviera mirando...",
+    "Si s\xF3lo te estuviera mirando...",
+    "\\B\xA1Oh! \xA1" "Bien hecho!",
+    "\\B\xA1Oh! Est\xE1 girando.",
+    "\xA1" "Es \\Vperfecta!",
+    "\\B\xA1Oh! \xA1Parece delicioso!",
+    "\\B\xA1Oh! Qu\xE9 baile m\xE1s raro.",
+    "Se fue de pesca...",
+    "\\B\xA1Oh! \xA1Le han picado!",
+    "Est\xE1 a punto de abrirse.",
+    "Casi no puedo verlo.",
+    "Est\xE1 a punto de abrirse.",
+    "Qu\xE9 pose m\xE1s divertida.",
+    "Est\xE1 a punto de levantarse.",
+    "Se est\xE1 rascando la tripa.",
     0x00000000,
     0x00000000,
     0x00000000,
@@ -854,12 +854,12 @@ s32 func_801DE204_98DC74(Photo* photo) {
     if (photo->specialID != 0) {
         UIText_SetShadowOffset(1);
         UIText_SetSpacing(-1, 3);
-        UIElement_PrintText(D_802290DC_9D8B4C, "\\CWow! Isn't this \n");
+        UIElement_PrintText(D_802290DC_9D8B4C, "\\C\xA1Guau! \xA1\xA1\xBF" "Esto no es\n");
         UIElement_SetColor(D_802290DC_9D8B4C, UI_FOREGROUND, 255, 255, 0, 255);
         auPlaySoundWithParams(0x60, 0x7FFF, 0x40, 0.7f, 0xA);
         UIElement_PrintText(D_802290DC_9D8B4C, SpecialPokemonNames[photo->specialID]);
         UIElement_SetColor(D_802290DC_9D8B4C, UI_FOREGROUND, 255, 255, 255, 255);
-        UIElement_PrintText(D_802290DC_9D8B4C, "!?!");
+        UIElement_PrintText(D_802290DC_9D8B4C, "?!!");
         if (!D_801F3E34_9A38A4 && func_801DD05C_98CACC(D_802290DC_9D8B4C, 1) == B_BUTTON) {
             D_801F3E34_9A38A4 = true;
         }
@@ -867,8 +867,8 @@ s32 func_801DE204_98DC74(Photo* photo) {
         UIText_SetPrintDelay(0);
         UIText_SetShadowOffset(0);
         UIText_SetSpacing(0, 4);
-        UIElement_SetTextPos(D_802290E0_9D8B50, ((SCREEN_WIDTH - UIText_GetStringWidth("Special")) / 2) - 71, 48);
-        UIElement_PrintText(D_802290E0_9D8B50, "Special");
+        UIElement_SetTextPos(D_802290E0_9D8B50, ((SCREEN_WIDTH - UIText_GetStringWidth("Especial")) / 2) - 71, 48);
+        UIElement_PrintText(D_802290E0_9D8B50, "Especial");
         UIText_SetPrintDelay(D_801F3E34_9A38A4 ? 0 : 2);
         if (D_801F3E60_9A38D0 && sp25C->score.specialID != 0) {
             UIText_SetShadowOffset(0);
@@ -883,12 +883,13 @@ s32 func_801DE204_98DC74(Photo* photo) {
         UIElement_SetColor(D_802290DC_9D8B4C, UI_FOREGROUND, 255, 255, 255, 255);
         UIText_SetShadowOffset(1);
         UIText_SetSpacing(-1, 3);
+        func_8037519C_84894C(D_802290DC_9D8B4C, "\xA1");
         UIElement_SetColor(D_802290DC_9D8B4C, UI_FOREGROUND, 255, 255, 0, 255);
         func_8037519C_84894C(D_802290DC_9D8B4C, SpecialPokemonNames[photo->specialID]);
         UIElement_SetColor(D_802290DC_9D8B4C, UI_FOREGROUND, 255, 255, 255, 255);
         UIText_SetShadowOffset(1);
         UIText_SetSpacing(-1, 3);
-        UIElement_PrintText(D_802290DC_9D8B4C, "\nhas a value of ");
+        UIElement_PrintText(D_802290DC_9D8B4C, "\ntiene un valor de ");
         auPlaySound(0x5D);
         UIText_SetShadowOffset(0);
         UIText_SetSpacing(0, 4);
@@ -909,9 +910,9 @@ s32 func_801DE204_98DC74(Photo* photo) {
         UIText_SetShadowOffset(1);
         UIText_SetSpacing(-1, 3);
         if (isPokemonSign) {
-            UIElement_PrintText(D_802290DC_9D8B4C, "\\BOh! This is exactly the PKMN\nSign I've been looking for!");
+            UIElement_PrintText(D_802290DC_9D8B4C, "\\B\xA1Oh! \xA1\xC9sta es exactamente\nla Se\xF1" "al PKMN que buscaba!");
         } else {
-            func_8037519C_84894C(D_802290DC_9D8B4C, "Let me see...\nThis is %s!!", getPokemonName(photo->pkmnID));
+            func_8037519C_84894C(D_802290DC_9D8B4C, "D\xE9jame ver...\n\xA1\xA1" "Es %s!!", getPokemonName(photo->pkmnID));
         }
     }
     if (!D_801F3E34_9A38A4 && (func_801DD05C_98CACC(D_802290DC_9D8B4C, 0) == B_BUTTON)) {
@@ -931,21 +932,21 @@ s32 func_801DE204_98DC74(Photo* photo) {
             UIText_SetShadowOffset(0);
             UIText_SetSpacing(0, 4);
             UIElement_SetFont(D_802290E4_9D8B54, FONT_8);
-            x = 29 - UIText_GetStringWidth("\\j\\gLast time") / 2;
+            x = 29 - UIText_GetStringWidth("\\j\\g\xDAltima vez") / 2;
             if (x < 0) {
                 x = 0;
             }
             UIElement_SetTextPos(D_802290E4_9D8B54, x, 0);
-            UIElement_PrintText(D_802290E4_9D8B54, "Last time");
-            x = 174 - UIText_GetStringWidth("\\j\\gThis time") / 2;
-            if (x + UIText_GetStringWidth("\\j\\gThis time") > 261) {
-                x = 261 - UIText_GetStringWidth("\\j\\gThis time");
+            UIElement_PrintText(D_802290E4_9D8B54, "\xDAltima vez");
+            x = 174 - UIText_GetStringWidth("\\j\\gEsta vez") / 2;
+            if (x + UIText_GetStringWidth("\\j\\gEsta vez") > 261) {
+                x = 261 - UIText_GetStringWidth("\\j\\gEsta vez");
             }
             if (x < 0) {
                 x = 0;
             }
             UIElement_SetTextPos(D_802290E4_9D8B54, x, 0);
-            UIElement_PrintText(D_802290E4_9D8B54, "This time");
+            UIElement_PrintText(D_802290E4_9D8B54, "Esta vez");
             if (!sp1E8) {
                 D_801F3E2C_9A389C = 0;
                 sp1BC = func_800A85E8(func_801DDCF8_98D768, LINK_6, DL_LINK_0, NULL);
@@ -973,7 +974,7 @@ s32 func_801DE204_98DC74(Photo* photo) {
             UIText_SetShadowOffset(1);
             UIText_SetSpacing(-1, 3);
             auPlaySound(0x4D);
-            func_8037519C_84894C(D_802290DC_9D8B4C, "%s's picture\nis in the PKMN Report already.", getPokemonName(photo->pkmnID));
+            func_8037519C_84894C(D_802290DC_9D8B4C, "La foto de %s\nya est\xE1 en el Informe PKMN.", getPokemonName(photo->pkmnID));
             UIText_SetPrintDelay(0);
             if (photo->specialID != 0) {
                 auPlaySound(0x4E);
@@ -983,8 +984,8 @@ s32 func_801DE204_98DC74(Photo* photo) {
                 UIText_SetPrintDelay(0);
                 UIText_SetShadowOffset(0);
                 UIText_SetSpacing(0, 4);
-                UIElement_SetTextPos(D_802290E0_9D8B50, ((SCREEN_WIDTH - UIText_GetStringWidth("Special")) / 2) - 71, 48);
-                UIElement_PrintText(D_802290E0_9D8B50, "Special");
+                UIElement_SetTextPos(D_802290E0_9D8B50, ((SCREEN_WIDTH - UIText_GetStringWidth("Especial")) / 2) - 71, 48);
+                UIElement_PrintText(D_802290E0_9D8B50, "Especial");
                 UIText_SetPrintDelay(D_801F3E34_9A38A4 ? 0 : 2);
                 UIText_SetShadowOffset(0);
                 UIText_SetSpacing(0, 4);
@@ -999,21 +1000,21 @@ s32 func_801DE204_98DC74(Photo* photo) {
                 UIText_SetShadowOffset(0);
                 UIText_SetSpacing(0, 4);
                 UIElement_SetFont(D_802290E4_9D8B54, FONT_8);
-                x = 29 - UIText_GetStringWidth("\\j\\gLast time") / 2;
+                x = 29 - UIText_GetStringWidth("\\j\\g\xDAltima vez") / 2;
                 if (x < 0) {
                     x = 0;
                 }
                 UIElement_SetTextPos(D_802290E4_9D8B54, x, 0);
-                UIElement_PrintText(D_802290E4_9D8B54, "Last time");
-                x = 174 - UIText_GetStringWidth("\\j\\gThis time") / 2;
-                if (x + UIText_GetStringWidth("\\j\\gThis time") > 261) {
-                    x = 261 - UIText_GetStringWidth("\\j\\gThis time");
+                UIElement_PrintText(D_802290E4_9D8B54, "\xDAltima vez");
+                x = 174 - UIText_GetStringWidth("\\j\\gEsta vez") / 2;
+                if (x + UIText_GetStringWidth("\\j\\gEsta vez") > 261) {
+                    x = 261 - UIText_GetStringWidth("\\j\\gEsta vez");
                 }
                 if (x < 0) {
                     x = 0;
                 }
                 UIElement_SetTextPos(D_802290E4_9D8B54, x, 0);
-                UIElement_PrintText(D_802290E4_9D8B54, "This time");
+                UIElement_PrintText(D_802290E4_9D8B54, "Esta vez");
             }
             func_801DDAD8_98D548(D_801F3E64_9A38D4, sp210);
             UIText_SetPrintDelay(2);
@@ -1032,13 +1033,13 @@ s32 func_801DE204_98DC74(Photo* photo) {
         UIText_SetPrintDelay(0);
         UIText_SetShadowOffset(0);
         UIText_SetSpacing(0, 4);
-        UIElement_SetTextPos(D_802290E0_9D8B50, ((SCREEN_WIDTH - UIText_GetStringWidth("Size")) / 2) - 71, 48);
-        UIElement_PrintText(D_802290E0_9D8B50, "Size");
+        UIElement_SetTextPos(D_802290E0_9D8B50, ((SCREEN_WIDTH - UIText_GetStringWidth("Tama\xF1o")) / 2) - 71, 48);
+        UIElement_PrintText(D_802290E0_9D8B50, "Tama\xF1o");
         UIText_SetPrintDelay(D_801F3E34_9A38A4 ? 0 : 2);
         UIElement_Draw(D_802290DC_9D8B4C);
         UIText_SetShadowOffset(1);
         UIText_SetSpacing(-1, 3);
-        UIElement_PrintText(D_802290DC_9D8B4C, "How's the Size?");
+        UIElement_PrintText(D_802290DC_9D8B4C, "\xBF" "C\xF3mo est\xE1 de tama\xF1o?");
         if (D_801F3E60_9A38D0) {
             sp19C = sp25C->score.completenessScore / 10000.0f;
             sp1A0 = ((u32) (((sp25C->score.proximityScore * sp19C) + 5.0f) / 10.0f) & 0xFFFF) * 0xA;
@@ -1082,7 +1083,7 @@ s32 func_801DE204_98DC74(Photo* photo) {
             UIText_SetShadowOffset(1);
             UIText_SetSpacing(-1, 3);
             UIElement_SetTextPos(D_802290DC_9D8B4C, 0, 32);
-            UIElement_PrintText(D_802290DC_9D8B4C, "It's not very good.");
+            UIElement_PrintText(D_802290DC_9D8B4C, "No parece muy buena.");
             if (!D_801F3E34_9A38A4 && func_801DD05C_98CACC(D_802290DC_9D8B4C, 0) == B_BUTTON) {
                 D_801F3E34_9A38A4 = true;
             }
@@ -1091,17 +1092,17 @@ s32 func_801DE204_98DC74(Photo* photo) {
             UIElement_Draw(D_802290DC_9D8B4C);
             UIText_SetShadowOffset(1);
             UIText_SetSpacing(-1, 3);
-            UIElement_PrintText(D_802290DC_9D8B4C, "\\HYou were close.");
+            UIElement_PrintText(D_802290DC_9D8B4C, "\\HEstuviste cerca.");
             if (photo->proximityScore < 245.0f) {
                 UIText_SetShadowOffset(1);
                 UIText_SetSpacing(-1, 3);
                 UIElement_SetTextPos(D_802290DC_9D8B4C, 0, 16);
-                UIElement_PrintText(D_802290DC_9D8B4C, "But it would have been better\nif it were a larger shot.");
+                UIElement_PrintText(D_802290DC_9D8B4C, "Pero habr\xED" "a estado mejor\nuna foto m\xE1s grande.");
             } else {
                 UIText_SetShadowOffset(1);
                 UIText_SetSpacing(-1, 3);
                 UIElement_SetTextPos(D_802290DC_9D8B4C, 0, 16);
-                UIElement_PrintText(D_802290DC_9D8B4C, "It would be better if more of\nthe Pok\xE9mon were in the shot.");
+                UIElement_PrintText(D_802290DC_9D8B4C, "Pero ser\xED" "a mejor si hubiera\nm\xE1s Pok\xE9mon del mismo tipo.");
             }
         } else if (sp1FA < 795.0f) {
             auPlaySound(SOUND_ID_94);
@@ -1115,14 +1116,14 @@ s32 func_801DE204_98DC74(Photo* photo) {
             UIText_SetShadowOffset(1);
             UIText_SetSpacing(-1, 3);
             UIElement_SetTextPos(D_802290DC_9D8B4C, 0, 16);
-            func_8037519C_84894C(D_802290DC_9D8B4C, "%d", sp1FA);
+            func_8037519C_84894C(D_802290DC_9D8B4C, "\xA1%d", sp1FA);
             UIText_SetShadowOffset(1);
             UIText_SetSpacing(-1, 3);
             UIElement_PrintText(D_802290DC_9D8B4C, "pts! Hmm...");
             UIText_SetShadowOffset(1);
             UIText_SetSpacing(-1, 3);
             UIElement_SetTextPos(D_802290DC_9D8B4C, 0, 32);
-            UIElement_PrintText(D_802290DC_9D8B4C, "It's so-so.");
+            UIElement_PrintText(D_802290DC_9D8B4C, "As\xED, as\xED...");
         } else {
             auPlaySound(0x5D);
             UIText_SetShadowOffset(0);
@@ -1135,14 +1136,14 @@ s32 func_801DE204_98DC74(Photo* photo) {
             UIText_SetShadowOffset(1);
             UIText_SetSpacing(-1, 3);
             UIElement_SetTextPos(D_802290DC_9D8B4C, 0, 16);
-            func_8037519C_84894C(D_802290DC_9D8B4C, "%d", sp1FA);
+            func_8037519C_84894C(D_802290DC_9D8B4C, "\xA1%d", sp1FA);
             UIText_SetShadowOffset(1);
             UIText_SetSpacing(-1, 3);
-            UIElement_PrintText(D_802290DC_9D8B4C, "pts! All right!");
+            UIElement_PrintText(D_802290DC_9D8B4C, "pts! \xA1Muy bien!");
             UIText_SetShadowOffset(1);
             UIText_SetSpacing(-1, 3);
             UIElement_SetTextPos(D_802290DC_9D8B4C, 0, 32);
-            UIElement_PrintText(D_802290DC_9D8B4C, "It's very nice!");
+            UIElement_PrintText(D_802290DC_9D8B4C, "\xA1" "Es preciosa!");
         }
         auPlaySound(0x4E);
         func_801DDAD8_98D548(D_801F3E64_9A38D4, sp210);
@@ -1163,7 +1164,7 @@ s32 func_801DE204_98DC74(Photo* photo) {
         UIElement_Draw(D_802290DC_9D8B4C);
         UIText_SetShadowOffset(1);
         UIText_SetSpacing(-1, 3);
-        UIElement_PrintText(D_802290DC_9D8B4C, "How's the Pose?");
+        UIElement_PrintText(D_802290DC_9D8B4C, "\xBF" "C\xF3mo es la Pose?");
         if (D_801F3E60_9A38D0 && !sp1FC) {
             sp158 = sp25C->score.posePts;
             UIText_SetShadowOffset(0);
@@ -1216,7 +1217,7 @@ s32 func_801DE204_98DC74(Photo* photo) {
             func_8037519C_84894C(D_802290DC_9D8B4C, "%d", photo->posePts);
             UIText_SetShadowOffset(1);
             UIText_SetSpacing(-1, 3);
-            UIElement_PrintText(D_802290DC_9D8B4C, "pts!");
+            UIElement_PrintText(D_802290DC_9D8B4C, "pts.");
             auPlaySound(0x4E);
             func_801DDAD8_98D548(D_801F3E64_9A38D4, sp210);
             if (photo->posePts < 200) {
@@ -1227,7 +1228,7 @@ s32 func_801DE204_98DC74(Photo* photo) {
                 UIElement_Draw(D_802290DC_9D8B4C);
                 UIText_SetShadowOffset(1);
                 UIText_SetSpacing(-1, 3);
-                UIElement_PrintText(D_802290DC_9D8B4C, "Hmm...\nNot so good.");
+                UIElement_PrintText(D_802290DC_9D8B4C, "Hmm...\nNo muy buena.");
             }
         } else {
             if (photo->posePts < 200) {
@@ -1243,14 +1244,14 @@ s32 func_801DE204_98DC74(Photo* photo) {
                 UIText_SetShadowOffset(1);
                 UIText_SetSpacing(-1, 3);
                 UIElement_SetTextPos(D_802290DC_9D8B4C, 0, 16);
-                func_8037519C_84894C(D_802290DC_9D8B4C, "%d", photo->posePts);
+                func_8037519C_84894C(D_802290DC_9D8B4C, "\xA1%d", photo->posePts);
                 UIText_SetShadowOffset(1);
                 UIText_SetSpacing(-1, 3);
                 UIElement_PrintText(D_802290DC_9D8B4C, "pts! Hmm...");
                 UIText_SetShadowOffset(1);
                 UIText_SetSpacing(-1, 3);
                 UIElement_SetTextPos(D_802290DC_9D8B4C, 0, 32);
-                UIElement_PrintText(D_802290DC_9D8B4C, "It's not very good.");
+                UIElement_PrintText(D_802290DC_9D8B4C, "No parece muy buena.");
                 if ((!D_801F3E34_9A38A4) && (func_801DD05C_98CACC(D_802290DC_9D8B4C, 0) == B_BUTTON)) {
                     D_801F3E34_9A38A4 = true;
                 }
@@ -1259,7 +1260,7 @@ s32 func_801DE204_98DC74(Photo* photo) {
                 UIElement_Draw(D_802290DC_9D8B4C);
                 UIText_SetShadowOffset(1);
                 UIText_SetSpacing(-1, 3);
-                UIElement_PrintText(D_802290DC_9D8B4C, "\\HYou were close, but you see...\nIt disappoints Pok\xE9mon to\nbe photographed from behind!");
+                UIElement_PrintText(D_802290DC_9D8B4C, "\\HEstuviste cerca, pero ya sabes...\n\xA1" "A los Pok\xE9mon les disgusta ser\nfotografiados desde atr\xE1s!");
             } else if (photo->posePts < 800) {
                 auPlaySound(SOUND_ID_94);
                 UIText_SetShadowOffset(0);
@@ -1272,14 +1273,14 @@ s32 func_801DE204_98DC74(Photo* photo) {
                 UIText_SetShadowOffset(1);
                 UIText_SetSpacing(-1, 3);
                 UIElement_SetTextPos(D_802290DC_9D8B4C, 0, 16);
-                func_8037519C_84894C(D_802290DC_9D8B4C, "%d", photo->posePts);
+                func_8037519C_84894C(D_802290DC_9D8B4C, "\xA1%d", photo->posePts);
                 UIText_SetShadowOffset(1);
                 UIText_SetSpacing(-1, 3);
                 UIElement_PrintText(D_802290DC_9D8B4C, "pts! Hmm...");
                 UIText_SetShadowOffset(1);
                 UIText_SetSpacing(-1, 3);
                 UIElement_SetTextPos(D_802290DC_9D8B4C, 0, 32);
-                UIElement_PrintText(D_802290DC_9D8B4C, "It's so-so.");
+                UIElement_PrintText(D_802290DC_9D8B4C, "As\xED, as\xED...");
             } else {
                 auPlaySound(0x5D);
                 UIText_SetShadowOffset(0);
@@ -1292,14 +1293,14 @@ s32 func_801DE204_98DC74(Photo* photo) {
                 UIText_SetShadowOffset(1);
                 UIText_SetSpacing(-1, 3);
                 UIElement_SetTextPos(D_802290DC_9D8B4C, 0, 16);
-                func_8037519C_84894C(D_802290DC_9D8B4C, "%d", photo->posePts);
+                func_8037519C_84894C(D_802290DC_9D8B4C, "\xA1%d", photo->posePts);
                 UIText_SetShadowOffset(1);
                 UIText_SetSpacing(-1, 3);
-                UIElement_PrintText(D_802290DC_9D8B4C, "pts! All right!");
+                UIElement_PrintText(D_802290DC_9D8B4C, "pts! \xA1Muy bien!");
                 UIText_SetShadowOffset(1);
                 UIText_SetSpacing(-1, 3);
                 UIElement_SetTextPos(D_802290DC_9D8B4C, 0, 32);
-                UIElement_PrintText(D_802290DC_9D8B4C, "It's very nice!");
+                UIElement_PrintText(D_802290DC_9D8B4C, "\xA1" "Es preciosa!");
             }
             auPlaySound(0x4E);
             func_801DDAD8_98D548(D_801F3E64_9A38D4, sp210);
@@ -1315,13 +1316,13 @@ s32 func_801DE204_98DC74(Photo* photo) {
         UIText_SetPrintDelay(0);
         UIText_SetShadowOffset(0);
         UIText_SetSpacing(0, 4);
-        UIElement_SetTextPos(D_802290E0_9D8B50, ((SCREEN_WIDTH - UIText_GetStringWidth("Technique")) / 2) - 71, 48);
-        UIElement_PrintText(D_802290E0_9D8B50, "Technique");
+        UIElement_SetTextPos(D_802290E0_9D8B50, ((SCREEN_WIDTH - UIText_GetStringWidth("T\xE9" "cnica")) / 2) - 71, 48);
+        UIElement_PrintText(D_802290E0_9D8B50, "T\xE9" "cnica");
         UIText_SetPrintDelay(D_801F3E34_9A38A4 ? 0 : 2);
         UIElement_Draw(D_802290DC_9D8B4C);
         UIText_SetShadowOffset(1);
         UIText_SetSpacing(-1, 3);
-        UIElement_PrintText(D_802290DC_9D8B4C, "How's the Technique?");
+        UIElement_PrintText(D_802290DC_9D8B4C, "\xBF" "C\xF3mo es la T\xE9" "cnica?");
         if (D_801F3E60_9A38D0 && !sp1FC) {
             if (sp25C->score.isWellFramed != 0) {
                 UIElement_SetFont(D_802290E0_9D8B50, FONT_8);
@@ -1348,11 +1349,11 @@ s32 func_801DE204_98DC74(Photo* photo) {
             UIText_SetShadowOffset(1);
             UIText_SetSpacing(-1, 3);
             UIElement_SetTextPos(D_802290DC_9D8B4C, 0, 16);
-            UIElement_PrintText(D_802290DC_9D8B4C, "OK! The Pok\xE9mon is right in");
+            UIElement_PrintText(D_802290DC_9D8B4C, "\xA1OK! El Pok\xE9mon est\xE1 justo");
             UIText_SetShadowOffset(1);
             UIText_SetSpacing(-1, 3);
             UIElement_SetTextPos(D_802290DC_9D8B4C, 0, 32);
-            UIElement_PrintText(D_802290DC_9D8B4C, "the middle of the frame.");
+            UIElement_PrintText(D_802290DC_9D8B4C, "en el centro de la foto.");
             if (!D_801F3E34_9A38A4 && func_801DD05C_98CACC(D_802290DC_9D8B4C, 0) == B_BUTTON) {
                 D_801F3E34_9A38A4 = true;
             }
@@ -1360,7 +1361,7 @@ s32 func_801DE204_98DC74(Photo* photo) {
             UIElement_Draw(D_802290DC_9D8B4C);
             UIText_SetShadowOffset(1);
             UIText_SetSpacing(-1, 3);
-            UIElement_PrintText(D_802290DC_9D8B4C, "I can ");
+            UIElement_PrintText(D_802290DC_9D8B4C, "\xA1Voy a ");
             UIElement_SetFont(D_802290E0_9D8B50, FONT_8);
             UIText_SetPrintDelay(0);
             UIText_SetShadowOffset(0);
@@ -1371,12 +1372,12 @@ s32 func_801DE204_98DC74(Photo* photo) {
             UIElement_SetColor(D_802290DC_9D8B4C, UI_FOREGROUND, 255, 255, 0, 255);
             UIText_SetShadowOffset(1);
             UIText_SetSpacing(-1, 3);
-            UIElement_PrintText(D_802290DC_9D8B4C, "double ");
+            UIElement_PrintText(D_802290DC_9D8B4C, "doblarte ");
             UIElement_SetColor(D_802290DC_9D8B4C, UI_FOREGROUND, 255, 255, 255, 255);
             auPlaySoundWithParams(0x60, 0x7FFF, 0x40, 0.7f, 0xA);
             UIText_SetShadowOffset(1);
             UIText_SetSpacing(-1, 3);
-            UIElement_PrintText(D_802290DC_9D8B4C, "the score for you!");
+            UIElement_PrintText(D_802290DC_9D8B4C, "la puntuaci\xF3n!");
             sp210 *= 2;
             auPlaySound(0x4E);
             func_801DDAD8_98D548(D_801F3E64_9A38D4, sp210);
@@ -1387,7 +1388,7 @@ s32 func_801DE204_98DC74(Photo* photo) {
             UIElement_Draw(D_802290DC_9D8B4C);
             UIText_SetShadowOffset(1);
             UIText_SetSpacing(-1, 3);
-            UIElement_PrintText(D_802290DC_9D8B4C, "\\QWait...\nYour Pok\xE9mon isn't\nin the middle of the frame.");
+            UIElement_PrintText(D_802290DC_9D8B4C, "\\QEspera...\nTu Pok\xE9mon no est\xE1\nen el centro de la foto.");
             if ((!D_801F3E34_9A38A4) && (func_801DD05C_98CACC(D_802290DC_9D8B4C, 0) == B_BUTTON)) {
                 D_801F3E34_9A38A4 = true;
             }
@@ -1396,7 +1397,7 @@ s32 func_801DE204_98DC74(Photo* photo) {
             UIElement_Draw(D_802290DC_9D8B4C);
             UIText_SetShadowOffset(1);
             UIText_SetSpacing(-1, 3);
-            UIElement_PrintText(D_802290DC_9D8B4C, "It would have been\nperfect if the Pok\xE9mon were\nin the middle of the frame.");
+            UIElement_PrintText(D_802290DC_9D8B4C, "Habr\xED" "a sido perfecta si\nel Pok\xE9mon hubiera estado\nen el centro de la foto.");
         }
         if ((!D_801F3E34_9A38A4) && (func_801DD05C_98CACC(D_802290DC_9D8B4C, 0) == B_BUTTON)) {
             D_801F3E34_9A38A4 = true;
@@ -1421,32 +1422,32 @@ s32 func_801DE204_98DC74(Photo* photo) {
             UIText_SetPrintDelay(0);
             UIText_SetShadowOffset(0);
             UIText_SetSpacing(0, 4);
-            UIElement_SetTextPos(D_802290E0_9D8B50, ((SCREEN_WIDTH - UIText_GetStringWidth("Same \x9C\x9B")) / 2) - 71, 48);
-            UIElement_PrintText(D_802290E0_9D8B50, "Same \x9C\x9B");
+            UIElement_SetTextPos(D_802290E0_9D8B50, ((SCREEN_WIDTH - UIText_GetStringWidth("Mismo \x9C\x9B")) / 2) - 71, 48);
+            UIElement_PrintText(D_802290E0_9D8B50, "Mismo \x9C\x9B");
             UIText_SetPrintDelay(D_801F3E34_9A38A4 ? 0 : 2);
             UIElement_Draw(D_802290DC_9D8B4C);
             UIText_SetShadowOffset(1);
             UIText_SetSpacing(-1, 3);
-            UIElement_PrintText(D_802290DC_9D8B4C, "\\CWow!");
+            UIElement_PrintText(D_802290DC_9D8B4C, "\\C\xA1Guau!");
             auPlaySoundWithParams(0x56, 0x7FFF, 0x40, D_801F3E3C_9A38AC[sp1F0++] + 1.0, 0x1E);
             func_801DD1A8_98CC18(0x2D);
             UIText_SetShadowOffset(1);
             UIText_SetSpacing(-1, 3);
             UIElement_SetTextPos(D_802290DC_9D8B4C, 0, 16);
-            UIElement_PrintText(D_802290DC_9D8B4C, "There are other ");
+            UIElement_PrintText(D_802290DC_9D8B4C, "Hay otros ");
             auPlaySoundWithParams(0x60, 0x7FFF, 0x40, 0.7f, 0xA);
             func_8037519C_84894C(D_802290DC_9D8B4C, "%s", getPokemonName(photo->pkmnID));
             UIText_SetShadowOffset(1);
             UIText_SetSpacing(-1, 3);
             UIElement_SetTextPos(D_802290DC_9D8B4C, 0, 32);
-            UIElement_PrintText(D_802290DC_9D8B4C, "in the picture.");
+            UIElement_PrintText(D_802290DC_9D8B4C, "en la foto.");
             if (!D_801F3E34_9A38A4 && func_801DD05C_98CACC(D_802290DC_9D8B4C, 1) == B_BUTTON) {
                 D_801F3E34_9A38A4 = true;
             }
             UIElement_Draw(D_802290DC_9D8B4C);
             UIText_SetShadowOffset(1);
             UIText_SetSpacing(-1, 3);
-            UIElement_PrintText(D_802290DC_9D8B4C, "I'll give you an extra\n");
+            UIElement_PrintText(D_802290DC_9D8B4C, "Te dar\xE9 un extra de\n");
             auPlaySound(0x5D);
             UIText_SetShadowOffset(0);
             UIText_SetSpacing(0, 4);
@@ -1457,7 +1458,7 @@ s32 func_801DE204_98DC74(Photo* photo) {
             UIText_SetPrintDelay(D_801F3E34_9A38A4 ? 0 : 2);
             UIText_SetShadowOffset(1);
             UIText_SetSpacing(-1, 3);
-            func_8037519C_84894C(D_802290DC_9D8B4C, "%spts.", func_8037501C_8487CC("%d", photo->samePkmnBonus));
+            func_8037519C_84894C(D_802290DC_9D8B4C, "%s puntos.", func_8037501C_8487CC("%d", photo->samePkmnBonus));
             auPlaySound(0x4E);
             func_801DDAD8_98D548(D_801F3E64_9A38D4, sp210);
             func_801DD1A8_98CC18(0x2D);
@@ -1470,8 +1471,8 @@ s32 func_801DE204_98DC74(Photo* photo) {
             UIText_SetPrintDelay(0);
             UIText_SetShadowOffset(0);
             UIText_SetSpacing(0, 4);
-            UIElement_SetTextPos(D_802290E0_9D8B50, ((SCREEN_WIDTH - UIText_GetStringWidth("Same \x9C\x9B")) / 2) - 71, 48);
-            UIElement_PrintText(D_802290E0_9D8B50, "Same \x9C\x9B");
+            UIElement_SetTextPos(D_802290E0_9D8B50, ((SCREEN_WIDTH - UIText_GetStringWidth("Mismo \x9C\x9B")) / 2) - 71, 48);
+            UIElement_PrintText(D_802290E0_9D8B50, "Mismo \x9C\x9B");
             UIText_SetPrintDelay(D_801F3E34_9A38A4 ? 0 : 2);
             spE0 = sp25C->score.samePkmnBonus;
             UIText_SetShadowOffset(0);
@@ -1503,7 +1504,7 @@ s32 func_801DE204_98DC74(Photo* photo) {
         UIText_SetPrintDelay(0);
         if ((sp20C && sp25C->score.specialID != 0) || photo->specialID != 0) {
             UIElement_SetTextPos(D_802290E0_9D8B50, 75, 48);
-            UIElement_PrintText(D_802290E0_9D8B50, "Special");
+            UIElement_PrintText(D_802290E0_9D8B50, "Especial");
             if (sp20C) {
                 UIElement_SetTextPos(D_802290E0_9D8B50, 0, 48);
                 if (sp25C->score.specialID != 0) {
@@ -1533,8 +1534,8 @@ s32 func_801DE204_98DC74(Photo* photo) {
         UIText_SetPrintDelay(0);
         UIText_SetShadowOffset(0);
         UIText_SetSpacing(0, 4);
-        UIElement_SetTextPos(D_802290E0_9D8B50, ((SCREEN_WIDTH - UIText_GetStringWidth("Size")) / 2) - 71, 48);
-        UIElement_PrintText(D_802290E0_9D8B50, "Size");
+        UIElement_SetTextPos(D_802290E0_9D8B50, ((SCREEN_WIDTH - UIText_GetStringWidth("Tama\xF1o")) / 2) - 71, 48);
+        UIElement_PrintText(D_802290E0_9D8B50, "Tama\xF1o");
         UIText_SetPrintDelay(D_801F3E34_9A38A4 ? 0 : 2);
         if (sp20C) {
             UIElement_SetTextPos(D_802290E0_9D8B50, 0, 48);
@@ -1598,8 +1599,8 @@ s32 func_801DE204_98DC74(Photo* photo) {
             UIText_SetPrintDelay(0);
             UIText_SetShadowOffset(0);
             UIText_SetSpacing(0, 4);
-            UIElement_SetTextPos(D_802290E0_9D8B50, ((SCREEN_WIDTH - UIText_GetStringWidth("Technique")) / 2) - 71, 48);
-            UIElement_PrintText(D_802290E0_9D8B50, "Technique");
+            UIElement_SetTextPos(D_802290E0_9D8B50, ((SCREEN_WIDTH - UIText_GetStringWidth("T\xE9" "cnica")) / 2) - 71, 48);
+            UIElement_PrintText(D_802290E0_9D8B50, "T\xE9" "cnica");
             UIText_SetPrintDelay(D_801F3E34_9A38A4 ? 0 : 2);
             UIElement_SetFont(D_802290E0_9D8B50, FONT_8);
             UIText_SetPrintDelay(0);
@@ -1622,8 +1623,8 @@ s32 func_801DE204_98DC74(Photo* photo) {
             UIText_SetPrintDelay(0);
             UIText_SetShadowOffset(0);
             UIText_SetSpacing(0, 4);
-            UIElement_SetTextPos(D_802290E0_9D8B50, ((SCREEN_WIDTH - UIText_GetStringWidth("Same \x9C\x9B")) / 2) - 71, 48);
-            UIElement_PrintText(D_802290E0_9D8B50, "Same \x9C\x9B");
+            UIElement_SetTextPos(D_802290E0_9D8B50, ((SCREEN_WIDTH - UIText_GetStringWidth("Mismo \x9C\x9B")) / 2) - 71, 48);
+            UIElement_PrintText(D_802290E0_9D8B50, "Mismo \x9C\x9B");
             UIText_SetPrintDelay(D_801F3E34_9A38A4 ? 0 : 2);
             if (sp20C) {
                 UIElement_SetTextPos(D_802290E0_9D8B50, 0, 48);
@@ -1666,7 +1667,7 @@ s32 func_801DE204_98DC74(Photo* photo) {
                 UIElement_Draw(D_802290DC_9D8B4C);
                 UIText_SetShadowOffset(1);
                 UIText_SetSpacing(-1, 3);
-                UIElement_PrintText(D_802290DC_9D8B4C, "\\HYou were close.\nI expect a better shot\nnext time.");
+                UIElement_PrintText(D_802290DC_9D8B4C, "\\HEstuviste cerca.\nEspero una foto mejor\nla pr\xF3xima vez.");
                 func_801DD05C_98CACC(D_802290DC_9D8B4C, 1);
             }
             sp1EC = 0;
@@ -1682,7 +1683,7 @@ s32 func_801DE204_98DC74(Photo* photo) {
             UIElement_Draw(D_802290DC_9D8B4C);
             UIText_SetShadowOffset(1);
             UIText_SetSpacing(-1, 3);
-            UIElement_PrintText(D_802290DC_9D8B4C, "\\GWonderful!\nYour work is impeccable.\nKeep up the good work!");
+            UIElement_PrintText(D_802290DC_9D8B4C, "\\G\xA1Maravilloso!\nTu trabajo es impecable.\n\xA1Sigue as\xED!");
             sp1EC = 0xA;
             func_801DD05C_98CACC(D_802290DC_9D8B4C, 1);
             UIElement_Draw(D_802290E4_9D8B54);
@@ -1698,7 +1699,7 @@ s32 func_801DE204_98DC74(Photo* photo) {
         UIElement_Draw(D_802290DC_9D8B4C);
         UIText_SetShadowOffset(1);
         UIText_SetSpacing(-1, 3);
-        UIElement_PrintText(D_802290DC_9D8B4C, "\\FWell done.\nThis picture is much better\nthan the last one.");
+        UIElement_PrintText(D_802290DC_9D8B4C, "\\FBien hecho.\nEsta foto es mucho mejor\nque la anterior.");
         func_801DD05C_98CACC(D_802290DC_9D8B4C, 1);
         D_801F3E2C_9A389C = 3;
         sp1EC = 0x3C;
@@ -1713,25 +1714,25 @@ s32 func_801DE204_98DC74(Photo* photo) {
                 UIElement_Draw(D_802290DC_9D8B4C);
                 UIText_SetShadowOffset(1);
                 UIText_SetSpacing(-1, 3);
-                UIElement_PrintText(D_802290DC_9D8B4C, "Hmm...\nBoth pictures are\npretty good.");
+                UIElement_PrintText(D_802290DC_9D8B4C, "Hmm...\nAmbas fotos son\nigual de buenas.");
             } else {
                 UIElement_Draw(D_802290DC_9D8B4C);
                 UIText_SetShadowOffset(1);
                 UIText_SetSpacing(-1, 3);
-                UIElement_PrintText(D_802290DC_9D8B4C, "Hmm... It's the same score\nas last time.");
+                UIElement_PrintText(D_802290DC_9D8B4C, "Hmm... Es la puntuaci\xF3n\nde la \xFAltima vez.");
             }
         } else {
             auPlaySound(SOUND_ID_85);
             UIElement_Draw(D_802290DC_9D8B4C);
             UIText_SetShadowOffset(1);
             UIText_SetSpacing(-1, 3);
-            UIElement_PrintText(D_802290DC_9D8B4C, "Oh, dear... Your last shot\nwas better than this.");
+            UIElement_PrintText(D_802290DC_9D8B4C, "Oh, amigo... Tu \xFAltima\nfoto fue mejor que \xE9sta.");
         }
         func_801DD05C_98CACC(D_802290DC_9D8B4C, 1);
         UIElement_Draw(D_802290DC_9D8B4C);
         UIText_SetShadowOffset(1);
         UIText_SetSpacing(-1, 3);
-        UIElement_PrintText(D_802290DC_9D8B4C, "Which picture are you going\nto save to your Report?\nPress \\a to Save.");
+        UIElement_PrintText(D_802290DC_9D8B4C, "\xBFQu\xE9 foto vas a guardar\nen tu Informe?\nPulsa \\a para Guardar.");
         func_801E41FC_993C6C(NULL, &sp3C);
         ohWait(8);
 
@@ -1962,8 +1963,8 @@ void func_801E2454_991EC4(void) {
             UIText_SetShadowOffset(0);
             UIText_SetSpacing(0, 4);
             UIElement_SetFont(D_802290E4_9D8B54, FONT_12);
-            UIElement_SetTextPos(D_802290E4_9D8B54, 102 - UIText_GetStringWidth("\\kPKMN Sign") / 2, 28);
-            UIElement_PrintText(D_802290E4_9D8B54, "PKMN Sign");
+            UIElement_SetTextPos(D_802290E4_9D8B54, 102 - UIText_GetStringWidth("\\kSe\xF1" "al PKMN") / 2, 28);
+            UIElement_PrintText(D_802290E4_9D8B54, "Se\xF1" "al PKMN");
             UIElement_SetState(D_802290E4_9D8B54, UI_NORMAL);
             func_801E1FA8_991A18(photo, 0, sp54);
             break;
@@ -2027,7 +2028,6 @@ s32 func_801E2A68_9924D8(void) {
     return ret;
 }
 
-// arg2 is num photos left / num photos taken / something like that
 void func_801E2AE8_992558(s32 numPokemon, s32 numPoints, s32 arg2) {
     UNUSED s32 pad[0x7];
 
@@ -2039,32 +2039,32 @@ void func_801E2AE8_992558(s32 numPokemon, s32 numPoints, s32 arg2) {
 
     if (arg2 < 0) {
         UIElement_SetTextPos(D_802290E0_9D8B50, 0, 10);
-        func_8037519C_84894C(D_802290E0_9D8B50, "Pok\xE9mon in Report");
+        func_8037519C_84894C(D_802290E0_9D8B50, "Pok\xE9mon en Informe");
         UIElement_SetTextPos(D_802290E0_9D8B50, 109, 10);
-        func_8037519C_84894C(D_802290E0_9D8B50, "\\i%7d\\g kind%s", numPokemon, numPokemon != 1 ? "s" : "");
+        func_8037519C_84894C(D_802290E0_9D8B50, "\\i%7d\\g tipo%s", numPokemon, numPokemon != 1 ? "s" : "");
         UIElement_SetTextPos(D_802290E0_9D8B50, 0, 42);
-        UIElement_PrintText(D_802290E0_9D8B50, "Report Score");
+        UIElement_PrintText(D_802290E0_9D8B50, "Puntos Informe");
         UIElement_SetTextPos(D_802290E0_9D8B50, 109, 42);
-        func_8037519C_84894C(D_802290E0_9D8B50, "\\i%7d\\g point%s", numPoints, numPoints != 1 ? "s" : "");
+        func_8037519C_84894C(D_802290E0_9D8B50, "\\i%7d\\g puntos", numPoints);
     } else {
         UIElement_SetTextPos(D_802290E0_9D8B50, 0, 2);
-        func_8037519C_84894C(D_802290E0_9D8B50, "Pok\xE9mon in Report", numPokemon != 1 ? "s" : "");
+        func_8037519C_84894C(D_802290E0_9D8B50, "Pok\xE9mon en Informe", numPokemon != 1 ? "s" : "");
         UIElement_SetTextPos(D_802290E0_9D8B50, 109, 2);
-        func_8037519C_84894C(D_802290E0_9D8B50, "\\i%7d\\g kind%s", numPokemon, numPokemon != 1 ? "s" : "");
+        func_8037519C_84894C(D_802290E0_9D8B50, "\\i%7d\\g tipo%s", numPokemon, numPokemon != 1 ? "s" : "");
         UIElement_SetTextPos(D_802290E0_9D8B50, 0, 18);
-        UIElement_PrintText(D_802290E0_9D8B50, "Report Score");
+        UIElement_PrintText(D_802290E0_9D8B50, "Puntos Informe");
         UIElement_SetTextPos(D_802290E0_9D8B50, 109, 18);
-        func_8037519C_84894C(D_802290E0_9D8B50, "\\i%7d\\g point%s", numPoints, numPoints != 1 ? "s" : "");
+        func_8037519C_84894C(D_802290E0_9D8B50, "\\i%7d\\g puntos", numPoints);
         UIElement_SetTextPos(D_802290E0_9D8B50, 0, 34);
-        UIElement_PrintText(D_802290E0_9D8B50, "Pictures in Album");
+        UIElement_PrintText(D_802290E0_9D8B50, "Fotos en \xC1lbum");
         UIElement_SetTextPos(D_802290E0_9D8B50, 109, 34);
-        func_8037519C_84894C(D_802290E0_9D8B50, "\\i%7d\\g shot%s",
+        func_8037519C_84894C(D_802290E0_9D8B50, "\\i%7d\\g foto%s",
                              func_801E2A68_9924D8() - arg2,
                              (func_801E2A68_9924D8() - arg2) != 1 ? "s" : "");
         UIElement_SetTextPos(D_802290E0_9D8B50, 0, 50);
-        UIElement_PrintText(D_802290E0_9D8B50, "Left in Album");
+        UIElement_PrintText(D_802290E0_9D8B50, "Quedan en \xC1lbum");
         UIElement_SetTextPos(D_802290E0_9D8B50, 109, 50);
-        func_8037519C_84894C(D_802290E0_9D8B50, "\\i%7d\\g shot%s",
+        func_8037519C_84894C(D_802290E0_9D8B50, "\\i%7d\\g foto%s",
                              (getAlbumCapacity() - func_801E2A68_9924D8()) + arg2,
                              ((getAlbumCapacity() - func_801E2A68_9924D8()) + arg2) != 1 ? "s" : "");
     }
@@ -2106,8 +2106,8 @@ void func_801E2ED4_992944(s32 arg0) {
     UIElement_Draw(D_802290E0_9D8B50);
     UIElement_SetState(D_802290E0_9D8B50, UI_NORMAL);
     UIElement_SetFont(D_802290E4_9D8B54, FONT_12);
-    UIElement_SetTextPos(D_802290E4_9D8B54, 102 - UIText_GetStringWidth("Evaluation") / 2, 34);
-    UIElement_PrintText(D_802290E4_9D8B54, "Evaluation");
+    UIElement_SetTextPos(D_802290E4_9D8B54, 102 - UIText_GetStringWidth("Evaluaci\xF3n") / 2, 34);
+    UIElement_PrintText(D_802290E4_9D8B54, "Evaluaci\xF3n");
 
     for (i = 0; i < 60; i++) {
         photo = func_801E459C_99400C(i);
@@ -2132,11 +2132,11 @@ void func_801E2ED4_992944(s32 arg0) {
     UIText_SetSpacing(-1, 3);
 
     if (sp48 != sp4C && sp30 > 0) {
-        UIElement_PrintText(D_802290DC_9D8B4C, "I'll save the results of today's\ntrip in the PKMN Report\nand the PKMN Album!");
+        UIElement_PrintText(D_802290DC_9D8B4C, "\xA1Guardar\xE9 los resultados del\nviaje de hoy en el Informe\nPKMN y el \xC1lbum PKMN!");
     } else if (sp30 == 0) {
-        UIElement_PrintText(D_802290DC_9D8B4C, "I'll save the results of\ntoday's trip in the\nPKMN Report!");
+        UIElement_PrintText(D_802290DC_9D8B4C, "\xA1Guardar\xE9 los resultados\ndel viaje de hoy en el\nInforme PKMN!");
     } else {
-        UIElement_PrintText(D_802290DC_9D8B4C, "I'll save the results of today's\ntrip in the PKMN Album!");
+        UIElement_PrintText(D_802290DC_9D8B4C, "\xA1Guardar\xE9 los resultados del\nviaje de hoy en el \xC1lbum PKMN!");
     }
 
     func_80374F30_8486E0(D_802290DC_9D8B4C, true);
@@ -2203,46 +2203,46 @@ void func_801E2ED4_992944(s32 arg0) {
     UIText_SetSpacing(-1, 3);
 
     if (sp38 != 0 || D_801F3E28_9A3898 != 0) {
-        func_8037519C_84894C(D_802290DC_9D8B4C, "\\SWait, %s...\nLet's return to the Lab!", getPlayerName());
+        func_8037519C_84894C(D_802290DC_9D8B4C, "\\SEspera, %s...\n\xA1Volvamos al Laboratorio!", getPlayerName());
     } else if (checkPlayerFlag(PFID_14) != 0) {
-        func_8037519C_84894C(D_802290DC_9D8B4C, "The Report is complete,\nisn't it, %s?", getPlayerName());
+        func_8037519C_84894C(D_802290DC_9D8B4C, "El Informe est\xE1 completo,\n\xBFno, %s?", getPlayerName());
     } else if (func_800BF3D4_5C274(PokemonID_MEW)) {
-        func_8037519C_84894C(D_802290DC_9D8B4C, "You need \\h%s\\p\nmore Pok\xE9mon to\ncomplete the PKMN Report!", func_8037501C_8487CC("%2d", 0x3F - sp44));
+        func_8037519C_84894C(D_802290DC_9D8B4C, "\xA1Necesitas \\h%s\\p Pok\xE9mon\nm\xE1s para completar\ntu Informe PKMN!", func_8037501C_8487CC("%2d", 0x3F - sp44));
     } else if (func_800BFC5C_5CAFC() == 6) {
-        func_8037519C_84894C(D_802290DC_9D8B4C, "Take pictures of Pok\xE9mon\nthat live on the Rainbow Cloud!");
+        func_8037519C_84894C(D_802290DC_9D8B4C, "\xA1Toma fotos de Pok\xE9mon que\nvivan en la Nube Arcoiris!");
     } else if (func_800BFC5C_5CAFC() == 5) {
         if (checkPlayerFlag(PFID_HAS_FLUTE) != 0) {
-            func_8037519C_84894C(D_802290DC_9D8B4C, "If you collect all the\nPKMN Signs, you will be able\nto enter the Secret Course.");
+            func_8037519C_84894C(D_802290DC_9D8B4C, "Si consigues todas las\nSe\xF1" "ales PKMN acceder\xE1s\na la Ruta Secreta.");
         } else if (checkPlayerFlag(PFID_HAS_DASH_ENGINE) != 0) {
-            func_8037519C_84894C(D_802290DC_9D8B4C, "If you get \\h%s\\p more pts.\non your PKMN Report, you'll\nget something cool.", func_8037501C_8487CC("%d", 130000 - sp48));
+            func_8037519C_84894C(D_802290DC_9D8B4C, "Si consigues \\h%s\\p pts.\nm\xE1s en tu Informe PKMN,\nrecibir\xE1s algo guay.", func_8037501C_8487CC("%d", 130000 - sp48));
         } else if (func_801E4510_993F80() == 5) {
-            func_8037519C_84894C(D_802290DC_9D8B4C, "\\hA suspicious Switch...\\p\nGood luck, %s!", getPlayerName());
+            func_8037519C_84894C(D_802290DC_9D8B4C, "\\hUn extra\xF1o Bot\xF3n...\\p\n\xA1" "Buena suerte, %s!", getPlayerName());
         } else {
-            func_8037519C_84894C(D_802290DC_9D8B4C, "Hmm... Pok\xE9mon seem to\nbe \\hbowling\\p in the Valley.\nIt sure looks difficult.", getPlayerName());
+            func_8037519C_84894C(D_802290DC_9D8B4C, "Hmm... Los Pok\xE9mon del\nValle parecen \\hagitados\\p.\nNo ser\xE1 f\xE1" "cil.", getPlayerName());
         }
     } else if (func_800BFC5C_5CAFC() == 4) {
-        func_8037519C_84894C(D_802290DC_9D8B4C, "You'll find out what the next\ncourse is if you take \\h%s\\p\nmore Pok\xE9mon picture(s).", func_8037501C_8487CC("%d", 40 - sp44));
+        func_8037519C_84894C(D_802290DC_9D8B4C, "Averiguar\xE1s cu\xE1l es la\npr\xF3xima ruta si fotograf\xED" "as\na \\h%s\\p Pok\xE9mon m\xE1s.", func_8037501C_8487CC("%d", 40 - sp44));
     } else if (func_800BFC5C_5CAFC() == 3) {
         if (checkPlayerFlag(PFID_HAS_PESTER_BALL) != 0) {
             if (func_801E4510_993F80() == 3) {
-                func_8037519C_84894C(D_802290DC_9D8B4C, "\\hA suspicious Switch...\\p\nGood luck, %s!", getPlayerName());
+                func_8037519C_84894C(D_802290DC_9D8B4C, "\\hUn extra\xF1o Bot\xF3n...\\p\n\xA1" "Buena suerte, %s!", getPlayerName());
             } else {
-                func_8037519C_84894C(D_802290DC_9D8B4C, "There are Pok\xE9mon \\hhiding\\p by\nthe River. Find them with\na PESTER BALL!", getPlayerName());
+                func_8037519C_84894C(D_802290DC_9D8B4C, "Hay Pok\xE9mon \\hocultos\\p en\nel R\xEDo. \xA1" "Desc\xFA" "brelos con\nuna PESTER BALL!", getPlayerName());
             }
         } else {
-            func_8037519C_84894C(D_802290DC_9D8B4C, "If you get \\h%s\\p more pts.\non your PKMN Report, you'll\nget something cool.", func_8037501C_8487CC("%d", 72500 - sp48));
+            func_8037519C_84894C(D_802290DC_9D8B4C, "Si consigues \\h%s\\p pts.\nm\xE1s en tu Informe PKMN,\nrecibir\xE1s algo guay.", func_8037501C_8487CC("%d", 72500 - sp48));
         }
     } else if (func_800BFC5C_5CAFC() == 2) {
-        func_8037519C_84894C(D_802290DC_9D8B4C, "You'll find out what the next\ncourse is if you take \\h%s\\p\nmore Pok\xE9mon picture(s).", func_8037501C_8487CC("%d", 22 - sp44));
+        func_8037519C_84894C(D_802290DC_9D8B4C, "Averiguar\xE1s cu\xE1l es la\npr\xF3xima ruta si fotograf\xED" "as\na \\h%s\\p Pok\xE9mon m\xE1s.", func_8037501C_8487CC("%d", 22 - sp44));
     } else if (func_800BFC5C_5CAFC() == 1) {
         if (checkPlayerFlag(PFID_HAS_APPLE) != 0) {
-            func_8037519C_84894C(D_802290DC_9D8B4C, "There is a \\hhidden path\\p in the\nTunnel!\n");
-            func_8037519C_84894C(D_802290DC_9D8B4C, "Good luck, %s!", getPlayerName());
+            func_8037519C_84894C(D_802290DC_9D8B4C, "\xA1Hay un \\hpasadizo oculto\\p\nen el T\xFAnel!\n");
+            func_8037519C_84894C(D_802290DC_9D8B4C, "\xA1" "Buena suerte, %s!", getPlayerName());
         } else {
-            func_8037519C_84894C(D_802290DC_9D8B4C, "If you get \\h%s\\p more pts.\non your PKMN Report, you'll\nget something cool.", func_8037501C_8487CC("%d", 24000 - sp48));
+            func_8037519C_84894C(D_802290DC_9D8B4C, "Si consigues \\h%s\\p pts.\nm\xE1s en tu Informe PKMN,\nrecibir\xE1s algo guay.", func_8037501C_8487CC("%d", 24000 - sp48));
         }
     } else {
-        func_8037519C_84894C(D_802290DC_9D8B4C, "You'll find out what the next\ncourse is if you take \\h%s\\p\nmore Pok\xE9mon picture(s).", func_8037501C_8487CC("%d", 6 - sp44));
+        func_8037519C_84894C(D_802290DC_9D8B4C, "Averiguar\xE1s cu\xE1l es la\npr\xF3xima ruta si fotograf\xED" "as\na \\h%s\\p Pok\xE9mon m\xE1s.", func_8037501C_8487CC("%d", 6 - sp44));
     }
     func_80374F30_8486E0(D_802290DC_9D8B4C, true);
 }
@@ -2299,7 +2299,7 @@ void func_801E39DC_99344C(GObj* arg0) {
     if (levelName == NULL) {
         levelName = "---";
     } else {
-        sprintf(D_802290E8_9D8B58, "%s Course", levelName);
+        sprintf(D_802290E8_9D8B58, "%s", levelName);
         levelName = D_802290E8_9D8B58;
     }
     sp3C = UIElement_Create(71, 50, 204, 120, 0);
@@ -2351,7 +2351,7 @@ void func_801E39DC_99344C(GObj* arg0) {
     UIText_SetPrintDelay((0, 0)); // fake match or typo?
     UIElement_SetState(sp3C, UI_NORMAL);
     UIElement_SetTextPos(sp3C, 0, 0);
-    UIElement_PrintText(sp3C, "Hmm...\nWhat's new this time?");
+    UIElement_PrintText(sp3C, "Hmm...\n\xBF" "Algo nuevo esta vez?");
     UIElement_SetState(D_802290E0_9D8B50, UI_NORMAL);
     func_80374F30_8486E0(sp3C, true);
     UIText_SetPrintDelay(0);

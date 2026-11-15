@@ -1867,16 +1867,16 @@ void Tutorial_ShowMessage(s32 msgID) {
     if (msgID != 0) {
         switch (msgID) {
             case MESSAGE_PRESS_Z:
-                message = "Press \\z to aim.";
+                message = "Pulsa \\z para enfocar.";
                 break;
             case MESSAGE_PRESS_A:
-                message = "Press \\a to shoot.";
+                message = "Pulsa \\a para disparar.";
                 break;
             case MESSAGE_TAKE_PICTURES:
-                message = "Try to take a lot of Pok\xE9mon pictures!";
+                message = "\xA1Intenta tomar muchas fotos de Pok\xE9mon!";
                 break;
             case MESSAGE_USE_CONTROL_STICK:
-                message = "Please use the Control Stick.";
+                message = "Usa el Stick de Control.";
                 break;
         }
 
@@ -2132,7 +2132,7 @@ void processOutOfFilm(GObj* arg0) {
         spColor(&sobj2->sprite, 255, 255, 255, var_s2);
         ohWait(1);
     }
-    Msg_ShowMessage("You're out of film!", 160, 130, 255, 255, 255, 255, 5, MSG_ALIGN_CENTER);
+    Msg_ShowMessage("\xA1Se acab\xF3 el carrete!", 160, 130, 255, 255, 255, 255, 5, MSG_ALIGN_CENTER);
     auStopBGM();
     auStopAllSounds();
     for (i = 0; i < 16; i++) {

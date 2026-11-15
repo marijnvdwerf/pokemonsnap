@@ -1,6 +1,8 @@
 #include "common.h"
 #include "oaks_lab.h"
 
+const char D_801C5530_98AD50[] = "\xA1%s puede avanzar a\nla siguiente ruta!";
+
 // .bss
 SObj* D_80206B10_9CC330;
 SObj* D_80206B14_9CC334;
@@ -757,7 +759,7 @@ void func_800E30B8_8A88D8(void) {
     UIText_SetShadowOffset(1);
     UIText_SetSpacing(-1, 3);
     UIElement_Draw(D_80206B1C_9CC33C);
-    UIElement_PrintText(D_80206B1C_9CC33C, "\n\\OThis is... awful!");
+    UIElement_PrintText(D_80206B1C_9CC33C, "\n\\OEsto es... \xA1terrible!");
 
     while (1) {
         ohWait(1);
