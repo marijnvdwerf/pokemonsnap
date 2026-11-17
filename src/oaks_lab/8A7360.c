@@ -1,6 +1,17 @@
 #include "common.h"
 #include "oaks_lab.h"
 
+const char D_801C5530_98AD50[] = "%sなら  つぎの  ばしょも\nだいじょうぶだな．";
+
+// Unreferenced report-summary labels retained in the original Japanese release.
+const char jp_unused_report_heading[] = "げんざい  ポケモンレポートは";
+const char jp_unused_report_species_heading[] = "そろったポケモンは";
+const char jp_unused_report_species_format[] = "%d";
+const char jp_unused_report_species_unit[] = "しゅるい";
+const char jp_unused_report_price_heading[] = "レポートのねだんは";
+const char jp_unused_report_price_format[] = "%d";
+const char jp_unused_report_price_unit[] = "えんに\nなったぞ";
+
 // .bss
 SObj* D_80206B10_9CC330;
 SObj* D_80206B14_9CC334;
@@ -506,9 +517,6 @@ void func_800E235C_8A7B7C(s32 arg0) {
             auPlaySoundWithParams(0xB1, 0x7FFF, 0x40, 0.75f, 0);
             break;
         case '\\V':
-            auPlaySoundWithParams(0xB2, 0x7FFF, 0x40, 0.75f, 0);
-            break;
-        case '\\W':
             auPlaySoundWithParams(0xA0, 0x7FFF, 0x40, 0.75f, 0);
             break;
         case '\\X':
@@ -621,6 +629,9 @@ void func_800E2A04_8A8224(void) {
 }
 
 void func_800E2BAC_8A83CC(void) {
+}
+
+void func_800E1AD4_8CAE84(void) {
 }
 
 s32 func_800E2BB4_8A83D4(void) {
@@ -762,12 +773,12 @@ void func_800E30B8_8A88D8(void) {
     FocusMark_SetTargetSize(240, 56);
     UIText_SetPrintDelay(1);
     func_8036EB80_842330(0);
-    auSetBGMVolumeSmooth(0, 0x3F80, 60);
+    auSetBGMVolumeSmooth(0, 0x3C00, 60);
     UIElement_SetFont(D_80206B1C_9CC33C, FONT_12);
     UIText_SetShadowOffset(1);
     UIText_SetSpacing(-1, 3);
     UIElement_Draw(D_80206B1C_9CC33C);
-    UIElement_PrintText(D_80206B1C_9CC33C, "\n\\OThis is... awful!");
+    UIElement_PrintText(D_80206B1C_9CC33C, "\n\\Oこ・・・\\Cこれは たいへんじゃ！！");
 
     while (1) {
         ohWait(1);

@@ -18,31 +18,6 @@ s32 D_80230888_A4E548;
 s32 D_8023088C_A4E54C;
 s32 D_80230890_A4E550;
 
-void func_801DCF50_9FAC10(GObj* arg0) {
-    s32 sp24;
-
-    while (true) {
-        if (D_801EA1F4_A07EB4 != 0) {
-            sp24 = contIsPrinterAvailable();
-            if (D_801EA200_A07EC0 != sp24) {
-                D_801EA1F8_A07EB8 |= 2;
-                UILayout_CreateButtons(func_801DF850_9FD510());
-
-                UILayout_DisableButton(contIsPrinterAvailable() ? 0 : 1, 0x20);
-            } else {
-                D_801EA1F8_A07EB8 &= ~2;
-            }
-            D_801EA200_A07EC0 = sp24;
-            if (sp24 != 0) {
-                D_801EA1F8_A07EB8 |= 1;
-            } else {
-                D_801EA1F8_A07EB8 &= ~1;
-            }
-        }
-        ohWait(1);
-    }
-}
-
 void func_801DD074_9FAD34(u32 arg0) {
     UNUSED s32 pad;
 
@@ -70,7 +45,7 @@ UnkStruct800BEDF8* func_801DD1A8_9FAE68(void) {
     FocusMark_Show(false);
     func_801DE04C_9FBD0C(-1, -1);
     UIText_SetPrintDelay(0);
-    func_801DDCA8_9FB968(13);
+    func_801DDCA8_9FB968(6);
 
     while (true) {
         ohWait(1);
@@ -236,7 +211,6 @@ void func_801DD860_9FB520(void) {
 void func_801DD8F8_9FB5B8(s32 arg0, s32 arg1) {
     s32 i;
     s32 sp48;
-    char sp28[0x20];
 
     switch (arg0) {
         case 0:
@@ -275,14 +249,12 @@ void func_801DD8F8_9FB5B8(s32 arg0, s32 arg1) {
     } else {
         UIElement_Draw(D_80230884_A4E544);
         UIText_SetPrintDelay(0);
-        UIText_SetFont(FONT_12);
-        UIText_SetShadowOffset(0);
-        UIText_SetSpacing(0, 4);
         UIElement_SetTextPos(D_80230884_A4E544, 0, 0);
-        UIElement_PrintText(D_80230884_A4E544, "  \\i−\\g      \\i−\\g  ");
-        sprintf(sp28, "%d", arg1 + 1);
-        UIElement_SetTextPos(D_80230884_A4E544, 30 - (UIText_GetStringWidth(sp28) / 2), 0);
-        UIElement_PrintText(D_80230884_A4E544, sp28);
+        if (arg1 < 9) {
+            func_8037519C_84894C(D_80230884_A4E544, "−　%s　−", func_8037501C_8487CC("%1d", arg1 + 1));
+        } else {
+            func_8037519C_84894C(D_80230884_A4E544, "− %s −", func_8037501C_8487CC("%2d", arg1 + 1));
+        }
         UIElement_SetState(D_80230884_A4E544, UI_NORMAL);
     }
 }
@@ -299,8 +271,6 @@ void func_801DDCA8_9FB968(s32 arg0) {
 
     UIElement_Draw(D_80230880_A4E540);
     UIElement_SetTextPos(D_80230880_A4E540, 0, 0);
-    UIText_SetShadowOffset(1);
-    UIText_SetSpacing(-1, 3);
 
     switch (arg0) {
         case 0:
@@ -330,51 +300,42 @@ void func_801DDCA8_9FB968(s32 arg0) {
                     bestShotID = i;
                 }
             }
-            func_8037519C_84894C(D_80230880_A4E540, "Choosing from the PKMN\nReport? You took %s pictures.\n%s's your best shot.",
+            func_8037519C_84894C(D_80230880_A4E540, "ポケモンレポートから　えらぶ？\nしゃしんは　%sまいとったよ。\nベストショットは%sだね。",
                                  func_8037501C_8487CC("%2d", sp30), getPokemonName(bestShotID));
             break;
         case 1:
-            switch (func_801E0F50_9FEC10()) {
-                case 0:
-                    UIElement_PrintText(D_80230880_A4E540, "Go to the course and take a lot\nof pictures!\nFile them in your Album.");
-                    break;
-                case 1:
-                    func_8037519C_84894C(D_80230880_A4E540, "Are you choosing from the\nAlbum? There is a total of\n%d saved picture.", 1, "");
-                    break;
-                default:
-                    func_8037519C_84894C(D_80230880_A4E540, "Are you choosing from the\nAlbum? There are a total of\n%d saved picture%s.", func_801E0F50_9FEC10(), "s");
-                    break;
+            if (func_801E0F50_9FEC10() != 0) {
+                func_8037519C_84894C(D_80230880_A4E540, "アルバムの　なかから　えらぶ？\nのこしてある　しゃしんは\nぜんぶで　%sまいだよ。", func_8037501C_8487CC("%2d", func_801E0F50_9FEC10()));
+            } else {
+                UIElement_PrintText(D_80230880_A4E540, "コースにでて\nいろんな　しゃしんを\nきみのアルバムに　いれよう！");
             }
             break;
         case 2:
-            UIElement_PrintText(D_80230880_A4E540, "Arrange the photos\nany way you want!\n");
+            UIElement_PrintText(D_80230880_A4E540, "しゃしんの　ならびかたを\nすきなように　かえてみよう！");
             break;
         case 3:
-            UIElement_PrintText(D_80230880_A4E540, "Enlarge your favorite picture.");
+            UIElement_PrintText(D_80230880_A4E540, "おきにいりの　４まいのしゃしんを\nおおきくして　みるよ。\n");
             break;
-        case 11:
-            UIElement_PrintText(D_80230880_A4E540, "Choose the picture you'd like\nto enlarge with the Control\nStick. Press \\a to decide.");
+        case 4:
+            UIElement_PrintText(D_80230880_A4E540, "３Ｄスティックで　\nしゃしんを　えらんで\n\\aでけってい！");
             break;
-        case 12:
-            UIElement_PrintText(D_80230880_A4E540, "Where shall I put this?\nPress \\a to decide.");
-            break;
-        case 13:
-            UIElement_PrintText(D_80230880_A4E540, "How's this?\n\\a Cool! 　\\b Not so good...");
-            break;
-        case 8:
-            UIElement_PrintText(D_80230880_A4E540, "Where shall I put this?\nPress \\a to decide.");
-            break;
-        case 9:
-            UIElement_PrintText(D_80230880_A4E540, "What an amazing picture!\n\\a Continue.   \\b I'm done.\n\\z Shows the full picture.");
-            break;
-        case 10:
-            UIElement_PrintText(D_80230880_A4E540, "Choose ”\\hSave\\p” to return to\nthe Title Screen.");
+        case 5:
+            UIElement_PrintText(D_80230880_A4E540, "しゃしんをおく　ばしょをえらんで\n\\aでけってい！");
             break;
         case 6:
-            UIElement_PrintText(D_80230880_A4E540, "If you like these pictures, please\nmake sure a print credit exists\nthen press \\a to print.");
+            UIElement_PrintText(D_80230880_A4E540, "これでいいかな？\n\n\\aよし！　\\bいや　まてよ？");
+            break;
+        case 8:
+            UIElement_PrintText(D_80230880_A4E540, "どこにおこうか？\n\n\\aでけってい！");
+            break;
+        case 9:
+            UIElement_PrintText(D_80230880_A4E540, "ほれぼれする　しゃしんだね!\n\\aつぎをみる　\\bもういいや\n\\zメッセージを　けす・ひょうじ");
+            break;
+        case 10:
+            UIElement_PrintText(D_80230880_A4E540, "ゲームに　もどりたいときは\n「きろく」を　えらんでね。");
             break;
         default:
-            UIElement_PrintText(D_80230880_A4E540, "Return to the Title Screen\nby saving.");
+            UIElement_PrintText(D_80230880_A4E540, "きろくを　してから\nタイトルがめんに　もどるよ。");
             break;
     }
 }
@@ -502,28 +463,17 @@ void func_801DE5D0_9FC290(s32 arg0) {
         case 0:
             func_801DE318_9FBFD8(0);
             func_801DD8F8_9FB5B8(0, 0);
-            UIText_SetShadowOffset(1);
-            UIText_SetSpacing(-1, 3);
-            UIElement_SetTextPos(D_8023087C_A4E53C, (108 - UIText_GetStringWidth("Gallery")) / 2, 0);
-            UIElement_PrintText(D_8023087C_A4E53C, "Gallery");
+            UIElement_PrintText(D_8023087C_A4E53C, "　　ギャラリー");
             break;
         case 1:
             func_801DE318_9FBFD8(1);
             func_801DD8F8_9FB5B8(1, D_8023088C_A4E54C);
-            UIText_SetShadowOffset(1);
-            UIText_SetSpacing(-1, 3);
-            UIText_SetFont(FONT_12);
-            UIElement_SetTextPos(D_8023087C_A4E53C, (108 - UIText_GetStringWidth("PKMN Album")) / 2, 0);
-            UIElement_PrintText(D_8023087C_A4E53C, "PKMN Album");
+            UIElement_PrintText(D_8023087C_A4E53C, "ポケモン・アルバム");
             break;
         case 2:
             func_801DE318_9FBFD8(2);
             func_801DD8F8_9FB5B8(2, D_80230888_A4E548);
-            UIText_SetShadowOffset(1);
-            UIText_SetSpacing(-1, 3);
-            UIText_SetFont(FONT_12);
-            UIElement_SetTextPos(D_8023087C_A4E53C, (108 - UIText_GetStringWidth("PKMN Report")) / 2, 0);
-            UIElement_PrintText(D_8023087C_A4E53C, "PKMN Report");
+            UIElement_PrintText(D_8023087C_A4E53C, "ポケモン・レポート");
             break;
     }
 
@@ -682,59 +632,11 @@ void func_801DE87C_9FC53C(void) {
     ohWait(1);
     UILayout_ShowHeaderElement(HEADER_TITLE);
     UILayout_CreateButtons(func_801DF850_9FD510());
-    UILayout_DisableButton(contIsPrinterAvailable() ? 0 : 1, 0x20);
     ohWait(18);
     UIElement_SetState(D_8023087C_A4E53C, UI_NORMAL);
     UILayout_WaitPanelTransitionComplete();
     FocusMark_Show(true);
     func_801DDCA8_9FB968(10);
-}
-
-void func_801DEE88_9FCB48(void) {
-    s32 sp2C;
-    GObj* sp28;
-
-    if (D_801EA1F4_A07EB4 != 0 && contIsPrinterAvailable()) {
-        FocusMark_Show(false);
-        UILayout_DisableButton(1, 0x20);
-        UIElement_Draw(D_80230880_A4E540);
-        UIElement_SetTextPos(D_80230880_A4E540, 0, 32);
-        UIElement_PrintText(D_80230880_A4E540, "\\eNow Saving...");
-        if (func_801E1504_9FF1C4(1) != 0) {
-            sp28 = func_80371D14_8454C4(NULL, 6, &gallery_save_error_sprite);
-            sp28->data.sobj->sprite.x = 40;
-            sp28->data.sobj->sprite.y = 92;
-            auSetBGMVolumeSmooth(0, 0x3F80, 0x3C);
-
-            while (true) {
-                ohWait(1);
-            }
-        }
-
-        while (contPrinterGetStatus() == 8) {
-            ohWait(1);
-        }
-
-        contPrinterSendCommand(0x5A);
-        ohWait(1);
-
-        while (contPrinterGetStatus() == 8) {
-            ohWait(1);
-        }
-
-        auSetBGMVolumeSmooth(0, 0x7F00, 30);
-        ohWait(32);
-        UILayout_DisableButton(contIsPrinterAvailable() ? 0 : 1, 0x20);
-        if (contIsPrinterAvailable()) {
-            sp2C = 6;
-            func_801DDCA8_9FB968(sp2C);
-        } else {
-            sp2C = 7;
-            func_801DDCA8_9FB968(sp2C);
-            auPlaySound(SOUND_ID_65);
-        }
-        FocusMark_Show(true);
-    }
 }
 
 void func_801DF078_9FCD38(GObj* arg0) {
@@ -744,26 +646,26 @@ void func_801DF078_9FCD38(GObj* arg0) {
     UIElement* sp34;
     ucolor sp30;
     GObj* gobj;
+    SObj* sobj;
 
     UILayout_Init();
     FocusMark_Create();
     func_801E1384_9FF044();
     FocusMark_Show(false);
-    D_801EA1F4_A07EB4 = 0;
     func_801DD708_9FB3C8();
     func_801DD8F8_9FB5B8(0, 0);
     func_801DD0AC_9FAD6C(0);
     func_801DE0B8_9FBD78();
     func_801DE290_9FBF50(0);
-    sp34 = UIElement_Create(170, 153, 60, 18, UI_FLAG_32BIT);
+    sp34 = UIElement_Create(178, 156, 60, 18, UI_FLAG_32BIT);
     UIElement_SetColor(sp34, UI_FOREGROUND, 0, 0, 0, 255);
     UIElement_SetColor(sp34, UI_BACKGROUND, 0, 0, 0, 0);
     UIText_SetShadowOffset(0);
     UIText_SetSpacing(0, 4);
     UIElement_DrawBackground(sp34);
-    UIElement_SetFont(sp34, FONT_12);
+    UIElement_SetFont(sp34, FONT_8);
     UIElement_Draw(sp34);
-    UIElement_PrintText(sp34, "\\i−\\g   \\i−\\g");
+    UIElement_PrintText(sp34, "−　０　−");
     UIElement_SetState(sp34, UI_HIDDEN);
     D_80230884_A4E544 = sp34;
     sp38 = UIFrame_Create();
@@ -779,8 +681,8 @@ void func_801DF078_9FCD38(GObj* arg0) {
     UIElement_SetFont(sp34, FONT_12);
     UIText_SetShadowOffset(1);
     UIText_SetSpacing(-1, 3);
-    UIElement_SetTextPos(sp34, (108 - UIText_GetStringWidth("Gallery")) / 2, 0);
-    UIElement_PrintText(sp34, "Gallery");
+    UIElement_SetTextPos(sp34, 0, 0);
+    UIElement_PrintText(sp34, "　　ギャラリー");
     UIElement_SetState(sp34, UI_HIDDEN);
     D_8023087C_A4E53C = sp34;
     sp34 = UIElement_Create(104, 173, 192, 47, 0);
@@ -818,16 +720,14 @@ void func_801DF078_9FCD38(GObj* arg0) {
         UILayout_DisableButton(1, 3);
     }
 
-    UILayout_DisableButton(contIsPrinterAvailable() ? 0 : 1, 0x20);
     UILayout_WaitPanelTransitionComplete();
-    D_801EA1F4_A07EB4 = 1;
 
     if (D_80230890_A4E550 != 0) {
         UIElement_SetTextPos(D_80230880_A4E540, 0, 0);
-        func_8037519C_84894C(D_80230880_A4E540, "Pick your four best shots!");
+        func_8037519C_84894C(D_80230880_A4E540, "きみがとった　しゃしんのなかから\nおきにいりの　４まいを\nならべてみよう！");
         func_80374F30_8486E0(D_80230880_A4E540, true);
         UIElement_SetTextPos(D_80230880_A4E540, 0, 0);
-        func_8037519C_84894C(D_80230880_A4E540, "Choose your favorite shots\nfrom the Report and Album.");
+        func_8037519C_84894C(D_80230880_A4E540, "レポートや　アルバムのなかから\nすきなしゃしんを　えらんでね。");
         func_80374F30_8486E0(D_80230880_A4E540, true);
         func_801DDCA8_9FB968(0);
         FocusMark_SetTargetPos(0x16, 0x1D);
@@ -845,14 +745,17 @@ void func_801DF078_9FCD38(GObj* arg0) {
         if (D_801EA1FC_A07EBC != 0) {
             func_801E1504_9FF1C4(0);
         } else {
+            auSetBGMVolumeSmooth(0, 0, 30);
             UIElement_Draw(D_80230880_A4E540);
             UIElement_SetTextPos(D_80230880_A4E540, 0, 32);
-            UIElement_PrintText(D_80230880_A4E540, "\\eNow Saving...");
+            UIElement_PrintText(D_80230880_A4E540, "\\eきろくちゅう・・・");
+            ohWait(30);
             if (func_801E1504_9FF1C4(1) != 0) {
                 gobj = func_80371D14_8454C4(NULL, 6, &gallery_save_error_sprite);
-                gobj->data.sobj->sprite.x = 40;
-                gobj->data.sobj->sprite.y = 92;
-                auSetBGMVolumeSmooth(0, 0x3F80, 60);
+                sobj = gobj->data.sobj;
+                sobj->sprite.x = 40;
+                sobj->sprite.y = 92;
+                auSetBGMVolumeSmooth(0, 0x3C00, 60);
 
                 while (true) {
                     ohWait(1);
@@ -860,9 +763,9 @@ void func_801DF078_9FCD38(GObj* arg0) {
             }
         }
 
-        FocusMark_Show(false);
         UIElement_Delete(D_80230880_A4E540);
         UIFrame_FadeOut(D_80230878_A4E538);
+        FocusMark_Show(false);
         UILayout_SetHeaderFlags(0);
         UIElement_Delete(D_8023087C_A4E53C);
         UIElement_Delete(D_80230884_A4E544);
@@ -896,7 +799,6 @@ void func_801DF788_9FD448(void) {
 
     D_80230890_A4E550 = func_801DC904_9FA5C4();
     func_800A85E8(func_801DF078_9FCD38, LINK_6, DL_LINK_0, NULL);
-    func_800A85E8(func_801DCF50_9FAC10, LINK_6, DL_LINK_0, NULL);
     obj = func_80371D14_8454C4(NULL, 6, &gallery_bg_green_sprite);
     sobj = obj->data.sobj;
     sobj->sprite.width = SCREEN_WIDTH;

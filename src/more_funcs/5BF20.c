@@ -12,7 +12,9 @@ typedef struct Unk800E1510 {
 
 // .bss
 UnkBigBoy* D_800C21B0_5F050;
-UnkBigBoy* D_800C21B8_5F058[31953]; // Likely wrong type, but so far it's only being used in one place and it works for now.
+// Save-image backing storage. The loader aligns its start to 16 bytes, and flash
+// transfers round up to whole pages. Preserve the existing 0xA0 bytes of headroom.
+u8 D_800C21B8_5F058[sizeof(UnkBigBoy) + 0xA0];
 u8 D_800E14FC_7E39C[4];
 s32 D_800E1500_7E3A0;
 s32 D_800E1504_7E3A4;
@@ -89,29 +91,11 @@ void func_800BF1F0_5C090(void) {
 s32 func_800BF244_5C0E4(void) {
     UnkBigBoy* sp24;
 
-    if (contIsPrinterAvailable()) {
-        while (contPrinterGetStatus() == 8) {
-            ohWait(1);
-        }
-        contPrinterSendCommand(0xCC);
-        while (contPrinterGetStatus() == 8) {
-            ohWait(1);
-        }
-    }
     sp24 = D_800C21B0_5F050;
     D_800C21B0_5F050->data.unk_30 = osGetTime();
     func_800BF10C_5BFAC();
     if (func_800C09C0_5D860((uintptr_t) sp24, sizeof(*sp24)) != 0) {
         return 1;
-    }
-    if (contIsPrinterAvailable()) {
-        while (contPrinterGetStatus() == 8) {
-            ohWait(1);
-        }
-        contPrinterSendCommand(0x33);
-        while (contPrinterGetStatus() == 8) {
-            ohWait(1);
-        }
     }
     return 0;
 }

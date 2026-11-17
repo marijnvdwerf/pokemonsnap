@@ -112,7 +112,7 @@ void func_800E1A60_8A7280(void) {
     func_800A7F68(1, 0x101);
     func_80375284_848A34(3);
     func_80375284_848A34(0);
-    auSetBGMVolume(0, 0x7F00);
+    auSetBGMVolume(0, 0x7800);
     func_800E3190_8A89B0();
 }
 

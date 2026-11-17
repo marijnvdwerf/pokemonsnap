@@ -42,8 +42,8 @@ u8 D_803887F0_85BFA0[] = {
 };
 
 __ALIGNER
-u8 D_80389710_85CEC0[] = {
-#include "assets/window/85CEC0.png.bin.c"
+u8 D_8038B550_85ED00[] = {
+#include "assets/window/85ED00.png.bin.c"
 };
 
 __ALIGNER
@@ -52,8 +52,8 @@ u8 D_8038A630_85DDE0[] = {
 };
 
 __ALIGNER
-u8 D_8038B550_85ED00[] = {
-#include "assets/window/85ED00.png.bin.c"
+u8 D_80389710_85CEC0[] = {
+#include "assets/window/85CEC0.png.bin.c"
 };
 
 __ALIGNER
@@ -67,6 +67,31 @@ u8 D_8038D390_860B40[] = {
 };
 
 __ALIGNER
+u8 window_button_resume[] = {
+#include "assets/window/button_resume.png.bin.c"
+};
+
+__ALIGNER
+u8 window_button_retry[] = {
+#include "assets/window/button_retry.png.bin.c"
+};
+
+__ALIGNER
+u8 window_button_confirm[] = {
+#include "assets/window/button_confirm.png.bin.c"
+};
+
+__ALIGNER
+u8 window_button_capture_order[] = {
+#include "assets/window/button_capture_order.png.bin.c"
+};
+
+__ALIGNER
+u8 window_button_new[] = {
+#include "assets/window/button_new.png.bin.c"
+};
+
+__ALIGNER
 u8 D_8038E2B0_861A60[] = {
 #include "assets/window/861A60.png.bin.c"
 };
@@ -74,6 +99,26 @@ u8 D_8038E2B0_861A60[] = {
 __ALIGNER
 u8 D_8038F1D0_862980[] = {
 #include "assets/window/862980.png.bin.c"
+};
+
+__ALIGNER
+u8 window_button_report_mark[] = {
+#include "assets/window/button_report_mark.png.bin.c"
+};
+
+__ALIGNER
+u8 window_button_sign_mark_text[] = {
+#include "assets/window/button_sign_mark_text.png.bin.c"
+};
+
+__ALIGNER
+u8 window_button_album_mark_text[] = {
+#include "assets/window/button_album_mark_text.png.bin.c"
+};
+
+__ALIGNER
+u8 window_button_marked[] = {
+#include "assets/window/button_marked.png.bin.c"
 };
 
 __ALIGNER
@@ -87,8 +132,33 @@ u8 D_80391010_8647C0[] = {
 };
 
 __ALIGNER
+u8 window_button_total_score[] = {
+#include "assets/window/button_total_score.png.bin.c"
+};
+
+__ALIGNER
+u8 window_button_new_report[] = {
+#include "assets/window/button_new_report.png.bin.c"
+};
+
+__ALIGNER
+u8 window_button_new_sign[] = {
+#include "assets/window/button_new_sign.png.bin.c"
+};
+
+__ALIGNER
+u8 window_button_new_album[] = {
+#include "assets/window/button_new_album.png.bin.c"
+};
+
+__ALIGNER
 u8 D_80391F30_8656E0[] = {
 #include "assets/window/8656E0.png.bin.c"
+};
+
+__ALIGNER
+u8 window_button_lab_results[] = {
+#include "assets/window/button_lab_results.png.bin.c"
 };
 
 __ALIGNER
@@ -102,8 +172,18 @@ u8 D_80393D70_867520[] = {
 };
 
 __ALIGNER
-u8 D_80394C90_868440[] = {
-#include "assets/window/868440.png.bin.c"
+u8 window_button_yes[] = {
+#include "assets/window/button_yes.png.bin.c"
+};
+
+__ALIGNER
+u8 window_button_no[] = {
+#include "assets/window/button_no.png.bin.c"
+};
+
+__ALIGNER
+u8 D_8039D4B0_870C60[] = {
+#include "assets/window/870C60.png.bin.c"
 };
 
 __ALIGNER
@@ -119,6 +199,11 @@ u8 D_80396AD0_86A280[] = {
 __ALIGNER
 u8 D_803979F0_86B1A0[] = {
 #include "assets/window/86B1A0.png.bin.c"
+};
+
+__ALIGNER
+u8 window_button_sign_mark[] = {
+#include "assets/window/button_sign_mark.png.bin.c"
 };
 
 __ALIGNER
@@ -147,8 +232,8 @@ u8 D_8039C590_86FD40[] = {
 };
 
 __ALIGNER
-u8 D_8039D4B0_870C60[] = {
-#include "assets/window/870C60.png.bin.c"
+u8 D_80394C90_868440[] = {
+#include "assets/window/868440.png.bin.c"
 };
 
 __ALIGNER
@@ -157,120 +242,245 @@ u8 D_8039E3D0_871B80[] = {
 };
 
 __ALIGNER
+u8 window_button_pokemon[] = {
+#include "assets/window/button_pokemon.png.bin.c"
+};
+
+__ALIGNER
 u8 D_8039F2F0_872AA0[] = {
 #include "assets/window/872AA0.png.bin.c"
 };
 
 __ALIGNER
-u8 D_803A0210_8739C0[] = {
-#include "assets/window/8739C0.png.bin.c"
+u8 window_button_list[] = {
+#include "assets/window/button_list.png.bin.c"
+};
+
+__ALIGNER
+u8 window_button_pokemon_list[] = {
+#include "assets/window/button_pokemon_list.png.bin.c"
 };
 
 Bitmap D_803A1128_8748D8[] = {
     { 89, 92, 0, 0, (u8*) D_80382D30_8564E0, 21, 0 },
 };
+
 Bitmap D_803A1138_8748E8[] = {
     { 89, 92, 0, 0, (u8*) D_80383C50_857400, 21, 0 },
 };
+
 Bitmap D_803A1148_8748F8[] = {
     { 89, 92, 0, 0, (u8*) D_80384B70_858320, 21, 0 },
 };
+
 Bitmap D_803A1158_874908[] = {
     { 89, 92, 0, 0, (u8*) D_80385A90_859240, 21, 0 },
 };
+
 Bitmap D_803A1168_874918[] = {
     { 89, 92, 0, 0, (u8*) D_803869B0_85A160, 21, 0 },
 };
+
 Bitmap D_803A1178_874928[] = {
     { 89, 92, 0, 0, (u8*) D_803878D0_85B080, 21, 0 },
 };
+
 Bitmap D_803A1188_874938[] = {
     { 89, 92, 0, 0, (u8*) D_803887F0_85BFA0, 21, 0 },
 };
-Bitmap D_803A1198_874948[] = {
-    { 89, 92, 0, 0, (u8*) D_8038B550_85ED00, 21, 0 },
-};
-Bitmap D_803A11A8_874958[] = {
-    { 89, 92, 0, 0, (u8*) D_8038A630_85DDE0, 21, 0 },
-};
+
 Bitmap D_803A11B8_874968[] = {
     { 89, 92, 0, 0, (u8*) D_80389710_85CEC0, 21, 0 },
 };
+
+Bitmap D_803A11A8_874958[] = {
+    { 89, 92, 0, 0, (u8*) D_8038A630_85DDE0, 21, 0 },
+};
+
+Bitmap D_803A1198_874948[] = {
+    { 89, 92, 0, 0, (u8*) D_8038B550_85ED00, 21, 0 },
+};
+
 Bitmap D_803A11C8_874978[] = {
     { 89, 92, 0, 0, (u8*) D_8038C470_85FC20, 21, 0 },
 };
+
 Bitmap D_803A11D8_874988[] = {
     { 89, 92, 0, 0, (u8*) D_8038D390_860B40, 21, 0 },
 };
+
+Bitmap window_button_resume_bitmaps[] = {
+    { 89, 92, 0, 0, (u8*) window_button_resume, 21, 0 },
+};
+
+Bitmap window_button_retry_bitmaps[] = {
+    { 89, 92, 0, 0, (u8*) window_button_retry, 21, 0 },
+};
+
+Bitmap window_button_confirm_bitmaps[] = {
+    { 89, 92, 0, 0, (u8*) window_button_confirm, 21, 0 },
+};
+
+Bitmap window_button_capture_order_bitmaps[] = {
+    { 89, 92, 0, 0, (u8*) window_button_capture_order, 21, 0 },
+};
+
+Bitmap window_button_new_bitmaps[] = {
+    { 89, 92, 0, 0, (u8*) window_button_new, 21, 0 },
+};
+
 Bitmap D_803A11E8_874998[] = {
     { 89, 92, 0, 0, (u8*) D_8038E2B0_861A60, 21, 0 },
 };
+
 Bitmap D_803A11F8_8749A8[] = {
     { 89, 92, 0, 0, (u8*) D_8038F1D0_862980, 21, 0 },
 };
+
+Bitmap window_button_report_mark_bitmaps[] = {
+    { 89, 92, 0, 0, (u8*) window_button_report_mark, 21, 0 },
+};
+
+Bitmap window_button_sign_mark_text_bitmaps[] = {
+    { 89, 92, 0, 0, (u8*) window_button_sign_mark_text, 21, 0 },
+};
+
+Bitmap window_button_album_mark_text_bitmaps[] = {
+    { 89, 92, 0, 0, (u8*) window_button_album_mark_text, 21, 0 },
+};
+
+Bitmap window_button_marked_bitmaps[] = {
+    { 89, 92, 0, 0, (u8*) window_button_marked, 21, 0 },
+};
+
 Bitmap D_803A1208_8749B8[] = {
     { 89, 92, 0, 0, (u8*) D_803900F0_8638A0, 21, 0 },
 };
+
 Bitmap D_803A1218_8749C8[] = {
     { 89, 92, 0, 0, (u8*) D_80391010_8647C0, 21, 0 },
 };
+
+Bitmap window_button_total_score_bitmaps[] = {
+    { 89, 92, 0, 0, (u8*) window_button_total_score, 21, 0 },
+};
+
+Bitmap window_button_new_report_bitmaps[] = {
+    { 89, 92, 0, 0, (u8*) window_button_new_report, 21, 0 },
+};
+
+Bitmap window_button_new_sign_bitmaps[] = {
+    { 89, 92, 0, 0, (u8*) window_button_new_sign, 21, 0 },
+};
+
+Bitmap window_button_new_album_bitmaps[] = {
+    { 89, 92, 0, 0, (u8*) window_button_new_album, 21, 0 },
+};
+
 Bitmap D_803A1228_8749D8[] = {
     { 89, 92, 0, 0, (u8*) D_80391F30_8656E0, 21, 0 },
 };
+
+Bitmap window_button_lab_results_bitmaps[] = {
+    { 89, 92, 0, 0, (u8*) window_button_lab_results, 21, 0 },
+};
+
 Bitmap D_803A1238_8749E8[] = {
     { 89, 92, 0, 0, (u8*) D_80392E50_866600, 21, 0 },
 };
+
 Bitmap D_803A1248_8749F8[] = {
     { 89, 92, 0, 0, (u8*) D_80393D70_867520, 21, 0 },
 };
-Bitmap D_803A1258_874A08[] = {
-    { 89, 92, 0, 0, (u8*) D_80394C90_868440, 21, 0 },
+
+Bitmap window_button_yes_bitmaps[] = {
+    { 89, 92, 0, 0, (u8*) window_button_yes, 21, 0 },
 };
-Bitmap D_803A1268_874A18[] = {
-    { 89, 92, 0, 0, (u8*) D_80395BB0_869360, 21, 0 },
+
+Bitmap window_button_no_bitmaps[] = {
+    { 89, 92, 0, 0, (u8*) window_button_no, 21, 0 },
 };
-Bitmap D_803A1278_874A28[] = {
-    { 89, 92, 0, 0, (u8*) D_80396AD0_86A280, 21, 0 },
-};
-Bitmap D_803A1288_874A38[] = {
-    { 89, 92, 0, 0, (u8*) D_803979F0_86B1A0, 21, 0 },
-};
-Bitmap D_803A1298_874A48[] = {
-    { 89, 92, 0, 0, (u8*) D_80398910_86C0C0, 21, 0 },
-};
-Bitmap D_803A12A8_874A58[] = {
-    { 89, 92, 0, 0, (u8*) D_80399830_86CFE0, 21, 0 },
-};
-Bitmap D_803A12B8_874A68[] = {
-    { 89, 92, 0, 0, (u8*) D_8039A750_86DF00, 21, 0 },
-};
-Bitmap D_803A12C8_874A78[] = {
-    { 89, 92, 0, 0, (u8*) D_8039B670_86EE20, 21, 0 },
-};
-Bitmap D_803A12D8_874A88[] = {
-    { 89, 92, 0, 0, (u8*) D_8039C590_86FD40, 21, 0 },
-};
+
 Bitmap D_803A12E8_874A98[] = {
     { 89, 92, 0, 0, (u8*) D_8039D4B0_870C60, 21, 0 },
 };
+
+Bitmap D_803A1268_874A18[] = {
+    { 89, 92, 0, 0, (u8*) D_80395BB0_869360, 21, 0 },
+};
+
+Bitmap D_803A1278_874A28[] = {
+    { 89, 92, 0, 0, (u8*) D_80396AD0_86A280, 21, 0 },
+};
+
+Bitmap D_803A1288_874A38[] = {
+    { 89, 92, 0, 0, (u8*) D_803979F0_86B1A0, 21, 0 },
+};
+
+Bitmap window_button_sign_mark_bitmaps[] = {
+    { 89, 92, 0, 0, (u8*) window_button_sign_mark, 21, 0 },
+};
+
+Bitmap D_803A1298_874A48[] = {
+    { 89, 92, 0, 0, (u8*) D_80398910_86C0C0, 21, 0 },
+};
+
+Bitmap D_803A12A8_874A58[] = {
+    { 89, 92, 0, 0, (u8*) D_80399830_86CFE0, 21, 0 },
+};
+
+Bitmap D_803A12B8_874A68[] = {
+    { 89, 92, 0, 0, (u8*) D_8039A750_86DF00, 21, 0 },
+};
+
+Bitmap D_803A12C8_874A78[] = {
+    { 89, 92, 0, 0, (u8*) D_8039B670_86EE20, 21, 0 },
+};
+
+Bitmap D_803A12D8_874A88[] = {
+    { 89, 92, 0, 0, (u8*) D_8039C590_86FD40, 21, 0 },
+};
+
+Bitmap D_803A1258_874A08[] = {
+    { 89, 92, 0, 0, (u8*) D_80394C90_868440, 21, 0 },
+};
+
 Bitmap D_803A12F8_874AA8[] = {
     { 89, 92, 0, 0, (u8*) D_8039E3D0_871B80, 21, 0 },
 };
+
+Bitmap window_button_pokemon_bitmaps[] = {
+    { 89, 92, 0, 0, (u8*) window_button_pokemon, 21, 0 },
+};
+
 Bitmap D_803A1308_874AB8[] = {
     { 89, 92, 0, 0, (u8*) D_8039F2F0_872AA0, 21, 0 },
 };
-Bitmap D_803A1318_874AC8[] = {
-    { 89, 92, 0, 0, (u8*) D_803A0210_8739C0, 21, 0 },
+
+Bitmap window_button_list_bitmaps[] = {
+    { 89, 92, 0, 0, (u8*) window_button_list, 21, 0 },
+};
+
+Bitmap window_button_pokemon_list_bitmaps[] = {
+    { 89, 92, 0, 0, (u8*) window_button_pokemon_list, 21, 0 },
 };
 
 #include "build/assets/window/window_buttons_bg.png.inc.h"
 static u8 aligner_0[] = { 0, 0, 0, 0 };
 #include "build/assets/window/window_page_prev.png.inc.h"
 static u8 aligner_1[] = { 0, 0, 0, 0 };
+#include "build/assets/window/window_album_save.png.inc.h"
+static u8 aligner_album_save[] = { 0, 0, 0, 0 };
+#include "build/assets/window/window_sign_save.png.inc.h"
+static u8 aligner_sign_save[] = { 0, 0, 0, 0 };
+#include "build/assets/window/window_report_save.png.inc.h"
+static u8 aligner_report_save[] = { 0, 0, 0, 0 };
 #include "build/assets/window/window_page_next.png.inc.h"
 static u8 aligner_2[] = { 0, 0, 0, 0 };
 #include "build/assets/window/window_page_title.png.inc.h"
 static u8 aligner_3[] = { 0, 0, 0, 0 };
+#include "build/assets/window/window_compare_previous.png.inc.h"
+static u8 aligner_compare_previous[] = { 0, 0, 0, 0 };
 #include "build/assets/window/window_btn_z.png.inc.h"
 static u8 aligner_4[] = { 0, 0, 0, 0 };
 #include "build/assets/window/window_btn_z_pressed.png.inc.h"
@@ -297,7 +507,7 @@ static u8 aligner_14[] = { 0, 0, 0, 0 };
 static u8 aligner_15[] = { 0, 0, 0, 0 };
 #include "build/assets/window/window_stick_right.png.inc.h"
 
-void* D_803A6564_879D14[32 + 1] = {
+void* D_803A6564_879D14[BUTTON_MAX + 1] = {
     &window_btn_rearrange_bitmaps,
     &D_803A1128_8748D8,
     &D_803A1138_8748E8,
@@ -306,31 +516,50 @@ void* D_803A6564_879D14[32 + 1] = {
     &D_803A1168_874918,
     &D_803A1178_874928,
     &D_803A1188_874938,
-    &D_803A1198_874948,
-    &D_803A11A8_874958,
     &D_803A11B8_874968,
+    &D_803A11A8_874958,
+    &D_803A1198_874948,
     &D_803A11C8_874978,
     &D_803A11D8_874988,
+    &window_button_resume_bitmaps,
+    &window_button_retry_bitmaps,
+    &window_button_confirm_bitmaps,
+    &window_button_capture_order_bitmaps,
+    &window_button_new_bitmaps,
     &D_803A11E8_874998,
     &D_803A11F8_8749A8,
+    &window_button_report_mark_bitmaps,
+    &window_button_sign_mark_text_bitmaps,
+    &window_button_album_mark_text_bitmaps,
+    &window_button_marked_bitmaps,
     &D_803A1208_8749B8,
     &D_803A1218_8749C8,
+    &window_button_total_score_bitmaps,
+    &window_button_new_report_bitmaps,
+    &window_button_new_sign_bitmaps,
+    &window_button_new_album_bitmaps,
     &D_803A1228_8749D8,
+    &window_button_lab_results_bitmaps,
     &D_803A1238_8749E8,
     &D_803A1248_8749F8,
-    &D_803A1258_874A08,
+    &window_button_yes_bitmaps,
+    &window_button_no_bitmaps,
+    &D_803A12E8_874A98,
     &D_803A1268_874A18,
     &D_803A1278_874A28,
     &D_803A1288_874A38,
+    &window_button_sign_mark_bitmaps,
     &D_803A1298_874A48,
     &D_803A12A8_874A58,
     &D_803A12B8_874A68,
     &D_803A12C8_874A78,
     &D_803A12D8_874A88,
-    &D_803A12E8_874A98,
+    &D_803A1258_874A08,
     &D_803A12F8_874AA8,
+    &window_button_pokemon_bitmaps,
     &D_803A1308_874AB8,
-    &D_803A1318_874AC8,
+    &window_button_list_bitmaps,
+    &window_button_pokemon_list_bitmaps,
 };
 
 void* D_803A65E8_879D98[] = {
@@ -349,23 +578,32 @@ s32 UILayout_IsInstantTransition = false;
 UIButton* UILayout_Buttons = NULL;
 s32 UILayout_AnimationFrames = 3;
 s32 UILayout_HeaderFlags = 0;
+f32 D_803A6538_89BDE8 = -40.0f;
 f32 UILayout_TitlePosY = -40.0f;
 f32 UILayout_PrevPageIndicatorPosY = -40.0f;
 s32 UILayout_PrevPageIndicatorCounter = 0;
+f32 D_803A6548_89BDF8 = -40.0f;
+f32 D_803A654C_89BDFC = -40.0f;
+f32 D_803A6550_89BE00 = -40.0f;
 f32 UILayout_NextPageIndicatorPosY = -40.0f;
 s32 UILayout_NextPageIndicatorCounter = 0;
 s32 UILayout_PanelVisibility = 0;
 f32 UILayout_PanelPosX = -180.0f;
 
 // BSS
-static GObj* UILayout_PreviousPageIndicator;
-static GObj* UILayout_NextPageIndicator;
-static GObj* UILayout_Title;
 static GObj* UILayout_ButtonObjects[BUTTON_MAX + 1];
 static GObj* UILayout_Panel;
 static f32 UILayout_ButtonPhase[BUTTON_MAX + 1];
 static UIButton D_803A6BA0_87A350[9];
 static s32 D_803A6BE8_87A398[9];
+static GObj* UILayout_HeaderObjects[7];
+#define UILayout_PreviousPageIndicator UILayout_HeaderObjects[0]
+#define D_803A6BEC_89C49C UILayout_HeaderObjects[1]
+#define D_803A6BF0_89C4A0 UILayout_HeaderObjects[2]
+#define D_803A6BF4_89C4A4 UILayout_HeaderObjects[3]
+#define UILayout_NextPageIndicator UILayout_HeaderObjects[4]
+#define UILayout_Title UILayout_HeaderObjects[5]
+#define D_803A6C00_89C4B0 UILayout_HeaderObjects[6]
 
 void UILayout_ToggleAnimationDirection(void) {
     UILayout_IsAnimationHorizontal = !UILayout_IsAnimationHorizontal;
@@ -706,6 +944,24 @@ void UILayout_HideHeaderElement(s32 arg0) {
     UILayout_HeaderFlags &= ~arg0;
 }
 
+void func_8036CD08_8525B8(GObj* arg0) {
+    f32 var_f0;
+    f32 tmp;
+
+    if (UILayout_HeaderFlags & 0x40) {
+        var_f0 = 0.0f;
+    } else {
+        var_f0 = -40.0f;
+    }
+    tmp = D_803A6538_89BDE8;
+    tmp += (var_f0 - tmp) * 0.2;
+    arg0->data.sobj->sprite.y = tmp;
+    var_f0 = tmp;
+    if (1) {
+    }
+    D_803A6538_89BDE8 = var_f0;
+}
+
 void UILayout_UpdateTitle(GObj* arg0) {
     f32 var_f0;
     f32 tmp;
@@ -764,6 +1020,66 @@ void UILayout_UpdatePrevPageIndicator(GObj* arg0) {
     }
 }
 
+void func_8036CEC0_852770(GObj* arg0) {
+    f32 var_f0;
+    f32 tmp;
+
+    if (UILayout_HeaderFlags & 2) {
+        var_f0 = 0.0f;
+    } else {
+        var_f0 = -40.0f;
+    }
+    tmp = D_803A6548_89BDF8;
+    tmp += (var_f0 - tmp) * 0.2;
+    arg0->data.sobj->sprite.y = tmp;
+    var_f0 = tmp;
+    if (1) {
+    }
+    D_803A6548_89BDF8 = var_f0;
+}
+
+void func_8036CF34_8527E4(GObj* arg0) {
+    f32 var_f0;
+    f32 tmp;
+
+    if (UILayout_HeaderFlags & 4) {
+        var_f0 = 0.0f;
+    } else {
+        var_f0 = -40.0f;
+    }
+    tmp = D_803A654C_89BDFC;
+    tmp += (var_f0 - tmp) * 0.2;
+    arg0->data.sobj->sprite.y = tmp;
+    var_f0 = tmp;
+    if (1) {
+    }
+    D_803A654C_89BDFC = var_f0;
+}
+
+void func_8036CFA8_852858(GObj* arg0) {
+    f32 var_f0;
+    f32 tmp;
+
+    if (UILayout_HeaderFlags & 8) {
+        var_f0 = 0.0f;
+    } else {
+        var_f0 = -40.0f;
+    }
+    tmp = D_803A6550_89BE00;
+    tmp += (var_f0 - tmp) * 0.2;
+    arg0->data.sobj->sprite.y = tmp;
+    var_f0 = tmp;
+    if (1) {
+    }
+    D_803A6550_89BE00 = var_f0;
+}
+
+void func_8036D01C_8528CC(s32 arg0) {
+}
+
+void func_8036D024_8528D4(s32 arg0, s32 arg1) {
+}
+
 void UILayout_UpdateNextPageIndicator(GObj* arg0) {
     f32 var_f0;
     f32 tmp;
@@ -804,6 +1120,14 @@ void UILayout_UpdateNextPageIndicator(GObj* arg0) {
     }
 }
 
+void func_8036D100_8529B0(s32 shifted) {
+    if (shifted) {
+        UILayout_NextPageIndicator->data.sobj->sprite.x = 228;
+    } else {
+        UILayout_NextPageIndicator->data.sobj->sprite.x = 280;
+    }
+}
+
 void UILayout_InitHeader(void) {
     GObj* obj;
     SObj* sobj;
@@ -815,6 +1139,30 @@ void UILayout_InitHeader(void) {
     sobj->sprite.x = 9;
     sobj->sprite.y = 22;
     UILayout_PreviousPageIndicator = obj;
+
+    obj = func_80371C68_845418(func_8036CEC0_852770, 6, &window_album_save_sprite);
+    obj->data.sobj->sprite.x = 124;
+    obj->data.sobj->sprite.y = -40;
+    sobj = func_80371E68_845618(obj->data.sobj, &window_btn_c_left_sprite);
+    sobj->sprite.x = 3;
+    sobj->sprite.y = 22;
+    D_803A6BEC_89C49C = obj;
+
+    obj = func_80371C68_845418(func_8036CF34_8527E4, 6, &window_sign_save_sprite);
+    obj->data.sobj->sprite.x = 176;
+    obj->data.sobj->sprite.y = -40;
+    sobj = func_80371E68_845618(obj->data.sobj, &window_btn_c_down_sprite);
+    sobj->sprite.x = 3;
+    sobj->sprite.y = 22;
+    D_803A6BF0_89C4A0 = obj;
+
+    obj = func_80371C68_845418(func_8036CFA8_852858, 6, &window_report_save_sprite);
+    obj->data.sobj->sprite.x = 228;
+    obj->data.sobj->sprite.y = -40;
+    sobj = func_80371E68_845618(obj->data.sobj, &window_btn_c_right_sprite);
+    sobj->sprite.x = 3;
+    sobj->sprite.y = 22;
+    D_803A6BF4_89C4A4 = obj;
 
     obj = func_80371C68_845418(UILayout_UpdateNextPageIndicator, 6, &window_page_next_sprite);
     obj->data.sobj->sprite.x = 280;
@@ -828,6 +1176,11 @@ void UILayout_InitHeader(void) {
     obj->data.sobj->sprite.x = 124;
     obj->data.sobj->sprite.y = -40;
     UILayout_Title = obj;
+
+    obj = func_80371C68_845418(func_8036CD08_8525B8, 6, &window_compare_previous_sprite);
+    obj->data.sobj->sprite.x = 124;
+    obj->data.sobj->sprite.y = -40;
+    D_803A6C00_89C4B0 = obj;
 }
 
 void UILayout_ShowPanel(s32 show) {

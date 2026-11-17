@@ -1169,7 +1169,3 @@ void UIElement_SetSpriteColor(UIElement* el, s32 r, s32 g, s32 b, s32 a) {
         el->spriteObj->data.sobj->sprite.alpha = a;
     }
 }
-
-s32 UIElement_GetWidth(UIElement* el) {
-    return el->width;
-}

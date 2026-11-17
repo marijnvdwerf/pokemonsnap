@@ -67,7 +67,6 @@ s32 func_credits_801DCB24(s32 sceneId) {
     D_credits_801ECDA0 = sceneId;
     D_credits_801DEC40 = (uintptr_t) window_VRAM - (uintptr_t) credits_VRAM_END;
     gtlDisableNearClipping(1);
-    gtlSetIntervals(1, 2);
     osCreateMesgQueue(&D_credits_801ECC68, D_credits_801ECC40, ARRAY_COUNT(D_credits_801ECC40));
     osCreateThread(&D_credits_801E9A90, 0x64, func_credits_801DCA1C, NULL, &D_credits_801ECC40, 0x31);
     osStartThread(&D_credits_801E9A90);

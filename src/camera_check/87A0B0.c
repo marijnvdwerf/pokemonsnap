@@ -114,7 +114,7 @@ void func_camera_check_801DCA60(void) {
     UIText_Initialize();
     func_80375284_848A34(3);
     func_80375284_848A34(2);
-    auSetBGMVolume(0, 0x7F00);
+    auSetBGMVolume(0, 0x7800);
     func_camera_check_801DF938();
 }
 

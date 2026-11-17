@@ -223,8 +223,8 @@ typedef struct UnkStruct800BEDF8 {
 } UnkStruct800BEDF8; // size = 0x28
 
 typedef struct PlayerName {
-    /* 0x00 */ char data[0x10];
-} PlayerName; // size = 0x10
+    /* 0x00 */ char data[0xC];
+} PlayerName; // size = 0xC
 
 typedef struct PokemonPhotoData {
     /* 0x00 */ s32 pokemonID : 13;
@@ -322,13 +322,13 @@ typedef struct IdleScript {
 } IdleScript; // VLA
 
 typedef struct AlbumComment {
-    /* 0x00 */ s16 text[32];
-} AlbumComment;
+    /* 0x00 */ s16 text[15];
+} AlbumComment; // size = 0x1E
 
 typedef struct AlbumPhotoData {
     /* 0x000 */ PhotoData photoData;
     /* 0x3A0 */ AlbumComment comment;
-} AlbumPhotoData; // size = 0x3E0
+} AlbumPhotoData; // size = 0x3C0
 
 typedef struct UIFrame {
     /* 0x00 */ GObj* sprites[9];

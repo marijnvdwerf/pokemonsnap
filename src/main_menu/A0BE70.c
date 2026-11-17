@@ -192,11 +192,13 @@ void func_800E5074_A0C604(void) {
     omCreateProcess(gobj, animUpdateModelTreeAnimation, 1, 1);
 }
 
-void func_800E5130_A0C6C0(GObj* gobj) {
-    SObj* sobj = gobj->userData;
+void func_800E5130_A0C6C0(SObj* sobj) {
     f32 color;
 
-    sobj->sprite.red = sobj->sprite.green = sobj->sprite.blue = sobj->sprite.alpha = 0;
+    sobj->sprite.red = 0;
+    sobj->sprite.green = 0;
+    sobj->sprite.blue = 0;
+    sobj->sprite.alpha = 0;
 
     sobj->sprite.attr &= ~SP_HIDDEN;
 
@@ -211,12 +213,6 @@ void func_800E5130_A0C6C0(GObj* gobj) {
     }
 
     sobj->sprite.attr |= SP_HIDDEN;
-    omEndProcess(NULL);
-}
-
-void func_800E5330_A0C8C0(SObj* sobj) {
-    omCreateProcess(sobj->obj, func_800E5130_A0C6C0, 0, 1);
-    sobj->obj->userData = sobj;
 }
 
 void func_800E5370_A0C900(GObj* arg0) {
@@ -231,13 +227,13 @@ void func_800E5370_A0C900(GObj* arg0) {
     while (true) {
         switch (D_800E832C_A0F8BC) {
             case 0xD2:
-                func_800E5330_A0C8C0(sobj1);
+                func_800E5130_A0C6C0(sobj1);
                 break;
             case 0x1E0:
-                func_800E5330_A0C8C0(sobj0);
+                func_800E5130_A0C6C0(sobj0);
                 break;
             case 0x2EE:
-                func_800E5330_A0C8C0(sobj2);
+                func_800E5130_A0C6C0(sobj2);
                 break;
         }
         ohWait(1);
@@ -267,8 +263,8 @@ void func_800E5468_A0C9F8(void) {
 
 void func_800E5574_A0CB04(GObj* arg0) {
     func_800AB9A4();
-    auSetBGMVolume(0, 0x7F00);
-    auSetBGMVolume(1, 0x7F00);
+    auSetBGMVolume(0, 0x7800);
+    auSetBGMVolume(1, 0x7800);
 
     while (true) {
         switch (D_800E832C_A0F8BC) {

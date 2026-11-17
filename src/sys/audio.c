@@ -252,9 +252,9 @@ s32 auCurrentFxType = 0;
 s32 auRestarting = 0;
 s32 auFrameCounter = 1;
 s16 auSampleCount[] = { 0, 0, 0, 0 };
-u8 auGlobalSoundVolume = 127;
+u8 auGlobalSoundVolume = 120;
 u8 auGlobalSoundReverbAmt = 0;
-u32 D_800423E0 = 0x7F00;
+u32 D_800423E0 = 0x7800;
 
 u8 auHeapBuffer[0x4B000];
 u32 D_80096250;
@@ -901,7 +901,7 @@ void auCreatePlayers(void) {
         auBGMPlayerStatus[i] = 0;
         auBGMSongId[i] = -1;
         auBGMVolTimer[i] = 0;
-        auBGMVolume[i] = 32512.0f;
+        auBGMVolume[i] = 30720.0f;
         auSongVolRate[i] = 0.0f;
     }
 }
@@ -1057,8 +1057,8 @@ void auThreadMain(UNUSED void* arg) {
                 auBGMVolume[i] += auSongVolRate[i];
                 if (auBGMVolume[i] < 0.0f) {
                     auBGMVolume[i] = 0.0f;
-                } else if (auBGMVolume[i] > 32512.0f) {
-                    auBGMVolume[i] = 32512.0f;
+                } else if (auBGMVolume[i] > 30720.0f) {
+                    auBGMVolume[i] = 30720.0f;
                 }
                 alCSPSetVol(auBGMPlayers[i], auBGMVolume[i]);
             }
@@ -1180,8 +1180,8 @@ void auStopSong(s32 playerId) {
 }
 
 void auSetBGMVolume(s32 playerID, u32 vol) {
-    if (vol > 0x7F00) {
-        vol = 0x7F00;
+    if (vol > 0x7800) {
+        vol = 0x7800;
     }
 
     alCSPSetVol(auBGMPlayers[playerID], vol);
@@ -1190,8 +1190,8 @@ void auSetBGMVolume(s32 playerID, u32 vol) {
 }
 
 void auSetBGMVolumeSmooth(s32 playerID, u32 vol, u32 time) {
-    if (vol > 0x7F00) {
-        vol = 0x7F00;
+    if (vol > 0x7800) {
+        vol = 0x7800;
     }
 
     if (time != 0) {
@@ -1350,8 +1350,8 @@ void auStopAllSounds(void) {
 }
 
 void func_80022C0C(u32 arg0) {
-    if (arg0 > 0x7F00) {
-        arg0 = 0x7F00;
+    if (arg0 > 0x7800) {
+        arg0 = 0x7800;
     }
     D_800423E0 = arg0;
 }
@@ -1521,8 +1521,8 @@ void auSetSoundGlobalVolume(u8 arg0) {
     s32 i;
     OSIntMask mask;
 
-    if (arg0 > 127) {
-        arg0 = 127;
+    if (arg0 > 120) {
+        arg0 = 120;
     }
 
     auGlobalSoundVolume = arg0;

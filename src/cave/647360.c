@@ -8,7 +8,7 @@ extern f32 D_8012A0F8_1F5EA8;
 extern AnimCmd* D_80145E30_211BE0;
 extern AnimCmd** D_80146AB0_212860;
 extern AnimCmd D_801474EC_21329C;
-extern AnimCmd* D_80147540_2132F0;
+extern AnimCmd* D_80147540_2132F0[];
 extern AnimCmd** D_80148420_2141D0;
 extern AnimCmd D_80148EA0_214C50;
 
@@ -296,7 +296,7 @@ void func_802C57A4_647C54(GObj* obj) {
 
     for (i = 239; i > 0; i--) {
         fader += -1.0f / steps;
-        vol = 32512.0f * fader;
+        vol = 30720.0f * fader;
         auSetBGMVolume(0, vol);
         auSetBGMVolume(1, vol);
         ohWait(1);
@@ -460,7 +460,7 @@ void func_802C5DFC_6482AC(GObj* obj) {
     cam->animSpeed = 0.5f;
     animSetCameraAnimation(cam, &D_80148EA0_214C50, 0.0f);
     proc = omCreateProcess(camObj, animUpdateCameraAnimation, 1, 1);
-    PlayerModel_SetAnimation(&D_80147540_2132F0, &D_80148420_2141D0, 0.0f, 0.5f);
+    PlayerModel_SetAnimation(D_80147540_2132F0, &D_80148420_2141D0, 0.0f, 0.5f);
     D_802C8040_64A4F0 = 0;
     obj->fnAnimCallback = func_802C5BB0_648060;
     omCreateProcess(obj, func_802C5CEC_64819C, 0, 1);

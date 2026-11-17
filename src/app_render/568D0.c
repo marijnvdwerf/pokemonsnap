@@ -20,9 +20,9 @@ void func_800AAF20(void) {
     auSetBGMExtraReverb(BGM_PLAYER_MAIN, 0);
     auSetBGMExtraReverb(BGM_PLAYER_AUX, 0);
     auStopBGM();
-    auSetBGMVolume(BGM_PLAYER_MAIN, 0x7F00);
-    auSetBGMVolume(BGM_PLAYER_AUX, 0x7F00);
-    auSetSoundGlobalVolume(0x7F);
+    auSetBGMVolume(BGM_PLAYER_MAIN, 0x7800);
+    auSetBGMVolume(BGM_PLAYER_AUX, 0x7800);
+    auSetSoundGlobalVolume(0x78);
     for (i = 0; i < 16; i++)
         auSetBGMChannelVolume(BGM_PLAYER_MAIN, i, 0x7F);
 }

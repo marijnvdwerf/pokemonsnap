@@ -63,13 +63,13 @@ s32 func_801E28D8_9D9248(UnkStruct800BEDF8* arg0, s32* arg1) {
     if ((arg0->pressedButtons & STICK_SLOW_UP) && !(arg0->currentButtons & (STICK_SLOW_LEFT | STICK_SLOW_RIGHT))) {
         do {
             *arg1 = (*arg1 + 7) % 8;
-        } while (D_80230E14_A27784[*arg1].id == 35);
+        } while (D_80230E14_A27784[*arg1].id == BUTTON_NONE);
         auPlaySound(SOUND_ID_65);
     }
     if ((arg0->pressedButtons & STICK_SLOW_DOWN) && !(arg0->currentButtons & (STICK_SLOW_LEFT | STICK_SLOW_RIGHT))) {
         do {
             *arg1 = (*arg1 + 1) % 8;
-        } while (D_80230E14_A27784[*arg1].id == 35);
+        } while (D_80230E14_A27784[*arg1].id == BUTTON_NONE);
         auPlaySound(SOUND_ID_65);
     }
     if (arg0->pressedButtons & B_BUTTON) {
@@ -166,13 +166,13 @@ s32 func_801E2EB0_9D9820(void) {
                 case 2:
                     func_801E1568_9D7ED8(0);
                     return 1;
-                case 18:
+                case 32:
                     func_801E1568_9D7ED8(0x1E);
                     return 2;
-                case 25:
+                case 42:
                     func_801E1568_9D7ED8(0x1E);
                     return 3;
-                case 17:
+                case BUTTON_GO_TO_LAB:
                     func_801E1568_9D7ED8(0x1E);
                     return 5;
             }
@@ -205,7 +205,7 @@ s32 func_801E3000_9D9970(void) {
                 if (sp2C->pressedButtons & A_BUTTON) {
                     auPlaySound(SOUND_ID_66);
                     switch (D_80230E14_A27784[sp28].id) {
-                        case 29:
+                        case 46:
                             if (func_800BF864_5C704() != 0) {
                                 func_801DDCD4_9D4644(1);
                                 func_801DE078_9D49E8(1);
@@ -221,7 +221,7 @@ s32 func_801E3000_9D9970(void) {
                             UILayout_WaitPanelTransitionComplete();
                             D_80203008_9F9978 = 4;
                             break;
-                        case 31:
+                        case 49:
                             func_801E1AC4_9D8434();
                             D_80202EC0_9F9830 = 0;
                             func_801E28D8_9D9248(NULL, &D_80202EC0_9F9830);
@@ -260,7 +260,7 @@ s32 func_801E3000_9D9970(void) {
                     auPlaySound(SOUND_ID_66);
 
                     switch (D_80230E14_A27784[sp28].id) {
-                        case 28:
+                        case 45:
                             UILayout_CreateButtons(D_80202FA8_9F9918);
                             FocusMark_SetTargetPos(0x16, 0xC5);
                             func_801DE7F8_9D5168(1);
@@ -299,7 +299,6 @@ s32 func_801E3000_9D9970(void) {
                     func_801DE7F8_9D5168(0);
                     UILayout_WaitPanelTransitionComplete();
                     D_80203008_9F9978 = 2;
-                    break;
                 }
 
                 if (sp2C->pressedButtons & STICK_SLOW_RIGHT) {
@@ -367,14 +366,14 @@ s32 func_801E3604_9D9F74(void) {
             if (sp3C->pressedButtons & A_BUTTON) {
                 auPlaySound(SOUND_ID_66);
                 switch (D_80230E14_A27784[sp38].id) {
-                    case 29:
+                    case BUTTON_ENLARGE:
                         sp2C = 0;
                         sp28 = 0;
                         FocusMark_SetTargetSize(0x32, 0x25);
                         func_801E2AC0_9D9430(NULL, &sp2C, &sp28);
                         sp30 = true;
                         break;
-                    case 31:
+                    case BUTTON_RETURN_TO_COVER:
                         func_801E1F20_9D8890();
                         D_80202EC0_9F9830 = 2;
                         func_801E28D8_9D9248(NULL, &D_80202EC0_9F9830);
@@ -440,14 +439,14 @@ s32 func_801E38DC_9DA24C(void) {
                     auPlaySound(SOUND_ID_66);
 
                     switch (D_80230E14_A27784[sp28].id) {
-                        case 28:
+                        case BUTTON_CHECK:
                             UILayout_CreateButtons(D_80202FA8_9F9918);
                             FocusMark_SetTargetPos(0x16, 0xC5);
                             func_801E00E0_9D6A50(1);
                             UILayout_WaitPanelTransitionComplete();
                             D_80203014_9F9984 = 3;
                             break;
-                        case 31:
+                        case BUTTON_RETURN_TO_COVER:
                             func_801E2340_9D8CB0();
                             D_80202EC0_9F9830 = 1;
                             func_801E28D8_9D9248(NULL, &D_80202EC0_9F9830);
@@ -484,6 +483,7 @@ void func_801E3B18_9DA488(void) {
     D_80230E14_A27784 = UILayout_GetButtons();
     FocusMark_MoveFront();
     D_80202EC0_9F9830 = 0;
+    func_8036D01C_8528CC(1);
     func_800AA85C(0x18, 0xC);
     func_800AA870(0xF0000);
 

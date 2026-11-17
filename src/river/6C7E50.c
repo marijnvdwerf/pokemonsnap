@@ -75,7 +75,7 @@ void func_802E01F4_6C7FD4(GObj* obj) {
 
     for (i = 239; i > 0; i--) {
         fader += -1.0f / steps;
-        vol = 32512.0f * fader;
+        vol = 30720.0f * fader;
         auSetBGMVolume(0, vol);
         auSetBGMVolume(1, vol);
         ohWait(1);

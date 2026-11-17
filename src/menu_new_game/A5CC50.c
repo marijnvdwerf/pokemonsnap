@@ -25,7 +25,7 @@ char* D_800E2FF0[] = {
     "ば", "び", "ぶ", "べ", "ぼ",
     "ぱ", "ぴ", "ぷ", "ぺ", "ぽ",
     "ぁ", "ぃ", "ぅ", "ぇ", "ぉ",
-    "っ", "ゃ", "ゅ", "ょ", "\xA1\xDD",
+    "っ", "ゃ", "ゅ", "ょ", "−",
     "ア", "イ", "ウ", "エ", "オ",
     "カ", "キ", "ク", "ケ", "コ",
     "サ", "シ", "ス", "セ", "ソ",
@@ -42,8 +42,7 @@ char* D_800E2FF0[] = {
     "バ", "ビ", "ブ", "ベ", "ボ",
     "パ", "ピ", "プ", "ペ", "ポ",
     "ァ", "ィ", "ゥ", "ェ", "ォ",
-    "ッ", "ャ", "ュ", "ョ", "\xA1\xDD",
-
+    "ッ", "ャ", "ュ", "ョ", "−",
     "Ａ", "Ｂ", "Ｃ", "Ｄ", "Ｅ",
     "Ｆ", "Ｇ", "Ｈ", "Ｉ", "Ｊ",
     "Ｋ", "Ｌ", "Ｍ", "Ｎ", "Ｏ",
@@ -59,33 +58,15 @@ char* D_800E2FF0[] = {
     "０", "１", "２", "３", "４",
     "５", "６", "７", "８", "９",
     "！", "？", "、", "。", "・",
-    "\xA1\xDD", "\xA1\xC1", "　", "　", "　",
+    "−", "〜", "　", "　", "　",
     "　", "　", "　", "　", "　",
-
-    "Ａ", "Ｂ", "Ｃ", "Ｄ", "Ｅ",
-    "Ｆ", "Ｇ", "Ｈ", "Ｉ", "Ｊ",
-    "Ｋ", "Ｌ", "Ｍ", "Ｎ", "Ｏ",
-    "Ｐ", "Ｑ", "Ｒ", "Ｓ", "Ｔ",
-    "Ｕ", "Ｖ", "Ｗ", "Ｘ", "Ｙ",
-    "Ｚ", "ａ", "ｂ", "ｃ", "ｄ",
-    "ｅ", "ｆ", "ｇ", "ｈ", "ｉ",
-    "ｊ", "ｋ", "ｌ", "ｍ", "ｎ",
-    "ｏ", "ｐ", "ｑ", "ｒ", "ｓ",
-    "ｔ", "ｕ", "ｖ", "ｗ", "ｘ",
-    "ｙ", "ｚ", "０", "１", "２",
-    "３", "４", "５", "６", "７",
-    "８", "９", "†", "‡", "¶",
-    "\xA1\xC1", "！", "？", "＠", "＃",
-    "％", "＆", "＊", "（", "）",
-    "＿", "＋", "＝", "ー", "’",
-    "”", "；", "：", "／", "＄",
-    "．", "，", "＜", "＞", "♂",
-    "♀", "［", "］", "ε", "　",
-    "\0",
 };
 // clang-format on
 
-char* D_800E356C[] = { "←", "→", "　", "End" };
+char* D_800E356C[] = {
+    "ひらがな", "もどる", "カタカナ", "すすむ", "えいすう",
+    "おわり",
+};
 
 ScreenSettings menu_new_game_video_settings = {
     D_803B5000,    /* fb1 */
@@ -128,8 +109,21 @@ void func_800E18A0_A5CC50(SObj* arg0, u8 color) {
     arg0->sprite.blue = color;
 }
 
-char** func_800E18B4_A5CC64(s32 arg0) {
-    return &D_800E2FF0[255];
+char** func_800E18B4_A5CC64(s8 arg0) {
+    char** ret;
+
+    switch (arg0) {
+        case 0:
+            ret = D_800E2FF0;
+            break;
+        case 1:
+            ret = &D_800E2FF0[85];
+            break;
+        case 2:
+            ret = &D_800E2FF0[170];
+            break;
+    }
+    return ret;
 }
 
 void func_800E18C4_A5CC74(void) {
@@ -180,9 +174,7 @@ void func_800E1A0C_A5CDBC(void) {
     UIText_SetShadowOffset(1);
     UIText_SetSpacing(-1, 3);
     UIElement_SetFont(id, FONT_12);
-    UIElement_PrintText(id, "Enter your name on the card.\n"
-                            "Choose with the Control Stick\n"
-                            "and select with the \\a Button!");
+    UIElement_PrintText(id, "カードに　なまえを　かいてね。\n３" "Dスティックで　えらんで\n\\aボタンで　けってい！");
 
     // character grid
     for (i = 0; i < ARRAY_COUNT(D_801180C0); i++) {
@@ -201,7 +193,7 @@ void func_800E1A0C_A5CDBC(void) {
     UIText_SetSpacing(0, 4);
 
     // name input
-    id = UIElement_Create(203, 64, 62, 12, UI_FLAG_32BIT);
+    id = UIElement_Create(206, 64, 60, 12, UI_FLAG_32BIT);
     UIElement_SetFont(id, FONT_12);
     UIElement_SetColor(id, UI_BACKGROUND, 0, 0, 0, 0);
     UIElement_SetColor(id, UI_FOREGROUND, 0, 0, 0, 255);
@@ -232,9 +224,8 @@ void func_800E1CF8_A5D0A8(s8 arg0) {
     }
 
     temp_s1 = 0;
-    func_8036D4B4_840C64(1, 0);
 
-    for (i = 0; i < ARRAY_COUNT(D_801180C0) - 1; i++) {
+    for (i = 0; i < 17; i++) {
         temp_s2 = D_801180C0[i];
         for (j = 0; j < 5; j++) {
             UIElement_SetTextPos(temp_s2, j * 13, 0);
@@ -242,19 +233,20 @@ void func_800E1CF8_A5D0A8(s8 arg0) {
         }
     }
 
-    func_8036D4B4_840C64(1, 1);
     temp_s1 = 0;
-    temp_s2 = D_801180C0[i];
-    for (j = 0; j < 4; j++) {
-        UIElement_SetTextPos(temp_s2, j * 13, 0);
-        UIElement_PrintText(temp_s2, D_800E356C[temp_s1++]);
+    for (; i < ARRAY_COUNT(D_801180C0); i++) {
+        temp_s2 = D_801180C0[i];
+        for (j = 0; j < 2; j++) {
+            UIElement_SetTextPos(temp_s2, j * 37, 0);
+            UIElement_PrintText(temp_s2, D_800E356C[temp_s1++]);
+        }
     }
 }
 
 void func_800E1E94_A5D244(void) {
     FocusMark_Create();
     FocusMark_Show(false);
-    FocusMark_SetTargetSize(4, 5);
+    FocusMark_SetTargetSize(5, 5);
     FocusMark_SetTargetPos(25, 22);
     FocusMark_MoveFront();
     FocusMark_Show(true);
@@ -281,7 +273,7 @@ void func_800E1F58_A5D308(GObj* arg0) {
     func_800E1CF8_A5D0A8(0);
     func_800E1E94_A5D244();
     func_800E1EE4_A5D294();
-    auSetBGMVolume(0, 0x7F00);
+    auSetBGMVolume(0, 0x7800);
     auPlaySong(0, 12);
     func_800E2ED0_A5E280();
     auSetBGMVolumeSmooth(0, 0, 60);

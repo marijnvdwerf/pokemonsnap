@@ -1,12 +1,6 @@
 #include "valley.h"
 
-typedef struct SomeC {
-    /* 0x00 */ char* unk_00;
-    /* 0x04 */ u8 unk_04;
-    /* 0x05 */ u8 unk_05;
-    /* 0x06 */ char unk_06[0x2];
-    /* 0x08 */ s32 unk_08;
-} SomeC; // size = 0xC
+#include "oak_dialogue.h"
 
 extern AnimationHeader D_802D4168_7AD6F8;
 extern AnimationHeader D_802D417C_7AD70C;
@@ -18,8 +12,7 @@ extern PokemonInitData D_802D41E8_7AD778;
 extern AnimationHeader D_802D4220_7AD7B0;
 extern Sprite valley_oak_sprite;
 extern Sprite valley_textbox_sprite;
-extern SomeC D_802EC51C_7C5AAC[];
-extern SomeC D_802EC5D0_7C5B60[];
+extern ValleyDialoguePage D_802EC5D0_7C5B60[];
 extern s32 D_802EC5E8_7C5B78;
 extern s32 D_802EC5EC_7C5B7C;
 extern Sprite* D_802EC5F0_7C5B80[];
@@ -190,16 +183,20 @@ void func_802CFE8C_7A941C(void) {
 
     Msg_SetInteractive();
 
-    for (i = 0; D_802EC51C_7C5AAC[i].unk_00 != NULL; i++) {
+    for (i = 0; D_802EC51C_7C5AAC[i].text != NULL; i++) {
     start:
-        sprintf(msg, D_802EC51C_7C5AAC[i].unk_00, D_802EC51C_7C5AAC[i].unk_08);
-        Msg_ShowMessage(msg, 62, 169, 255, 255, 255, 255, 4, 0);
+        sprintf(msg, D_802EC51C_7C5AAC[i].text, D_802EC51C_7C5AAC[i].formatArg);
+        Msg_ShowMessage(msg, 58, 167, 255, 255, 255, 255, 4, 0);
+
+        if (D_802EC51C_7C5AAC[i].soundID != 0) {
+            auPlaySoundWithParams(D_802EC51C_7C5AAC[i].soundID, 0x7FFF, 0x40, 0.75f, 0);
+        }
 
         while (true) {
             ohWait(1);
 
             if (Msg_IsMessagePrinted()) {
-                if (D_802EC51C_7C5AAC[i].unk_05 == 0) {
+                if (D_802EC51C_7C5AAC[i].expression == 0) {
                     D_802EC5E8_7C5B78 = 1;
                     D_802EC5EC_7C5B7C = 0;
                 } else {
@@ -211,7 +208,7 @@ void func_802CFE8C_7A941C(void) {
                     auPlaySound(SOUND_ID_77);
                     break;
                 } else if (gContInputPressedButtons & A_BUTTON) {
-                    if (D_802EC51C_7C5AAC[i].unk_04 == 1) {
+                    if (D_802EC51C_7C5AAC[i].repeatPrompt == 1) {
                         i = 2;
                         auPlaySound(SOUND_ID_83);
                         goto start;
@@ -221,7 +218,7 @@ void func_802CFE8C_7A941C(void) {
                     break;
                 }
             } else {
-                if (D_802EC51C_7C5AAC[i].unk_05 == 0) {
+                if (D_802EC51C_7C5AAC[i].expression == 0) {
                     D_802EC5E8_7C5B78 = 0;
                     D_802EC5EC_7C5B7C = 0;
                 } else {
@@ -251,10 +248,10 @@ void func_802D017C_7A970C(void) {
     spColor(&sprite->sprite, 0, 0, 0, 0x7F);
     Msg_SetInteractive();
 
-    for (i = 0; D_802EC5D0_7C5B60[i].unk_00 != NULL; i++) {
+    for (i = 0; D_802EC5D0_7C5B60[i].text != NULL; i++) {
         j = 0;
-        sprintf(message, D_802EC5D0_7C5B60[i].unk_00, D_802EC5D0_7C5B60[i].unk_08);
-        Msg_ShowMessage(message, 62, 169, 255, 255, 255, 255, 4, 0);
+        sprintf(message, D_802EC5D0_7C5B60[i].text, D_802EC5D0_7C5B60[i].formatArg);
+        Msg_ShowMessage(message, 58, 167, 255, 255, 255, 255, 4, 0);
 
         while (true) {
             ohWait(1);
@@ -349,14 +346,14 @@ POKEMON_FUNC(func_802D04CC_7A9A5C)
                 break;
             case 210:
                 func_800AB700(D_8034E0B1_827641, 0x2800, 0x5000, 90);
-                auSetBGMVolume(1, 0x7F00);
+                auSetBGMVolume(1, 0x7800);
                 auPlaySong(1, SONG_ID_20);
                 break;
             case 410:
                 func_800AB700(D_8034E0B1_827641, 0x5000, 0x2800, 240);
                 break;
             case 480:
-                auSetBGMVolume(0, 0x7F00);
+                auSetBGMVolume(0, 0x7800);
                 auPlaySong(0, SONG_ID_19);
                 break;
             case 720:
@@ -386,21 +383,6 @@ void func_802D0700_7A9C90(void) {
     omCreateProcess(D_8034E0A8_827638, func_802D04CC_7A9A5C, 0, 1);
 }
 
-void func_802D0754_7A9CE4(s32 arg0) {
-    u32 soundID = 0;
-
-    switch (arg0) {
-        case 0x42:
-            soundID = SOUND_ID_162;
-            break;
-        case 0x51:
-            soundID = SOUND_ID_174;
-            break;
-    }
-    if (soundID != 0) {
-        auPlaySoundWithParams(soundID, 0x7FFF, 0x40, 0.75f, 0);
-    }
-}
 
 void func_802D07BC_7A9D4C(GObj* obj) {
     UNUSED s32 pad[6];
@@ -441,7 +423,6 @@ void func_802D07BC_7A9D4C(GObj* obj) {
         ohWait(1);
     }
 
-    Msg_SetSpecialHandler((void (*)(u8)) func_802D0754_7A9CE4);
     if (!checkPlayerFlag(PFID_HAS_DASH_ENGINE)) {
         func_802CFE8C_7A941C();
         func_800AAED0(0x800);
@@ -449,7 +430,6 @@ void func_802D07BC_7A9D4C(GObj* obj) {
     } else {
         func_802D017C_7A970C();
     }
-    Msg_SetSpecialHandler(NULL);
     var_f20 = 1.0f;
     func_800A7F68(10, 1);
     func_800A7F40(0.0f, 0.0f, 0.0f, 1.0f);
@@ -458,7 +438,7 @@ void func_802D07BC_7A9D4C(GObj* obj) {
     sp38 = 60.0f;
     while (func_800A7460() == 1) {
         var_f20 += -(1.0f / sp38);
-        auSetSoundGlobalVolume((u8) (127.0f * var_f20));
+        auSetSoundGlobalVolume((u8) (120.0f * var_f20));
         ohWait(1);
     }
     auSetSoundGlobalVolume(0);

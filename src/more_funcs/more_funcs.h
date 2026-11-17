@@ -31,10 +31,10 @@ typedef struct UnkBigBoy {
         /* 0x034 */ s32 unk_34[7];
         /* 0x050 */ s32 unk_50;
         /* 0x054 */ PlayerName playerName;
-        /* 0x064 */ u32 unk_64_29 : 3;
+        /* 0x060 */ u32 unk_64_29 : 3;
         /* ----- */ u32 unk_64_22 : 7;
         /* ----- */ u32 unk_64_16 : 6;
-        /* 0x066 */ u32 hasApple : 1;
+        /* 0x062 */ u32 hasApple : 1;
         /* ----- */ u32 hasPesterBall : 1;
         /* ----- */ u32 hasFlute : 1;
         /* ----- */ u32 unk_64_12 : 1;
@@ -42,7 +42,7 @@ typedef struct UnkBigBoy {
         /* ----- */ u32 hasDashEngine : 1;
         /* ----- */ u32 unk_64_09 : 1;
         /* ----- */ u32 unk_64_08 : 1;
-        /* 0x067 */ u32 hasFinishedTutorial : 1;
+        /* 0x063 */ u32 hasFinishedTutorial : 1;
         /* ----- */ u32 unk_64_06 : 1;
         /* ----- */ u32 unk_64_05 : 1;
         /* ----- */ u32 unk_64_04 : 1;
@@ -50,19 +50,18 @@ typedef struct UnkBigBoy {
         /* ----- */ u32 zoomSwitch : 1;
         /* ----- */ u32 invertedY : 1;
         /* ----- */ u32 unk_64_00 : 1;
-        /* 0x068 */ u32 unk_68_31 : 1;
+        /* 0x064 */ u32 unk_68_31 : 1;
         /* ----- */ u32 unk_68_30 : 1;
         /* ----- */ u32 unk_68_29 : 1;
         /* ----- */ u32 unk_68_28 : 1;
         /* ----- */ u32 unk_68_27 : 1;
         /* ----- */ u32 unk_68_26 : 27;
-        /* 0x06C */ s32 unk_6C[69];
-        /* 0x180 */ PhotoData unk_180[69];
-        /* 0xFBA0 */ PhotoData unk_FBA0[4];
-        /* 0x10A20 */ AlbumPhotoData albumPhotos[60];
-        /* 0x1f2a0 */ u8 pad_1F2A0[4];
+        /* 0x068 */ s32 unk_6C[69];
+        /* 0x17C */ PhotoData unk_180[69];
+        /* 0xFB9C */ PhotoData unk_FBA0[4];
+        /* 0x10A1C */ AlbumPhotoData albumPhotos[60];
     } data;
-} UnkBigBoy; // size = 0x1F2A4
+} UnkBigBoy; // size = 0x1EB1C
 
 void func_800BF954_5C7F4(s32, PhotoData*, AlbumComment*);
 s32 func_800C0224_5D0C4(s32);

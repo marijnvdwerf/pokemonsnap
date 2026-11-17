@@ -159,14 +159,16 @@ ControllerEventPrinterWrapper sContEventPrinter;
 OSPfs contPfs[MAXCONTROLLERS];
 OSPfsState contPfsGameNotes[MAXCONTROLLERS][16];
 GbpakInfo contGameBoyPakInfo[MAXCONTROLLERS];
-u8 cont_padding2[0x10];
-u8 contRamDataBlock[BLOCKSIZE];
+// Unreferenced controller state before the published input globals.
+u8 contUnknownInputState[8];
 u16 gContInputCurrentButtons;
 u16 gContInputPressedButtons;
 u16 gContInputHeldButtons;
 u16 gContInputReleasedButtons;
 s8 gContInputStickX;
 s8 gContInputStickY;
+u8 cont_padding2[0x10];
+u8 contRamDataBlock[BLOCKSIZE];
 
 void contUpdateControllerIndices(void) {
     s32 v0 = 0;
@@ -185,79 +187,16 @@ void contUpdateControllerIndices(void) {
 }
 
 void contDetectDevices(void) {
-    s32 i, j, ret;
+    s32 i;
 
     osContStartQuery(&contSIEvtQueue);
     osRecvMesg(&contSIEvtQueue, NULL, OS_MESG_BLOCK);
     osContGetQuery(sContStatus);
     for (i = 0; i < MAXCONTROLLERS; i++) {
-        if (sContStatus[i].errno != 0 || sContStatus[i].status & CONT_CARD_PULL) {
-            if (sContInfo[i].errno == 0 && (sContInfo[i].status & CONT_CARD_ON)) {
-                sContStatus[i].status = CONT_CARD_PULL;
-            } else {
-                sContStatus[i].status = 0;
-            }
-            sContDeviceTypes[i] = CONT_DEV_TYPE_NONE;
-        }
-
         if (sContStatus[i].errno == 0 &&
             (sContStatus[i].status & CONT_CARD_ON) &&
             (!(sContInfo[i].status & CONT_CARD_ON) || sContInfo[i].errno != 0)) {
-            // new device inserted
-            for (j = 0; j < BLOCKSIZE; j++) {
-                contRamDataBlock[j] = OS_PFS_CHECK_ID;
-            }
-            ret = __osContRamWrite(&contSIEvtQueue, i, CONT_BLOCK_DETECT, contRamDataBlock, 0);
-            if (ret == PFS_ERR_NEW_PACK) {
-                ret = __osContRamWrite(&contSIEvtQueue, i, CONT_BLOCK_DETECT, contRamDataBlock, 0);
-            }
-            if (ret != 0) {
-                continue;
-            }
-
-            ret = __osContRamRead(&contSIEvtQueue, i, CONT_BLOCK_DETECT, contRamDataBlock);
-            if (ret == 0 && contRamDataBlock[0x1F] == OS_PFS_CHECK_ID) {
-                sContDeviceTypes[i] = CONT_DEV_TYPE_NONE;
-            } else {
-                for (j = 0; j < BLOCKSIZE; j++) {
-                    contRamDataBlock[j] = 0x85; // what does 0x85 mean?
-                }
-                ret = __osContRamWrite(&contSIEvtQueue, i, CONT_BLOCK_DETECT, contRamDataBlock, 0);
-                if (ret == PFS_ERR_NEW_PACK) {
-                    ret = __osContRamWrite(&contSIEvtQueue, i, CONT_BLOCK_DETECT, contRamDataBlock, 0);
-                }
-                if (ret != 0) {
-                    continue;
-                }
-
-                ret = __osContRamRead(&contSIEvtQueue, i, CONT_BLOCK_DETECT, contRamDataBlock);
-                if (ret == 0 && contRamDataBlock[0x1F] == 0x85) {
-                    sContDeviceTypes[i] = CONT_DEV_TYPE_PRINTER;
-                    if (contPrinterQueue.msg == NULL) {
-                        osCreateMesgQueue(&contPrinterQueue, contPrinterMessages, ARRAY_COUNT(contPrinterMessages));
-                    }
-                } else if (osGbpakInit(&contSIEvtQueue, &contPfs[i], i) == 0) {
-                    sContDeviceTypes[i] = CONT_DEV_TYPE_GAME_BOY_PAK;
-                    if (contGameBoyPakQueue.msg == NULL) {
-                        osCreateMesgQueue(&contGameBoyPakQueue, contGameBoyPakMessages, ARRAY_COUNT(contGameBoyPakMessages));
-                    }
-                    osGbpakReadId(&contPfs[i], &contGameBoyPakInfo[i].id, &contGameBoyPakInfo[i].status);
-                    osGbpakPower(&contPfs[i], OS_GBPAK_POWER_OFF);
-                } else if (osMotorInit(&contSIEvtQueue, &contPfs[i], i) == 0) {
-                    sContDeviceTypes[i] = CONT_DEV_TYPE_RUMBLE_PAK;
-                    if (contRumblePakQueue.msg == NULL) {
-                        osCreateMesgQueue(&contRumblePakQueue, contRumblePakMessages, ARRAY_COUNT(contRumblePakMessages));
-                    }
-                } else if (osPfsInitPak(&contSIEvtQueue, &contPfs[i], i) == 0) {
-                    sContDeviceTypes[i] = CONT_DEV_TYPE_CONTROLLER_PAK;
-                    if (contControllerPakQueue.msg == NULL) {
-                        osCreateMesgQueue(&contControllerPakQueue, contControllerPakMessages, ARRAY_COUNT(contControllerPakMessages));
-                    }
-                    for (j = 0; j < 0x10; j++) {
-                        osPfsFileState(&contPfs[i], j, &contPfsGameNotes[i][j]);
-                    }
-                }
-            }
+            osMotorInit(&contSIEvtQueue, &contPfs[i], i);
         }
         sContInfo[i].errno = sContStatus[i].errno;
         sContInfo[i].status = sContStatus[i].status;
@@ -344,7 +283,6 @@ void contInitialize(void) {
 
     osCreateMesgQueue(&contSIEvtQueue, contSIEvtQueueMessages, ARRAY_COUNT(contSIEvtQueueMessages));
     osSetEventMesg(OS_EVENT_SI, &contSIEvtQueue, (OSMesg) 1);
-    contGameBoyPakQueue.msg = contPrinterQueue.msg = contControllerPakQueue.msg = contRumblePakQueue.msg = NULL;
     osContInit(&contSIEvtQueue, &pattern, sContStatus);
 
     for (i = 0; i < MAXCONTROLLERS; i++) {

@@ -191,7 +191,7 @@ void func_802EDB3C_5EAC0C(GObj* obj) {
 
     while (func_800A7460() == 1) {
         var_f20 += sp34;
-        auSetSoundGlobalVolume(127.0f * var_f20);
+        auSetSoundGlobalVolume(120.0f * var_f20);
         ohWait(1);
     }
 

@@ -314,7 +314,7 @@ POKEMON_FUNC(func_80347724_826E94)
     D_8034AE50_82A5C0 = randRange(360) * TAU / 360.0f;
     D_8034AE54_82A5C4 = randRange(360) * PI / 360.0f;
 
-    position->v.z = (randRange(50) + 80) * 10.0f + 200.0f;
+    position->v.z = (randRange(50) + 80) * 10.0f + 100.0f;
     cmdSendCommand(D_8034AB98_82A308, RAINBOW_CMD_30, obj);
     Pokemon_StartPathProc(obj, func_8034799C_82710C);
 
@@ -349,7 +349,7 @@ POKEMON_FUNC(func_80347940_8270B0)
 POKEMON_FUNC(func_8034799C_82710C)
     s32 counter = 120;
 
-    while (position->v.z > 200.0f && counter--) {
+    while (position->v.z > 100.0f && counter--) {
         position->v.x = sinf(D_8034AE50_82A5C0) * 300.0f;
         D_8034AE50_82A5C0 += PI / 180.0f;
         D_8034AE50_82A5C0 -= (s32) (D_8034AE50_82A5C0 / TAU) * TAU;
@@ -425,7 +425,7 @@ POKEMON_FUNC(func_80347E44_8275B4)
     Pokemon_WaitForFlag(obj, POKEMON_PROCESS_WAIT_ENDED);
 
     position->v.y = 100.0f;
-    position->v.z = 200.0f;
+    position->v.z = 100.0f;
     position->v.x = randRange(2) != 0 ? ((D_80350194_82F904 * 60.0f) + 100.0f) : -((D_80350194_82F904 * 60.0f) + 100.0f);
 
     D_8034AE54_82A5C4 = 0.0f;
@@ -505,7 +505,7 @@ POKEMON_FUNC(func_803482EC_827A5C)
 
     while (true) {
         if (counter2 == 0) {
-            if (position->v.z > 200.0f) {
+            if (position->v.z > 100.0f) {
                 position->v.z -= 2.0f;
             } else {
                 break;
@@ -561,7 +561,7 @@ POKEMON_FUNC(func_80348540_827CB0)
 
     while (D_80350198_82F908 != 0) {
         if (Items_GetPokeFluteCmd() != 0) {
-            auSetBGMVolume(BGM_PLAYER_MAIN, 0x7F00);
+            auSetBGMVolume(BGM_PLAYER_MAIN, 0x7800);
             func_803484F0_827C60(127, &sp40);
             for (i = 0; i < (u32) ARRAY_COUNT(sp50); i++) {
                 auSetBGMChannelVolume(BGM_PLAYER_MAIN, sp50[i], sp40);

@@ -124,7 +124,7 @@ void func_80375224_8489D4(GObj* arg0) {
         D_803A66BC_879E6C--;
         if (D_803A66BC_879E6C == 0 && D_803A66C0_879E70 >= 0) {
             auPlaySong(0, D_803A66C0_879E70);
-            auSetBGMVolume(0, 0x7F00);
+            auSetBGMVolume(0, 0x7800);
         }
     }
 }

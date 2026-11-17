@@ -2,13 +2,13 @@
 
 s32 gLevelID = -1;
 char* gLevelNames[] = {
-    "Beach",
-    "Tunnel",
-    "Volcano",
-    "River",
-    "Cave",
-    "Valley",
-    "Rainbow",
+    "ビーチ",
+    "トンネル",
+    "かざん",
+    "リバー",
+    "どうくつ",
+    "けいこく",
+    "にじのくも",
 };
 
 s32 getLevelId(void) {

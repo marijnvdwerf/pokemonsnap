@@ -1,4 +1,5 @@
 #include "common.h"
+#include "msg_codes.h"
 #include "world/world.h"
 #include "app_level.h"
 
@@ -321,7 +322,7 @@ void updateIdle(GObj* obj) {
     ohWait(1);
     while (func_800A7460() == 1) {
         var_f20 += -(1.0f / duration);
-        auSetSoundGlobalVolume(127.0f * var_f20);
+        auSetSoundGlobalVolume(120.0f * var_f20);
         ohWait(1);
     }
     auSetSoundGlobalVolume(0);
@@ -625,17 +626,15 @@ void processTurnToDirection(GObj* obj) {
     targetYaw = DirectionsList[gDirectionIndex];
     currentYaw = CurrentDirectionYaw;
 
-    while (targetYaw < 0.0f) {
+    if (targetYaw < 0.0f) {
         targetYaw += TAU;
-    }
-    while (targetYaw >= TAU) {
+    } else if (targetYaw >= TAU) {
         targetYaw -= TAU;
     }
 
-    while (currentYaw < 0.0f) {
+    if (currentYaw < 0.0f) {
         currentYaw += TAU;
-    }
-    while (currentYaw >= TAU) {
+    } else if (currentYaw >= TAU) {
         currentYaw -= TAU;
     }
 
@@ -800,7 +799,7 @@ void updateCameraZoomedOut(GObj* obj) {
     gMainCamera->viewMtx.lookAt.at.z = CameraAtPos.z;
 }
 
-char D_80382D68_523178[] = "\\#S0\\[\\]\\#S1";
+char D_80382D68_523178[] = MSG_SHADOW MSG_ICON_NEW_L MSG_ICON_NEW_R MSG_SHADOW;
 s32 D_80382D78_523188 = 0;
 
 void WorldToPlayerCoors(Vec3f* pos) {
@@ -1474,11 +1473,6 @@ GObjFunc D_80382D84_523194[] = {
     NULL,
 };
 s32 D_80382D9C_5231AC = 0;
-s32 MainCameraBlinkTimeout = 0;
-s32 D_80382DA4_5231B4 = 0;
-s32 D_80382DA8_5231B8 = 0;
-s32 D_80382DAC_5231BC = 0;
-s32 D_80382DB0_5231C0 = 0;
 
 void vibrateCamera(GObj* obj) {
     f32 phase = 0.0f;
@@ -1718,9 +1712,9 @@ void func_8035464C_4F4A5C(GObj* arg0) {
     for (i = duration; i > 0; i--) {
         var_f20 += var_f24;
         var_f22 += var_f24;
-        auSetBGMVolume(BGM_PLAYER_MAIN, 32512.0f * var_f20);
-        auSetBGMVolume(BGM_PLAYER_AUX, 32512.0f * var_f20);
-        auSetCurrentSoundsGlobalVolume(127.0f * var_f20);
+        auSetBGMVolume(BGM_PLAYER_MAIN, 30720.0f * var_f20);
+        auSetBGMVolume(BGM_PLAYER_AUX, 30720.0f * var_f20);
+        auSetCurrentSoundsGlobalVolume(120.0f * var_f20);
         ohWait(1);
     }
     omEndProcess(NULL);
@@ -1867,16 +1861,16 @@ void Tutorial_ShowMessage(s32 msgID) {
     if (msgID != 0) {
         switch (msgID) {
             case MESSAGE_PRESS_Z:
-                message = "Press \\z to aim.";
+                message = MSG_ICON_Z "Ｚトリガ−で　カメラをかまえて";
                 break;
             case MESSAGE_PRESS_A:
-                message = "Press \\a to shoot.";
+                message = MSG_ICON_A "Ａボタンで　シャッタ−をきろう";
                 break;
             case MESSAGE_TAKE_PICTURES:
-                message = "Try to take a lot of Pokεmon pictures!";
+                message = "ポケモンを　たくさんとってね";
                 break;
             case MESSAGE_USE_CONTROL_STICK:
-                message = "Please use the Control Stick.";
+                message = "３Ｄスティックも　つかってね";
                 break;
         }
 
@@ -2132,7 +2126,7 @@ void processOutOfFilm(GObj* arg0) {
         spColor(&sobj2->sprite, 255, 255, 255, var_s2);
         ohWait(1);
     }
-    Msg_ShowMessage("You're out of film!", 160, 130, 255, 255, 255, 255, 5, MSG_ALIGN_CENTER);
+    Msg_ShowMessage("フィルムが　なくなりました", 80, 130, 255, 255, 255, 255, 5, MSG_ALIGN_LEFT);
     auStopBGM();
     auStopAllSounds();
     for (i = 0; i < 16; i++) {
@@ -2186,7 +2180,7 @@ void finishLevel(GObj* arg0) {
     ohWait(1);
     while (func_800A7460() == 1) {
         volume += -(1.0f / duration);
-        auSetSoundGlobalVolume(127.0f * volume);
+        auSetSoundGlobalVolume(120.0f * volume);
         ohWait(1);
     }
     auSetSoundGlobalVolume(0);

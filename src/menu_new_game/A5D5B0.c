@@ -10,7 +10,7 @@ static s32 menu_new_game_CursorX;
 static s32 menu_new_game_CursorY;
 static s32 D_80168128;
 static s8 D_8016812C;
-static char D_80168130[16];
+static char D_80168130[12];
 static u8 D_80168140[3];
 static u8 D_80168143;
 static u8 D_80168144;
@@ -20,25 +20,29 @@ static u8 D_8016814C;
 void func_800E2800_A5DBB0(void);
 void func_800E2758_A5DB08(void);
 void func_800E28C0_A5DC70(void);
-u8** func_800E18B4_A5CC64(s32 arg0);
+char** func_800E18B4_A5CC64(s8 arg0);
+void func_800E1CF8_A5D0A8(s8 arg0);
 
 void func_800E2200_A5D5B0(void) {
-    if (menu_new_game_CursorY < 19) {
-        FocusMark_SetTargetSize(4, 5);
+    s32 spacing;
+
+    if (menu_new_game_CursorY < 17) {
+        FocusMark_SetTargetSize(5, 5);
         FocusMark_SetTargetPos(menu_new_game_CursorX * 13 + 25, menu_new_game_CursorY * 10 + 22);
         return;
     }
-    if (menu_new_game_CursorX < 2) {
-        FocusMark_SetTargetSize(4, 5);
-        FocusMark_SetTargetPos(menu_new_game_CursorX * 13 + 25, menu_new_game_CursorY * 10 + 22);
-        return;
+    spacing = 37;
+    if (menu_new_game_CursorX == 0) {
+        FocusMark_SetTargetSize(28, 5);
+    } else {
+        FocusMark_SetTargetSize(20, 5);
+        spacing = 36;
     }
-    FocusMark_SetTargetSize(15, 5);
-    FocusMark_SetTargetPos(63, menu_new_game_CursorY * 10 + 22);
+    FocusMark_SetTargetPos(menu_new_game_CursorX * spacing + 25, menu_new_game_CursorY * 10 + 22);
 }
 
 void func_800E2314_A5D6C4(void) {
-    menu_new_game_CursorX = 2;
+    menu_new_game_CursorX = 1;
     menu_new_game_CursorY = 19;
     func_800E2200_A5D5B0();
     auPlaySound(SOUND_ID_65);
@@ -47,7 +51,7 @@ void func_800E2314_A5D6C4(void) {
 void func_800E2350_A5D700(void) {
     s8 i;
 
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < 6; i++) {
         D_80168130[i] = 0;
     }
     D_80168143 = 0;
@@ -65,7 +69,7 @@ void func_800E23B0_A5D760(void) {
 }
 
 void func_800E23E0_A5D790(s32 buttons) {
-    if (menu_new_game_CursorY < 19) {
+    if (menu_new_game_CursorY < 17) {
         if (buttons & 0x10000) {
             menu_new_game_CursorY--;
             if (menu_new_game_CursorY < 0) {
@@ -85,7 +89,7 @@ void func_800E23E0_A5D790(s32 buttons) {
             menu_new_game_CursorX++;
             menu_new_game_CursorX %= 5;
         }
-        if (menu_new_game_CursorY >= 19) {
+        if (menu_new_game_CursorY >= 17) {
             D_80168128 = menu_new_game_CursorX;
             menu_new_game_CursorX = menu_new_game_CursorX / 3;
             auPlaySound(SOUND_ID_65);
@@ -101,18 +105,12 @@ void func_800E23E0_A5D790(s32 buttons) {
             menu_new_game_CursorY = menu_new_game_CursorY % 20;
         }
         if (buttons & 0x80000) {
-            menu_new_game_CursorX--;
-            if (menu_new_game_CursorX < 0) {
-                menu_new_game_CursorX = 0;
-            }
+            menu_new_game_CursorX = 0;
         }
         if (buttons & 0x40000) {
-            menu_new_game_CursorX++;
-            if (menu_new_game_CursorX >= 3) {
-                menu_new_game_CursorX = 2;
-            }
+            menu_new_game_CursorX = 1;
         }
-        if (menu_new_game_CursorY < 19) {
+        if (menu_new_game_CursorY < 17) {
             menu_new_game_CursorX = D_80168128;
             auPlaySound(69);
         } else {
@@ -126,14 +124,18 @@ void func_800E2590_A5D940(UnkStruct800BEDF8* arg0) {
     func_800E2200_A5D5B0();
 }
 
-void func_800E25B8_A5D968(void) {
+void func_800E25B8_A5D968(UnkStruct800BEDF8* arg0) {
+    D_8016812C++;
+    D_8016812C %= 3;
+    func_800E1CF8_A5D0A8(D_8016812C);
+    auPlaySound(75);
 }
 
 void func_800E25C0_A5D970(void) {
     u8* src;
     u8* dst;
 
-    if (D_80168143 >= 14) {
+    if (D_80168143 >= 10) {
         func_800E2314_A5D6C4();
         return;
     }
@@ -147,31 +149,47 @@ void func_800E25C0_A5D970(void) {
     UIElement_Draw(D_80118110);
     UIElement_SetTextPos(D_80118110, 0, 0);
     UIElement_PrintText(D_80118110, D_80168130);
-    if (D_80168143 < 14) {
+    if (D_80168143 < 10) {
         D_80168143 += 2;
     }
-    if (D_80168143 == 14) {
+    if (D_80168143 == 10) {
         func_800E2314_A5D6C4();
     }
 }
 
 void func_800E26A0_A5DA50(void) {
-    switch (menu_new_game_CursorX) {
-        case 0:
-            func_800E2800_A5DBB0();
-            break;
-        case 1:
-            func_800E2758_A5DB08();
-            break;
-        default:
-            func_800E28C0_A5DC70();
-            D_80168144 = 2;
-            break;
+    if (menu_new_game_CursorX == 0) {
+        switch (menu_new_game_CursorY) {
+            case 17:
+                D_8016812C = 0;
+                break;
+            case 18:
+                D_8016812C = 1;
+                break;
+            case 19:
+                D_8016812C = 2;
+                break;
+        }
+        func_800E1CF8_A5D0A8(D_8016812C);
+        auPlaySound(75);
+    } else {
+        switch (menu_new_game_CursorY) {
+            case 17:
+                func_800E2800_A5DBB0();
+                break;
+            case 18:
+                func_800E2758_A5DB08();
+                break;
+            case 19:
+                func_800E28C0_A5DC70();
+                D_80168144 = 2;
+                break;
+        }
     }
 }
 
 void func_800E270C_A5DABC(void) {
-    if (menu_new_game_CursorY < 19) {
+    if (menu_new_game_CursorY < 17) {
         func_800E25C0_A5D970();
         auPlaySound(66);
     } else {
@@ -182,7 +200,7 @@ void func_800E270C_A5DABC(void) {
 void func_800E2758_A5DB08(void) {
     u8 sp24[] = "　";
 
-    if (D_80168143 < 14) {
+    if (D_80168143 < 10) {
         u8* src = sp24;
         u8* dst = &D_80168130[D_80168143];
 
@@ -213,8 +231,8 @@ void func_800E2800_A5DBB0(void) {
 }
 
 void func_800E28C0_A5DC70(void) {
-    u8 sp44[] = "Ｔｏｄｄ";
-    u8 sp34[] = "　　　　　　　";
+    u8 sp44[] = "トオル";
+    u8 sp34[] = "　　　　　";
     u8* sp30;
     u8* sp2C;
     u8* sp28;
@@ -264,16 +282,15 @@ s32 func_800E2A24_A5DDD4(char* arg0) {
 }
 
 void func_800E2A84_A5DE34(char* arg0) {
-    u8** temp_v0;
+    char** temp_v0;
     s16 sp1A;
     SObj* unk_48;
 
-    UIText_SetFont(FONT_12);
-    sp1A = UIText_GetStringWidth(D_80168130) + 203;
+    sp1A = D_80168143 / 2 * 12 + 206;
     unk_48 = D_80168148->data.sobj;
     SET_SPRITE_POS(unk_48->sprite, sp1A, 64);
-    if (D_80168143 >= 14 || menu_new_game_CursorY >= 19) {
-        if (D_80168143 < 14) {
+    if (D_80168143 >= 10 || menu_new_game_CursorY >= 17) {
+        if (D_80168143 < 10) {
             D_8016814C = 1;
         } else {
             D_8016814C = 0;
@@ -355,7 +372,7 @@ void func_800E2E00_A5E1B0(void) {
     D_80168148 = ohCreateSprite(14, ohUpdateDefault, 0, 0x80000000, renDrawSprite, 1, 0x80000000, -1, &new_game_cursor_sprite, 0, func_800E2D18_A5E0C8, 1);
     unk_48 = D_80168148->data.sobj;
     unk_48->sprite.attr = SP_TEXSHUF | SP_TRANSPARENT;
-    SET_SPRITE_POS(unk_48->sprite, 203, 64);
+    SET_SPRITE_POS(unk_48->sprite, 206, 64);
 }
 
 void func_800E2ED0_A5E280(void) {
@@ -368,6 +385,9 @@ void func_800E2ED0_A5E280(void) {
         s32 temp_v1 = temp_v0->pressedButtons;
         if (temp_v1 & 0xF0000) {
             func_800E2590_A5D940(temp_v0);
+            func_800E2A84_A5DE34(D_80168140);
+        } else if (temp_v1 & Z_TRIG) {
+            func_800E25B8_A5D968(temp_v0);
             func_800E2A84_A5DE34(D_80168140);
         } else if (temp_v1 & 0x4000) {
             func_800E2800_A5DBB0();

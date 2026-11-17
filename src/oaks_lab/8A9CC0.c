@@ -73,26 +73,26 @@ void func_800E467C_8A9E9C(void) {
     UIElement* temp_v0;
 
     char* sp54[] = {
-        "\\w\\1\\LHello there\\t, %s!\nI'm Oak, the Pokεmon professor.",
+        "\\1\\Lよくきたのー  %sよ．\nわしが  ポケモンのけんきゅうで\nゆうめいな  あのオーキドじゃ．",
         NULL,
     };
 
     char* sp3C[] = {
-        "\\2The reason I invited you here\nis \\Mthis PKMN Report.",
-        "I'd like for you to take\npictures of Pokεmon\nfor the PKMN Report.",
-        "H\\3\\Mere on Pokεmon Island,\nwild Pokεmon can be\nfound everywhere.",
-        "T\\4his is my new invention:\nthe \\MZERO-ONE Vehicle. You\ncan take this on your trip.",
-        "\\6The ZERO-ONE Vehicle\nconstantly moves toward \\Mthe\nGOAL GATE!",
+        "\\2こんかい  キミにきてもらったのは\nわしが  いま  つくっている\n\\Mこの  ポケモンレポート・・・",
+        "これにのせる  ポケモンたちの\nしゃしんを  キミに  とってきて\nもらう  ためなんじゃよ．",
+        "\\3\\Mここ  ポケモンアイランドは\nいろんなところに  ポケモンたちが\nすんでおる・・・",
+        "\\4そこで  わしが  はつめいした\n\\M「ゼロワンごう」の  でばんじゃ！\nこれにのって  でかけてくれ．",
+        "\\6なんと  「ゼロワンごう」は  \\Mこの\n「ゴールゲート」に  むかって\nかってに  すすんでいくんじゃ！",
         NULL,
     };
 
     char* sp34[] = {
-        "Shall I repeat this information?\n\\a Yes, please.\n\\b No, thank you.",
+        "いまの  はなしを  もういちど\nききたいかな？\n\\aうん  \\bもういいや",
         NULL,
     };
 
     char* sp2C[] = {
-        "\\5I'll teach you how to take\npictures in the first course. I'm\ncounting on you, %s!",
+        "\\5では  しゃしんの  とりかたは\nさいしょのコースで  おしえよう！\nたのんだぞ  %s！",
         NULL,
     };
 
@@ -114,23 +114,25 @@ void func_800E467C_8A9E9C(void) {
 }
 
 void func_800E47C0_8A9FE0(void) {
-    char* unused;
+    UIElement* element;
     char* sp1C[] = {
-        "I've been expecting you,\n%s! The Pokεmon\nAcademy has officially\n",
-        "announced the record for the\nhighest photo score!",
-        "Now you can compete to see\nhow many total points you\ncan get.",
-        "I have arranged it so that you\ncan see the \\hChallenge Score\\p\nfor each course.",
-        "Good luck, %s!\nDo your best to beat all of the\n\\hCHALLENGE SCORES\\p!",
+        "まっておったぞ，%s！\nついさっき  ポケモンがっかいから\nれんらくが  あったんじゃが，",
+        "なんと！  ポケモンアイランドの\nこうしき  カメラマンスコアが\nはっぴょう  されたんじゃ！",
+        "いちどの  コースチャレンジで\nごうけい  なんてんとれるかを\nきそうもの・・・  ひとよんで！",
+        "\\h「チャレンジスコア」\\pじゃ！\nコースに  いくときに\n%sの  \\h「ハイスコア」\\pと",
+        "でんせつの  カメラマンの  きろく\n\\h「チャレンジスコア」\\pを\nみれるように  しておいたぞ．",
+        "がんばるんじゃぞ！  %s．\nすべての  \\h「チャレンジスコア」\\pを\nこえるのじゃ！",
         NULL,
     };
-    func_800E4578_8A9D98(func_800E1B40_8A7360(), sp1C, 0, true);
+    element = func_800E1B40_8A7360();
+    func_800E4578_8A9D98(element, sp1C, 0, true);
 }
 
 void func_800E482C_8AA04C(void) {
     char* unused;
     char* sp1C[] = {
-        "I have been waiting for\nyou, %s. I expect\nyou to take good pictures.",
-        0x00000000,
+        "まっていたぞ  %s．\nきょうも  いい  しゃしんを\nたのむぞ．",
+        NULL,
     };
     func_800E4578_8A9D98(func_800E1B40_8A7360(), sp1C, 0, true);
 }
@@ -138,8 +140,8 @@ void func_800E482C_8AA04C(void) {
 void func_800E4878_8AA098(void) {
     UIElement* var;
     char* sp1C[] = {
-        "Are you going to take\nPokεmon pictures?\nGood luck, %s!",
-        0x00000000,
+        "きょうも  ポケモンの\nさつえいに  いくのじゃな．\nがんばれよ  %s．",
+        NULL,
     };
 
     var = func_800E1B40_8A7360();
@@ -168,13 +170,14 @@ void func_800E4974_8AA194(void) {
     UIElement* sp2C;
 
     char* sp20[] = {
-        "How have you been, %s?\nI have completed part of\nmy research.",
-        "This Album is a gift for you!",
-        0x00000000,
+        "ひさしぶりだな  %s．",
+        "わしの  けんきゅうも  ひとくぎり\nついたし",
+        "わしから  アルバムを\nプレゼントしよう．",
+        NULL,
     };
     char* sp18[] = {
-        "You can put any picture in\nthis Album. It's just for you!",
-        0x00000000,
+        "このアルバムには  どんな\nしゃしんでも  のこせるのじゃ\nじぶんだけの  アルバムだぞ．",
+        NULL,
     };
 
     sp2C = func_800E1B40_8A7360();
@@ -205,10 +208,10 @@ void func_800E4A10_8AA230(void) {
 void func_800E4AC0_8AA2E0(void) {
     UIElement* var;
     char* sp18[] = {
-        "I saw the pictures taken\nby %s.",
-        "I saved those pictures in\nthe PKMN Report.",
-        "I'll help you out once you have\nmore Pokεmon pictures.",
-        "Good luck, %s!\nOh! I have arranged it so that\nyou can see the PKMN Report.",
+        "%sが  とってきた\nしゃしんを  みせてもらったぞ．",
+        "しゃしんは  わしの\nポケモンレポートに  しまって\nおいた．",
+        "レポートの  しゃしんが\nふえてきたら  わしも\nてだすけ  しよう．",
+        "たのんだぞ  %sよ．\nおっと！  ポケモンレポートを\nみられるように  しておこう．",
         NULL,
     };
 
@@ -220,39 +223,36 @@ void func_800E4AC0_8AA2E0(void) {
 void func_800E4B2C_8AA34C(void) {
     UIElement* sp24;
     char* sp1C[] = {
-        "\\w\\EWelcome back!\\t",
+        "\\w\\Eやぁー  おかえり\\t．",
         0x00000000,
     };
     sp24 = func_800E1B40_8A7360();
-    UIElement_Draw(sp24);
-    func_8037519C_84894C(sp24, "\\w\\EWelcome back!\\t", getPlayerName());
-    ohWait(0x36);
-    func_80374F30_8486E0(sp24, false);
+    func_800E4578_8A9D98(sp24, sp1C, NULL, true);
 }
 
 void func_800E4BA0_8AA3C0(void) {
     UIElement* temp_v0;
 
     char* sp4C[] = {
-        "\\w\\1Here's something to make your\\t\nsearch for PKMN Signs easier!",
-        0x00000000,
+        "\\w\\1ポケモンのしるし  を\\t  さがすのに\nべんりなものを  つくったぞ．",
+        NULL,
     };
 
     char* sp3C[] = {
-        "Wouldn't it be great if the\nZERO-ONE moved faster?\n",
-        "\\w\\AWell, now you can use \\Mthis\n\\hDash Engine\\p\\t if you want to\ngo faster.\n",
-        "It's easy to use. Press \\r\nto make the ZERO-ONE\nmove faster.",
-        0x00000000,
+        "ゼロワンごうが  もっと  はやーく\nすすんだら  うれしいのに・・・",
+        "\\Aそんなときは\n\\Mこの  \\hダッシュエンジン\\pを\nつかうのじゃ",
+        "つかいかたは  カンタン．\n\\rを  おしたままに\nすると  はやくすすめるぞ",
+        NULL,
     };
 
     char* sp34[] = {
-        "Shall I repeat this information?\n\\a Yes, please.\n\\b No, thank you.",
-        0x00000000,
+        "いまの  はなしを  もういちど\nききたいかな？\n\\aうん  \\bもういいや",
+        NULL,
     };
 
     char* sp2C[] = {
-        "First of all, see the\n\\hPKMN Sign\\p page!",
-        0x00000000,
+        "まずは  ポケモンレポートの\n\\hポケモンのしるし\\p  の  ページを\nみてみるのじゃ．",
+        NULL,
     };
 
     temp_v0 = func_800E1B40_8A7360();
@@ -273,8 +273,9 @@ void func_800E4BA0_8AA3C0(void) {
 void func_800E4CCC_8AA4EC(void) {
     UIElement* var;
     char* sp1C[] = {
-        "You are doing a fine\njob, %s.\nChoose \xA1\xC9\\hGo to Course\\p.\xA1\xC9",
-        0x00000000,
+        "なかなか  がんばってる\nじゃないか  %s．",
+        "\\hコースにいく\\p  を\nえらんでごらん．",
+        NULL,
     };
 
     var = func_800E1B40_8A7360();
@@ -284,9 +285,10 @@ void func_800E4CCC_8AA4EC(void) {
 void func_800E4D18_8AA538(void) {
     UIElement* i;
     char* sp18[] = {
-        "%s, you found a split\nin the path! According\nto my research, that split\n",
-        "should link to a new course.\nI've also made a link from my\nlab. You should go right away!",
-        0x00000000,
+        "%sよ  コースのなかの\nわかれみちを  みつけたな！！",
+        "しらべてみたところ\nあそこから  あたらしいコースに\nつながっている  ようじゃ．",
+        "けんきゅうじょからも\nいけるように  しておいた．\nさっそく  いってみるのじゃ！",
+        NULL,
     };
 
     i = func_800E1B40_8A7360();
@@ -296,15 +298,15 @@ void func_800E4D18_8AA538(void) {
 void func_800E4D6C_8AA58C(void) {
     UIElement* i;
     char* sp18[] = {
-        "You finally got all of\nthe \\hPKMN Sign\\p pictures!",
-        "\\JHmm... After looking at these\nsix pictures, I've noticed that\nthe Signs are just like the",
-        "constellations that can be\nseen from Pokεmon Island!",
-        "That's the key to this mystery!\nNow it all makes sense!\n\\PIt's the sky!",
-        "Rainbow Cloud, floating in the\nsky, is the secret course!",
-        "Someone in the clouds must\nhave created the PKMN Signs.",
-        "I have made a new path\nto the Rainbow Cloud.",
-        "This could prove very important\nfor Pokεmon research.\nGood luck, %s!",
-        0x00000000,
+        "%s！\nついに  \\hポケモンのしるし\\pの\nしゃしんが  すべてそろったぞ！",
+        "\\Jうーむ，  この  ６まいの\nしゃしんを  みていて\nきづいたのじゃが・・・",
+        "これらは  すべて\nポケモンアイランドから  みえる\nポケモンのせいざ  なんじゃよ！",
+        "これが  なぞのかぎだったんじゃ．\n%sよ！\nすべての  なぞはとけたぞ！",
+        "\\Pそら  じゃ！  あの  そらに\nうかんでいる  にじいろのくもが\nひみつのコース  だったんじゃ！",
+        "ポケモンのしるしを  つくった\nなにものかが  あのくもの  うえに\nいるにちがいない．",
+        "あらたに  にじいろのくもに\nいけるように  しておいたぞ．",
+        "いよいよ  ポケモンアイランドの\nちょうさも  クライマックスじゃ！\nがんばってくれ！%s！",
+        NULL,
     };
 
     i = func_800E1B40_8A7360();
@@ -314,9 +316,9 @@ void func_800E4D6C_8AA58C(void) {
 void func_800E4DD4_8AA5F4(void) {
     UIElement* i;
     char* sp18[] = {
-        "I've seen your \\hPKMN Sign\\p in\npictures!",
-        "\\OWe have solved a Pokεmon\nIsland mystery.\nKeep going!",
-        0x00000000,
+        "\\hポケモンのしるし\\pの  しゃしんを\nさっそく  みせてもらったぞ！",
+        "\\Oこれで  ポケモンアイランドの\nなぞが  ひとつ  とけたのう！\nひきつづき  たのんだぞ！",
+        NULL,
     };
 
     i = func_800E1B40_8A7360();
@@ -326,36 +328,37 @@ void func_800E4DD4_8AA5F4(void) {
 void func_800E4E28_8AA648(s32 arg0) {
     UIElement* temp_v0;
     char* sp88[] = {
-        "You take pictures at a good\npace. To make your work easier,\n\\Dhere is a present for you.\n",
-        "It will come in handy for taking\nPokεmon pictures.",
-        0x00000000,
+        "さつえいは  うまくいっている\nようじゃな．  そこで！\nもっと  はかどるように・・・",
+        "わしからの  \\Dプレゼントじゃ．\nポケモンの  さつえいに\nきっと  やくだつぞ！",
+        NULL,
     };
     char* sp68[] = {
-        "Would you like to be\ncloser with Pokεmon?",
-        "\\w\\1Then use \\Mthis \\7apple-shaped\\t\n\\hPOKεMON FOOD\\p.",
-        "It's easy to use! When you are\nnot focusing your camera,\npress \\a to throw it.",
-        "Pokεmon in the distance will\nhappily come closer when you\nuse this item.",
-        "If you want to throw farther,\nlook up slightly, then throw!\nHere's a hint for you:",
-        "Throw some Pokεmon Food\nto an \\hELECTRODE that's not\\p\n\\hmoving\\p and see what happens!",
-        "Good luck, %s!",
-        0x00000000,
+        "ポケモンたちと  もっと\nなかよく  なりたい！",
+        "\\w\\1そんなときは，\\Mこの\\7リンゴがた\\t\n\\hポケモンフード\\pを  つかうのじゃ．",
+        "つかいかたは，かんたん！\nカメラを  かまえてないときに\n\\aを  おすだけで  なげれるぞ．",
+        "これを  うまくつかえば\nとおくにいる  ポケモンも\nよろこんで  ちかづくハズじゃ．",
+        "とおくのほうに  なげたいときは\nちょっと  うえを  むいてから\nなげると  いいぞ！",
+        "ではさいごに  ヒントをやろう！\n\\hうごかないマルマイン\\pに\nこれを  つかってみるんじゃ．",
+        "どうなるかは  つかってみての\nおたのしみじゃな．\nがんばるんじゃ！  %s！",
+        NULL,
     };
     char* sp58[] = {
-        "\\w\\1If you see a place where you\nthink Pokεmon might be hiding,\nuse \\Mthis \\8\\hPESTER BALL\\p\\t.",
-        "It's easy! Press \\b when you\nare not focusing your camera.",
-        "This will make hidden Pokεmon\ncome out into the open.",
-        0x00000000,
+        "かくれている  ポケモンを\nとびださせたい！",
+        "\\w\\1そんなときには  \\Mこの\n\\8\\hイヤイヤボール\\p\\tを  あやしそうな\nところへ  なげるのだ．",
+        "つかいかたは，かんたん！\nカメラを  かまえてないときに\n\\bを  おすだけじゃ．",
+        "これで  かくれている\nポケモンが  でてくることが\nあるぞ．",
+        NULL,
     };
     char* sp44[] = {
-        "Would you like to see rare\nPokεmon poses?",
-        "\\w\\1Play \\Mthis \\9\\hPOKε FLUTE\\p\\t to\nmake it happen!\nIt's easy to use!",
-        "The \\d C Button allows\nyou to play the\n\\hPokε Flute\\p.",
-        "You can listen to different\nmusic by using \\d.\nTry playing it often!",
-        0x00000000,
+        "ポケモンの  ちょっとかわった\nポーズも  みてみたい！",
+        "\\w\\1そんなときには  \\Mこの\n\\9\\hポケモンのふえ\\p\\tを\nふいてみるが  いい．",
+        "つかいかたは，かんたん！\nＣユニットの  \\dで  だれでも\nふけるように  しておいたぞ．",
+        "また，ふいてる  とちゅうに  \\dで\nちがう  きょくを  たのしめるぞ．\nいろいろ  ためしてみるんじゃ！",
+        NULL,
     };
     char* sp3C[] = {
-        "Shall I repeat this information?\n\\a Yes, please.\n\\b No, thank you.",
-        0x00000000,
+        "いまの  はなしを  もういちど\nききたいかな？\n\\aうん  \\bもういいや",
+        NULL,
     };
 
     temp_v0 = func_800E1B40_8A7360();
@@ -387,13 +390,13 @@ void func_800E4E28_8AA648(s32 arg0) {
 void func_800E502C_8AA84C(void) {
     UIElement* i;
     char* sp18[] = {
-        "You have completed the\nPKMN Report!",
-        "%s is a genuine Pokεmon\nphotographer.\n\\KCongratulations!",
-        "I have nothing left to\nteach you.",
-        "Listen to your instincts\nand click the shutter when you\nsee something that looks cool.",
-        "Pokεmon research on this island\nseemed long at first,\nbut it really went by fast.",
-        "I appreciate all of your help.\nWell then, see you later!",
-        0x00000000,
+        "とうとう  ポケモンレポートが\nかんせいじゃ！\nよくやったぞ！",
+        "%sこそ  しんの\nポケモンカメラマンじゃ．\n\\Kおめでとう！",
+        "もう  わしからは  なにも\nいうことはない・・・．",
+        "じぶんで  「これは  いい！」\nと  おもったものに  シャッターを\nおせば  それで  よいのじゃ．",
+        "この  しまの  けんきゅうも\nながいようで  みじかかったな．",
+        "てつだってくれて  ありがとう！\n%sよ．\nこころから  かんしゃしとるぞ！",
+        NULL,
     };
 
     i = func_800E1B40_8A7360();
@@ -403,12 +406,11 @@ void func_800E502C_8AA84C(void) {
 void func_800E50A0_8AA8C0(void) {
     UIElement* i;
     char* sp1C[] = {
-        "\\UYou made it, %s!\nI never believed that MEW lived\non this island!",
-        "Our PKMN Report now has a\nvery memorable picture.",
-        "Thank you, %s.\nThis is all because of your\nhard work.",
-        "It was so nice to find a\nphotographer as good as you.",
-        "Bye for now, but I'll see you\nlater, %s!",
-        0x00000000,
+        "\\Uついに  やったな！！  %s\nまさか  このしまに  ミュウが\nいたとは！！",
+        "わしの  ポケモンレポートも\nこれで  ひとつの  くぎりが\nできたぞ．",
+        "これというのも  %sよ．\nきみの  きょうりょくが\nあったからじゃ・・・",
+        "わしも  よい  カメラマンに\nであえて  うれしいぞ．",
+        NULL,
     };
 
     i = func_800E1B40_8A7360();
@@ -427,10 +429,10 @@ void func_800E5120_8AA940(void) {
     sp1C = func_800E1B40_8A7360();
     func_8036EB80_842330(0);
     UIText_SetPrintDelay(2);
-    UIElement_PrintText(sp1C, "Well then, \\Tsee you!");
+    UIElement_PrintText(sp1C, "それでは  \\Tまたあおう！");
     UIText_SetPrintDelay(0);
     UIElement_SetTextPos(sp1C, 0, 32);
-    UIElement_PrintText(sp1C, "Press \\a or \\b to save.");
+    UIElement_PrintText(sp1C, "\\a\\bで  きろく");
     ohWait(1);
 
     while (!(func_800AA38C(0)->pressedButtons & (A_BUTTON | B_BUTTON))) {
@@ -440,9 +442,9 @@ void func_800E5120_8AA940(void) {
     auPlaySound(0x53);
     UIElement_Draw(sp1C);
     UIElement_SetTextPos(sp1C, 0, 0);
-    UIElement_PrintText(sp1C, "Well then, see you later!");
+    UIElement_PrintText(sp1C, "それでは  またあおう！");
     UIElement_SetTextPos(sp1C, 0, 32);
-    UIElement_PrintText(sp1C, "\\eSaving...\\p");
+    UIElement_PrintText(sp1C, "\\eきろくちゅう・・・\\p");
     auSetBGMVolumeSmooth(0, 0, 30);
     ohWait(0x21);
     if (func_800BF244_5C0E4() != 0) {

@@ -1,7 +1,18 @@
 #include "common.h"
 
+static char* UI_CourseNames[] = {
+    "ビーチ", "トンネル", "かざん", "リバー", "どうくつ", "けいこく", "にじのくも"
+};
+
 char D_803A66D0_879E80[] = "どの  しゃしんを  アルバムに\nのこしますか\n〜あと  %sまい  のこせます〜";
 char D_803A6718_879EC8[] = "どの  しゃしんを  アルバムに\nのこしますか\n〜これいじょう  のこせません〜";
+
+char* func_80361020_8568D0(s32 course) {
+    if (course < 0 || (u32) course >= ARRAY_COUNT(UI_CourseNames)) {
+        return NULL;
+    }
+    return UI_CourseNames[course];
+}
 
 char* func_803753D0_848B80(s32 arg0) {
     switch (arg0) {

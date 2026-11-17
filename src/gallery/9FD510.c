@@ -2,6 +2,22 @@
 #include "../window/window.h"
 #include "gallery.h"
 
+UIButton D_801EA210_A07ED0[] = {
+    { 2, NULL }, { 3, NULL }, { BUTTON_ARRANGE, NULL }, { BUTTON_ENLARGE, NULL },
+    { BUTTON_SPLITTER, NULL }, { 4, NULL }, { BUTTON_NONE, NULL },
+};
+s32 D_801EA288_A07F48 = 0;
+s32 D_801EA28C_A07F4C = 0;
+s32 D_801EA290_A07F50 = 0;
+s32 D_801EA294_A07F54 = 0;
+s32 D_801EA298_A07F58 = -1;
+s32 D_801EA29C_A07F5C = -1;
+s32 D_801EA2A0_A07F60 = -1;
+s32 D_801EA2A4_A07F64 = -1;
+s32 D_801EA2A8_A07F68 = -1;
+s32 D_801EA2AC_A07F6C = -1;
+s32 D_801EA2B0_A07F70 = -1;
+
 // .bss
 UIButton* D_802308A0_A4E560;
 s32 D_802308A4_A4E564;
@@ -12,7 +28,7 @@ s32 D_802308B4_A4E574;
 s32 D_802308B8_A4E578;
 
 UIButton* func_801DF850_9FD510(void) {
-    return contIsPrinterAvailable() ? D_801EA248_A07F08 : D_801EA210_A07ED0;
+    return D_801EA210_A07ED0;
 }
 
 s32 func_801DF8A4_9FD564(UnkStruct800BEDF8* arg0, s32* arg1) {
@@ -20,32 +36,25 @@ s32 func_801DF8A4_9FD564(UnkStruct800BEDF8* arg0, s32* arg1) {
         D_801EA298_A07F58 = -1;
         return 0;
     }
-
-    if (arg0->pressedButtons & B_BUTTON) {
-        return -1;
-    }
-
-    if (D_801EA1F8_A07EB8 == 2 && *arg1 == 6) {
-        *arg1 = 7;
-        func_801DDCA8_9FB968(*arg1);
-        auPlaySound(SOUND_ID_65);
-    }
+    FocusMark_SetTargetPos(22, (*arg1 * 24) + 29);
 
     if ((arg0->pressedButtons & STICK_SLOW_UP) && !(arg0->currentButtons & (STICK_SLOW_LEFT | STICK_SLOW_RIGHT))) {
         do {
             *arg1 = (*arg1 + 7) % 8;
-        } while (D_802308A0_A4E560[*arg1].id == 0x23);
+        } while (D_802308A0_A4E560[*arg1].id == 54);
         func_801DDCA8_9FB968(*arg1);
         auPlaySound(SOUND_ID_65);
     }
     if ((arg0->pressedButtons & STICK_SLOW_DOWN) && !(arg0->currentButtons & (STICK_SLOW_LEFT | STICK_SLOW_RIGHT))) {
         do {
             *arg1 = (*arg1 + 1) % 8;
-        } while (D_802308A0_A4E560[*arg1].id == 0x23);
+        } while (D_802308A0_A4E560[*arg1].id == 54);
         func_801DDCA8_9FB968(*arg1);
         auPlaySound(SOUND_ID_65);
     }
-    FocusMark_SetTargetPos(22, (*arg1 * 24) + 29);
+    if (arg0->pressedButtons & B_BUTTON) {
+        return -1;
+    }
     return 0;
 }
 
@@ -206,23 +215,15 @@ u32 func_801E0328_9FDFE8(void) {
                     auPlaySound(SOUND_ID_85);
                     ohWait(0xA);
                     continue;
-                case 26:
+                case 43:
                     auPlaySound(SOUND_ID_66);
                     return 5;
-                case 20:
+                case 46:
                     auPlaySound(SOUND_ID_66);
                     return 6;
-                case 32:
-                    if (contIsPrinterAvailable() != 0) {
-                        auPlaySound(SOUND_ID_66);
-                        return 7;
-                    }
-                    auPlaySound(SOUND_ID_85);
-                    ohWait(0xA);
-                    continue;
                 case 4:
                     auPlaySound(SOUND_ID_66);
-                    return 8;
+                    return 7;
             }
         }
     }
@@ -240,7 +241,7 @@ u32 func_801E04E8_9FE1A8(void) {
     FocusMark_SetTargetSize(0x32, 0x25);
     FocusMark_Show(true);
     func_801DFA94_9FD754(NULL, &D_802308A8_A4E568, &D_802308AC_A4E56C, 2);
-    func_801DDCA8_9FB968(0xB);
+    func_801DDCA8_9FB968(4);
 
     while (true) {
         sp1C = func_800AA38C(0);
@@ -270,7 +271,7 @@ u32 func_801E04E8_9FE1A8(void) {
             FocusMark_Show(false);
             func_801E1024_9FECE4(2, D_801EA294_A07F54);
             UILayout_HideHeaderElement(HEADER_PREV | HEADER_NEXT);
-            func_801DDCA8_9FB968(0xC);
+            func_801DDCA8_9FB968(5);
             return 2U;
         }
         ohWait(1);
@@ -289,7 +290,7 @@ s32 func_801E06F0_9FE3B0(void) {
     FocusMark_SetTargetSize(0x32, 0x25);
     FocusMark_Show(true);
     func_801DFA94_9FD754(NULL, &D_802308A8_A4E568, &D_802308AC_A4E56C, 1);
-    func_801DDCA8_9FB968(0xB);
+    func_801DDCA8_9FB968(4);
 
     while (true) {
 
@@ -320,7 +321,7 @@ s32 func_801E06F0_9FE3B0(void) {
             FocusMark_Show(false);
             func_801E1024_9FECE4(1, D_801EA294_A07F54);
             UILayout_HideHeaderElement(HEADER_PREV | HEADER_NEXT);
-            func_801DDCA8_9FB968(0xC);
+            func_801DDCA8_9FB968(5);
             return 4;
         }
         ohWait(1);
@@ -440,18 +441,6 @@ s32 func_801E0D50_9FEA10(void) {
     return 0;
 }
 
-s32 func_801E0D80_9FEA40(void) {
-    UnkStruct800BEDF8 sp18;
-
-    func_801DEE88_9FCB48();
-    if (!contIsPrinterAvailable()) {
-        func_801DF8A4_9FD564(NULL, &D_802308A4_A4E564);
-        D_802308A4_A4E564 = 7;
-        func_801DF8A4_9FD564(&sp18, &D_802308A4_A4E564);
-    }
-    return 0;
-}
-
 void func_801E0DEC_9FEAAC(void) {
     UNUSED s32 pad[1];
     u32 sp18;
@@ -465,6 +454,7 @@ void func_801E0DEC_9FEAAC(void) {
     }
     D_801EA294_A07F54 = 0;
     FocusMark_MoveFront();
+    func_8036D01C_8528CC(1);
     func_800AA85C(0x18, 0xC);
     func_800AA870(0xF0000);
 
@@ -492,10 +482,6 @@ void func_801E0DEC_9FEAAC(void) {
                 sp18 = func_801E0D50_9FEA10();
                 break;
             case 7:
-                sp18 = func_801E0D80_9FEA40();
-                break;
-
-            case 8:
                 return;
         }
     }

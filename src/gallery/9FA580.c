@@ -109,7 +109,7 @@ void func_801DCDDC_9FAA9C(void) {
     UIText_Initialize();
     if (D_801EA7F0_A084B0 != 0) {
         auPlaySong(0, 0x22);
-        auSetBGMVolume(0, 0x7F00);
+        auSetBGMVolume(0, 0x7800);
     }
     func_800A7F68(1, 0x101);
     func_801DF788_9FD448();

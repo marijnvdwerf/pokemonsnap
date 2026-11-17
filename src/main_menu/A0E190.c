@@ -206,33 +206,12 @@ void func_800E71DC_A0E76C(void) {
     i = 0;
     while (sobj != NULL) {
         D_800E8378_A0F908[i++] = sobj;
-        func_800E6C00_A0E190(sobj, 0xFF);
+        func_800E6C00_A0E190(sobj, 0x80);
         sobj = sobj->next;
     }
     D_800E8394_A0F924 = checkPlayerFlag(PFID_9);
     D_800E8395_A0F925 = checkPlayerFlag(PFID_ZOOM_SWITCH);
     D_800E8396_A0F926 = checkPlayerFlag(PFID_INVERTED_Y);
-    if (D_800E8394_A0F924 == 0) {
-        func_800E6C14_A0E1A4(D_800E8358_A0F8E8->data.sobj, 0xFF, 0x82, 0x41);
-        func_800E6C00_A0E190(D_800E8358_A0F8E8->data.sobj->next, 0xFF);
-    } else {
-        func_800E6C00_A0E190(D_800E8358_A0F8E8->data.sobj, 0xFF);
-        func_800E6C14_A0E1A4(D_800E8358_A0F8E8->data.sobj->next, 0xFF, 0x82, 0x41);
-    }
-    if (D_800E8395_A0F925 == 0) {
-        func_800E6C14_A0E1A4(D_800E835C_A0F8EC->data.sobj, 0xFF, 0x82, 0x41);
-        func_800E6C00_A0E190(D_800E835C_A0F8EC->data.sobj->next, 0xFF);
-    } else {
-        func_800E6C00_A0E190(D_800E835C_A0F8EC->data.sobj, 0xFF);
-        func_800E6C14_A0E1A4(D_800E835C_A0F8EC->data.sobj->next, 0xFF, 0x82, 0x41);
-    }
-    if (D_800E8396_A0F926 == 0) {
-        func_800E6C14_A0E1A4(D_800E8360_A0F8F0->data.sobj, 0xFF, 0x82, 0x41);
-        func_800E6C00_A0E190(D_800E8360_A0F8F0->data.sobj->next, 0xFF);
-        return;
-    }
-    func_800E6C00_A0E190(D_800E8360_A0F8F0->data.sobj, 0xFF);
-    func_800E6C14_A0E1A4(D_800E8360_A0F8F0->data.sobj->next, 0xFF, 0x82, 0x41);
 }
 
 void func_800E7408_A0E998(void) {
@@ -260,7 +239,7 @@ void func_800E7478_A0EA08(GObj* arg0) {
 
     while (true) {
         if (var_s0 != D_800E8374_A0F904) {
-            func_800E6C00_A0E190(D_800E8378_A0F908[var_s0], 0xFF);
+            func_800E6C00_A0E190(D_800E8378_A0F908[var_s0], 0x80);
             counter = 0;
             state = 0;
         }
@@ -268,15 +247,6 @@ void func_800E7478_A0EA08(GObj* arg0) {
 
         switch (state) {
             case 0:
-                if (sobj->sprite.red >= 0x84) {
-                    sobj->sprite.red -= 4;
-                    func_800E6C00_A0E190(sobj, sobj->sprite.red);
-                } else {
-                    func_800E6C00_A0E190(sobj, 0x80);
-                    state++;
-                }
-                break;
-            case 1:
                 if (sobj->sprite.red < 0xE2) {
                     sobj->sprite.red += 0x1E;
                     func_800E6C00_A0E190(sobj, sobj->sprite.red);
@@ -286,8 +256,17 @@ void func_800E7478_A0EA08(GObj* arg0) {
                     state++;
                 }
                 break;
-            case 2:
+            case 1:
                 if (counter++ > 30) {
+                    state++;
+                }
+                break;
+            case 2:
+                if (sobj->sprite.red >= 0x84) {
+                    sobj->sprite.red -= 4;
+                    func_800E6C00_A0E190(sobj, sobj->sprite.red);
+                } else {
+                    func_800E6C00_A0E190(sobj, 0x80);
                     state = 0;
                 }
                 break;
@@ -370,7 +349,7 @@ s8 func_800E7700_A0EC90(void) {
     }
     omDeleteGObj(gobj);
     ohWait(1);
-    func_800E6C14_A0E1A4(D_800E8378_A0F908[D_800E8374_A0F904], 0xFF, 0x82, 0x41);
+    func_800E6C00_A0E190(D_800E8378_A0F908[D_800E8374_A0F904], 0xFF);
     ohWait(1);
     if (!pressedB) {
         return D_800E8374_A0F904;
@@ -404,24 +383,14 @@ void func_800E7950_A0EEE0(GObj* arg0) {
 
     while (true) {
         if (var_s0 != D_800E8375_A0F905) {
-            func_800E6C00_A0E190(sp40[var_s0], 0xFF);
-            color = 0xFF;
+            func_800E6C00_A0E190(sp40[var_s0], 0x80);
+            color = 0x80;
             state = 0;
         }
         sobj = sp40[D_800E8375_A0F905];
 
         switch (state) {
             case 0:
-                if (color >= 0x84) {
-                    func_800E6C00_A0E190(sobj, color);
-                    color -= 4;
-                } else {
-                    func_800E6C00_A0E190(sobj, 0x80);
-                    color = 0x80;
-                    state++;
-                }
-                break;
-            case 1:
                 if (color < 0xE2) {
                     func_800E6C00_A0E190(sobj, color);
                     color += 0x1E;
@@ -431,9 +400,19 @@ void func_800E7950_A0EEE0(GObj* arg0) {
                     state++;
                 }
                 break;
-            case 2:
+            case 1:
                 if (color++ > 30) {
+                    state++;
                     color = 0xFF;
+                }
+                break;
+            case 2:
+                if (color >= 0x84) {
+                    func_800E6C00_A0E190(sobj, color);
+                    color -= 4;
+                } else {
+                    func_800E6C00_A0E190(sobj, 0x80);
+                    color = 0x80;
                     state = 0;
                 }
                 break;
@@ -554,7 +533,7 @@ void func_800E7C40_A0F1D0(void) {
     func_800E6C14_A0E1A4(sp44[setting], 0xFF, 0x82, 0x41);
     setting ^= 1;
     settingInv = setting;
-    func_800E6C00_A0E190(sp44[settingInv], 0xFF);
+    func_800E6C00_A0E190(sp44[settingInv], 0x80);
     ohWait(1);
 }
 
@@ -564,7 +543,7 @@ void func_800E7F98_A0F528(void) {
 
     func_800E71DC_A0E76C();
     func_800E7408_A0E998();
-    auSetBGMVolume(0, 0x7F00);
+    auSetBGMVolume(0, 0x7800);
     auPlaySong(0, 0x1B);
 
     do {

@@ -13,28 +13,27 @@ s32 UIText_VerticalInterval = 12;
 ucolor UIText_ShadowColor = { 0, 0, 0, 255 };
 s32 UIText_PrintDelay = 3;
 s32 UIText_DelayDisabled = false;
-s32 D_8037EACC_85227C = 1;
 ucolor UIText_BlackColor = { 0, 0, 0, 255 };
 ucolor UIText_WhiteColor = { 255, 255, 255, 255 };
 ucolor UIText_RedColor = { 255, 0, 0, 255 };
 ucolor UIText_YellowColor = { 255, 255, 0, 255 };
 s32 D_8037EAE0_852290 = false;
 // clang-format off
-u16 UIText_CharTable[370] = {
+u16 UIText_CharTable[272] = {
     'あ', 'い', 'う', 'え', 'お', 'か', 'き', 'く', 'け', 'こ',
     'さ', 'し', 'す', 'せ', 'そ', 'た', 'ち', 'つ', 'て', 'と',
     'な', 'に', 'ぬ', 'ね', 'の', 'は', 'ひ', 'ふ', 'へ', 'ほ',
     'ま', 'み', 'む', 'め', 'も', 'や', 'ゆ', 'よ', 'ら', 'り',
-    'る', 'れ', 'ろ', 'わ', 'ゐ', 'ゑ','を', 'ん',  'が', 'ぎ',
+    'る', 'れ', 'ろ', 'わ', 'ゐ', 'ゑ', 'を', 'ん', 'が', 'ぎ',
     'ぐ', 'げ', 'ご', 'ざ', 'じ', 'ず', 'ぜ', 'ぞ', 'だ', 'ぢ',
     'づ', 'で', 'ど', 'ば', 'び', 'ぶ', 'べ', 'ぼ', 'ぱ', 'ぴ',
     'ぷ', 'ぺ', 'ぽ', 'ぁ', 'ぃ', 'ぅ', 'ぇ', 'ぉ', 'っ', 'ゃ',
-    'ゅ', 'ょ', 'ゎ', '・', '・', '・','・','・','・','・',
-    '「', '」', '『', '』', '・', '・', 'mm','cm','\\m', 'Km',
-    '\\g', 'Kg', '\\l', '・', '・', '・', '・', '・', '・', '・',
-    '・', '・', '・', '℃', 'No', '・', '・', '・', '・', '・',
-    '↑', '↓', '○', '◎', '●', '・','・','・','・', '×',
-    '÷', '・','・','・','・', '★','☆', 'ア', 'イ', 'ウ',
+    'ゅ', 'ょ', 'ゎ', '…', '？', '！', '〜', '、', '。', '・',
+    '「', '」', '『', '』', '（', '）', 'mm', 'cm', '\\m', 'Km',
+    '\\g', 'Kg', '\\l', '０', '１', '２', '３', '４', '５', '６',
+    '７', '８', '９', '℃', 'No', '％', '♂', '♀', '→', '←',
+    '↑', '↓', '○', '◎', '●', '＆', '＊', 'ー', '＋', '×',
+    '÷', '＝', '▲', '▼', '：', '★', '☆', 'ア', 'イ', 'ウ',
     'エ', 'オ', 'カ', 'キ', 'ク', 'ケ', 'コ', 'サ', 'シ', 'ス',
     'セ', 'ソ', 'タ', 'チ', 'ツ', 'テ', 'ト', 'ナ', 'ニ', 'ヌ',
     'ネ', 'ノ', 'ハ', 'ヒ', 'フ', 'ヘ', 'ホ', 'マ', 'ミ', 'ム',
@@ -43,26 +42,17 @@ u16 UIText_CharTable[370] = {
     'ザ', 'ジ', 'ズ', 'ゼ', 'ゾ', 'ダ', 'ヂ', 'ヅ', 'デ', 'ド',
     'バ', 'ビ', 'ブ', 'ベ', 'ボ', 'パ', 'ピ', 'プ', 'ペ', 'ポ',
     'ァ', 'ィ', 'ゥ', 'ェ', 'ォ', 'ッ', 'ャ', 'ュ', 'ョ', 'ヮ',
-    '・', '・', '・', '・', '・', '・', '・', '・', '・', '・',
-    '・', '・', '・', '・', '・', '・', '・', '・', '・', '・',
-    '・', '・', '・', '・', '・', '・', '・', '・', '・', '・',
-    '・', '・', '・', '・', '・', '・', '・', '・', '・', '・',
-    '・', '・', '・', '・', '・', '・', '・', '・', '・', '・',
-    '・', '・', 'Ａ', 'Ｂ', 'Ｃ', 'Ｄ', 'Ｅ', 'Ｆ', 'Ｇ', 'Ｈ',
-    'Ｉ', 'Ｊ', 'Ｋ', 'Ｌ', 'Ｍ', 'Ｎ', 'Ｏ', 'Ｐ', 'Ｑ', 'Ｒ',
-    'Ｓ', 'Ｔ', 'Ｕ', 'Ｖ', 'Ｗ', 'Ｘ', 'Ｙ', 'Ｚ', 'ａ', 'ｂ',
-    'ｃ', 'ｄ', 'ｅ', 'ｆ', 'ｇ', 'ｈ', 'ｉ', 'ｊ', 'ｋ', 'ｌ',
-    'ｍ', 'ｎ', 'ｏ', 'ｐ', 'ｑ', 'ｒ', 'ｓ', 'ｔ', 'ｕ', 'ｖ',
-    'ｗ', 'ｘ', 'ｙ', 'ｚ', '１', '２', '３', '４', '５', '６',
-    '７', '８', '９', '０', '▲', '▼', 0xA1C1, '！', '＠', '＃',
-    '＄', '％', '＆', '＊', '（', '）', '＿', '＋', '＝', 'ー',
-    '’', '”', '；', '：', '／', '．', '，', '？', '＜', '＞',
-    '♂', '♀', '†', '‡', '¶', '［', '］', 'ε', '→', '←'
+    'Ａ', 'Ｂ', 'Ｃ', 'Ｄ', 'Ｅ', 'Ｆ', 'Ｇ', 'Ｈ', 'Ｉ', 'Ｊ',
+    'Ｋ', 'Ｌ', 'Ｍ', 'Ｎ', 'Ｏ', 'Ｐ', 'Ｑ', 'Ｒ', 'Ｓ', 'Ｔ',
+    'Ｕ', 'Ｖ', 'Ｗ', 'Ｘ', 'Ｙ', 'Ｚ', 'ａ', 'ｂ', 'ｃ', 'ｄ',
+    'ｅ', 'ｆ', 'ｇ', 'ｈ', 'ｉ', 'ｊ', 'ｋ', 'ｌ', 'ｍ', 'ｎ',
+    'ｏ', 'ｐ', 'ｑ', 'ｒ', 'ｓ', 'ｔ', 'ｕ', 'ｖ', 'ｗ', 'ｘ',
+    'ｙ', 'ｚ',
 };
 s32 unused_2 = 0;
-u16 UIText_AsciiTable[] = {
+u16 UIText_AsciiTable[94] = {
     '！', '”', '＃', '＄', '％', '＆', '’', '（', '）', '＊',
-    '＋', '，', 'ー', '．', '／', '０', '１', '２', '３', '４',
+    '＋', '、', 'ー', '。', '／', '０', '１', '２', '３', '４',
     '５', '６', '７', '８', '９', '：', '；', '＜', '＝', '＞',
     '？', '＠', 'Ａ', 'Ｂ', 'Ｃ', 'Ｄ', 'Ｅ', 'Ｆ', 'Ｇ', 'Ｈ',
     'Ｉ', 'Ｊ', 'Ｋ', 'Ｌ', 'Ｍ', 'Ｎ', 'Ｏ', 'Ｐ', 'Ｑ', 'Ｒ',
@@ -74,86 +64,7 @@ u16 UIText_AsciiTable[] = {
 };
 s32 unused_3 = 0;
 
-u8 UIText_WidthTable[2][370] = {
-    {
-        8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-        8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-        8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-        8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-        8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-        8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-        8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-        8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-        8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-        8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-        8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-        8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-        8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-        8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-        8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-        8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-        8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-        8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-        8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-        8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-        8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-        8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-        8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-        8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-        8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-        8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-        8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-        8, 8, 5, 5, 5, 5, 5, 5, 5, 5,
-        3, 5, 5, 4, 5, 5, 5, 5, 5, 5,
-        4, 5, 5, 5, 5, 5, 5, 5, 5, 4,
-        3, 4, 4, 4, 4, 4, 2, 3, 4, 1,
-        5, 4, 4, 3, 4, 3, 3, 4, 4, 4,
-        5, 4, 4, 4, 3, 5, 5, 5, 5, 5,
-        5, 5, 5, 5, 5, 5, 5, 2, 5, 5,
-        4, 5, 5, 5, 2, 2, 4, 5, 3, 3,
-        1, 3, 2, 1, 3, 1, 2, 4, 3, 3,
-        5, 5, 5, 5, 5, 2, 2, 4, 5, 5,
-    },
-    {
-        12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
-        12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
-        12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
-        12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
-        12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
-        12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
-        12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
-        12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
-        12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
-        12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
-        12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
-        12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
-        12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
-        12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
-        12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
-        12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
-        12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
-        12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
-        12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
-        12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
-        12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
-        12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
-        12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
-        12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
-        12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
-        12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
-        12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
-        12, 12, 8, 7, 8, 8, 7, 7, 7, 7,
-        5, 8, 7, 6, 8, 8, 8, 7, 8, 7,
-        6, 8, 8, 8, 8, 8, 8, 7, 7, 6,
-        5, 6, 6, 6, 5, 6, 2, 4, 5, 2,
-        8, 6, 6, 5, 6, 5, 4, 6, 6, 6,
-        7, 5, 6, 6, 3, 7, 8, 8, 7, 6,
-        7, 6, 6, 8, 8, 8, 8, 3, 8, 8,
-        6, 8, 7, 8, 4, 4, 6, 8, 5, 5,
-        2, 5, 2, 2, 5, 2, 2, 6, 5, 5,
-        8, 7, 8, 8, 8, 4, 4, 6, 8, 7,
-    }
-};
+
 // clang-format on
 static u8 padding[0x10];
 static u32 UIText_TextPalette[16];
@@ -167,16 +78,6 @@ static void (*D_803A6A0C_87A1BC)(s32);
 s32 UIText_Ascii2WideChar(s32 arg0);
 void* UIButtonImage_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
-s32 UIText_GetCharIndex(s32 ch) {
-    s32 i;
-
-    for (i = 0; i < ARRAY_COUNT(UIText_CharTable); i++) {
-        if (ch == UIText_CharTable[i]) {
-            return i;
-        }
-    }
-    return 0;
-}
 
 s32 UIText_SetFont(s32 font) {
     switch (font) {
@@ -218,102 +119,9 @@ void UIText_SetPrintDelay(s32 arg0) {
     UIText_DelayDisabled = false;
 }
 
-void func_8036D4B4_840C64(s32 flags, s32 set) {
-    if (set) {
-        D_8037EACC_85227C |= flags;
-    } else {
-        D_8037EACC_85227C &= ~flags;
-    }
-}
 
 s32 UIText_GetStringWidth(char* ptr) {
-    s32 width = 0;
-    s32 printedChar;
-    s32 charset = UIText_Charset;
-    s32 s4 = D_8037EACC_85227C & 1;
-    u8* text = ptr;
-    s32 v1;
-
-    while (*text) {
-        s32 isSpecial = false;
-        u32 c = text[0] & 0xFF;
-
-        if (c == '\n') {
-            text--;
-        } else {
-            printedChar = '　';
-            if (c == ' ') {
-                text--;
-            } else if ((s32) c > ' ' && c < 0x7F && c != '\\') {
-                text--;
-                printedChar = UIText_Ascii2WideChar(c);
-            } else {
-                printedChar = ((text[0] << 8) & 0xFF00) | (text[1] & 0xFF);
-            }
-        }
-        // BUG: printedChar may be uninitialized
-        switch (printedChar) {
-            case '\\a':
-            case '\\b':
-            case '\\c':
-            case '\\d':
-            case '\\f':
-            case '\\l':
-            case '\\m':
-            case '\\r':
-            case '\\s':
-            case '\\u':
-            case '\\z':
-                width += 12;
-                isSpecial = true;
-                break;
-            case '\\i':
-                s4 = 0;
-                isSpecial = true;
-                break;
-            case '\\g':
-                s4 = 1;
-                isSpecial = true;
-                break;
-            case '\\e':
-            case '\\h':
-            case '\\n':
-            case '\\p':
-            case '\\t':
-            case '\\w':
-            case '◆':
-                isSpecial = true;
-                break;
-            case '　':
-                if (s4 != 0) {
-                    width += charset ? 4 : 2;
-                } else {
-                    width += charset ? 9 : 6;
-                }
-                isSpecial = true;
-                break;
-            case 0xA1DD:
-                printedChar = 'ー';
-                break;
-            default:
-                if (c == '\\') {
-                    isSpecial = true;
-                }
-                break;
-        }
-
-        if (!isSpecial) {
-            if (s4 != 0) {
-                width += UIText_WidthTable[UIText_Charset][UIText_GetCharIndex(printedChar)] + 1;
-            } else {
-                width += charset ? 9 : 6;
-            }
-        }
-
-        text += 2;
-    }
-
-    return width;
+    return strlen(ptr) * UIText_HorizontalInterval / 2;
 }
 
 s32 UIText_GetCharsWidth(void) {
@@ -490,11 +298,11 @@ s32 UIText_Ascii2WideChar(s32 c) {
 void UIText_PrintString(UIText* text, s32* x, s32* y, char* str) {
     s32 printedChar;
     u8* ptr = str;
+    u32 c;
     s32 i;
-    s32 posX;
 
     while (*ptr) {
-        u32 c = ptr[0] & 0xFF;
+        c = ptr[0] & 0xFF;
 
         if (c == '\n') {
             ptr--;
@@ -503,6 +311,7 @@ void UIText_PrintString(UIText* text, s32* x, s32* y, char* str) {
             printedChar = '　';
             if (c == ' ') {
                 ptr--;
+                *x -= UIText_HorizontalInterval / 2;
             } else if ((s32) c > ' ' && c < 0x7F && c != '\\') {
                 ptr--;
                 printedChar = UIText_Ascii2WideChar(c);
@@ -519,6 +328,7 @@ void UIText_PrintString(UIText* text, s32* x, s32* y, char* str) {
             case '\\f':
             case '\\l':
             case '\\m':
+            case '\\o':
             case '\\r':
             case '\\s':
             case '\\u':
@@ -541,18 +351,6 @@ void UIText_PrintString(UIText* text, s32* x, s32* y, char* str) {
             case '\\t':
                 D_8037EAE0_852290 = true;
                 goto END;
-            case '\\g':
-                func_8036D4B4_840C64(1, true);
-                goto END;
-            case '\\i':
-                func_8036D4B4_840C64(1, false);
-                goto END;
-            case '\\j':
-                UIText_SetFont(0); // BUG: 0 is not valid font
-                goto END;
-            case '\\k':
-                UIText_SetFont(1); // BUG: 1 is not valid font
-                goto END;
             case '\\n':
                 goto NEXT_LINE;
             case '　':
@@ -561,6 +359,12 @@ void UIText_PrintString(UIText* text, s32* x, s32* y, char* str) {
                 goto NEXT_LINE;
             case 0xA1DD:
                 printedChar = 'ー';
+                break;
+            case 0xA1A5:
+                printedChar = '。';
+                break;
+            case 0xA1A4:
+                printedChar = '、';
                 break;
             default:
                 if (c == '\\') {
@@ -572,16 +376,10 @@ void UIText_PrintString(UIText* text, s32* x, s32* y, char* str) {
                 break;
         }
 
-        if (D_8037EACC_85227C & 1) {
-            posX = *x;
-        } else {
-            s32 tmp = UIText_Charset != 0 ? 9 : 6;
-            posX = *x + (s32) ((tmp - UIText_WidthTable[UIText_Charset][UIText_GetCharIndex(printedChar)]) * .5 + 0.5);
-        }
         if (text->bpp == 4) {
-            UIText_PrintChar32(text, posX, *y, printedChar);
+            UIText_PrintChar32(text, *x, *y, printedChar);
         } else {
-            UIText_PrintChar16(text, posX, *y, printedChar);
+            UIText_PrintChar16(text, *x, *y, printedChar);
         }
         if (D_803A6A0C_87A1BC != NULL && !UIText_DelayDisabled) {
             D_803A6A0C_87A1BC(printedChar);
@@ -593,15 +391,7 @@ void UIText_PrintString(UIText* text, s32* x, s32* y, char* str) {
             ohWait(1);
         }
 
-        if (D_8037EACC_85227C & 1) {
-            if (printedChar == '　') {
-                *x += UIText_Charset != 0 ? 4 : 2;
-            } else {
-                *x += UIText_WidthTable[UIText_Charset][UIText_GetCharIndex(printedChar)] + 1;
-            }
-        } else {
-            *x += UIText_Charset != 0 ? 9 : 6;
-        }
+        *x += UIText_HorizontalInterval;
 
         if (*x > text->width - UIText_HorizontalInterval) {
         NEXT_LINE:

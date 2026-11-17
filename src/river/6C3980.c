@@ -299,16 +299,12 @@ POKEMON_FUNC(func_802DC60C_6C43EC)
     if (!(pokemon->processFlags & POKEMON_PROCESS_FLAG_PATH_ENDED)) {
         Pokemon_SetState(obj, func_802DC60C_6C43EC);
     }
-    do {
-        ohWait(1);
-    } while (pokemon->processFlags & POKEMON_PROCESS_FLAG_MOVEMENT_PAUSED);
     pokemon->miscVars[0].field1 = pokemon->miscVars[1].field1;
     Pokemon_SetState(obj, func_802DC6BC_6C449C);
 }
 
 POKEMON_FUNC(func_802DC6BC_6C449C)
     Pokemon_SetAnimation(obj, &D_802E3414_6CB1F4);
-    Pokemon_ResetPathPos(obj);
     Pokemon_StartPathProc(obj, func_802DC7AC_6C458C);
     Pokemon_StartAuxProc(obj, func_802DC820_6C4600);
     pokemon->transitionGraph = NULL;
@@ -332,6 +328,7 @@ POKEMON_FUNC(func_802DC6BC_6C449C)
 }
 
 POKEMON_FUNC(func_802DC7AC_6C458C)
+    Pokemon_ResetPathPos(obj);
     Pokemon_FollowPath(obj, pokemon->path->paramPoints[pokemon->miscVars[0].field1], 1.0f, 0.1f, 0.0f, 0x10);
     pokemon->pathProc = NULL;
     pokemon->processFlags |= POKEMON_PROCESS_FLAG_PATH_ENDED;
@@ -373,9 +370,9 @@ void func_802DC820_6C4600(GObj* obj) {
     new_var = (1.0f - pokemon->path->paramPoints[pokemon->miscVars[0].field1]) / new_var;
     temp_f24 = (PI - var_f20) / new_var;
     while (var_f20 < PI) {
-        var_f20 += temp_f24;
         temp_f22 = __sinf(var_f20 - temp_f24);
         position->v.y += temp_f0 * (__sinf(var_f20) - temp_f22);
+        var_f20 += temp_f24;
         if (!var_s1 && position->v.y < ground.height) {
             sp74.x = position->v.x;
             sp74.y = ground.height;

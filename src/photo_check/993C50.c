@@ -5,7 +5,9 @@
 
 #include "photo_check.h"
 
-extern char D_801F4150_9A3BC0[];
+extern UIButton D_801F4150_9A3BC0[];
+extern UIButton PhotoCheckMainButtons[];
+extern UIButton PhotoCheckConfirmButtons[];
 extern s32 D_801F4144_9A3BB4;
 extern s32 D_801F4148_9A3BB8;
 extern s32 D_801F4180_9A3BF0;
@@ -26,7 +28,6 @@ void* func_801E41E0_993C50(void) {
 
 s32 func_801E41FC_993C6C(UnkStruct800BEDF8* arg0, s32* arg1) {
     if (arg0 == NULL) {
-        FocusMark_SetPos(0x3C, 0x27);
         FocusMark_SetSize(0x36, 0x29);
         FocusMark_Show(true);
         D_801F4180_9A3BF0 = -1;
@@ -41,7 +42,7 @@ s32 func_801E41FC_993C6C(UnkStruct800BEDF8* arg0, s32* arg1) {
     if (*arg1 != D_801F4180_9A3BF0) {
         D_801F4180_9A3BF0 = *arg1;
         auPlaySound(SOUND_ID_69);
-        FocusMark_SetTargetPos((*arg1 * 0x93) + 0x3C, 0x27);
+        FocusMark_SetTargetPos((*arg1 * 125) + 72, 0x27);
     }
     return 0;
 }
@@ -58,25 +59,66 @@ void func_801E433C_993DAC(s32 arg0) {
     UIText_SetSpacing(-1, 3);
 }
 
+s32 func_photo_check_801E2C78(void) {
+    UnkStruct800BEDF8* input;
+    s32 selected = 1;
+
+    UILayout_CreateButtons(PhotoCheckConfirmButtons);
+    FocusMark_SetTargetSize(62, 13);
+    while (true) {
+        input = func_800AA38C(0);
+        if (input->pressedButtons & A_BUTTON) {
+            auPlaySound(0x42);
+            switch (D_80229194_9D8C04[selected].id) {
+                case 35:
+                    return 2;
+                case 34:
+                    return 9;
+            }
+        }
+        ohWait(1);
+    }
+}
+
 void func_801E43AC_993E1C(void) {
     func_801DDA68_98D4D8(1);
     func_801DD9E4_98D454(0);
-    UILayout_HideHeaderElement(HEADER_PREV | HEADER_NEXT | HEADER_TITLE);
+    UILayout_HideHeaderElement(HEADER_ALL);
 }
 
 s32 func_801E43E4_993E54(void) {
-    UNUSED s32 pad[3];
+    UnkStruct800BEDF8* input;
+    s32 selected;
 
     func_801E43AC_993E1C();
     func_801E3934_9933A4();
     FocusMark_SetPos(0x15, 0xC5);
     return 9;
+
+    selected = 7;
+    UILayout_CreateButtons(D_801F4150_9A3BC0);
+    UILayout_WaitPanelTransitionComplete();
+    while (true) {
+        input = func_800AA38C(0);
+        if (input->pressedButtons & A_BUTTON) {
+            auPlaySound(0x42);
+            switch (D_80229194_9D8C04[selected].id) {
+                case 27:
+                case 28:
+                case 29:
+                    break;
+                case BUTTON_GO_TO_LAB:
+                    return 9;
+            }
+        }
+        ohWait(1);
+    }
 }
 
 s32 func_801E4428_993E98(void) {
     s32 sp24 = 2;
 
-    D_80229190_9D8C00 = &D_801F4150_9A3BC0;
+    D_80229190_9D8C00 = PhotoCheckMainButtons;
     D_80229194_9D8C04 = UILayout_GetButtons();
     D_801F4144_9A3BB4 = 0;
     D_801F4148_9A3BB8 = func_800BFB84_5CA24();

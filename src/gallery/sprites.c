@@ -24,6 +24,5 @@ static u8 aligner_8[] = { 0, 0, 0, 0 };
 static Gfx aligner_9[] = { gsSPEndDisplayList() };
 #include "build/assets/gallery/gallery_frame_fill.png.inc.h"
 
-s32 D_801EA1F4_A07EB4 = 1;
-s32 D_801EA1F8_A07EB8 = 0;
 s32 D_801EA1FC_A07EBC = 0;
+s32 D_801EA204_A07EC4 = 0;

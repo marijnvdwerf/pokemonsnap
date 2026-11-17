@@ -291,7 +291,9 @@ void scSetNewViMode(void) {
     scViSettingsUpdated = false;
 }
 
-void func_80000F40(u32, u32, s32, s16, s16, s16, s16);
+// Japanese video timings are fixed at NTSC.
+#define TV_TYPE OS_TV_NTSC
+
 void func_80000F40(u32 width, u32 height, s32 flags, s16 edgeOffsetLeft, s16 edgeOffsetRight, s16 edgeOffsetTop, s16 edgeOffsetBottom) {
     s32 not_phi_v1;
     s32 phi_v1;
@@ -420,7 +422,7 @@ void func_80000F40(u32 width, u32 height, s32 flags, s16 edgeOffsetLeft, s16 edg
     scViModeNext.comRegs.width = (((not_res_in_bounds != false) && (phi_v1 != false)) ? 2 : 1) * width;
 
     if (TRUE) {
-        if (osTvType == OS_TV_NTSC) {
+        if (TV_TYPE == OS_TV_NTSC) {
             scViModeNext.comRegs.burst = 0x3E52239;
             scViModeNext.comRegs.vSync = 0x20C;
             scViModeNext.comRegs.hSync = 0xC15;
@@ -429,7 +431,7 @@ void func_80000F40(u32 width, u32 height, s32 flags, s16 edgeOffsetLeft, s16 edg
             scViModeNext.fldRegs[0].vStart = 0x2501FFU;
             scViModeNext.fldRegs[0].vBurst = 0xE0204;
         }
-        if (osTvType == OS_TV_MPAL) {
+        if (TV_TYPE == OS_TV_MPAL) {
             scViModeNext.comRegs.burst = 0x4651E39;
             scViModeNext.comRegs.vSync = 0x20C;
             scViModeNext.comRegs.hSync = 0xC10;
@@ -483,10 +485,10 @@ void func_80000F40(u32 width, u32 height, s32 flags, s16 edgeOffsetLeft, s16 edg
         scViModeNext.comRegs.vSync += 1;
         if (1)
             ;
-        if (osTvType == OS_TV_MPAL) {
+        if (TV_TYPE == OS_TV_MPAL) {
             scViModeNext.comRegs.hSync += 0x40001;
         }
-        if (osTvType == OS_TV_MPAL) {
+        if (TV_TYPE == OS_TV_MPAL) {
             scViModeNext.comRegs.leap += 0xFFFCFFFE;
         }
     } else {
@@ -494,10 +496,10 @@ void func_80000F40(u32 width, u32 height, s32 flags, s16 edgeOffsetLeft, s16 edg
         scViModeNext.fldRegs[0].vStart += 0xFFFDFFFE;
         if (1)
             ;
-        if (osTvType == OS_TV_MPAL) {
+        if (TV_TYPE == OS_TV_MPAL) {
             scViModeNext.fldRegs[0].vBurst += 0xFFFCFFFE;
         }
-        if (osTvType == OS_TV_PAL) {
+        if (TV_TYPE == OS_TV_PAL) {
             scViModeNext.fldRegs[1].vBurst += 0x2FFFE;
         }
     }
@@ -989,7 +991,6 @@ void scPreNMIDefault(void);
 
 void scMain(UNUSED void* arg) {
     OSMesg intrMsg;
-    UNUSED u32 pad;
     OSViMode mode;
 
     scClientList = NULL;
@@ -1004,21 +1005,9 @@ void scMain(UNUSED void* arg) {
     scPreNMIProc = scPreNMIDefault;
     scBeforeReset = false;
 
-    switch (osTvType) {
-        case OS_TV_NTSC:
-            mode = osViModeNtscLan1;
-            scViModeCurrent = mode;
-            scViModeNext = mode;
-            break;
-        case OS_TV_PAL:
-            PANIC();
-            break;
-        case OS_TV_MPAL:
-            mode = osViModeMpalLan1;
-            scViModeCurrent = mode;
-            scViModeNext = mode;
-            break;
-    }
+    mode = osViModeNtscLan1;
+    scViModeCurrent = mode;
+    scViModeNext = mode;
 
     scViModeCurrent.comRegs.ctrl = VI_CTRL_TYPE_16 | VI_CTRL_GAMMA_DITHER_ON | VI_CTRL_DIVOT_ON | VI_CTRL_DITHER_FILTER_ON;
     scViModeNext.comRegs.ctrl = VI_CTRL_TYPE_16 | VI_CTRL_GAMMA_DITHER_ON | VI_CTRL_DIVOT_ON | VI_CTRL_DITHER_FILTER_ON;
@@ -1046,7 +1035,7 @@ void scMain(UNUSED void* arg) {
     while (true) {
         osRecvMesg(&scTaskQueue, &intrMsg, OS_MESG_BLOCK);
 
-        switch ((uintptr_t) intrMsg) {
+        switch ((s32) intrMsg) {
             case INTR_VRETRACE:
                 scHandleVRetrace();
                 break;

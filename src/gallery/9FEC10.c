@@ -176,8 +176,6 @@ s32 func_801E1504_9FF1C4(s32 arg0) {
     }
 
     if (arg0) {
-        auSetBGMVolumeSmooth(0, 0, 30);
-        ohWait(30);
         spE98 = func_800BF244_5C0E4();
     }
 

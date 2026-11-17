@@ -37,7 +37,6 @@ Overlay overlayValley = OVERLAY(valley_code);
 Overlay overlayRainbowAssets = OVERLAY(rainbow_assets);
 Overlay overlayRainbow = OVERLAY(rainbow_code);
 
-static s32 padding[1] = { 0 };
 s32 D_800AC00C = 0;
 s32 D_800AC010 = 0;
 

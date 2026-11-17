@@ -11,13 +11,39 @@ typedef struct YValues {
     /* 0x00 */ s16 data[3][4];
 } YValues;
 
-extern s8 D_800E80D0_A0F660;
-extern PanData D_800E80D4_A0F664;
-extern YValues D_800E80E4_A0F674;
-extern ScreenSettings D_800E80FC_A0F68C;
-extern Gfx D_800E8130_A0F6C0[];
-extern SceneSetup D_800E8188_A0F718;
-extern s32 D_800E8198_A0F728;
+PanData D_800E80D4_A0F664 = { { 0, 42, 84, 127 } };
+YValues D_800E80E4_A0F674 = { {
+    { 138, 162, 0, 0 },
+    { 132, 150, 168, 0 },
+    { 120, 138, 155, 174 },
+} };
+ScreenSettings D_800E80FC_A0F68C = {
+    D_803B5000, D_803DA800, NULL, NULL, SCREEN_WIDTH, SCREEN_HEIGHT, 0x16A99
+};
+Lights1 mainMenuLights = gdSPDefLights1(97, 97, 97, 207, 207, 207, 26, 77, 127);
+Gfx D_800E8130_A0F6C0[] = {
+    gsDPPipeSync(),
+    gsDPSetCycleType(G_CYC_2CYCLE),
+    gsDPSetRenderMode(G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2),
+    gsSPFogFactor(256, -512),
+    gsDPSetFogColor(0, 0, 0, 255),
+    gsSPSetGeometryMode(G_FOG),
+    gsSPSetGeometryMode(G_LIGHTING),
+    gsSPSetLights1(mainMenuLights),
+    gsSPEndDisplayList(),
+};
+void func_800E4610_A0BBA0(Gfx**);
+void func_800E4634_A0BBC4(void);
+SceneSetup D_800E8188_A0F718 = {
+    {
+        0, omUpdateAll, omDrawAll, main_menu_VRAM_END, 0,
+        1, 2, 0x5000, 0x2000, 0, 0, 0xC800, 0, 0,
+        func_800E4610_A0BBA0, contUpdate
+    },
+    32, 1024, 128, 0, 64, 64, sizeof(GObj), 1024, NULL, NULL,
+    16, 8, 16, sizeof(DObj), 128, 0x58, 8, sizeof(OMCamera),
+    func_800E4634_A0BBC4
+};
 
 // .bss
 u8 D_800E82A0_A0F830[0x4];
@@ -41,6 +67,7 @@ u8 D_800E82E4_A0F874;
 u32 D_800E82E8_A0F878;
 u8 D_800E82EC_A0F87C;
 s8 D_800E82ED_A0F87D;
+s8 D_800E80D0_A0F660;
 
 extern Sprite D_802DABC0_main_menu_vpk0;
 extern Sprite D_802DB328_main_menu_vpk0;
@@ -150,7 +177,7 @@ void func_800E1AEC_A0907C(void) {
 
 void func_800E1B04_A09094(GObj* gobj) {
     while (true) {
-        if (D_800E82EC_A0F87C == 1 && D_800E82E8_A0F878 < 1800) {
+        if (D_800E82EC_A0F87C == 1) {
             D_800E82E8_A0F878++;
         }
         ohWait(1);
@@ -235,56 +262,56 @@ void func_800E1E10_A093A0(void) {
                                               &D_802DB328_main_menu_vpk0, 0, NULL, 1);
 
     sobj = gobj->data.sobj;
-    func_800E18FC_A08E8C(sobj, 42, 51);
+    func_800E18FC_A08E8C(sobj, 44, 49);
     func_800E18A0_A08E30(sobj, SP_TEXSHUF | SP_SCALE | SP_HIDDEN | SP_TRANSPARENT);
     sobj->sprite.scalex = 1.2f;
     sobj->sprite.scaley = 1.2f;
     omGObjAddSprite(gobj, &D_802DB588_main_menu_vpk0);
 
     sobj = sobj->next;
-    func_800E18FC_A08E8C(sobj, 67, 60);
+    func_800E18FC_A08E8C(sobj, 73, 49);
     func_800E18A0_A08E30(sobj, SP_TEXSHUF | SP_SCALE | SP_HIDDEN | SP_TRANSPARENT);
     sobj->sprite.scalex = 1.2f;
     sobj->sprite.scaley = 1.2f;
     omGObjAddSprite(gobj, &D_802DBCE8_main_menu_vpk0);
 
     sobj = sobj->next;
-    func_800E18FC_A08E8C(sobj, 78, 48);
+    func_800E18FC_A08E8C(sobj, 110, 49);
     func_800E18A0_A08E30(sobj, SP_TEXSHUF | SP_SCALE | SP_HIDDEN | SP_TRANSPARENT);
     sobj->sprite.scalex = 1.2f;
     sobj->sprite.scaley = 1.2f;
     omGObjAddSprite(gobj, &D_802DC1A8_main_menu_vpk0);
 
     sobj = sobj->next;
-    func_800E18FC_A08E8C(sobj, 98, 39);
+    func_800E18FC_A08E8C(sobj, 135, 49);
     func_800E18A0_A08E30(sobj, SP_TEXSHUF | SP_SCALE | SP_HIDDEN | SP_TRANSPARENT);
     sobj->sprite.scalex = 1.2f;
     sobj->sprite.scaley = 1.2f;
     omGObjAddSprite(gobj, &D_802DC718_main_menu_vpk0);
 
     sobj = sobj->next;
-    func_800E18FC_A08E8C(sobj, 117, 46);
+    func_800E18FC_A08E8C(sobj, 159, 49);
     func_800E18A0_A08E30(sobj, SP_TEXSHUF | SP_SCALE | SP_HIDDEN | SP_TRANSPARENT);
     sobj->sprite.scalex = 1.2f;
     sobj->sprite.scaley = 1.2f;
     omGObjAddSprite(gobj, &D_802DC978_main_menu_vpk0);
 
     sobj = sobj->next;
-    func_800E18FC_A08E8C(sobj, 134, 55);
+    func_800E18FC_A08E8C(sobj, 189, 49);
     func_800E18A0_A08E30(sobj, SP_TEXSHUF | SP_SCALE | SP_HIDDEN | SP_TRANSPARENT);
     sobj->sprite.scalex = 1.2f;
     sobj->sprite.scaley = 1.2f;
     omGObjAddSprite(gobj, &D_802DCE88_main_menu_vpk0);
 
     sobj = sobj->next;
-    func_800E18FC_A08E8C(sobj, 146, 48);
+    func_800E18FC_A08E8C(sobj, 212, 80);
     func_800E18A0_A08E30(sobj, SP_TEXSHUF | SP_SCALE | SP_HIDDEN | SP_TRANSPARENT);
     sobj->sprite.scalex = 1.2f;
     sobj->sprite.scaley = 1.2f;
     omGObjAddSprite(gobj, &D_802DFAB0_main_menu_vpk0);
 
     sobj = sobj->next;
-    func_800E18FC_A08E8C(sobj, 166, 53);
+    func_800E18FC_A08E8C(sobj, 235, 49);
     func_800E18A0_A08E30(sobj, SP_TEXSHUF | SP_SCALE | SP_HIDDEN | SP_TRANSPARENT);
     sobj->sprite.scalex = 1.2f;
     sobj->sprite.scaley = 1.2f;
@@ -298,7 +325,7 @@ void func_800E2058_A095E8(void) {
                                               &D_802F20F0_main_menu_vpk0, 0, NULL, 1);
     sobj = gobj->data.sobj;
 
-    func_800E18FC_A08E8C(sobj, 35, 35);
+    func_800E18FC_A08E8C(sobj, 40, 45);
     func_800E18A0_A08E30(sobj, SP_TEXSHUF | SP_TRANSPARENT);
     omGObjAddSprite(gobj, &D_802F82C8_main_menu_vpk0);
 
@@ -546,7 +573,7 @@ void func_800E28CC_A09E5C(void) {
     omGObjAddSprite(gobj, &D_802E8DD0_main_menu_vpk0);
 
     sobj = gobj->data.sobj;
-    func_800E18FC_A08E8C(sobj, 35, 35);
+    func_800E18FC_A08E8C(sobj, 40, 45);
     func_800E18A0_A08E30(sobj, SP_TEXSHUF | SP_TRANSPARENT);
     func_800E1930_A08EC0(1, 0xFF, 0xFF, 0xFF, 17.0f / 120.0f);
     omDeleteGObj(gobj);
@@ -554,8 +581,8 @@ void func_800E28CC_A09E5C(void) {
 }
 
 void func_800E2BD8_A0A168(u8 arg0) {
-    auSetBGMVolume(0, 0x7F00);
-    auSetBGMVolume(1, 0x7F00);
+    auSetBGMVolume(0, 0x7800);
+    auSetBGMVolume(1, 0x7800);
     auPlaySong(0, 0x17);
 
     if (arg0 == 0xD) {
@@ -722,7 +749,7 @@ s32 func_800E30EC_A0A67C(s8 arg0) {
             func_800E1AD4_A09064();
         }
 
-        if (D_800E82E8_A0F878 >= 1800 && D_800BF051 == 0) {
+        if (D_800E82E8_A0F878 >= 1800) {
             func_800E1B78_A09108(false);
             if (arg0 == 0xF) {
                 ret = 0xB;
@@ -810,57 +837,57 @@ u8 func_800E33C8_A0A958(GObj** gobjs) {
             gobjs[ret] = D_800E82CC_A0F85C;
             func_800E18FC_A08E8C(gobjs[ret]->data.sobj, 127, yVals.data[sp4E][ret]);
             func_800E18AC_A08E3C(gobjs[ret]->data.sobj, true);
-            func_800E18E0_A08E70(gobjs[ret]->data.sobj, 0xC0, 0xC0, 0);
+            func_800E18E0_A08E70(gobjs[ret]->data.sobj, 0x80, 0x80, 0x80);
             ret++;
 
             gobjs[ret] = D_800E82D8_A0F868;
             func_800E18FC_A08E8C(gobjs[ret]->data.sobj, 128, yVals.data[sp4E][ret]);
             func_800E18AC_A08E3C(gobjs[ret]->data.sobj, true);
-            func_800E18E0_A08E70(gobjs[ret]->data.sobj, 0xC0, 0xC0, 0);
+            func_800E18E0_A08E70(gobjs[ret]->data.sobj, 0x80, 0x80, 0x80);
             ret++;
             break;
         case 1:
             gobjs[ret] = D_800E82CC_A0F85C;
             func_800E18FC_A08E8C(gobjs[ret]->data.sobj, 127, yVals.data[sp4E][ret]);
             func_800E18AC_A08E3C(gobjs[ret]->data.sobj, true);
-            func_800E18E0_A08E70(gobjs[ret]->data.sobj, 0xC0, 0xC0, 0);
+            func_800E18E0_A08E70(gobjs[ret]->data.sobj, 0x80, 0x80, 0x80);
             ret++;
 
             gobjs[ret] = D_800E82D0_A0F860;
             func_800E18FC_A08E8C(gobjs[ret]->data.sobj, 128, yVals.data[sp4E][ret]);
             func_800E18AC_A08E3C(gobjs[ret]->data.sobj, true);
-            func_800E18E0_A08E70(gobjs[ret]->data.sobj, 0xC0, 0xC0, 0);
+            func_800E18E0_A08E70(gobjs[ret]->data.sobj, 0x80, 0x80, 0x80);
             ret++;
 
             gobjs[ret] = D_800E82D8_A0F868;
             func_800E18FC_A08E8C(gobjs[ret]->data.sobj, 128, yVals.data[sp4E][ret]);
             func_800E18AC_A08E3C(gobjs[ret]->data.sobj, true);
-            func_800E18E0_A08E70(gobjs[ret]->data.sobj, 0xC0, 0xC0, 0);
+            func_800E18E0_A08E70(gobjs[ret]->data.sobj, 0x80, 0x80, 0x80);
             ret++;
             break;
         case 2:
             gobjs[ret] = D_800E82CC_A0F85C;
             func_800E18FC_A08E8C(gobjs[ret]->data.sobj, 127, yVals.data[sp4E][ret]);
             func_800E18AC_A08E3C(gobjs[ret]->data.sobj, true);
-            func_800E18E0_A08E70(gobjs[ret]->data.sobj, 0xC0, 0xC0, 0);
+            func_800E18E0_A08E70(gobjs[ret]->data.sobj, 0x80, 0x80, 0x80);
             ret++;
 
             gobjs[ret] = D_800E82D0_A0F860;
             func_800E18FC_A08E8C(gobjs[ret]->data.sobj, 128, yVals.data[sp4E][ret]);
             func_800E18AC_A08E3C(gobjs[ret]->data.sobj, true);
-            func_800E18E0_A08E70(gobjs[ret]->data.sobj, 0xC0, 0xC0, 0);
+            func_800E18E0_A08E70(gobjs[ret]->data.sobj, 0x80, 0x80, 0x80);
             ret++;
 
             gobjs[ret] = D_800E82D4_A0F864;
             func_800E18FC_A08E8C(gobjs[ret]->data.sobj, 116, yVals.data[sp4E][ret]);
             func_800E18AC_A08E3C(gobjs[ret]->data.sobj, true);
-            func_800E18E0_A08E70(gobjs[ret]->data.sobj, 0xC0, 0xC0, 0);
+            func_800E18E0_A08E70(gobjs[ret]->data.sobj, 0x80, 0x80, 0x80);
             ret++;
 
             gobjs[ret] = D_800E82D8_A0F868;
             func_800E18FC_A08E8C(gobjs[ret]->data.sobj, 128, yVals.data[sp4E][ret]);
             func_800E18AC_A08E3C(gobjs[ret]->data.sobj, true);
-            func_800E18E0_A08E70(gobjs[ret]->data.sobj, 0xC0, 0xC0, 0);
+            func_800E18E0_A08E70(gobjs[ret]->data.sobj, 0x80, 0x80, 0x80);
             ret++;
             break;
     }
@@ -942,7 +969,7 @@ s32 func_800E3974_A0AF04(s8 arg0) {
             func_800E1AD4_A09064();
         }
 
-        if (D_800E82E8_A0F878 >= 1800 && D_800BF051 == 0) {
+        if (D_800E82E8_A0F878 >= 1800) {
             func_800E1B78_A09108(0);
             if (arg0 == 0xF) {
                 ret = 11;
@@ -955,7 +982,7 @@ s32 func_800E3974_A0AF04(s8 arg0) {
         if (temp_v0->pressedButtons & STICK_SLOW_UP) {
             auPlaySoundWithParams(0x41, 0x7FFF, 0x40, 1.0f, 0);
             ohEndAllObjectProcesses(sp54[var_s0]);
-            func_800E18E0_A08E70((sp54[var_s0])->data.sobj, 0xC0, 0xC0, 0);
+            func_800E18E0_A08E70((sp54[var_s0])->data.sobj, 0x80, 0x80, 0x80);
             var_s0--;
             if (var_s0 < 0) {
                 var_s0 = temp_s3 - 1;
@@ -964,7 +991,7 @@ s32 func_800E3974_A0AF04(s8 arg0) {
         } else if (temp_v0->pressedButtons & STICK_SLOW_DOWN) {
             auPlaySoundWithParams(0x41, 0x7FFF, 0x40, 1.0f, 0);
             ohEndAllObjectProcesses(sp54[var_s0]);
-            func_800E18E0_A08E70(sp54[var_s0]->data.sobj, 0xC0, 0xC0, 0);
+            func_800E18E0_A08E70(sp54[var_s0]->data.sobj, 0x80, 0x80, 0x80);
             var_s0++;
             var_s0 %= temp_s3;
             omCreateProcess(sp54[var_s0], func_800E3240_A0A7D0, 0, 1);
@@ -1061,7 +1088,7 @@ s32 func_800E3E28_A0B3B8(void) {
     cond = false;
     gobj->userData = NULL;
     omCreateProcess(gobj, func_800E3C7C_A0B20C, 0, 1);
-    auSetBGMVolume(1, 0x7F00);
+    auSetBGMVolume(1, 0x7800);
     auPlaySong(1, 0x23);
     auSetBGMVolumeSmooth(0, 0x4000, 30);
     ohWait(30);
@@ -1173,7 +1200,7 @@ s32 func_800E426C_A0B7FC(s8 arg0) {
     func_800E18AC_A08E3C(sobj, true);
 
     while (true) {
-        if (D_800E82E8_A0F878 >= 1800 && D_800BF051 == 0) {
+        if (D_800E82E8_A0F878 >= 1800) {
             func_800E1B78_A09108(0);
             if (arg0 == 0xF) {
                 ret = 0xB;
@@ -1309,7 +1336,7 @@ void func_800E4634_A0BBC4(void) {
 }
 
 s32 func_800E4830_A0BDC0(s32 sceneId) {
-    D_800E8198_A0F728 = VPK_VRAM - (s32) main_menu_VRAM_END;
+    D_800E8188_A0F718.gtlSetup.heapSize = VPK_VRAM - (s32) main_menu_VRAM_END;
     gtlDisableNearClipping(1);
     omSetupScene(&D_800E8188_A0F718);
 

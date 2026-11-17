@@ -177,7 +177,7 @@ void func_801DCBF4_98C664(void) {
     func_800A7F68(1, 0x101);
     UIText_Initialize();
     auPlaySong(0, 0x10);
-    auSetBGMVolume(0, 0x7F00);
+    auSetBGMVolume(0, 0x7800);
     func_801E3FFC_993A6C();
 }
 

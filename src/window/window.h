@@ -37,26 +37,30 @@ enum UiFonts {
 
 enum Buttons {
     BUTTON_RETURN = 5,
-    BUTTON_GO_TO_LAB = 17,
-    BUTTON_DELETE = 19,
-    BUTTON_ENLARGE = 20,
-    BUTTON_22 = 22,
-    BUTTON_23 = 23,
-    BUTTON_24 = 24,
-    BUTTON_ARRANGE = 26,
-    BUTTON_COMMENT = 27,
-    BUTTON_CHECK = 28,
-    BUTTON_OPEN = 30,
-    BUTTON_RETURN_TO_COVER = 31,
-    BUTTON_MAX = 32,
-    BUTTON_SPLITTER = 34,
-    BUTTON_NONE = 35
+    BUTTON_GO_TO_LAB = 30,
+    BUTTON_DELETE = 33,
+    BUTTON_ENLARGE = 46,
+    BUTTON_22 = 38,
+    BUTTON_23 = 39,
+    BUTTON_24 = 41,
+    BUTTON_ARRANGE = 43,
+    BUTTON_COMMENT = 44,
+    BUTTON_CHECK = 45,
+    BUTTON_OPEN = 47,
+    BUTTON_RETURN_TO_COVER = 49,
+    BUTTON_MAX = 51,
+    BUTTON_SPLITTER = 53,
+    BUTTON_NONE = 54
 };
 
 enum HeaderFlags {
     HEADER_PREV = 1,
-    HEADER_NEXT = 2,
-    HEADER_TITLE = 4
+    HEADER_SAVE_ALBUM = 2,
+    HEADER_SAVE_SIGN = 4,
+    HEADER_SAVE_REPORT = 8,
+    HEADER_NEXT = 16,
+    HEADER_TITLE = 32,
+    HEADER_ALL = 127
 };
 
 enum HeaderStates {
@@ -145,7 +149,6 @@ s32 UIText_SetFont(s32);
 void UIText_SetSpacing(s32, s32);
 void UIText_SetShadowOffset(s32);
 void UIText_SetPrintDelay(s32);
-void func_8036D4B4_840C64(s32, s32);
 s32 UIText_GetStringWidth(char*);
 s32 UIText_GetCharsWidth(void);
 s32 func_8036D774_840F24(void);
@@ -189,6 +192,9 @@ void UILayout_CreateButtons(UIButton*);
 void UILayout_SetHeaderFlags(s32);
 void UILayout_ShowHeaderElement(s32);
 void UILayout_HideHeaderElement(s32);
+void func_8036D01C_8528CC(s32);
+void func_8036D024_8528D4(s32, s32);
+void func_8036D100_8529B0(s32 shifted);
 void UILayout_ShowPanel(s32);
 char* UILayout_GetButtonText(UIButton*, s32);
 void UILayout_Init(void);
@@ -208,6 +214,7 @@ s32 func_803750CC_84887C(char*, char*);
 s32 func_8037519C_84894C(UIElement*, const char*, ...);
 s32 func_803751F8_8489A8(s32);
 void func_80375284_848A34(s32);
+char* func_80361020_8568D0(s32 course);
 UIButton* UILayout_GetButtons(void);
 
 #if !defined(M2CTX) && !defined(PERMUTER)

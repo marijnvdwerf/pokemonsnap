@@ -237,7 +237,7 @@ void func_801DCFE0_A08BD0(void) {
     func_800AAE28();
     func_801DCE64_A08A54();
     UIText_Initialize();
-    auSetBGMVolume(0, 0x7F00);
+    auSetBGMVolume(0, 0x7800);
     func_800A7F68(1, 0x101);
     func_801DCE2C_A08A1C();
 }
