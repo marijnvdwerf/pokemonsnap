@@ -151,8 +151,10 @@ s32 osFlashWriteArray(u32 page_num) {
 
 s32 osFlashReadArray(OSIoMesg* mb, s32 priority, s32 page_num, void* dramAddr, u32 n_pages, OSMesgQueue* mq) {
     s32 ret;
+    u32 status;
 
     osEPiWriteIo(&__osFlashHandler, __osFlashHandler.baseAddress | FLASH_CMD_REG, FLASH_CMD_READ_ARRAY);
+    osEPiReadIo(&__osFlashHandler, __osFlashHandler.baseAddress, &status);
     mb->hdr.pri = priority;
     mb->hdr.retQueue = mq;
     mb->dramAddr = dramAddr;
