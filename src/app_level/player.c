@@ -2,6 +2,11 @@
 #include "world/world.h"
 #include "app_level.h"
 #include "lang.h"
+#include "msg_codes.h"
+
+/* The volumes the fades in a course start from: full in the US and later, a little lower in Japan */
+#define FADE_SOUND_VOLUME JP_ELSE(120.0f, 127.0f)
+#define FADE_BGM_VOLUME JP_ELSE(30720.0f, 32512.0f)
 
 enum CamMessageIds {
     MESSAGE_NONE = 0,
@@ -322,7 +327,7 @@ void updateIdle(GObj* obj) {
     ohWait(1);
     while (func_800A7460() == 1) {
         var_f20 += -(1.0f / duration);
-        auSetSoundGlobalVolume(127.0f * var_f20);
+        auSetSoundGlobalVolume(FADE_SOUND_VOLUME * var_f20);
         ohWait(1);
     }
     auSetSoundGlobalVolume(0);
@@ -626,6 +631,20 @@ void processTurnToDirection(GObj* obj) {
     targetYaw = DirectionsList[gDirectionIndex];
     currentYaw = CurrentDirectionYaw;
 
+    /* Japan wraps each angle by one turn at most */
+#ifdef VERSION_JP
+    if (targetYaw < 0.0f) {
+        targetYaw += TAU;
+    } else if (targetYaw >= TAU) {
+        targetYaw -= TAU;
+    }
+
+    if (currentYaw < 0.0f) {
+        currentYaw += TAU;
+    } else if (currentYaw >= TAU) {
+        currentYaw -= TAU;
+    }
+#else
     while (targetYaw < 0.0f) {
         targetYaw += TAU;
     }
@@ -639,6 +658,7 @@ void processTurnToDirection(GObj* obj) {
     while (currentYaw >= TAU) {
         currentYaw -= TAU;
     }
+#endif
 
     if (ABS(targetYaw - currentYaw) > ABS(TurnToDirSpeed)) {
         CurrentDirectionYaw += TurnToDirSpeed;
@@ -801,7 +821,8 @@ void updateCameraZoomedOut(GObj* obj) {
     gMainCamera->viewMtx.lookAt.at.z = CameraAtPos.z;
 }
 
-char D_80382D68_523178[] = "\\#S0\\[\\]\\#S1";
+/* The NEW mark that showPokemonLabel puts after a name, drawn without a shadow */
+char D_80382D68_523178[] = JP_ELSE(MSG_SHADOW MSG_ICON_NEW_L MSG_ICON_NEW_R MSG_SHADOW, "\\#S0\\[\\]\\#S1");
 s32 D_80382D78_523188 = 0;
 
 void WorldToPlayerCoors(Vec3f* pos) {
@@ -1475,11 +1496,14 @@ GObjFunc D_80382D84_523194[] = {
     NULL,
 };
 s32 D_80382D9C_5231AC = 0;
+/* Japan has these in main_camera.c */
+#ifndef VERSION_JP
 s32 MainCameraBlinkTimeout = 0;
 s32 D_80382DA4_5231B4 = 0;
 s32 D_80382DA8_5231B8 = 0;
 s32 D_80382DAC_5231BC = 0;
 s32 D_80382DB0_5231C0 = 0;
+#endif
 
 void vibrateCamera(GObj* obj) {
     f32 phase = 0.0f;
@@ -1719,9 +1743,9 @@ void func_8035464C_4F4A5C(GObj* arg0) {
     for (i = duration; i > 0; i--) {
         var_f20 += var_f24;
         var_f22 += var_f24;
-        auSetBGMVolume(BGM_PLAYER_MAIN, 32512.0f * var_f20);
-        auSetBGMVolume(BGM_PLAYER_AUX, 32512.0f * var_f20);
-        auSetCurrentSoundsGlobalVolume(127.0f * var_f20);
+        auSetBGMVolume(BGM_PLAYER_MAIN, FADE_BGM_VOLUME * var_f20);
+        auSetBGMVolume(BGM_PLAYER_AUX, FADE_BGM_VOLUME * var_f20);
+        auSetCurrentSoundsGlobalVolume(FADE_SOUND_VOLUME * var_f20);
         ohWait(1);
     }
     omEndProcess(NULL);
@@ -2133,7 +2157,7 @@ void processOutOfFilm(GObj* arg0) {
         spColor(&sobj2->sprite, 255, 255, 255, var_s2);
         ohWait(1);
     }
-    Msg_ShowMessage(TEXT_LEVEL_OUT_OF_FILM, 160, 130, 255, 255, 255, 255, 5, MSG_ALIGN_CENTER);
+    Msg_ShowMessage(TEXT_LEVEL_OUT_OF_FILM, JP_ELSE(80, 160), 130, 255, 255, 255, 255, 5, JP_ELSE(MSG_ALIGN_LEFT, MSG_ALIGN_CENTER));
     auStopBGM();
     auStopAllSounds();
     for (i = 0; i < 16; i++) {
@@ -2187,7 +2211,7 @@ void finishLevel(GObj* arg0) {
     ohWait(1);
     while (func_800A7460() == 1) {
         volume += -(1.0f / duration);
-        auSetSoundGlobalVolume(127.0f * volume);
+        auSetSoundGlobalVolume(FADE_SOUND_VOLUME * volume);
         ohWait(1);
     }
     auSetSoundGlobalVolume(0);

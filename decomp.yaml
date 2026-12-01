@@ -3,7 +3,7 @@ repo: https://github.com/ethteck/pokemonsnap
 platform: n64
 versions:
 - name: us
-  fullname: US
+  fullname: North America
   sha1: edc7c49cc568c045fe48be0d18011c30f393cbaf
   paths:
     target: "versions/us/baserom.z64"
@@ -16,6 +16,76 @@ versions:
 
     asm: "asm/us"
     nonmatchings: "asm/us/nonmatchings"
+- name: au
+  fullname: Australia
+  sha1: eb388731bb7530f60e3ad4a1652f79296b5063ec
+  paths:
+    target: "versions/au/baserom.z64"
+    build_dir: "build/au"
+    map: "build/au/pokemonsnap.map"
+    compiled_target: "build/au/pokemonsnap.z64"
+    elf: "build/au/pokemonsnap.elf"
+
+    expected_dir: "expected/"
+
+    asm: "asm/au"
+    nonmatchings: "asm/au/nonmatchings"
+- name: gateway
+  fullname: Gateway 64
+  sha1: b624c57e4d9e7851b422475a200fe72a300e3b1c
+  paths:
+    target: "versions/gateway/baserom.z64"
+    build_dir: "build/gateway"
+    map: "build/gateway/pokemonsnap.map"
+    compiled_target: "build/gateway/pokemonsnap.z64"
+    elf: "build/gateway/pokemonsnap.elf"
+
+    expected_dir: "expected/"
+
+    asm: "asm/gateway"
+    nonmatchings: "asm/gateway/nonmatchings"
+- name: station
+  fullname: Snap Station
+  sha1: 1e16c19ff303f9283d7b53545c4d575c6df43158
+  paths:
+    target: "versions/station/baserom.z64"
+    build_dir: "build/station"
+    map: "build/station/pokemonsnap.map"
+    compiled_target: "build/station/pokemonsnap.z64"
+    elf: "build/station/pokemonsnap.elf"
+
+    expected_dir: "expected/"
+
+    asm: "asm/station"
+    nonmatchings: "asm/station/nonmatchings"
+- name: jp
+  fullname: Japan
+  sha1: 5d7b3b8d4bb64da5b7ae5e1f132b26a282c33909
+  paths:
+    target: "versions/jp/baserom.z64"
+    build_dir: "build/jp"
+    map: "build/jp/pokemonsnap.map"
+    compiled_target: "build/jp/pokemonsnap.z64"
+    elf: "build/jp/pokemonsnap.elf"
+
+    expected_dir: "expected/"
+
+    asm: "asm/jp"
+    nonmatchings: "asm/jp/nonmatchings"
+- name: jp_rev1
+  fullname: Japan, rev 1
+  sha1: 635be62b427be4c2dab9617aa9f58cddea9d4155
+  paths:
+    target: "versions/jp_rev1/baserom.z64"
+    build_dir: "build/jp_rev1"
+    map: "build/jp_rev1/pokemonsnap.map"
+    compiled_target: "build/jp_rev1/pokemonsnap.z64"
+    elf: "build/jp_rev1/pokemonsnap.elf"
+
+    expected_dir: "expected/"
+
+    asm: "asm/jp_rev1"
+    nonmatchings: "asm/jp_rev1/nonmatchings"
 - name: pal_en
   fullname: Europe (English)
   sha1: d575b393812a0a59fbb52f3ce55ce4d7bc5f3225

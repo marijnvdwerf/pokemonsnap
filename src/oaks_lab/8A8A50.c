@@ -10,9 +10,9 @@ void (*D_80206B48_9CC368)(void);
 
 void* func_800E3230_8A8A50(void) {
     if (!checkPlayerFlag(PFID_7)) {
-        return &D_801958F0_95B110;
+        return D_801958F0_95B110;
     }
-    return &D_801958C0_95B0E0;
+    return D_801958C0_95B0E0;
 }
 
 // TODO struct in arg1
@@ -31,7 +31,7 @@ s32 func_800E3264_8A8A84(UnkStruct800BEDF8* arg0, s32* arg1) {
     if ((arg0->pressedButtons & STICK_SLOW_UP) && !(arg0->currentButtons & (STICK_SLOW_RIGHT | STICK_SLOW_LEFT))) {
         do {
             *arg1 = (*arg1 + 7) % 8;
-        } while (D_80206B44_9CC364[*arg1].id == 35);
+        } while (D_80206B44_9CC364[*arg1].id == BUTTON_NONE);
 
         auPlaySound(SOUND_ID_65);
     }
@@ -39,7 +39,7 @@ s32 func_800E3264_8A8A84(UnkStruct800BEDF8* arg0, s32* arg1) {
     if ((arg0->pressedButtons & STICK_SLOW_DOWN) && !(arg0->currentButtons & (STICK_SLOW_RIGHT | STICK_SLOW_LEFT))) {
         do {
             *arg1 = (*arg1 + 1) % 8;
-        } while (D_80206B44_9CC364[*arg1].id == 35);
+        } while (D_80206B44_9CC364[*arg1].id == BUTTON_NONE);
 
         auPlaySound(SOUND_ID_65);
     }
@@ -63,6 +63,9 @@ s32 func_800E3404_8A8C24(void) {
         sp40 = getLevelId();
     }
     FocusMark_SetTargetSize(0x3E, 0xD);
+#ifdef VERSION_JP
+    func_8036D024_8528D4(-1, 12);
+#endif
     func_800E1D1C_8A753C(1);
     func_800E1C18_8A7438(1);
     func_800E61B4_8AB9D4(1, 0);
@@ -161,17 +164,24 @@ const char D_801C569C_98AEBC[] = TEXT_LAB_SAVE_TODAYS_TRIP;
 const char D_801C56C0_98AEE0[] = TEXT_LAB_PRESS_A;
 const char D_801C56D4_98AEF4[] = TEXT_LAB_SAVE_TODAYS_TRIP;
 
+#ifdef VERSION_JP
+/* The text of the last button of the farewell menu (menu_data.c) */
+const char OaksLab_EmptyMenuText[] = "";
+#endif
+
 s32 func_800E37CC_8A8FEC(void) {
     s32 i;
     s32 sp80;
     UnkStruct800BEDF8* temp_v0_2;
     s32 sp78;
+#ifndef LANG_JP
     s32 spaceLeft;
+#endif
     s32 temp_v0;
     s32 numKinds;
     s32 numPics;
     s32 numPts;
-    char sp4C[US_PAL(0x18, 0x1C)];
+    char sp4C[JP_ELSE(0xC, US_PAL(0x18, 0x1C))];
 
     sp78 = -1;
     sp80 = 0;
@@ -184,6 +194,9 @@ s32 func_800E37CC_8A8FEC(void) {
         UILayout_DisableButton(1, 3);
     }
     FocusMark_SetTargetSize(0x3E, 0xD);
+#ifdef VERSION_JP
+    func_8036D024_8528D4(-1, 12);
+#endif
     ohWait(1);
     while (func_800A7460() != 0) {
         ohWait(1);
@@ -231,7 +244,18 @@ s32 func_800E37CC_8A8FEC(void) {
                     }
 
                     if (numPics != 0) {
-#ifdef LANG_IT
+#if defined(LANG_JP)
+                        /* The numbers go into gaps left in the lines */
+                        UIElement_PrintText(func_800E1B40_8A7360(), TEXT_LAB_SAVED_PICTURES);
+                        sprintf(sp4C, "%2d", numPics);
+                        UIElement_SetTextPos(func_800E1B40_8A7360(), 144, 0);
+                        UIElement_PrintAsciiString(func_800E1B40_8A7360(), sp4C);
+                        UIElement_SetTextPos(func_800E1B40_8A7360(), 0, 16);
+                        UIElement_PrintText(func_800E1B40_8A7360(), TEXT_LAB_SPACE_LEFT_FOR);
+                        sprintf(sp4C, "%2d", 60 - numPics);
+                        UIElement_SetTextPos(func_800E1B40_8A7360(), 144, 16);
+                        UIElement_PrintAsciiString(func_800E1B40_8A7360(), sp4C);
+#elif defined(LANG_IT)
                         /* One picture is written out ("una foto."), ending where the number would */
                         if (numPics < 2) {
                             UIElement_PrintText(func_800E1B40_8A7360(), TEXT_LAB_SAVED_PICTURE);
@@ -300,6 +324,15 @@ s32 func_800E37CC_8A8FEC(void) {
                             numPts += func_800BF818_5C6B8(i);
                         }
                     }
+#if defined(LANG_JP)
+                    UIElement_PrintText(func_800E1B40_8A7360(), TEXT_LAB_REPORT_SUMMARY);
+                    sprintf(sp4C, "%2d", numKinds);
+                    UIElement_SetTextPos(func_800E1B40_8A7360(), 132, 0);
+                    UIElement_PrintAsciiString(func_800E1B40_8A7360(), sp4C);
+                    sprintf(sp4C, "%8d", numPts);
+                    UIElement_SetTextPos(func_800E1B40_8A7360(), 60, 32);
+                    UIElement_PrintAsciiString(func_800E1B40_8A7360(), sp4C);
+#else
                     UIElement_SetTextPos(func_800E1B40_8A7360(), 0, 0);
                     UIElement_PrintText(func_800E1B40_8A7360(), TEXT_LAB_PKMN_SEEN);
                     UIElement_SetTextPos(func_800E1B40_8A7360(), 0, 16);
@@ -346,6 +379,7 @@ s32 func_800E37CC_8A8FEC(void) {
                     UIElement_SetTextPos(func_800E1B40_8A7360(), spaceLeft, LAB_REPORT_SCORE_Y);
                     UIElement_PrintText(func_800E1B40_8A7360(), sp4C);
 #endif
+#endif
                     break;
                 default:
                     UIElement_PrintText(func_800E1B40_8A7360(), UILayout_GetButtonText(func_800E3230_8A8A50(), D_80206B44_9CC364[sp80].id));
@@ -355,6 +389,15 @@ s32 func_800E37CC_8A8FEC(void) {
         ohWait(1);
     }
 }
+
+/* The answers to TEXT_LAB_KEEP_GOING_PROMPT */
+#ifdef VERSION_STATION
+#define LAB_LEAVE_BUTTON A_BUTTON
+#define LAB_STAY_BUTTON B_BUTTON
+#else
+#define LAB_LEAVE_BUTTON B_BUTTON
+#define LAB_STAY_BUTTON A_BUTTON
+#endif
 
 s32 func_800E3CE8_8A9508(void) {
     UNUSED s32 pad;
@@ -390,13 +433,13 @@ s32 func_800E3CE8_8A9508(void) {
             if (func_800BF244_5C0E4() != 0) {
                 func_800E30B8_8A88D8();
             }
-            auSetBGMVolumeSmooth(0, 0x7F00, 0x12);
+            auSetBGMVolumeSmooth(0, LAB_BGM_VOLUME, 0x12);
             ohWait(21);
             UIElement_Draw(sp2C);
             UIElement_PrintText(sp2C, TEXT_LAB_KEEP_GOING_PROMPT);
             while (1) {
                 temp_v1_2 = func_800AA38C(0)->pressedButtons;
-                if (temp_v1_2 & 0x4000) {
+                if (temp_v1_2 & LAB_LEAVE_BUTTON) {
                     auPlaySound(0x53);
                     UIElement_Draw(sp2C);
                     UIElement_PrintText(sp2C, TEXT_LAB_LOOKING_FORWARD);
@@ -404,7 +447,7 @@ s32 func_800E3CE8_8A9508(void) {
                     D_80195894_95B0B4 = 8;
                     return 4;
                 }
-                if (temp_v1_2 & 0x8000) {
+                if (temp_v1_2 & LAB_STAY_BUTTON) {
                     auPlaySound(0x4D);
                     return 0;
                 }
@@ -420,12 +463,12 @@ s32 func_800E3CE8_8A9508(void) {
 }
 
 s32 func_800E3ED4_8A96F4(void) {
-    s32 temp_s0;
     UIElement* temp_s1;
+    UNUSED s32 pad;
     ucolor sp64;
     s32 levelID;
     s32 temp_v1;
-    char sp44[0x18];
+    char sp44[JP_ELSE(8, 0x18)];
     s32 var_s0;
 #ifdef VERSION_PAL
     s32 x;
@@ -435,6 +478,9 @@ s32 func_800E3ED4_8A96F4(void) {
     D_80206B40_9CC360 = func_800E3230_8A8A50();
     D_80206B44_9CC364 = UILayout_GetButtons();
     FocusMark_MoveFront();
+#ifdef VERSION_JP
+    func_8036D024_8528D4(1, 12);
+#endif
     func_800AA85C(0x18, 0xC);
     func_800AA870(0xF0000);
     UILayout_SetInstantTransition(true);
@@ -506,28 +552,40 @@ s32 func_800E3ED4_8A96F4(void) {
                     x = MAX(0, 191 - x);
 #endif
                     temp_s1 = func_800E1B40_8A7360();
-                    temp_s0 = func_803751F8_8489A8(D_80195894_95B0B4);
-                    if (temp_s0 < func_800C0224_5D0C4(D_80195894_95B0B4)) {
+                    if (func_803751F8_8489A8(D_80195894_95B0B4) < func_800C0224_5D0C4(D_80195894_95B0B4)) {
                         UIElement_SetColor(temp_s1, UI_FOREGROUND, 255, 255, 0, 255);
                     } else {
                         UIElement_SetColor(temp_s1, UI_FOREGROUND, 255, 255, 255, 255);
                     }
                     UIElement_SetTextPos(temp_s1, 0, 0);
                     UIElement_PrintText(temp_s1, TEXT_LAB_HI_SCORE);
+#ifdef LANG_JP
+                    sprintf(sp44, "%8d", func_800C0224_5D0C4(D_80195894_95B0B4));
+                    UIElement_SetTextPos(temp_s1, 60, 0);
+                    UIElement_PrintAsciiString(temp_s1, sp44);
+#else
                     sprintf(sp44, TEXT_LAB_POINTS_COUNT, func_800C0224_5D0C4(D_80195894_95B0B4));
                     UIElement_SetTextPos(temp_s1, US_PAL(96, x), 0);
                     UIElement_PrintText(temp_s1, sp44);
-                    temp_s0 = func_803751F8_8489A8(D_80195894_95B0B4);
-                    if (temp_s0 < func_800C0224_5D0C4(D_80195894_95B0B4)) {
+#endif
+                    if (func_803751F8_8489A8(D_80195894_95B0B4) < func_800C0224_5D0C4(D_80195894_95B0B4)) {
                         UIElement_SetColor(temp_s1, UI_FOREGROUND, 255, 255, 255, 255);
                     } else {
                         UIElement_SetColor(temp_s1, UI_FOREGROUND, 255, 255, 0, 255);
                     }
                     UIElement_SetTextPos(temp_s1, 0, 16);
                     UIElement_PrintText(temp_s1, TEXT_LAB_CHALLENGE_SCORE);
+#ifdef LANG_JP
+                    UIElement_SetTextPos(temp_s1, 0, 32);
+                    UIElement_PrintText(temp_s1, TEXT_LAB_POINTS_UNIT);
+                    sprintf(sp44, "%8d", func_803751F8_8489A8(D_80195894_95B0B4));
+                    UIElement_SetTextPos(temp_s1, 60, 32);
+                    UIElement_PrintAsciiString(temp_s1, sp44);
+#else
                     sprintf(sp44, TEXT_LAB_POINTS_COUNT, func_803751F8_8489A8(D_80195894_95B0B4));
                     UIElement_SetTextPos(temp_s1, US_PAL(96, x), 32);
                     UIElement_PrintText(temp_s1, sp44);
+#endif
                     UIElement_SetColor(temp_s1, UI_FOREGROUND, 255, 255, 255, 255);
                 }
                 func_800E1D1C_8A753C(0);

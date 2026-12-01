@@ -256,33 +256,46 @@ s32 album_EditComment(UnkStruct800BEDF8* input, s32* column, s32* row) {
     }
 #endif
     if (input->pressedButtons & STICK_SLOW_RIGHT) {
-        if (*row < 19) {
+        if (*row < ALBUM_KEYBOARD_KEY_ROW) {
             if (*column < 4) {
                 (*column)++;
             } else {
                 *column = 0;
             }
+#ifdef VERSION_JP
+        } else if (*column < 4) {
+            /* to the right-hand key */
+            *column = 4;
+        }
+#else
         } else if (*column < ALBUM_KEYBOARD_LAST_KEY) {
             (*column)++;
         } else {
             *column = 0;
         }
+#endif
     }
     if (input->pressedButtons & STICK_SLOW_LEFT) {
-        if (*row < 19) {
+        if (*row < ALBUM_KEYBOARD_KEY_ROW) {
             if (*column > 0) {
                 *column -= 1;
             } else {
                 *column = 4;
             }
         } else if (*column > 0) {
+#ifdef VERSION_JP
+            /* to the left-hand key */
+            *column = 0;
+        }
+#else
             *column -= 1;
         } else {
             *column = ALBUM_KEYBOARD_LAST_KEY;
         }
+#endif
     }
 
-    if (*row < 19) {
+    if (*row < ALBUM_KEYBOARD_KEY_ROW) {
         if ((*column != D_80208C2C_9D2E7C) || (*row != D_80208C30_9D2E80)) {
             // bug? using the same variable twice. silly mask needed to match
             if (!((D_80208C2C_9D2E7C < 0) & 0xFFFFFFFF) || !(D_80208C2C_9D2E7C < 0)) {
@@ -291,7 +304,7 @@ s32 album_EditComment(UnkStruct800BEDF8* input, s32* column, s32* row) {
             D_80208C2C_9D2E7C = *column;
             D_80208C30_9D2E80 = *row;
             func_801DE998_9A8BE8(true);
-            FocusMark_SetTargetSize(4, 5);
+            FocusMark_SetTargetSize(JP_ELSE(5, 4), 5);
             FocusMark_SetTargetPos((*column * 13) + 25, (*row * 10) + 22);
             func_801DEA4C_9A8C9C(false, *column, *row);
         }
@@ -300,7 +313,15 @@ s32 album_EditComment(UnkStruct800BEDF8* input, s32* column, s32* row) {
         D_80208C30_9D2E80 = *row;
         auPlaySound(SOUND_ID_65);
         func_801DE998_9A8BE8(false);
-#ifdef VERSION_PAL
+#if defined(VERSION_JP)
+        if (*column < 3) {
+            FocusMark_SetTargetSize(28, 5);
+            FocusMark_SetTargetPos(25, (*row * 10) + 22);
+        } else {
+            FocusMark_SetTargetSize(20, 5);
+            FocusMark_SetTargetPos(61, (*row * 10) + 22);
+        }
+#elif defined(VERSION_PAL)
         /* ▲▼ is wider than the arrows */
         switch (*column) {
             case 0:
@@ -348,7 +369,7 @@ s32 album_UpdateCoverPage(void) {
         input = func_800AA38C(0);
         if (album_UpdateButtonSelection(input, &row) != 0) {
             auPlaySound(SOUND_ID_67);
-            func_801E09A0_9AABF0(60);
+            func_801E09A0_9AABF0(JP_ELSE(0, 60));
             return 6;
         }
         if (input->pressedButtons & A_BUTTON) {
@@ -359,7 +380,12 @@ s32 album_UpdateCoverPage(void) {
                     func_801E09A0_9AABF0(0);
                     return 0;
                 case BUTTON_GO_TO_LAB:
+#ifdef VERSION_JP
+                    auSetBGMVolumeSmooth(0, 0, 30);
+                    func_801E09A0_9AABF0(30);
+#else
                     func_801E09A0_9AABF0(60);
+#endif
                     return 6;
             }
         }
@@ -501,7 +527,7 @@ s32 album_UpdateAlbumPage(void) {
                             album_SwitchCharacterGridPage(0);
                             gridRow = 0;
                             gridColumn = 0;
-                            FocusMark_SetTargetSize(4, 5);
+                            FocusMark_SetTargetSize(JP_ELSE(5, 4), 5);
                             FocusMark_SetTargetPos(25, 22);
                             album_EditComment(NULL, &gridColumn, &gridRow);
                             func_801DE998_9A8BE8(true);
@@ -588,19 +614,28 @@ s32 album_UpdateAlbumPage(void) {
                         auPlaySound(SOUND_ID_74);
                         album_DeleteCharInComment();
                     } else {
-                        gridColumn = 3;
+                        gridColumn = JP_ELSE(4, 3);
                         gridRow = 19;
                     }
                     break;
                 }
 
                 if (input->pressedButtons & START_BUTTON) {
-                    gridColumn = 3;
+                    gridColumn = JP_ELSE(4, 3);
                     gridRow = 19;
                     break;
                 }
 
-#ifdef VERSION_PAL
+#if defined(VERSION_JP)
+                /* Z turns the page */
+                if (input->pressedButtons & Z_TRIG) {
+                    auPlaySound(0x4B);
+                    album_SwitchCharacterGridPage(1);
+                    func_801DEA4C_9A8C9C(false, gridColumn, gridRow);
+                    break;
+                }
+
+#elif defined(VERSION_PAL)
                 /* Z turns the page; going back to the shorter first page, a cursor below its last row moves up to it */
                 if (input->pressedButtons & Z_TRIG) {
                     auPlaySound(SOUND_ID_75);
@@ -629,10 +664,13 @@ s32 album_UpdateAlbumPage(void) {
                         album_PressedCharacterInGrid(gridColumn, gridRow);
                         func_801DEA4C_9A8C9C(false, gridColumn, gridRow);
                     }
-                    if (album_GetCursorPos() >= 31) {
+#ifndef VERSION_JP
+                    /* A full comment moves the cursor to End */
+                    if (album_GetCursorPos() >= ALBUM_COMMENT_LENGTH) {
                         gridColumn = ALBUM_KEYBOARD_LAST_KEY;
                         gridRow = 19;
                     }
+#endif
                     break;
                 }
                 break;
@@ -729,6 +767,9 @@ void album_Update(void) {
     album_PanelButtons = UILayout_GetButtons();
     album_SelectedPhoto = 0;
     FocusMark_MoveFront();
+#ifdef VERSION_JP
+    func_8036D01C_8528CC(1);
+#endif
     func_800AA85C(24, 12);
     func_800AA870(0xF0000);
 

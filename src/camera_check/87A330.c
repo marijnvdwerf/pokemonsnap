@@ -46,10 +46,19 @@ static u8 aligner_18[] = { 0, 0, 0, 0 };
 static u8 aligner_19[] = { 0, 0, 0, 0 };
 #include "build/assets/camera_check/camera_check_mark_album.png.inc.h"
 static u8 aligner_20[] = { 0, 0, 0, 0 };
+#ifdef VERSION_JP
+/* Japan has a mark for the PKMN Signs too */
+#include "build/assets/camera_check/camera_check_mark_sign.png.inc.h"
+static u8 aligner_sign[] = { 0, 0, 0, 0 };
+#endif
 #include "build/assets/camera_check/camera_check_mark_oak.png.inc.h"
 static u8 aligner_21[] = { 0, 0, 0, 0 };
 #include "build/assets/camera_check/camera_check_mark_album_sm.png.inc.h"
 static u8 aligner_22[] = { 0, 0, 0, 0 };
+#ifdef VERSION_JP
+#include "build/assets/camera_check/camera_check_mark_sign_sm.png.inc.h"
+static u8 aligner_sign_sm[] = { 0, 0, 0, 0 };
+#endif
 #include "build/assets/camera_check/camera_check_mark_oak_sm.png.inc.h"
 static u8 aligner_23[] = { 0, 0, 0, 0 };
 #include "build/assets/camera_check/camera_check_cross.png.inc.h"
@@ -472,7 +481,8 @@ void func_camera_check_801DDB80(s32 arg0, s32 arg1, s32 arg2) {
 
     D_camera_check_802499C0[6].unk_00->data.sobj->sprite.attr &= ~SP_HIDDEN;
     UIElement_Draw(D_camera_check_8024991C);
-    sp1C = "";
+    /* Japan says "Z: compare" where the photo has no label */
+    sp1C = JP_ELSE("\\z  くらべる", "");
     if (var_a2 != NULL) {
         func_camera_check_801DD238(&D_camera_check_802499C0[6], func_camera_check_801E2948(var_a2), arg2 | 0x10 | 0x20);
         if (!(arg2 & 0x40)) {
@@ -484,12 +494,14 @@ void func_camera_check_801DDB80(s32 arg0, s32 arg1, s32 arg2) {
             sp1C = US_PAL(TEXT_CAMERA_CHECK_LABEL_ALREADY_SHOWN, "\\j\\g" TEXT_CAMERA_CHECK_LABEL_ALREADY_SHOWN "\\k");
         }
     }
-#ifdef LANG_EN
-    /* The English labels start with spaces of their own */
+#if defined(LANG_EN) || defined(LANG_JP)
+    /* The English labels start with spaces of their own, the Japanese ones fill the box */
     if (!(arg2 & 0x40)) {
         UIElement_SetTextPos(D_camera_check_8024991C, 0, 2);
     }
+#ifdef LANG_EN
     UIElement_SetTextPos(D_camera_check_8024991C, 0, 2);
+#endif
 #else
     /* The translations centre the label in its box */
     if (54 - UIText_GetStringWidth(sp1C) / 2 < 0) {
@@ -509,12 +521,16 @@ void func_camera_check_801DDD28(s32 arg0) {
 
     if (arg0) {
         UIElement_SetState(D_camera_check_80249910, UI_NORMAL);
+#ifndef VERSION_JP
         UILayout_ShowHeaderElement(HEADER_TITLE);
         UIElement_SetState(D_camera_check_80249918, UI_NORMAL);
+#endif
     } else {
         UIElement_SetState(D_camera_check_80249910, UI_HIDDEN);
+#ifndef VERSION_JP
         UIElement_SetState(D_camera_check_80249918, UI_HIDDEN);
         UILayout_HideHeaderElement(HEADER_TITLE);
+#endif
     }
 }
 
@@ -586,7 +602,7 @@ void* func_camera_check_801DDFC4(void) {
 
     sobj = func_80371DC0_845570(sobj, &camera_check_new_sprite);
     sobj->sprite.x = 161;
-    sobj->sprite.y = 60;
+    sobj->sprite.y = JP_ELSE(89, 60);
     D_camera_check_802498F0.unk_04 = sobj;
 
     sobj = func_80371DC0_845570(sobj, &camera_check_frame_fill_sprite);
@@ -637,10 +653,118 @@ void* func_camera_check_801DDFC4(void) {
     UIElement_PrintText(temp_v0_2, TEXT_CAMERA_CHECK_INFO_COURSE);
     UIElement_SetTextPos(temp_v0_2, 0, 28);
     UIElement_PrintText(temp_v0_2, TEXT_CAMERA_CHECK_INFO_PHOTO_BY);
+#ifdef VERSION_JP
+    /* Japan's box has two more lines: the photo's subject (しゅやく), and センサー */
+    UIElement_SetTextPos(temp_v0_2, 0, 56);
+    UIElement_PrintText(temp_v0_2, "しゅやく");
+    UIElement_SetTextPos(temp_v0_2, 0, 84);
+    UIElement_PrintText(temp_v0_2, "センサー");
+#endif
 
     return temp_v0;
 }
 
+#ifdef VERSION_JP
+/* Japan prints everything in the box, cut to ten characters; the others centre the subject in a box above it */
+void func_camera_check_801DE288(UnkIndigoHalibut* arg0) {
+    UIElement* temp_s0;
+    char* levelName;
+    char sp48[16];
+    s32 unused[2];
+
+    temp_s0 = D_camera_check_80249910;
+    UIElement_FillRect(temp_s0, 0, 0xC, 0x2A, 0x16, 0, 0, 0, 0);
+    UIElement_FillRect(temp_s0, 0, 0x28, 0x2A, 0x32, 0, 0, 0, 0);
+    UIElement_FillRect(temp_s0, 0, 0x44, 0x2A, 0x4E, 0, 0, 0, 0);
+    UIElement_FillRect(temp_s0, 0, 0x54, 0x2A, 0x6A, 0, 0, 0, 0);
+    if (arg0 != NULL) {
+        UIText_SetShadowOffset(1);
+        UIText_SetSpacing(-1, 3);
+        UIElement_SetFont(temp_s0, FONT_8);
+        levelName = func_80361020_8568D0(arg0->unk_00->levelID);
+        if (levelName == NULL) {
+            levelName = "ーーー";
+        }
+        sprintf(sp48, "%10.10s", levelName);
+        UIElement_SetTextPos(temp_s0, 0, 0xC);
+        UIElement_PrintText(temp_s0, sp48);
+        sprintf(sp48, "%10.10s", getPlayerName());
+        UIElement_SetTextPos(temp_s0, 0, 0x28);
+        UIElement_PrintText(temp_s0, sp48);
+        if (!(arg0->unk_18_0x04000000)) {
+            sprintf(sp48, "%10.10s", getPokemonName(arg0->unk_08));
+            levelName = sp48;
+            if (func_camera_check_801E2EA0(arg0->unk_08)) {
+                if (arg0->unk_18_0x80000000) {
+                    levelName = TEXT_CAMERA_CHECK_SIGN_UNIDENTIFIED;
+                } else {
+                    levelName = TEXT_CAMERA_CHECK_SIGN;
+                }
+            }
+        } else {
+            levelName = "    ーーー";
+        }
+        UIElement_SetTextPos(temp_s0, 0, 68);
+        UIElement_PrintText(temp_s0, levelName);
+    } else {
+        UIElement_SetTextPos(temp_s0, 0, 12);
+        UIElement_PrintText(temp_s0, TEXT_CAMERA_CHECK_INFO_NONE);
+        UIElement_SetTextPos(temp_s0, 0, 40);
+        UIElement_PrintText(temp_s0, TEXT_CAMERA_CHECK_INFO_NONE);
+        UIElement_SetTextPos(temp_s0, 0, 68);
+        UIElement_PrintText(temp_s0, TEXT_CAMERA_CHECK_INFO_NONE);
+    }
+}
+
+void func_camera_check_801DE59C(UnkIndigoHalibut* arg0) {
+    s32 sp6C; // BUG: never set?
+    UIElement* temp_s0;
+    char* levelName;
+    char sp44[0x10];
+    UNUSED s32 pad;
+
+    temp_s0 = D_camera_check_80249910;
+    UIElement_FillRect(temp_s0, 0, 12, 42, 22, 0, 0, 0, 0);
+    UIElement_FillRect(temp_s0, 0, 40, 42, 50, 0, 0, 0, 0);
+    UIElement_FillRect(temp_s0, 0, 68, 42, 78, 0, 0, 0, 0);
+    UIElement_FillRect(temp_s0, 0, 84, 42, 106, 0, 0, 0, 0);
+    UIElement_SetTextPos(temp_s0, 0, 84);
+    UIElement_PrintText(temp_s0, TEXT_CAMERA_CHECK_INFO_SCORE);
+
+    if (sp6C) {
+        UIText_SetShadowOffset(1);
+        UIText_SetSpacing(-1, 3);
+        UIElement_SetFont(temp_s0, FONT_8);
+        levelName = func_80361020_8568D0(arg0->unk_00->levelID);
+        if (levelName == NULL) {
+            levelName = "ーーー";
+        }
+        sprintf(sp44, "%10.10s", levelName);
+        UIElement_SetTextPos(temp_s0, 0, 12);
+        UIElement_PrintText(temp_s0, sp44);
+        sprintf(sp44, "%10.10s", getPlayerName());
+        UIElement_SetTextPos(temp_s0, 0, 40);
+        UIElement_PrintText(temp_s0, sp44);
+        levelName = getPokemonName(arg0->unk_08);
+        if (levelName == NULL) {
+            levelName = "（ふめい）";
+        }
+        sprintf(sp44, "%10.10s", levelName);
+        UIElement_SetTextPos(temp_s0, 0, 68);
+        UIElement_PrintText(temp_s0, sp44);
+        sprintf(sp44, "%5d", arg0->unk_04);
+        UIElement_SetTextPos(temp_s0, 0, 96);
+        UIElement_PrintAsciiString(temp_s0, sp44);
+    } else {
+        UIElement_SetTextPos(temp_s0, 0, 12);
+        UIElement_PrintText(temp_s0, TEXT_CAMERA_CHECK_INFO_NONE);
+        UIElement_SetTextPos(temp_s0, 0, 40);
+        UIElement_PrintText(temp_s0, TEXT_CAMERA_CHECK_INFO_NONE);
+        UIElement_SetTextPos(temp_s0, 0, 68);
+        UIElement_PrintText(temp_s0, TEXT_CAMERA_CHECK_INFO_NONE);
+    }
+}
+#else
 void func_camera_check_801DE288(UnkIndigoHalibut* arg0) {
     UIElement* temp_s0;
     char* levelName;
@@ -747,6 +871,7 @@ void func_camera_check_801DE59C(UnkIndigoHalibut* arg0) {
         UIElement_PrintText(temp_s0, TEXT_CAMERA_CHECK_INFO_NONE);
     }
 }
+#endif
 
 void func_camera_check_801DE80C(s32 arg0, s32 arg1, s32 arg2) {
     if (arg0 != 0) {
@@ -881,6 +1006,9 @@ void func_camera_check_801DEC84(void) {
     func_camera_check_801DDA44(0);
     FocusMark_Show(false);
     UILayout_HideHeaderElement(HEADER_PREV | HEADER_NEXT);
+#ifdef VERSION_JP
+    UILayout_HideHeaderElement(HEADER_SAVE_ALBUM | HEADER_SAVE_SIGN | HEADER_SAVE_REPORT);
+#endif
     UIElement_Delete(D_camera_check_80249910);
 }
 
@@ -937,6 +1065,20 @@ void func_camera_check_801DECCC(s32 arg0) {
             UIElement_PrintText(sp4C, sp24);
             break;
     }
+    auPlaySound(0x5C);
+    ohWait(1);
+}
+#elif defined(VERSION_JP)
+/* The Japanese sentence is the same for any number: the number is written over its "０まい" */
+void func_camera_check_801DECCC(s32 arg0) {
+    UIElement* sp4C;
+    char sp24[8];
+
+    sp4C = D_camera_check_80249914;
+    UIElement_FillRectDefault(sp4C, 132, 0, 192, 14);
+    UIElement_SetTextPos(sp4C, 132, 0);
+    sprintf(sp24, "%dまい", arg0 + 1);
+    UIElement_PrintText(sp4C, sp24);
     auPlaySound(0x5C);
     ohWait(1);
 }
@@ -1037,6 +1179,55 @@ void func_camera_check_801DEDEC(UIElement* arg0) {
         }
     }
 }
+#elif defined(LANG_JP)
+/* The labels leave room for the scores, which are printed over them in ASCII */
+void func_camera_check_801DEDEC(UIElement* arg0) {
+    char* sp34;
+    s32 pad;
+    s32 sp2C;
+    s32 pad2;
+
+    sp34 = func_80361020_8568D0(getLevelId());
+    if (sp34 != NULL) {
+        UIElement_Draw(arg0);
+        UIElement_SetFont(arg0, FONT_12);
+        UIElement_SetTextPos(arg0, 54 - (strlen(sp34) * 3), 0);
+        UIText_SetShadowOffset(0);
+        UIText_SetSpacing(0, 4);
+        UIElement_SetColor(arg0, UI_BACKGROUND, 64, 64, 64, 0);
+        func_8037519C_84894C(arg0, TEXT_CAMERA_CHECK_TITLE_COURSE, sp34);
+        UIElement_SetFont(arg0, FONT_8);
+        UIText_SetShadowOffset(1);
+        UIText_SetSpacing(-1, 3);
+        UIElement_SetColor(arg0, UI_BACKGROUND, 0, 0, 0, 0);
+
+        if (checkPlayerFlag(PFID_11)) {
+            sp2C = func_803751F8_8489A8(getLevelId());
+            if (sp2C < func_800C0224_5D0C4(getLevelId())) {
+                UIElement_SetColor(arg0, UI_FOREGROUND, 255, 255, 0, 255);
+            } else {
+                UIElement_SetColor(arg0, UI_FOREGROUND, 255, 255, 255, 255);
+            }
+            UIElement_SetTextPos(arg0, 0, 16);
+            UIElement_PrintText(arg0, TEXT_CAMERA_CHECK_HISCORE);
+            sprintf(D_camera_check_80249928, "%7d", func_800C0224_5D0C4(getLevelId()));
+            UIElement_SetTextPos(arg0, 64, 16);
+            UIElement_PrintAsciiString(arg0, D_camera_check_80249928);
+            sp2C = func_803751F8_8489A8(getLevelId());
+            if (sp2C < func_800C0224_5D0C4(getLevelId())) {
+                UIElement_SetColor(arg0, UI_FOREGROUND, 255, 255, 255, 255);
+            } else {
+                UIElement_SetColor(arg0, UI_FOREGROUND, 255, 255, 0, 255);
+            }
+            UIElement_SetTextPos(arg0, 0, 28);
+            UIElement_PrintText(arg0, TEXT_CAMERA_CHECK_CHALLENGE_SCORE);
+            sprintf(D_camera_check_80249928, "%7d", func_803751F8_8489A8(getLevelId()));
+            UIElement_SetTextPos(arg0, 64, 28);
+            UIElement_PrintAsciiString(arg0, D_camera_check_80249928);
+            UIElement_SetColor(arg0, UI_FOREGROUND, 255, 255, 255, 255);
+        }
+    }
+}
 #else
 /* The translations centre the course's name and right-align the scores */
 void func_camera_check_801DEDEC(UIElement* arg0) {
@@ -1097,6 +1288,39 @@ void func_camera_check_801DEDEC(UIElement* arg0) {
 #endif
 
 /* The pictures, the kinds of Pokémon and, once arg3 is set, the score of this course */
+#ifdef VERSION_JP
+/* The labels leave room for the numbers, which are printed over them in ASCII */
+void func_camera_check_801DF0D4(UIElement* arg0, UIElement* arg1, s32 arg2, s32 arg3) {
+    UIElement_Draw(arg0);
+    UIElement_SetTextPos(arg0, 0, 0);
+    UIElement_PrintText(arg0, TEXT_CAMERA_CHECK_RESULT_PICTURES);
+    sprintf(D_camera_check_80249928, "%9d", func_camera_check_801E246C());
+    UIElement_SetTextPos(arg0, 48, 0);
+    UIElement_PrintAsciiString(arg0, D_camera_check_80249928);
+    UIElement_SetTextPos(arg0, 0, 16);
+    UIElement_PrintText(arg0, "ポケモン          ×      しゅ");
+    sprintf(D_camera_check_80249928, "%3d", func_camera_check_801E2478());
+    UIElement_SetTextPos(arg0, 120, 16);
+    UIElement_PrintAsciiString(arg0, D_camera_check_80249928);
+
+    if (arg3) {
+        if (func_800C0224_5D0C4(getLevelId()) < arg2) {
+            func_800C0254_5D0F4(getLevelId(), arg2);
+            if (func_803751F8_8489A8(getLevelId()) < arg2) {
+                auPlaySong(1, 0x21);
+                UIElement_SetColor(arg0, UI_FOREGROUND, 255, 255, 0, 255);
+            }
+            func_camera_check_801DEDEC(arg1);
+        }
+        UIElement_SetTextPos(arg0, 0, 32);
+        UIElement_PrintText(arg0, TEXT_CAMERA_CHECK_RESULT_SCORE);
+        sprintf(D_camera_check_80249928, "%10d", arg2);
+        UIElement_SetTextPos(arg0, 36, 32);
+        UIElement_PrintAsciiString(arg0, D_camera_check_80249928);
+        UIElement_SetColor(arg0, UI_FOREGROUND, 255, 255, 255, 255);
+    }
+}
+#else
 void func_camera_check_801DF0D4(UIElement* arg0, UIElement* arg1, s32 arg2, s32 arg3) {
 #ifdef VERSION_PAL
     s32 x;
@@ -1152,6 +1376,7 @@ void func_camera_check_801DF0D4(UIElement* arg0, UIElement* arg1, s32 arg2, s32 
         UIElement_SetColor(arg0, UI_FOREGROUND, 255, 255, 255, 255);
     }
 }
+#endif
 
 void func_camera_check_801DF2D8(GObj* arg0) {
     char pad[0x10];
@@ -1183,6 +1408,8 @@ void func_camera_check_801DF2D8(GObj* arg0) {
     UIFrame_SetPos(sp68, 184, 320);
     UIFrame_Show(sp68, false);
 
+#ifndef VERSION_JP
+    /* The box above the photo that names its subject; Japan names it in the box beside the photo */
     sp6C = UIElement_Create(146, 22, 108, 16, 0);
     UIElement_SetColor(sp6C, UI_FOREGROUND, 255, 255, 255, 255);
     UIElement_SetColor(sp6C, UI_BACKGROUND, 218, 108, 0, 0);
@@ -1192,8 +1419,9 @@ void func_camera_check_801DF2D8(GObj* arg0) {
     UIText_SetSpacing(-1, 3);
     UIElement_SetState(sp6C, UI_NORMAL);
     D_camera_check_80249918 = sp6C;
+#endif
 
-    sp6C = UIElement_Create(0, 53, 92, 12, 0);
+    sp6C = UIElement_Create(JP_ELSE(25, 0), 53, JP_ELSE(72, 92), 12, 0);
     UIElement_SetColor(sp6C, UI_FOREGROUND, 255, 255, 255, 255);
     UIElement_SetColor(sp6C, UI_BACKGROUND, 0, 0, 0, 0);
     UIElement_DrawBackground(sp6C);
@@ -1218,7 +1446,7 @@ void func_camera_check_801DF2D8(GObj* arg0) {
     ohWait(12);
     UILayout_CreateButtons(func_camera_check_801DFA4C());
     if (!checkPlayerFlag(8)) {
-        UILayout_DisableButton(1, 0x18);
+        UILayout_DisableButton(1, BUTTON_24);
     }
     UILayout_WaitPanelTransitionComplete();
     UIFrame_FadeIn(sp68, FRAME_STYLE_0);
@@ -1260,6 +1488,8 @@ void func_camera_check_801DF2D8(GObj* arg0) {
         func_camera_check_801DF0D4(temp_s0, new_var, temp_s1, true);
     }
 
+#ifndef VERSION_STATION
+    /* The Snap Station has no Album */
     if (!checkPlayerFlag(PFID_18) && func_800BF864_5C704() >= 4) {
         setPlayerFlag(PFID_18, 1);
         func_80374F30_8486E0(temp_s0, true);
@@ -1269,6 +1499,7 @@ void func_camera_check_801DF2D8(GObj* arg0) {
         UIElement_PrintText(temp_s0, TEXT_CAMERA_CHECK_ALBUM_MARK_HINT);
         func_8036EB80_842330(1);
     }
+#endif
 
     func_80374F30_8486E0(temp_s0, true);
     UIElement_SetState(new_var, UI_HIDDEN);

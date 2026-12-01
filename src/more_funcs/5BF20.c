@@ -1,5 +1,12 @@
 #include "common.h"
+#include "ld_addrs.h"
 #include "more_funcs.h"
+
+#ifdef VERSION_GATEWAY
+// Gateway 64 has no flash: the save lives in the last bytes of the 16 MiB cartridge, which ships
+// with them erased (0xFF), so the first start creates a new save
+#define RENTAL_SAVE_ROM_ADDR ((16 * 1024 * 1024) - sizeof(UnkBigBoy))
+#endif
 
 typedef struct Unk800E1510 {
     PhotoData* unk_0;
@@ -12,7 +19,8 @@ typedef struct Unk800E1510 {
 
 // .bss
 UnkBigBoy* D_800C21B0_5F050;
-UnkBigBoy* D_800C21B8_5F058[31953]; // Likely wrong type, but so far it's only being used in one place and it works for now.
+// The save image, aligned to 16 bytes by func_800C05D4_5D474
+u8 D_800C21B8_5F058[sizeof(UnkBigBoy) + 0xA0];
 u8 D_800E14FC_7E39C[4];
 s32 D_800E1500_7E3A0;
 s32 D_800E1504_7E3A4;
@@ -89,6 +97,8 @@ void func_800BF1F0_5C090(void) {
 s32 func_800BF244_5C0E4(void) {
     UnkBigBoy* sp24;
 
+    // Japan saves without telling the device in the printer slot
+#ifndef VERSION_JP
     if (contIsPrinterAvailable()) {
         while (contPrinterGetStatus() == 8) {
             ohWait(1);
@@ -98,12 +108,18 @@ s32 func_800BF244_5C0E4(void) {
             ohWait(1);
         }
     }
+#endif
     sp24 = D_800C21B0_5F050;
     D_800C21B0_5F050->data.unk_30 = osGetTime();
     func_800BF10C_5BFAC();
+#ifdef VERSION_GATEWAY
+    dmaWriteRom(sp24, RENTAL_SAVE_ROM_ADDR, sizeof(*sp24));
+#else
     if (func_800C09C0_5D860((uintptr_t) sp24, sizeof(*sp24)) != 0) {
         return 1;
     }
+#endif
+#ifndef VERSION_JP
     if (contIsPrinterAvailable()) {
         while (contPrinterGetStatus() == 8) {
             ohWait(1);
@@ -113,18 +129,30 @@ s32 func_800BF244_5C0E4(void) {
             ohWait(1);
         }
     }
+#endif
     return 0;
 }
 
 void func_800BF37C_5C21C(void) {
     UnkBigBoy* arg0 = D_800C21B0_5F050;
+#ifdef VERSION_GATEWAY
+    dmaReadRom((void*) RENTAL_SAVE_ROM_ADDR, arg0, sizeof(UnkBigBoy));
+#else
     func_800C06A8_5D548((uintptr_t) arg0, sizeof(UnkBigBoy));
+#endif
 }
 
+#ifdef VERSION_GATEWAY
+// There is no flash to check the save against
+s32 func_800BF3A8_5C248(void) {
+    return 0;
+}
+#else
 void func_800BF3A8_5C248(void) {
     UnkBigBoy* arg0 = D_800C21B0_5F050;
     func_800C0AB4_5D954((uintptr_t) arg0, sizeof(UnkBigBoy));
 }
+#endif
 
 bool func_800BF3D4_5C274(s32 pkmnID) {
     s32 photoIdx;
@@ -652,6 +680,11 @@ s32 func_800C042C_5D2CC(void) {
     D_800C21B0_5F050->data.unk_2C = (uintptr_t) D_800C21B0_5F050->data.albumPhotos - (uintptr_t) D_800C21B0_5F050;
     D_800C21B0_5F050->data.unk_30 = osGetTime();
     func_800BF1F0_5C090();
+#ifdef VERSION_STATION
+    // A new Snap Station save starts with the photos stored in the ROM
+    dmaReadRom(AE0510_ROM_START, D_800C21B0_5F050->data.unk_FBA0,
+               (uintptr_t) AE0510_ROM_END - (uintptr_t) AE0510_ROM_START);
+#endif
     return 0;
 }
 
@@ -661,7 +694,9 @@ s32 func_800C05D4_5D474(void) {
     // Align to a multiple of 16
     D_800C21B0_5F050 = (UnkBigBoy*) ((s32) (&D_800C21B8_5F058) + 0xF & ~0xF);
 
+#ifndef VERSION_GATEWAY
     func_800C0B48_5D9E8();
+#endif
     func_800BF37C_5C21C();
     temp_v0 = func_800BF178_5C018();
     if (temp_v0 != 0) {

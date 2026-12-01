@@ -1,6 +1,9 @@
 #include "common.h"
 #include "ld_addrs.h"
 #include "oaks_lab.h"
+#ifdef VERSION_GATEWAY
+#include "app_render/gateway.h"
+#endif
 
 // .bss
 u8 D_801C6B10_98C330[0x40000];
@@ -29,10 +32,19 @@ ScreenSettings D_800E6740_8ABF60 = {
     0x16A99,
 };
 
+#ifdef VERSION_GATEWAY
+void oaks_lab_gatewayPauseHandler(void);
+s32 oaks_lab_gatewayRunning = true;
+#endif
+
 SceneSetup D_800E675C_8ABF7C = {
     {
         0,
+#ifdef VERSION_GATEWAY
+        oaks_lab_gatewayPauseHandler,
+#else
         omUpdateAll,
+#endif
         omDrawAll,
         oaks_lab_VRAM_END,
         0,
@@ -112,9 +124,30 @@ void func_800E1A60_8A7280(void) {
     func_800A7F68(1, 0x101);
     func_80375284_848A34(3);
     func_80375284_848A34(0);
-    auSetBGMVolume(0, 0x7F00);
+    auSetBGMVolume(0, LAB_BGM_VOLUME);
     func_800E3190_8A89B0();
 }
+
+#ifdef VERSION_GATEWAY
+// Up and Down on the D-pad together pause the scene, Left and Right together resume it
+void oaks_lab_gatewayPauseHandler(void) {
+    s32 running = oaks_lab_gatewayRunning;
+
+    if (running && (gContInputCurrentButtons & U_JPAD) && (gContInputCurrentButtons & D_JPAD)) {
+        gatewayPause();
+        running = false;
+    }
+    if (!running && (gContInputCurrentButtons & L_JPAD) && (gContInputCurrentButtons & R_JPAD)) {
+        oaks_lab_gatewayRunning = running;
+        gatewayResume();
+        running = true;
+    }
+    oaks_lab_gatewayRunning = running;
+    if (running) {
+        omUpdateAll();
+    }
+}
+#endif
 
 void func_800E1AD0_8A72F0(void) {
 }

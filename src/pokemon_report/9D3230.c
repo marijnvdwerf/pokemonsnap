@@ -1,6 +1,9 @@
 #include "common.h"
 #include "ld_addrs.h"
 #include "window/window.h"
+#ifdef VERSION_GATEWAY
+#include "app_render/gateway.h"
+#endif
 
 // .bss
 u8 D_80203C10_9FA580[0x2D000];
@@ -33,10 +36,20 @@ ScreenSettings D_801E3C80_9DA5F0 = {
     0x16A99,
 };
 
+#ifdef VERSION_GATEWAY
+/* The rental Gateway 64 can pause the game: up and down on the D-pad together pause it, left and right resume it */
+void report_gatewayPauseHandler(void);
+s32 report_gatewayRunning = 1;
+#endif
+
 SceneSetup D_801E3C9C_9DA60C = {
     {
         0,
+#ifdef VERSION_GATEWAY
+        report_gatewayPauseHandler,
+#else
         omUpdateAll,
+#endif
         omDrawAll,
         pokemon_report_VRAM_END,
         0,
@@ -134,9 +147,25 @@ void func_801DCBF4_9D3564(void) {
     func_800A7F68(1, 0x101);
     UIText_Initialize();
     auPlaySong(0, 0x1D);
-    auSetBGMVolume(0, 0x7F00);
+    auSetBGMVolume(0, AU_MAX_BGM_VOLUME);
     func_801E2790_9D9100();
 }
+
+#ifdef VERSION_GATEWAY
+void report_gatewayPauseHandler(void) {
+    if (report_gatewayRunning && (gContInputCurrentButtons & U_JPAD) && (gContInputCurrentButtons & D_JPAD)) {
+        gatewayPause();
+        report_gatewayRunning = false;
+    }
+    if (!report_gatewayRunning && (gContInputCurrentButtons & L_JPAD) && (gContInputCurrentButtons & R_JPAD)) {
+        gatewayResume();
+        report_gatewayRunning = true;
+    }
+    if (report_gatewayRunning) {
+        omUpdateAll();
+    }
+}
+#endif
 
 s32 func_801DCC74_9D35E4(s32 sceneId) {
     UNUSED s32 pad[3];

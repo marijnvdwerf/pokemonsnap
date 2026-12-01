@@ -1,6 +1,8 @@
 /* Credits: the staff lines that differ between the languages, as CREDIT() lines */
 
 /* The blank lines between sections are the same as in US */
+#define CREDITS_ROLE_SPACE
+#define CREDITS_CLOSING_SPACE
 #define CREDITS_EXTRA_SPACE
 
 /* Given up to make room for the European staff */

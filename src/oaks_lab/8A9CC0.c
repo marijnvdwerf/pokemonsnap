@@ -111,12 +111,14 @@ void func_800E467C_8A9E9C(void) {
 }
 
 void func_800E47C0_8A9FE0(void) {
-    char* unused;
+    UIElement* element;
     char* sp1C[] = {
         TEXT_LAB_CHALLENGE_SCORES
         NULL,
     };
-    func_800E4578_8A9D98(func_800E1B40_8A7360(), sp1C, 0, true);
+
+    element = func_800E1B40_8A7360();
+    func_800E4578_8A9D98(element, sp1C, 0, true);
 }
 
 void func_800E482C_8AA04C(void) {
@@ -213,10 +215,15 @@ void func_800E4B2C_8AA34C(void) {
         NULL,
     };
     sp24 = func_800E1B40_8A7360();
+#ifdef VERSION_JP
+    func_800E4578_8A9D98(sp24, sp1C, 0, true);
+#else
+    /* Shown for a moment before waiting for a button */
     UIElement_Draw(sp24);
     func_8037519C_84894C(sp24, TEXT_LAB_WELCOME_BACK, getPlayerName());
     ohWait(0x36);
     func_80374F30_8486E0(sp24, false);
+#endif
 }
 
 void func_800E4BA0_8AA3C0(void) {
@@ -260,7 +267,7 @@ void func_800E4BA0_8AA3C0(void) {
 void func_800E4CCC_8AA4EC(void) {
     UIElement* var;
     char* sp1C[] = {
-        TEXT_LAB_CHOOSE_GO_TO_COURSE,
+        TEXT_LAB_CHOOSE_GO_TO_COURSE
         NULL,
     };
 

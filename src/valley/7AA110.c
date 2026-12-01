@@ -68,8 +68,8 @@ POKEMON_FUNC(func_802D0D0C_7AA29C)
     var_f20 = 1.0f;
     for (i = 239; i != 0; i--) {
         var_f20 += -1.0f / tmp;
-        auSetBGMVolume(BGM_PLAYER_MAIN, 32512.0f * var_f20);
-        auSetBGMVolume(BGM_PLAYER_AUX, 32512.0f * var_f20);
+        auSetBGMVolume(BGM_PLAYER_MAIN, AU_MAX_BGM_VOLUME * var_f20);
+        auSetBGMVolume(BGM_PLAYER_AUX, AU_MAX_BGM_VOLUME * var_f20);
         auSetSoundVolume(D_8034C8C8_825E58, 14336.0f * var_f20);
         ohWait(1);
     }

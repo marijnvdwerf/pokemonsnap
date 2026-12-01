@@ -1,5 +1,16 @@
 /* English, for both US and PAL: where the two differ, with US_PAL(). One file per part of the game. */
 
+/*
+ * The English text was revised after the US release. Australia, Gateway 64 and Europe have
+ * the revised wording; the Snap Station still has the original.
+ */
+#if defined(VERSION_PAL) || defined(VERSION_AU) || defined(VERSION_GATEWAY)
+#define ENGLISH_REVISED
+#define EN_REVISED(original, revised) revised
+#else
+#define EN_REVISED(original, revised) original
+#endif
+
 /* Whether a count of n takes the plural. */
 #define PLURAL(n) ((n) != 1)
 

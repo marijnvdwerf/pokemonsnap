@@ -20,9 +20,23 @@
 /* Placing it again after \b at "How's this?" */
 #define TEXT_GALLERY_WHERE_TO_PUT_AGAIN "Where shall I put this?\nPress \\a to decide."
 #define TEXT_GALLERY_AMAZING_PICTURE "What an amazing picture!\n\\a Continue.   \\b I'm done.\n\\z Shows the full picture."
+/* The Snap Station's button is "Save/Exit" */
+#ifdef VERSION_STATION
+#define TEXT_GALLERY_SAVE_TO_RETURN "Choose ”\\hSave/Exit\\p” to return\nto the Title Screen."
+#else
 #define TEXT_GALLERY_SAVE_TO_RETURN US_PAL("Choose ”\\hSave\\p” to return to\nthe Title Screen.", "Choose \"\\hSave\\p\" to return to\nthe Title Screen.")
-#define TEXT_GALLERY_PRINT US_PAL("If you like these pictures, please\nmake sure a print credit exists\nthen press \\a to print.", "If you like these pictures, please\nmake sure a print credit exists.\nThen press \\a to print.")
+#endif
+/* PAL, Australia and Gateway mend the punctuation */
+#ifdef ENGLISH_REVISED
+#define TEXT_GALLERY_PRINT "If you like these pictures, please\nmake sure a print credit exists.\nThen press \\a to print."
+#else
+#define TEXT_GALLERY_PRINT "If you like these pictures, please\nmake sure a print credit exists\nthen press \\a to print."
+#endif
 #define TEXT_GALLERY_RETURN_BY_SAVING "Return to the Title Screen\nby saving."
+
+/* The Snap Station: when there are no pictures in the Report, and when the printer is not ready */
+#define TEXT_GALLERY_READY_MADE_PICTURES "Here are four ready-made\npictures."
+#define TEXT_GALLERY_NO_PRINT_CREDIT "Please make sure a print credit\nexists."
 
 /* While saving; PAL warns not to switch off, on three lines */
 #define TEXT_GALLERY_NOW_SAVING US_PAL("\\eNow Saving...", "\\eNow Saving...\\p\n\\hCaution: Do not \"Power Off\"\\p\n\\hor press the \"Reset Button\"!!!\\p")

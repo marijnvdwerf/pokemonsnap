@@ -1,4 +1,5 @@
 #include "../tunnel.h"
+#include "lang.h"
 
 extern AnimCmd* D_8013EEE0_185040[];
 extern AnimCmd** D_8013FDD0_185F30[];
@@ -6,6 +7,34 @@ extern AnimCmd D_801419E4_187B44[];
 
 void func_802ED644_5EA714(GObj*);
 
+#ifdef VERSION_STATION
+void func_802ED620_5EA6F0(GObj*);
+void func_802EDB3C_5EAC0C(GObj*);
+extern AnimCmd* D_80141A90_187BF0[];
+extern UnkEC64Arg3 D_8013AA00_180B60[];
+
+AnimationHeader D_802F01F0_5ED2C0 = { 0.0f, 100.0f, D_80141A90_187BF0, NULL, NULL };
+f32 D_802F0204_5ED2D4[3] = { 0.1f, 0.5f, 1.0f };
+GObj* D_802F0210_5ED2E0 = NULL;
+OMCamera* D_802F0214_5ED2E4 = NULL;
+s32 D_802F0218_5ED2E8 = 0;
+static s32 cutsceneUnusedSentinel = -1; // unreferenced
+f32 D_802F0220_5ED2F0 = -1.0f;
+f32 D_802F0224_5ED2F4 = -1.0f;
+InteractionHandler D_802F0228_5ED2F8[] = {
+    { 54, func_802EDB3C_5EAC0C, 0, NULL },
+    { 58, NULL, 0, NULL },
+};
+s32 stationCutsceneUnusedValue = 255; // unreferenced
+s32 stationCutsceneMessageStage = 0;
+PokemonAnimationSetup stationCutsceneAnimationSetup = {
+    &D_802F01F0_5ED2C0, func_802ED620_5EA6F0, 0, { 0, 0, 0 }, NULL, NULL
+};
+PokemonInitData D_802F025C_5ED32C = {
+    D_8013AA00_180B60, NULL, renderModelTypeBFogged, &stationCutsceneAnimationSetup,
+    { 10, 10, 10 }, { 0, 0, 0 }, 0, 0, 0, 0, 0, { 0, 0, 0 }
+};
+#else
 extern AnimationHeader D_802F01F0_5ED2C0;
 extern f32 D_802F0204_5ED2D4[3];
 extern GObj* D_802F0210_5ED2E0;
@@ -15,6 +44,7 @@ extern f32 D_802F0220_5ED2F0;
 extern f32 D_802F0224_5ED2F4;
 extern InteractionHandler D_802F0228_5ED2F8[];
 extern PokemonInitData D_802F025C_5ED32C;
+#endif
 
 // .bss
 u8 D_80344740_6401B0[0x8];
@@ -135,6 +165,28 @@ void func_802EDAE8_5EABB8(void) {
     omCreateProcess(D_80344748_641818, func_802ED7CC_5EA89C, 0, 1);
 }
 
+#ifdef VERSION_STATION
+// The Snap Station's advertisement over the end of the cutscene
+void func_802ED9DC_5EAC2C(s32 frame) {
+    switch (stationCutsceneMessageStage) {
+        case 0:
+            if (frame > 240) {
+                stationCutsceneMessageStage++;
+            }
+            break;
+        case 1:
+            Msg_ShowMessage("\\#X15\\#Y15\\#F1    Wanna see more?\\#X10\\#Y10\\#F0", 50, 90, 255, 255, 255, 255, 0, 0);
+            if (frame > 420) {
+                stationCutsceneMessageStage++;
+            }
+            break;
+        default:
+            Msg_ShowMessage("\\#X15\\#Y15\\#F1    Wanna see more?\n   Get " TEXT_POKEMON " Snap!\\#X10\\#Y10\\#F0", 50, 90, 255, 255, 255, 255, 0, 0);
+            break;
+    }
+}
+#endif
+
 void func_802EDB3C_5EAC0C(GObj* obj) {
     UNUSED s32 padding[7];
     f32 sp34;
@@ -147,10 +199,15 @@ void func_802EDB3C_5EAC0C(GObj* obj) {
     resetMainCameraSettings();
     Msg_Reset();
     cmdSendCommand(gObjPlayer, PLAYER_CMD_10, NULL);
+#ifdef VERSION_STATION
+    // The Snap Station doesn't record the player's progress
+    func_800BFC5C_5CAFC();
+#else
     if (func_800BFC5C_5CAFC() < 2) {
         func_800C02A0_5D140(2);
         func_800AAED0(0x400);
     }
+#endif
     ohResumeObjectProcesses(D_802F0210_5ED2E0);
     auSetBGMVolumeSmooth(BGM_PLAYER_MAIN, 0, 240);
     setSkyBoxAnimationSpeed(tunnel_WorldSetup.unk_10);
@@ -178,6 +235,9 @@ void func_802EDB3C_5EAC0C(GObj* obj) {
             D_802F0224_5ED2F4 = -1.0f;
             D_802F0220_5ED2F0 = D_802F0224_5ED2F4;
         }
+#ifdef VERSION_STATION
+        func_802ED9DC_5EAC2C(var_s1);
+#endif
         ohWait(1);
     }
     var_f20 = 1.0f;
@@ -191,7 +251,7 @@ void func_802EDB3C_5EAC0C(GObj* obj) {
 
     while (func_800A7460() == 1) {
         var_f20 += sp34;
-        auSetSoundGlobalVolume(127.0f * var_f20);
+        auSetSoundGlobalVolume(AU_MAX_SOUND_VOLUME * var_f20);
         ohWait(1);
     }
 

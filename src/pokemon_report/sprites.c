@@ -12,13 +12,13 @@ static u8 aligner_2[] = { 0, 0, 0, 0 };
 static u8 aligner_3[] = { 0, 0, 0, 0 };
 #include "build/assets/pokemon_report/report_bg_alt.png.inc.h"
 static u8 aligner_4[] = { 0, 0, 0, 0 };
-#include "build/assets/pokemon_report/report_best_shot_left.png.inc.h"
+#include IMG_REPORT_BEST_SHOT_LEFT
 static u8 aligner_5[] = { 0, 0, 0, 0 };
-#include "build/assets/pokemon_report/report_best_shot_right.png.inc.h"
+#include IMG_REPORT_BEST_SHOT_RIGHT
 static u8 aligner_5b[] = { 0, 0, 0, 0 };
 #include IMG_REPORT_BEST_SHOT_TOP
 static u8 aligner_6[] = { 0, 0, 0, 0 };
-#include "build/assets/pokemon_report/report_best_shot_bottom.png.inc.h"
+#include IMG_REPORT_BEST_SHOT_BOTTOM
 static u8 aligner_6b[] = { 0, 0, 0, 0 };
 #include "build/assets/pokemon_report/report_divider_vertical.png.inc.h"
 static u8 aligner_7[] = { 0, 0, 0, 0 };

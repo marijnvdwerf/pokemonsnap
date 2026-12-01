@@ -5,6 +5,7 @@
 #include "app_render/app_render.h"
 #include "river.h"
 #include "app_render/effect.h"
+#include "app_render/gateway.h"
 
 extern u8 D_802E2620_6CA400;
 extern EnvSoundData D_802E2624_6CA404[62];
@@ -306,6 +307,29 @@ void func_802D90B8_6C0E98(void) {
 
 void func_802D9208_6C0FE8(s32 arg0) {
 }
+
+#ifdef VERSION_GATEWAY
+extern s32 river_gatewayRunning;
+
+// On the Gateway 64, Up+Down on the D-pad pauses the level and Left+Right resumes it
+void river_gatewayPauseHandler(void) {
+    s32 running = river_gatewayRunning;
+
+    if (running && (gContInputCurrentButtons & U_JPAD) && (gContInputCurrentButtons & D_JPAD)) {
+        gatewayPause();
+        running = false;
+    }
+    if (!running && (gContInputCurrentButtons & L_JPAD) && (gContInputCurrentButtons & R_JPAD)) {
+        river_gatewayRunning = running;
+        gatewayResume();
+        running = true;
+    }
+    river_gatewayRunning = running;
+    if (running) {
+        omUpdateAll();
+    }
+}
+#endif
 
 s32 func_802D9210_6C0FF0(s32 sceneId) {
     D_802E293C_6CA71C.gtlSetup.heapSize = (uintptr_t) river_code_VRAM - (uintptr_t) river_assets_VRAM_END;

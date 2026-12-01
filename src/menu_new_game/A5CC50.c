@@ -4,14 +4,16 @@
 #include "sys/gtl.h"
 #include "../window/window.h"
 #include "lang.h"
+#include "app_render/gateway.h"
 
 extern Sprite new_game_card_sprite; // card
 extern Sprite new_game_bg_sprite;   // background
 
 /*
  * The keyboard for the name, five characters to a row. PAL has two pages of Latin-1 letters
- * and symbols, each ended by an empty string. US still has the Japanese pages (hiragana,
- * katakana, full-width letters) before the one page it shows: full-width letters and symbols.
+ * and symbols, each ended by an empty string. Japan has three pages of 17 rows: hiragana,
+ * katakana, and full-width letters. US still has those before the one page it shows: full-width
+ * letters and symbols.
  */
 // clang-format off
 char* D_800E2FF0[] = {
@@ -110,6 +112,7 @@ char* D_800E2FF0[] = {
     "！", "？", "、", "。", "・",
     "−", "〜", "　", "　", "　",
     "　", "　", "　", "　", "　",
+#ifndef VERSION_JP
 
     "Ａ", "Ｂ", "Ｃ", "Ｄ", "Ｅ",
     "Ｆ", "Ｇ", "Ｈ", "Ｉ", "Ｊ",
@@ -132,11 +135,20 @@ char* D_800E2FF0[] = {
     "♀", "［", "］", "ε", "　",
     "\0",
 #endif
+#endif
 };
 // clang-format on
 
-/* The keys under the keyboard: delete, space, (PAL: switch the page,) and done */
-#ifdef VERSION_PAL
+/*
+ * The keys under the keyboard: delete, space, (PAL: switch the page,) and done. Japan has three
+ * rows of two: a key for each page on the left; back, forward and done on the right.
+ */
+#if defined(VERSION_JP)
+char* D_800E356C[] = {
+    "ひらがな", "もどる", "カタカナ", "すすむ", "えいすう",
+    "おわり",
+};
+#elif defined(VERSION_PAL)
 char* D_800E356C[] = { CHAR_LEFT, CHAR_RIGHT, CHAR_UP CHAR_DOWN, "    OK", "\0" };
 #else
 char* D_800E356C[] = { "←", "→", "　", "End" };
@@ -184,7 +196,24 @@ void func_800E18A0_A5CC50(SObj* arg0, u8 color) {
 }
 
 /* The characters of a page of the keyboard */
-#ifdef VERSION_PAL
+#if defined(VERSION_JP)
+char** func_800E18B4_A5CC64(s8 arg0) {
+    char** ret;
+
+    switch (arg0) {
+        case 0:
+            ret = D_800E2FF0;
+            break;
+        case 1:
+            ret = &D_800E2FF0[85];
+            break;
+        case 2:
+            ret = &D_800E2FF0[170];
+            break;
+    }
+    return ret;
+}
+#elif defined(VERSION_PAL)
 char** func_800E18B4_A5CC64(s8 arg0) {
     char** table;
 
@@ -272,7 +301,7 @@ void func_800E1A0C_A5CDBC(void) {
     UIText_SetSpacing(0, 4);
 
     // name input
-    id = UIElement_Create(203, 64, 62, 12, UI_FLAG_32BIT);
+    id = UIElement_Create(NEW_GAME_NAME_X, 64, NEW_GAME_NAME_WIDTH, 12, UI_FLAG_32BIT);
     UIElement_SetFont(id, FONT_12);
     UIElement_SetColor(id, UI_BACKGROUND, 0, 0, 0, 0);
     UIElement_SetColor(id, UI_FOREGROUND, 0, 0, 0, 255);
@@ -303,9 +332,29 @@ void func_800E1CF8_A5D0A8(s8 arg0) {
     }
 
     temp_s1 = 0;
+#ifndef VERSION_JP
     func_8036D4B4_840C64(1, 0);
+#endif
 
-#ifdef VERSION_PAL
+#if defined(VERSION_JP)
+    for (i = 0; i < 17; i++) {
+        temp_s2 = D_801180C0[i];
+        for (j = 0; j < 5; j++) {
+            UIElement_SetTextPos(temp_s2, j * 13, 0);
+            UIElement_PrintText(temp_s2, temp_s4[temp_s1++]);
+        }
+    }
+
+    /* The keys, two to a row */
+    temp_s1 = 0;
+    for (; i < ARRAY_COUNT(D_801180C0); i++) {
+        temp_s2 = D_801180C0[i];
+        for (j = 0; j < 2; j++) {
+            UIElement_SetTextPos(temp_s2, j * 37, 0);
+            UIElement_PrintText(temp_s2, D_800E356C[temp_s1++]);
+        }
+    }
+#elif defined(VERSION_PAL)
     /* A page, and the row of keys, end at an empty string */
     for (i = 0; i < ARRAY_COUNT(D_801180C0) - 1; i++) {
         temp_s2 = D_801180C0[i];
@@ -353,7 +402,7 @@ void func_800E1CF8_A5D0A8(s8 arg0) {
 void func_800E1E94_A5D244(void) {
     FocusMark_Create();
     FocusMark_Show(false);
-    FocusMark_SetTargetSize(4, 5);
+    FocusMark_SetTargetSize(NEW_GAME_KEY_WIDTH, 5);
     FocusMark_SetTargetPos(25, 22);
     FocusMark_MoveFront();
     FocusMark_Show(true);
@@ -380,7 +429,7 @@ void func_800E1F58_A5D308(GObj* arg0) {
     func_800E1CF8_A5D0A8(0);
     func_800E1E94_A5D244();
     func_800E1EE4_A5D294();
-    auSetBGMVolume(0, 0x7F00);
+    auSetBGMVolume(0, AU_MAX_BGM_VOLUME);
     auPlaySong(0, 12);
     func_800E2ED0_A5E280();
     auSetBGMVolumeSmooth(0, 0, 60);
@@ -415,10 +464,19 @@ void new_game_init(void) {
     omCreateProcess(omAddGObj(0xE, NULL, 0, 0x80000000), func_800E1F58_A5D308, 0, 1);
 }
 
+#ifdef VERSION_GATEWAY
+void new_game_gatewayPauseHandler(void);
+s32 new_game_gatewayRunning = 1;
+#endif
+
 SceneSetup menu_new_game_setup = {
     {
         0,                      /* unk_00*/
+#ifdef VERSION_GATEWAY
+        new_game_gatewayPauseHandler, /* fnUpdate */
+#else
         omUpdateAll,            /* fnUpdate */
+#endif
         omDrawAll,              /* fnDraw */
         menu_new_game_VRAM_END, /* heapBase */
         0,                      /* heapSize */
@@ -454,6 +512,27 @@ SceneSetup menu_new_game_setup = {
     sizeof(OMCamera), /* omCameraSize */
     new_game_init     /* postInitFunc */
 };
+
+#ifdef VERSION_GATEWAY
+/* Up and down on the D-pad together pause the rental time, left and right together resume it */
+void new_game_gatewayPauseHandler(void) {
+    s32 running = new_game_gatewayRunning;
+
+    if (running && (gContInputCurrentButtons & U_JPAD) && (gContInputCurrentButtons & D_JPAD)) {
+        gatewayPause();
+        running = false;
+    }
+    if (!running && (gContInputCurrentButtons & L_JPAD) && (gContInputCurrentButtons & R_JPAD)) {
+        new_game_gatewayRunning = running;
+        gatewayResume();
+        running = true;
+    }
+    new_game_gatewayRunning = running;
+    if (running) {
+        omUpdateAll();
+    }
+}
+#endif
 
 s32 menu_new_game_entry(s32 arg0) {
     viApplyScreenSettings(&menu_new_game_video_settings);

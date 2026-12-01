@@ -12,6 +12,8 @@
 /* Where the labels and numbers of the summary start once it counts the PKMN Signs */
 #define REPORT_SUMMARY_LABEL_X 8
 #define REPORT_SUMMARY_VALUE_X 88
+/* The box of the summary and the hint; it ends at 300 */
+#define REPORT_SUMMARY_BOX_X 118
 
 /* The hint under the summary */
 #define TEXT_REPORT_HINT_BOOST_SCORE "Boost your PKMN Report Score!"
@@ -50,10 +52,15 @@
 /* PKMN Signs */
 #define TEXT_REPORT_SIGNS_TITLE "PKMN Signs"
 #define TEXT_REPORT_YOU_HAVE_COLLECTED "You have collected"
-#define TEXT_REPORT_SIGNS_COLLECTED US_PAL("%d PKMN Signs.", "%d PKMN Sign(s).")
-
-/* US puts the names Oak gives the Signs in quotes, PAL does not */
-#define TEXT_REPORT_SIGN_QUOTE US_PAL("”", "")
+/* US and the Snap Station have the first wording; Australia, the Gateway 64 and PAL mend it */
+#ifdef ENGLISH_REVISED
+#define TEXT_REPORT_SIGNS_COLLECTED "%d PKMN Sign(s)."
+/* the names Oak gives the Signs are not in quotes */
+#define TEXT_REPORT_SIGN_QUOTE ""
+#else
+#define TEXT_REPORT_SIGNS_COLLECTED "%d PKMN Signs."
+#define TEXT_REPORT_SIGN_QUOTE "”"
+#endif
 
 /* Oak's hints for the Signs not found yet, a page per string */
 #define TEXT_REPORT_SIGN_HINT_KINGLER_1 "It is said that somewhere on\nthis island is a mysterious\ngroup of huge rocks."
@@ -88,4 +95,7 @@
 #else
 #define IMG_REPORT_TITLE "build/assets/pokemon_report/report_title_en_ntsc.png.inc.h"
 #endif
+#define IMG_REPORT_BEST_SHOT_LEFT "build/assets/pokemon_report/report_best_shot_left_en.png.inc.h"
+#define IMG_REPORT_BEST_SHOT_RIGHT "build/assets/pokemon_report/report_best_shot_right_en.png.inc.h"
 #define IMG_REPORT_BEST_SHOT_TOP "build/assets/pokemon_report/report_best_shot_top_en.png.inc.h"
+#define IMG_REPORT_BEST_SHOT_BOTTOM "build/assets/pokemon_report/report_best_shot_bottom_en.png.inc.h"

@@ -185,18 +185,40 @@ void func_801DD12C_9D3A9C(void) {
     }
 }
 
+/* The debug readout pads with spaces: Japan's are full-width, as wide as three of the others' */
+#define WIDE_SPACE JP_ELSE("　", "   ")
+
+/*
+ * Japan's text is all one width: it lines the values up with the widths of their formats, and
+ * centres the name by its length. The others measure the text.
+ */
 void func_801DD164_9D3AD4(s32 arg0, s32 arg1) {
     f32 sp4C;
+#ifndef VERSION_JP
     char sp2C[0x20];
 
+    /* Japan shows these when it makes them */
     UIElement_SetState(D_80230C38_A275A8, UI_NORMAL);
     UIElement_SetState(D_80230C30_A275A0, UI_NORMAL);
+#endif
 
     if (arg0 == 0) {
         UIElement_Draw(D_80230C38_A275A8);
         UIElement_Draw(D_80230C30_A275A0);
         UIText_SetShadowOffset(0);
         UIText_SetSpacing(0, 4);
+#ifdef VERSION_JP
+        UIElement_SetTextPos(D_80230C38_A275A8, -(strlen(getPokemonName(arg1)) / 2) * 6 + 42, 0);
+        UIElement_SetFont(D_80230C38_A275A8, FONT_12);
+        UIElement_PrintText(D_80230C38_A275A8, getPokemonName(arg1));
+        UIElement_SetFont(D_80230C30_A275A0, FONT_12);
+        UIElement_SetTextPos(D_80230C30_A275A0, 22, 0);
+        func_8037519C_84894C(D_80230C30_A275A0, TEXT_REPORT_COURSE "%10s", getLevelName(func_800BF710_5C5B0(arg1)->levelID));
+        UIElement_SetTextPos(D_80230C30_A275A0, 22, 16);
+        func_8037519C_84894C(D_80230C30_A275A0, TEXT_REPORT_PHOTO_BY "%10s", getPlayerName());
+        UIElement_SetTextPos(D_80230C30_A275A0, 22, 32);
+        func_8037519C_84894C(D_80230C30_A275A0, TEXT_REPORT_SCORE "%s", func_8037501C_8487CC("%5d", func_800BF818_5C6B8(arg1)));
+#else
         UIElement_SetFont(D_80230C38_A275A8, FONT_12);
         sprintf(sp2C, "%s", getPokemonName(arg1));
         UIElement_SetTextPos(D_80230C38_A275A8, (REPORT_NAME_WIDTH - UIText_GetStringWidth(sp2C)) / 2, 0);
@@ -217,6 +239,7 @@ void func_801DD164_9D3AD4(s32 arg0, s32 arg1) {
         sprintf(sp2C, "\\i%5d\\g", func_800BF818_5C6B8(arg1));
         UIElement_SetTextPos(D_80230C30_A275A0, 162 - UIText_GetStringWidth(sp2C), 32);
         func_8037519C_84894C(D_80230C30_A275A0, sp2C);
+#endif
     } else {
         if (D_80202D30_9F96A0 != arg1) {
             D_80230C78_A275E8 = func_8037452C_847CDC(func_800BF710_5C5B0(arg1));
@@ -228,11 +251,45 @@ void func_801DD164_9D3AD4(s32 arg0, s32 arg1) {
         UIText_SetShadowOffset(0);
         UIText_SetSpacing(0, 4);
         UIElement_SetFont(D_80230C38_A275A8, FONT_12);
+#ifdef VERSION_JP
+        UIElement_SetTextPos(D_80230C38_A275A8, -(strlen(getPokemonName(arg1)) / 2) * 6 + 42, 0);
+        UIElement_PrintText(D_80230C38_A275A8, getPokemonName(arg1));
+#else
         sprintf(sp2C, "%s", getPokemonName(arg1));
         UIElement_SetTextPos(D_80230C38_A275A8, (REPORT_NAME_WIDTH - UIText_GetStringWidth(sp2C)) / 2, 0);
         UIElement_PrintText(D_80230C38_A275A8, sp2C);
+#endif
         UIElement_SetFont(D_80230C30_A275A0, FONT_8);
         if (D_80230DC0_A27730 == 0) {
+#ifdef VERSION_JP
+            UIElement_SetTextPos(D_80230C30_A275A0, 0, 0);
+            UIElement_PrintText(D_80230C30_A275A0, TEXT_REPORT_SPECIAL);
+            UIElement_SetTextPos(D_80230C30_A275A0, 0, 12);
+            UIElement_PrintText(D_80230C30_A275A0, func_8037501C_8487CC("%5d", D_80230C20_A27590->score.specialBonus));
+            UIElement_SetTextPos(D_80230C30_A275A0, 135, 0);
+            UIElement_PrintText(D_80230C30_A275A0, TEXT_REPORT_TECHNIQUE);
+            UIElement_SetTextPos(D_80230C30_A275A0, 135, 12);
+            if (D_80230C20_A27590->score.isWellFramed != 0) {
+                UIElement_PrintText(D_80230C30_A275A0, TEXT_REPORT_WELL_FRAMED);
+            } else {
+                UIElement_PrintText(D_80230C30_A275A0, TEXT_REPORT_NOT_WELL_FRAMED);
+            }
+            UIElement_SetTextPos(D_80230C30_A275A0, 45, 0);
+            UIElement_PrintText(D_80230C30_A275A0, TEXT_REPORT_SIZE);
+            UIElement_SetTextPos(D_80230C30_A275A0, 45, 12);
+            sp4C = (D_80230C20_A27590->score.completenessScore / 10000.0f);
+            UIElement_PrintText(D_80230C30_A275A0, func_8037501C_8487CC("%5d", (s32) (((D_80230C20_A27590->score.proximityScore * sp4C) + 5.0f) / 10.0f) * 10));
+            UIElement_SetTextPos(D_80230C30_A275A0, 90, 0);
+            UIElement_PrintText(D_80230C30_A275A0, TEXT_REPORT_POSE);
+            UIElement_SetTextPos(D_80230C30_A275A0, 90, 12);
+            UIElement_PrintText(D_80230C30_A275A0, func_8037501C_8487CC("%5d", D_80230C20_A27590->score.posePts));
+            if (D_80230C20_A27590->score.samePkmnNumber != 0) {
+                UIElement_SetTextPos(D_80230C30_A275A0, 135, 24);
+                UIElement_PrintText(D_80230C30_A275A0, TEXT_REPORT_SAME_PKMN);
+                UIElement_SetTextPos(D_80230C30_A275A0, 135, 36);
+                UIElement_PrintText(D_80230C30_A275A0, func_8037501C_8487CC("%5d", D_80230C20_A27590->score.samePkmnBonus));
+            }
+#else
             UIElement_SetTextPos(D_80230C30_A275A0, 0, 0);
             UIElement_PrintText(D_80230C30_A275A0, TEXT_REPORT_SPECIAL);
             sprintf(sp2C, "%s", func_8037501C_8487CC("%5d", D_80230C20_A27590->score.specialBonus));
@@ -265,6 +322,7 @@ void func_801DD164_9D3AD4(s32 arg0, s32 arg1) {
                 UIElement_SetTextPos(D_80230C30_A275A0, 188 - UIText_GetStringWidth(sp2C), 36);
                 UIElement_PrintText(D_80230C30_A275A0, sp2C);
             }
+#endif
         } else {
             /* A debug readout of what went into the score; PAL writes the Japanese labels in Latin letters */
             UIElement_SetTextPos(D_80230C30_A275A0, 0, 0);
@@ -284,7 +342,7 @@ void func_801DD164_9D3AD4(s32 arg0, s32 arg1) {
                 func_8037519C_84894C(D_80230C30_A275A0, US_PAL("%s。", "%s\xA1\xA3"), func_8037501C_8487CC("%2d", D_80230C20_A27590->score.completenessScore / 100));
                 func_8037519C_84894C(D_80230C30_A275A0, US_PAL("%s％", "%s\xA1\xF3"), func_8037501C_8487CC("%d", (D_80230C20_A27590->score.completenessScore % 100) / 10));
             } else {
-                func_8037519C_84894C(D_80230C30_A275A0, US_PAL("   １００％", "   100"));
+                func_8037519C_84894C(D_80230C30_A275A0, WIDE_SPACE US_PAL("１００％", "100"));
             }
             UIElement_SetTextPos(D_80230C30_A275A0, 90, 0);
             UIElement_PrintText(D_80230C30_A275A0, US_PAL("コメント", "comment"));
@@ -296,23 +354,23 @@ void func_801DD164_9D3AD4(s32 arg0, s32 arg1) {
 
             switch (D_80202D4C_9F96BC[func_8009BB4C(D_80230C20_A27590->score.pokemonInFocus)]) {
                 case 1:
-                    UIElement_PrintText(D_80230C30_A275A0, US_PAL("            Ａ", "            A"));
+                    UIElement_PrintText(D_80230C30_A275A0, WIDE_SPACE WIDE_SPACE WIDE_SPACE WIDE_SPACE US_PAL("Ａ", "A"));
                     break;
                 case 2:
-                    UIElement_PrintText(D_80230C30_A275A0, US_PAL("            Ｂ", "            B"));
+                    UIElement_PrintText(D_80230C30_A275A0, WIDE_SPACE WIDE_SPACE WIDE_SPACE WIDE_SPACE US_PAL("Ｂ", "B"));
                     break;
                 case 3:
-                    UIElement_PrintText(D_80230C30_A275A0, US_PAL("            Ｃ", "            C"));
+                    UIElement_PrintText(D_80230C30_A275A0, WIDE_SPACE WIDE_SPACE WIDE_SPACE WIDE_SPACE US_PAL("Ｃ", "C"));
                     break;
                 default:
-                    UIElement_PrintText(D_80230C30_A275A0, "               ");
+                    UIElement_PrintText(D_80230C30_A275A0, WIDE_SPACE WIDE_SPACE WIDE_SPACE WIDE_SPACE WIDE_SPACE);
                     // fallthrough
             }
 
             UIElement_SetTextPos(D_80230C30_A275A0, 135, 0);
             UIElement_PrintText(D_80230C30_A275A0, US_PAL("センサー", "sensor"));
             UIElement_SetTextPos(D_80230C30_A275A0, 135, 12);
-            func_8037519C_84894C(D_80230C30_A275A0, "         %s", (D_80230C20_A27590->photo.unk_00_16 & 0xE0) ? US_PAL("オン", "on") : US_PAL("オフ", "off"));
+            func_8037519C_84894C(D_80230C30_A275A0, WIDE_SPACE WIDE_SPACE WIDE_SPACE "%s", (D_80230C20_A27590->photo.unk_00_16 & 0xE0) ? US_PAL("オン", "on") : US_PAL("オフ", "off"));
             UIElement_SetTextPos(D_80230C30_A275A0, 135, 24);
             UIElement_PrintText(D_80230C30_A275A0, US_PAL("なかま", "NAKAMA")); // companions
             UIElement_SetTextPos(D_80230C30_A275A0, 135, 36);
@@ -334,7 +392,9 @@ void func_801DDCD4_9D4644(s32 arg0) {
 void func_801DDD58_9D46C8(void) {
     s32 i;
     s32 sp48;
+#ifndef VERSION_JP
     char sp28[0x20];
+#endif
 
     i = 0;
     for (i = 0; i < ARRAY_COUNT(D_80230C80_A275F0); i++) {
@@ -346,6 +406,14 @@ void func_801DDD58_9D46C8(void) {
             UIText_SetShadowOffset(0);
             UIText_SetSpacing(0, 4);
             UIElement_Draw(D_80230C80_A275F0[i]);
+#ifdef VERSION_JP
+            UIElement_SetTextPos(D_80230C80_A275F0[i], 0, 0);
+            func_8037519C_84894C(D_80230C80_A275F0[i], "%03d　%s", sp48, getPokemonName(sp48));
+            UIElement_SetTextPos(D_80230C80_A275F0[i], 86, 0);
+            func_8037519C_84894C(D_80230C80_A275F0[i], "%s", getLevelName(func_800BF710_5C5B0(sp48)->levelID));
+            UIElement_SetTextPos(D_80230C80_A275F0[i], 126, 0);
+            func_8037519C_84894C(D_80230C80_A275F0[i], "%5s", func_8037501C_8487CC("%5d", func_800BF818_5C6B8(sp48)));
+#else
             func_8036D4B4_840C64(1, 0);
             UIElement_SetTextPos(D_80230C80_A275F0[i], 0, 0);
             func_8037519C_84894C(D_80230C80_A275F0[i], "%03d", sp48);
@@ -368,6 +436,7 @@ void func_801DDD58_9D46C8(void) {
             UIElement_SetTextPos(D_80230C80_A275F0[i], REPORT_LIST_SCORE_RIGHT - UIText_GetStringWidth(sp28), 0);
             func_8037519C_84894C(D_80230C80_A275F0[i], "%5s", sp28);
             func_8036D4B4_840C64(1, 1);
+#endif
             UIElement_SetState(D_80230C80_A275F0[i], UI_NORMAL);
         }
     }
@@ -456,22 +525,116 @@ s32 func_801DE318_9D4C88(const void* arg0, const void* arg1) {
     return func_801DE118_9D4A88(arg0, arg1);
 }
 
+#ifndef VERSION_JP
+/* The column headings, the one sorted by lit */
 void func_801DE414_9D4D84(s32 arg0) {
     UIElement_SetTextPos(D_80230C1C_A2758C, 0, 0);
-    UIElement_PrintText(D_80230C1C_A2758C, ((arg0 - 13) ^ 0) ? TEXT_REPORT_COLUMN_NO : "\\e" TEXT_REPORT_COLUMN_NO);
+    UIElement_PrintText(D_80230C1C_A2758C, ((arg0 - BUTTON_SORT_BY_NUMBER) ^ 0) ? TEXT_REPORT_COLUMN_NO : "\\e" TEXT_REPORT_COLUMN_NO);
     UIElement_SetTextPos(D_80230C1C_A2758C, 28, 0);
-    UIElement_PrintText(D_80230C1C_A2758C, ((arg0 - 14) ^ 0) ? TEXT_REPORT_COLUMN_NAME : "\\e" TEXT_REPORT_COLUMN_NAME);
+    UIElement_PrintText(D_80230C1C_A2758C, ((arg0 - BUTTON_SORT_BY_NAME) ^ 0) ? TEXT_REPORT_COLUMN_NAME : "\\e" TEXT_REPORT_COLUMN_NAME);
     UIElement_SetTextPos(D_80230C1C_A2758C, 92, 0);
-    if (arg0 == 15) {
+    if (arg0 == BUTTON_SORT_BY_COURSE) {
         UIElement_PrintText(D_80230C1C_A2758C, "\\e");
     }
-    UIElement_PrintText(D_80230C1C_A2758C, ((arg0 - 15) ^ 0) ? TEXT_REPORT_COLUMN_COURSE : "\\e" TEXT_REPORT_COLUMN_COURSE);
+    UIElement_PrintText(D_80230C1C_A2758C, ((arg0 - BUTTON_SORT_BY_COURSE) ^ 0) ? TEXT_REPORT_COLUMN_COURSE : "\\e" TEXT_REPORT_COLUMN_COURSE);
     UIElement_SetTextPos(D_80230C1C_A2758C, REPORT_COLUMN_SCORE_X, 0);
-    if (arg0 == 16) {
+    if (arg0 == BUTTON_SORT_BY_SCORE) {
         UIElement_PrintText(D_80230C1C_A2758C, "\\e");
     }
-    UIElement_PrintText(D_80230C1C_A2758C, ((arg0 - 16) ^ 0) ? TEXT_REPORT_COLUMN_SCORE : "\\e" TEXT_REPORT_COLUMN_SCORE);
+    UIElement_PrintText(D_80230C1C_A2758C, ((arg0 - BUTTON_SORT_BY_SCORE) ^ 0) ? TEXT_REPORT_COLUMN_SCORE : "\\e" TEXT_REPORT_COLUMN_SCORE);
 }
+#endif
+
+#ifdef VERSION_JP
+/* Japan prints the column headings with each sort, the one sorted by lit */
+void func_801DE5A8_9D4F18(s32 arg0) {
+    UIElement_Draw(D_80230C1C_A2758C);
+    UIElement_SetColor(D_80230C1C_A2758C, UI_FOREGROUND, 0, 0, 0, 255);
+    UIElement_SetColor(D_80230C1C_A2758C, UI_BACKGROUND, 133, 147, 171, 0);
+    D_80230C24_A27594 = arg0;
+
+    switch (arg0) {
+        case BUTTON_SORT_BY_NUMBER:
+            UIElement_SetTextPos(D_80230C1C_A2758C, 0, 0);
+            UIElement_PrintText(D_80230C1C_A2758C, "\\eＮｏ");
+            UIElement_SetTextPos(D_80230C1C_A2758C, 0, 0);
+            UIElement_PrintText(D_80230C1C_A2758C, "　　　　なまえ　　　　コース　　　とくてん");
+            qsort2(D_80230CB0_A27620, func_800BF864_5C704(), 4, func_801DE118_9D4A88);
+            if (func_801DE118_9D4A88 != D_80202D2C_9F969C) {
+                D_80202D2C_9F969C = func_801DE118_9D4A88;
+            }
+            break;
+        case BUTTON_SORT_BY_NAME:
+            UIElement_SetTextPos(D_80230C1C_A2758C, 32, 0);
+            UIElement_PrintText(D_80230C1C_A2758C, "\\eなまえ");
+            UIElement_SetTextPos(D_80230C1C_A2758C, 0, 0);
+            UIElement_PrintText(D_80230C1C_A2758C, "Ｎｏ　　　　　　　　　コース　　　とくてん");
+            qsort2(D_80230CB0_A27620, func_800BF864_5C704(), 4, func_801DE18C_9D4AFC);
+            if (func_801DE18C_9D4AFC != D_80202D2C_9F969C) {
+                D_80202D2C_9F969C = func_801DE18C_9D4AFC;
+            }
+            break;
+        case BUTTON_SORT_BY_COURSE:
+            UIElement_SetTextPos(D_80230C1C_A2758C, 88, 0);
+            UIElement_PrintText(D_80230C1C_A2758C, "\\eコース");
+            UIElement_SetTextPos(D_80230C1C_A2758C, 0, 0);
+            UIElement_PrintText(D_80230C1C_A2758C, "Ｎｏ　　なまえ　　　　　　　　　　とくてん");
+            qsort2(D_80230CB0_A27620, func_800BF864_5C704(), 4, func_801DE204_9D4B74);
+            if (func_801DE204_9D4B74 != D_80202D2C_9F969C) {
+                D_80202D2C_9F969C = func_801DE204_9D4B74;
+            }
+            break;
+        case BUTTON_SORT_BY_SCORE:
+            UIElement_SetTextPos(D_80230C1C_A2758C, 136, 0);
+            UIElement_PrintText(D_80230C1C_A2758C, "\\eとくてん");
+            UIElement_SetTextPos(D_80230C1C_A2758C, 0, 0);
+            UIElement_PrintText(D_80230C1C_A2758C, "Ｎｏ　　なまえ　　　　コース");
+            qsort2(D_80230CB0_A27620, func_800BF864_5C704(), 4, func_801DE318_9D4C88);
+            if (func_801DE318_9D4C88 != D_80202D2C_9F969C) {
+                D_80202D2C_9F969C = func_801DE318_9D4C88;
+            }
+            break;
+    }
+    func_801DDD58_9D46C8();
+}
+#else
+void func_801DE5A8_9D4F18(s32 arg0) {
+    UIElement_Draw(D_80230C1C_A2758C);
+    UIElement_SetColor(D_80230C1C_A2758C, UI_FOREGROUND, 0, 0, 0, 255);
+    UIElement_SetColor(D_80230C1C_A2758C, UI_BACKGROUND, 133, 147, 171, 0);
+    UIElement_SetTextPos(D_80230C1C_A2758C, 0, 0);
+    D_80230C24_A27594 = arg0;
+    func_801DE414_9D4D84(arg0);
+
+    switch (arg0) {
+        case BUTTON_SORT_BY_NUMBER:
+            qsort2(D_80230CB0_A27620, func_800BF864_5C704(), 4, func_801DE118_9D4A88);
+            if (func_801DE118_9D4A88 != D_80202D2C_9F969C) {
+                D_80202D2C_9F969C = func_801DE118_9D4A88;
+            }
+            break;
+        case BUTTON_SORT_BY_NAME:
+            qsort2(D_80230CB0_A27620, func_800BF864_5C704(), 4, func_801DE18C_9D4AFC);
+            if (func_801DE18C_9D4AFC != D_80202D2C_9F969C) {
+                D_80202D2C_9F969C = func_801DE18C_9D4AFC;
+            }
+            break;
+        case BUTTON_SORT_BY_COURSE:
+            qsort2(D_80230CB0_A27620, func_800BF864_5C704(), 4, func_801DE204_9D4B74);
+            if (func_801DE204_9D4B74 != D_80202D2C_9F969C) {
+                D_80202D2C_9F969C = func_801DE204_9D4B74;
+            }
+            break;
+        case BUTTON_SORT_BY_SCORE:
+            qsort2(D_80230CB0_A27620, func_800BF864_5C704(), 4, func_801DE318_9D4C88);
+            if (func_801DE318_9D4C88 != D_80202D2C_9F969C) {
+                D_80202D2C_9F969C = func_801DE318_9D4C88;
+            }
+            break;
+    }
+    func_801DDD58_9D46C8();
+}
+#endif
 
 /* Oak's words on the PKMN Signs, a page per string: the hints (D_80202E8C_9F97FC) and the comments once found (D_80202EA4_9F9814) */
 const char otherText[] = TEXT_REPORT_SIGN_HINT_KINGLER_1;
@@ -483,6 +646,9 @@ const char otherText6[] = TEXT_REPORT_SIGN_HINT_KOFFING_2;
 const char otherText7[] = TEXT_REPORT_SIGN_HINT_CUBONE_1;
 const char otherText8[] = TEXT_REPORT_SIGN_HINT_CUBONE_2;
 const char otherText9[] = TEXT_REPORT_SIGN_HINT_MEWTWO;
+#ifdef VERSION_JP
+const char otherText9Continued[] = TEXT_REPORT_SIGN_HINT_MEWTWO_2;
+#endif
 const char otherText10[] = TEXT_REPORT_SIGN_HINT_DUGTRIO_1;
 const char otherText11[] = TEXT_REPORT_SIGN_HINT_DUGTRIO_2;
 const char otherText12[] = TEXT_REPORT_SIGN_FOUND_KINGLER_1;
@@ -497,43 +663,6 @@ const char otherText20[] = TEXT_REPORT_SIGN_FOUND_MEWTWO_1;
 const char otherText21[] = TEXT_REPORT_SIGN_FOUND_MEWTWO_2;
 const char otherText22[] = TEXT_REPORT_SIGN_FOUND_DUGTRIO_1;
 const char otherText23[] = TEXT_REPORT_SIGN_FOUND_DUGTRIO_2;
-
-void func_801DE5A8_9D4F18(s32 arg0) {
-    UIElement_Draw(D_80230C1C_A2758C);
-    UIElement_SetColor(D_80230C1C_A2758C, UI_FOREGROUND, 0, 0, 0, 255);
-    UIElement_SetColor(D_80230C1C_A2758C, UI_BACKGROUND, 133, 147, 171, 0);
-    UIElement_SetTextPos(D_80230C1C_A2758C, 0, 0);
-    D_80230C24_A27594 = arg0;
-    func_801DE414_9D4D84(arg0);
-
-    switch (arg0) {
-        case 13:
-            qsort2(D_80230CB0_A27620, func_800BF864_5C704(), 4, func_801DE118_9D4A88);
-            if (func_801DE118_9D4A88 != D_80202D2C_9F969C) {
-                D_80202D2C_9F969C = func_801DE118_9D4A88;
-            }
-            break;
-        case 14:
-            qsort2(D_80230CB0_A27620, func_800BF864_5C704(), 4, func_801DE18C_9D4AFC);
-            if (func_801DE18C_9D4AFC != D_80202D2C_9F969C) {
-                D_80202D2C_9F969C = func_801DE18C_9D4AFC;
-            }
-            break;
-        case 15:
-            qsort2(D_80230CB0_A27620, func_800BF864_5C704(), 4, func_801DE204_9D4B74);
-            if (func_801DE204_9D4B74 != D_80202D2C_9F969C) {
-                D_80202D2C_9F969C = func_801DE204_9D4B74;
-            }
-            break;
-        case 16:
-            qsort2(D_80230CB0_A27620, func_800BF864_5C704(), 4, func_801DE318_9D4C88);
-            if (func_801DE318_9D4C88 != D_80202D2C_9F969C) {
-                D_80202D2C_9F969C = func_801DE318_9D4C88;
-            }
-            break;
-    }
-    func_801DDD58_9D46C8();
-}
 
 void func_801DE7F8_9D5168(s32 arg0) {
     if (arg0 == 0) {
@@ -586,12 +715,13 @@ void func_801DE898_9D5208(s32 arg0) {
         UIElement_SetColor(D_80230C38_A275A8, UI_FOREGROUND, 0, 0, 0, 255);
         UIElement_SetColor(D_80230C38_A275A8, UI_BACKGROUND, 0, 0, 0, 0);
         UIElement_DrawBackground(D_80230C38_A275A8);
-        UIElement_SetState(D_80230C38_A275A8, UI_HIDDEN);
+        /* The others show them when they print in them */
+        UIElement_SetState(D_80230C38_A275A8, JP_ELSE(UI_NORMAL, UI_HIDDEN));
         D_80230C30_A275A0 = UIElement_Create(112, 173, 192, 52, UI_FLAG_32BIT);
         UIElement_SetColor(D_80230C30_A275A0, UI_FOREGROUND, 0, 0, 0, 255);
         UIElement_SetColor(D_80230C30_A275A0, UI_BACKGROUND, 0, 0, 0, 0);
         UIElement_DrawBackground(D_80230C30_A275A0);
-        UIElement_SetState(D_80230C30_A275A0, UI_HIDDEN);
+        UIElement_SetState(D_80230C30_A275A0, JP_ELSE(UI_NORMAL, UI_HIDDEN));
         if (D_80230DB4_A27724 > 0) {
             UILayout_ShowHeaderElement(HEADER_PREV);
         } else {
@@ -1263,19 +1393,44 @@ void func_801E0D84_9D76F4(void) {
     func_801DF7F0_9D6160(0);
 }
 
+/* Japan prints the hint as it picks it; the others keep it, to centre it */
+#ifdef VERSION_JP
+#define PRINT_HINT(text) func_8037519C_84894C(arg0, text)
+#else
+#define PRINT_HINT(text) sprintf(sp28, "%s", text)
+#endif
+
 /* PAL has another argument, always 0, that is not used */
 #ifdef VERSION_PAL
 void func_801E0DB4_9D7724(UIElement* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 #else
 void func_801E0DB4_9D7724(UIElement* arg0, s32 arg1, s32 arg2, s32 arg3) {
 #endif
+#ifndef VERSION_JP
     char sp28[0x80];
+#endif
 
     UIElement_Draw(arg0);
+#ifndef VERSION_JP
     sp28[0] = sp28[1] = 0;
+#endif
 
     /* The PKMN Signs are counted once you have the Dash Engine */
-#if defined(LANG_IT)
+#if defined(VERSION_JP)
+    /* A label and its count on one line, the counts in full-width digits */
+    if (checkPlayerFlag(PFID_HAS_DASH_ENGINE)) {
+        UIElement_SetTextPos(arg0, 0, 0);
+        func_8037519C_84894C(arg0, TEXT_REPORT_PKMN_SEEN TEXT_REPORT_KINDS_COUNT, func_8037501C_8487CC("%2d", arg1));
+        UIElement_SetTextPos(arg0, 0, 16);
+        func_8037519C_84894C(arg0, TEXT_REPORT_SIGNS_SEEN TEXT_REPORT_SIGNS_COUNT, arg2);
+    } else {
+        UIElement_SetTextPos(arg0, 0, 16);
+        func_8037519C_84894C(arg0, TEXT_REPORT_PKMN_SEEN TEXT_REPORT_KINDS_COUNT, func_8037501C_8487CC("%2d", arg1));
+    }
+    UIElement_SetTextPos(arg0, 0, 32);
+    func_8037519C_84894C(arg0, TEXT_REPORT_SUMMARY_SCORE TEXT_REPORT_POINTS_COUNT, func_8037501C_8487CC("%6d", arg3));
+    UIElement_SetTextPos(arg0, 0, 51);
+#elif defined(LANG_IT)
     /* One kind is written out ("un tipo"), right-aligned with the numbers */
     if (checkPlayerFlag(PFID_HAS_DASH_ENGINE)) {
         UIElement_SetTextPos(arg0, REPORT_SUMMARY_LABEL_X, 0);
@@ -1362,49 +1517,55 @@ void func_801E0DB4_9D7724(UIElement* arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_8037519C_84894C(arg0, TEXT_REPORT_POINTS_COUNT, arg3);
 #endif
     if (checkPlayerFlag(PFID_14)) {
-        sprintf(sp28, "%s", TEXT_REPORT_HINT_BOOST_SCORE);
+        PRINT_HINT(TEXT_REPORT_HINT_BOOST_SCORE);
     } else if (func_800BF3D4_5C274(PokemonID_MEW)) {
-        sprintf(sp28, "%s", TEXT_REPORT_HINT_COMPLETE_REPORT);
+        PRINT_HINT(TEXT_REPORT_HINT_COMPLETE_REPORT);
     } else if (func_800BFC5C_5CAFC() == 6) {
-        sprintf(sp28, "%s", TEXT_REPORT_HINT_FIND_RARE);
+        PRINT_HINT(TEXT_REPORT_HINT_FIND_RARE);
     } else if (func_800BFC5C_5CAFC() == 5) {
         if (checkPlayerFlag(PFID_HAS_FLUTE)) {
             if (func_800BF3D4_5C274(PokemonID_1004) && func_800BF3D4_5C274(PokemonID_1010) && func_800BF3D4_5C274(PokemonID_KOFFING_SMOKE) &&
                 func_800BF3D4_5C274(PokemonID_1022) && func_800BF3D4_5C274(PokemonID_1018) && func_800BF3D4_5C274(PokemonID_1035)) {
+#ifndef VERSION_JP
                 UIElement_SetTextPos(arg0, 82 - (UIText_GetStringWidth(TEXT_REPORT_HINT_FINAL_COURSE) / 2), 51);
-                sprintf(sp28, "%s", TEXT_REPORT_HINT_FINAL_COURSE);
+#endif
+                PRINT_HINT(TEXT_REPORT_HINT_FINAL_COURSE);
             } else {
-                sprintf(sp28, "%s", TEXT_REPORT_HINT_COLLECT_SIGNS);
+                PRINT_HINT(TEXT_REPORT_HINT_COLLECT_SIGNS);
             }
         } else if (checkPlayerFlag(PFID_HAS_DASH_ENGINE)) {
             if (arg3 < 130000) {
-                sprintf(sp28, "%s", TEXT_REPORT_HINT_BOOST_SCORE);
+                PRINT_HINT(TEXT_REPORT_HINT_BOOST_SCORE);
             }
         } else {
-            sprintf(sp28, "%s", TEXT_REPORT_HINT_SWITCH);
+            PRINT_HINT(TEXT_REPORT_HINT_SWITCH);
         }
     } else if (func_800BFC5C_5CAFC() == 4) {
-        sprintf(sp28, "%s", TEXT_REPORT_HINT_COLLECT_MORE);
+        PRINT_HINT(TEXT_REPORT_HINT_COLLECT_MORE);
     } else if (func_800BFC5C_5CAFC() == 3) {
         if (checkPlayerFlag(PFID_HAS_PESTER_BALL)) {
-            sprintf(sp28, "%s", TEXT_REPORT_HINT_SWITCH);
+            PRINT_HINT(TEXT_REPORT_HINT_SWITCH);
         } else if (arg3 < 72500) {
-            sprintf(sp28, "%s", TEXT_REPORT_HINT_BOOST_SCORE);
+            PRINT_HINT(TEXT_REPORT_HINT_BOOST_SCORE);
         }
     } else if (func_800BFC5C_5CAFC() == 2) {
-        sprintf(sp28, "%s", TEXT_REPORT_HINT_COLLECT_MORE);
+        PRINT_HINT(TEXT_REPORT_HINT_COLLECT_MORE);
     } else if (func_800BFC5C_5CAFC() == 1) {
         if (checkPlayerFlag(PFID_HAS_APPLE)) {
-            sprintf(sp28, "%s", TEXT_REPORT_HINT_TUNNEL);
+            PRINT_HINT(TEXT_REPORT_HINT_TUNNEL);
         } else if (arg3 < 24000) {
-            sprintf(sp28, "%s", TEXT_REPORT_HINT_BOOST_SCORE);
+            PRINT_HINT(TEXT_REPORT_HINT_BOOST_SCORE);
         }
     } else {
-        sprintf(sp28, "%s", TEXT_REPORT_HINT_COLLECT_MORE);
+        PRINT_HINT(TEXT_REPORT_HINT_COLLECT_MORE);
     }
+#ifndef VERSION_JP
     UIElement_SetTextPos(arg0, 82 - (UIText_GetStringWidth(sp28) / 2), 51);
     func_8037519C_84894C(arg0, "%s", sp28);
+#endif
 }
+
+#undef PRINT_HINT
 
 /* PAL passes an argument (always 0) on to func_801E0DB4_9D7724, which does not use it */
 #ifdef VERSION_PAL
@@ -1423,7 +1584,7 @@ void func_801E1378_9D7CE8(void) {
     if (D_80230C74_A275E4 <= 0) {
         func_801E02F4_9D6C64();
         func_801DCD78_9D36E8(0);
-        sp38 = UIElement_Create(118, 123, 182, 97, UI_FLAG_32BIT);
+        sp38 = UIElement_Create(REPORT_SUMMARY_BOX_X, 123, 300 - REPORT_SUMMARY_BOX_X, 97, UI_FLAG_32BIT);
         UIElement_SetColor(sp38, UI_FOREGROUND, 255, 255, 255, 255);
         UIElement_SetColor(sp38, UI_BACKGROUND, 133, 147, 171, 0);
         UIElement_DrawBackground(sp38);
@@ -1511,7 +1672,8 @@ void func_801E16DC_9D804C(void) {
         UIElement_SetFont(sp2C, FONT_12);
         UIText_SetShadowOffset(1);
         UIText_SetSpacing(-1, 3);
-        UIElement_SetTextPos(sp2C, (108 - UIText_GetStringWidth(TEXT_REPORT_TITLE)) / 2, 0);
+        /* Japan's title fills the box */
+        UIElement_SetTextPos(sp2C, JP_ELSE(0, (108 - UIText_GetStringWidth(TEXT_REPORT_TITLE)) / 2), 0);
         UIElement_PrintText(sp2C, TEXT_REPORT_TITLE);
         UIElement_SetState(sp2C, UI_HIDDEN);
         D_80230C34_A275A4 = sp2C;
@@ -1541,11 +1703,36 @@ void func_801E16DC_9D804C(void) {
         UIText_SetSpacing(0, 4);
         UIText_SetPrintDelay(0);
         UIElement_Draw(sp2C);
+#ifdef VERSION_JP
+        switch (D_80230C24_A27594) {
+            case -1:
+            case BUTTON_SORT_BY_NUMBER:
+                UIElement_SetTextPos(sp2C, 0, 0);
+                UIElement_PrintText(sp2C, "\\eＮｏ");
+                UIElement_PrintText(sp2C, "　　なまえ　　　　コース　　　とくてん");
+                break;
+            case BUTTON_SORT_BY_NAME:
+                UIElement_SetTextPos(sp2C, 0, 0);
+                UIElement_PrintText(sp2C, "Ｎｏ　　\\eなまえ");
+                UIElement_PrintText(sp2C, "　　　　コース　　　とくてん");
+                break;
+            case BUTTON_SORT_BY_COURSE:
+                UIElement_SetTextPos(sp2C, 0, 0);
+                UIElement_PrintText(sp2C, "Ｎｏ　　なまえ　　　　\\eコース");
+                UIElement_PrintText(sp2C, "　　　とくてん");
+                break;
+            case BUTTON_SORT_BY_SCORE:
+                UIElement_SetTextPos(sp2C, 0, 0);
+                UIElement_PrintText(sp2C, "Ｎｏ　　なまえ　　　　コース　　　\\eとくてん");
+                break;
+        }
+#else
         if (D_80230C24_A27594 == -1) {
-            func_801DE414_9D4D84(13);
+            func_801DE414_9D4D84(BUTTON_SORT_BY_NUMBER);
         } else {
             func_801DE414_9D4D84(D_80230C24_A27594);
         }
+#endif
         UIElement_SetSpriteColor(sp2C, 0, 0, 0, 0);
         UIElement_SetState(sp2C, UI_NORMAL);
         ohWait(1);
@@ -1603,7 +1790,7 @@ void func_801E1BEC_9D855C(void) {
     UIElement* sp2C;
 
     auPlaySong(0, 0x1E);
-    auSetBGMVolumeSmooth(0, 0x7F00, 0xF);
+    auSetBGMVolumeSmooth(0, AU_MAX_BGM_VOLUME, 0xF);
     if (D_80230C74_A275E4 <= 0) {
         func_801E072C_9D709C();
         func_801DCD78_9D36E8(0);
@@ -1616,7 +1803,7 @@ void func_801E1BEC_9D855C(void) {
         UIElement_SetFont(sp2C, FONT_12);
         UIText_SetShadowOffset(1);
         UIText_SetSpacing(-1, 3);
-        UIElement_SetTextPos(sp2C, (108 - UIText_GetStringWidth(TEXT_REPORT_SIGNS_TITLE)) / 2, 0);
+        UIElement_SetTextPos(sp2C, JP_ELSE(0, (108 - UIText_GetStringWidth(TEXT_REPORT_SIGNS_TITLE)) / 2), 0);
         UIElement_PrintText(sp2C, TEXT_REPORT_SIGNS_TITLE);
         UIElement_SetState(sp2C, UI_HIDDEN);
         D_80230C34_A275A4 = sp2C;
@@ -1694,7 +1881,7 @@ void func_801E1F20_9D8890(void) {
     D_80230C74_A275E4 = 0;
     UILayout_WaitPanelTransitionComplete();
     auPlaySong(0, 0x1D);
-    auSetBGMVolumeSmooth(0, 0x7F00, 0xF);
+    auSetBGMVolumeSmooth(0, AU_MAX_BGM_VOLUME, 0xF);
 }
 
 void func_801E20B4_9D8A24(void) {
@@ -1702,7 +1889,7 @@ void func_801E20B4_9D8A24(void) {
     s32 sp30;
 
     auPlaySong(0, 0x12);
-    auSetBGMVolumeSmooth(0, 0x7F00, 0xF);
+    auSetBGMVolumeSmooth(0, AU_MAX_BGM_VOLUME, 0xF);
     if (D_80230C74_A275E4 <= 0) {
         func_801E07C0_9D7130();
         func_801DCD78_9D36E8(0);
@@ -1768,7 +1955,7 @@ void func_801E2340_9D8CB0(void) {
     D_80230C74_A275E4 = 0;
     UILayout_WaitPanelTransitionComplete();
     auPlaySong(0, 0x1D);
-    auSetBGMVolumeSmooth(0, 0x7F00, 0xF);
+    auSetBGMVolumeSmooth(0, AU_MAX_BGM_VOLUME, 0xF);
 }
 
 void func_801E24B4_9D8E24(GObj* arg0) {
@@ -1793,7 +1980,7 @@ void func_801E24B4_9D8E24(GObj* arg0) {
     UIFrame_SetStyle(D_80230C28_A27598, FRAME_STYLE_1);
     UIFrame_SetPos(D_80230C28_A27598, 184, 320);
     UIFrame_Show(D_80230C28_A27598, false);
-    sp30 = UIElement_Create(118, 123, 182, 97, UI_FLAG_32BIT);
+    sp30 = UIElement_Create(REPORT_SUMMARY_BOX_X, 123, 300 - REPORT_SUMMARY_BOX_X, 97, UI_FLAG_32BIT);
     UIElement_SetColor(sp30, UI_FOREGROUND, 255, 255, 255, 255);
     UIElement_SetColor(sp30, UI_BACKGROUND, 133, 147, 171, 0);
     UIElement_DrawBackground(sp30);

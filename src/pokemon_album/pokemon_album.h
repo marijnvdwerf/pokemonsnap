@@ -4,10 +4,21 @@
 #include "../window/window.h"
 
 /*
- * The comment keyboard: rows of five characters, and a bottom row (19) of keys:
- * ←, →, and End. PAL has a ▲▼ key to turn the page before its OK.
+ * The comment keyboard: twenty rows of five columns. US and PAL have characters down to a
+ * bottom row (19) of keys: ←, →, and End; PAL has a ▲▼ key to turn the page before its OK.
+ * Japan has 17 rows of characters and three rows of two wide keys: on the left the page
+ * (hiragana, katakana, letters and numbers), on the right back, forward and End.
  */
-#define ALBUM_KEYBOARD_LAST_KEY US_PAL(2, 3)
+#define ALBUM_KEYBOARD_KEY_ROW JP_ELSE(17, 19)
+/* The column of End (OK in PAL) */
+#if defined(VERSION_JP) || defined(VERSION_PAL)
+#define ALBUM_KEYBOARD_LAST_KEY 3
+#else
+#define ALBUM_KEYBOARD_LAST_KEY 2
+#endif
+
+/* A comment is at most 14 characters in Japan, all as wide; the others have 31 and measure them */
+#define ALBUM_COMMENT_LENGTH JP_ELSE(14, 31)
 
 enum AlbumPages {
     ALBUM_MAIN_PAGE = 0,

@@ -154,7 +154,9 @@ void thread1_idle(void* arg) {
 
 void game_main(void) {
     gThread0Stack[7] = STACK_PROBE_MAGIC;
+#ifndef VERSION_JP
     __osSetWatchLo(0x04900000 & WATCHLO_ADDRMASK);
+#endif
     osInitialize();
     osCreateThread(&sThread1, 1, thread1_idle, &sThreadArgBuf, sThread1Stack + THREAD1_STACK_SIZE, OS_PRIORITY_APPMAX);
     // clang-format off

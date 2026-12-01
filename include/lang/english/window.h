@@ -5,7 +5,12 @@
 #define IMG_WINDOW_BTN_GO_TO_COURSE "assets/window/8564E0_en.png.bin.c"
 #define IMG_WINDOW_BTN_PKMN_REPORT "assets/window/857400_en.png.bin.c"
 #define IMG_WINDOW_BTN_PKMN_ALBUM "assets/window/858320_en.png.bin.c"
+/* The Snap Station's save button has a longer label */
+#ifdef VERSION_STATION
+#define IMG_WINDOW_BTN_SAVE "assets/window/859240_station.png.bin.c"
+#else
 #define IMG_WINDOW_BTN_SAVE "assets/window/859240_en.png.bin.c"
+#endif
 #define IMG_WINDOW_BTN_RETURN "assets/window/85A160_en.png.bin.c"
 #define IMG_WINDOW_BTN_BEACH "assets/window/85B080_en.png.bin.c"
 #define IMG_WINDOW_BTN_TUNNEL "assets/window/85BFA0_en.png.bin.c"

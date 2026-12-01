@@ -1,6 +1,9 @@
 #include "common.h"
 #include "ld_addrs.h"
 #include "sys.h"
+#ifdef VERSION_GATEWAY
+#include "app_render/gateway.h"
+#endif
 
 // bss
 GObj* D_800E1DD0_AA0B80;
@@ -37,10 +40,19 @@ Gfx D_800E1CE8_AA0A98[] = {
 void func_800E1B30_AA08E0(Gfx**);
 void func_800E1B54_AA0904(void);
 
+#ifdef VERSION_GATEWAY
+void intro_gatewayPauseHandler(void);
+s32 intro_gatewayRunning = true;
+#endif
+
 SceneSetup D_800E1D40_AA0AF0 = {
     {
         0,
+#ifdef VERSION_GATEWAY
+        intro_gatewayPauseHandler,
+#else
         omUpdateAll,
+#endif
         omDrawAll,
         intro_code_VRAM_END,
         0,
@@ -162,6 +174,27 @@ void func_800E1B54_AA0904(void) {
     omCreateProcess(objE_Clone, (void*) func_800E1A34_AA07E4, 0, 1);
     D_800E1DD4_AA0B84 = 0;
 }
+
+#ifdef VERSION_GATEWAY
+// Up and Down on the D-pad together pause the scene, Left and Right together resume it
+void intro_gatewayPauseHandler(void) {
+    s32 running = intro_gatewayRunning;
+
+    if (running && (gContInputCurrentButtons & U_JPAD) && (gContInputCurrentButtons & D_JPAD)) {
+        gatewayPause();
+        running = false;
+    }
+    if (!running && (gContInputCurrentButtons & L_JPAD) && (gContInputCurrentButtons & R_JPAD)) {
+        intro_gatewayRunning = running;
+        gatewayResume();
+        running = true;
+    }
+    intro_gatewayRunning = running;
+    if (running) {
+        omUpdateAll();
+    }
+}
+#endif
 
 void func_800E1C5C_AA0A0C(void) {
     D_800E1D40_AA0AF0.gtlSetup.heapSize = VPK_VRAM - (uintptr_t) intro_code_VRAM_END;

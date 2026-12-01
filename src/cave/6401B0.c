@@ -5,6 +5,7 @@
 #include "app_render/app_render.h"
 #include "cave.h"
 #include "app_render/effect.h"
+#include "app_render/gateway.h"
 
 // .bss
 u8 D_8033E130_6C05E0[0x8];
@@ -183,6 +184,29 @@ void func_802BE22C_6406DC(void) {
 
 void func_802BE3A8_640858(s32 arg0) {
 }
+
+#ifdef VERSION_GATEWAY
+extern s32 cave_gatewayRunning;
+
+// On the Gateway 64, Up+Down on the D-pad pauses the level and Left+Right resumes it
+void cave_gatewayPauseHandler(void) {
+    s32 running = cave_gatewayRunning;
+
+    if (running && (gContInputCurrentButtons & U_JPAD) && (gContInputCurrentButtons & D_JPAD)) {
+        gatewayPause();
+        running = false;
+    }
+    if (!running && (gContInputCurrentButtons & L_JPAD) && (gContInputCurrentButtons & R_JPAD)) {
+        cave_gatewayRunning = running;
+        gatewayResume();
+        running = true;
+    }
+    cave_gatewayRunning = running;
+    if (running) {
+        omUpdateAll();
+    }
+}
+#endif
 
 s32 func_802BE3B0_640860(s32 arg0) {
     D_802C6398_648848.gtlSetup.heapSize = (uintptr_t) cave_code_VRAM - (uintptr_t) cave_assets_VRAM_END;

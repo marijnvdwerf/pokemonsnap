@@ -91,7 +91,7 @@
 #define TEXT_LAB_SEE_SIGNS_PAGE "¡Primero, mira la página\nde \\hSeñales PKMN\\p!"
 
 /* After a course */
-#define TEXT_LAB_CHOOSE_GO_TO_COURSE "Estás haciendo un buen\ntrabajo, %s.\nElige \"\\hIr a Ruta\\p\"."
+#define TEXT_LAB_CHOOSE_GO_TO_COURSE "Estás haciendo un buen\ntrabajo, %s.\nElige \"\\hIr a Ruta\\p\".",
 #define TEXT_LAB_SPLIT_IN_PATH \
     "¡%s, hallaste una\nbifurcación! De acuerdo a mis\ninvestigaciones, debe llevar", \
     "a una nueva ruta. También he\ncreado un enlace desde el Lab.\n¡Deberías ir a la nueva ruta!",

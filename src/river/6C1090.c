@@ -35,7 +35,7 @@ void func_802D92B0_6C1090(s32 arg0, f32 arg1) {
         case 4:
             temp_f0 = arg0 + arg1;
             if (temp_f0 > 4.05f && temp_f0 < 4.3f) {
-                auSetBGMVolume(1, ((4.3f - temp_f0) * 32512.0f) / 0.25f);
+                auSetBGMVolume(1, ((4.3f - temp_f0) * AU_MAX_BGM_VOLUME) / 0.25f);
                 return;
             }
             if (temp_f0 > 4.3f) {

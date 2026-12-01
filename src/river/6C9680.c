@@ -101,7 +101,7 @@ void func_802E1A4C_6C982C(GObj* obj) {
             case 0xC8:
                 auPlaySoundWithParams(0x25, 0x6000, 0x40, 0.5f, 0xA);
                 auStopSound(D_8033F680_727460);
-                auSetBGMVolume(1, 0x7F00);
+                auSetBGMVolume(1, AU_MAX_BGM_VOLUME);
                 auPlaySong(1, 0x14);
                 break;
             case 0x140:
@@ -191,7 +191,7 @@ void func_802E1D10_6C9AF0(GObj* obj) {
     ohWait(1);
     while (func_800A7460() == 1) {
         var_f20 += sp34;
-        auSetSoundGlobalVolume(127.0f * var_f20);
+        auSetSoundGlobalVolume(AU_MAX_SOUND_VOLUME * var_f20);
         ohWait(1);
     }
     auSetSoundGlobalVolume(0);

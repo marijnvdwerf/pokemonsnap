@@ -20,15 +20,28 @@
 #define TEXT_LAB_KINDS_COUNT "\\i%8d\\g kind%s"
 #define TEXT_LAB_KINDS_PLURAL "s"
 
-/* Saving from the menu */
+/* Saving from the menu. The Snap Station asks about going back to the title screen instead. */
+#ifdef VERSION_STATION
+#define TEXT_LAB_SAVE_PROMPT "Go back to the Title Screen?\n\\a Yes!   \\b No!"
+#else
 #define TEXT_LAB_SAVE_PROMPT "Shall I save your progress?\n\\a Yes!   \\b No!"
+#endif
 /* PAL warns not to switch off or reset */
 #define TEXT_LAB_SAVING US_PAL("\\eSaving...\\p", "\\eSaving...\\p\n\\hCaution: Do not \"Power Off\"\\p\n\\hor press the \"Reset Button\"!!!\\p")
+/* The Snap Station's "Yes" leaves, the others' "No" */
+#ifdef VERSION_STATION
+#define TEXT_LAB_KEEP_GOING_PROMPT "Are you sure?\n\\a Yes!  \\b No!"
+#else
 #define TEXT_LAB_KEEP_GOING_PROMPT "Would you like to keep going?\n\\a Yes!  \\b No!"
+#endif
 #define TEXT_LAB_LOOKING_FORWARD "I'm looking forward to seeing\nyour new shots!"
 /* Not used */
 #define TEXT_LAB_PRESS_A "Press \\a to do it!"
+#ifdef VERSION_STATION
+#define TEXT_LAB_SAVE_TODAYS_TRIP "Do you want to exit?"
+#else
 #define TEXT_LAB_SAVE_TODAYS_TRIP "Do you want to save\ntoday's trip?"
+#endif
 
 /* Saving at the end of the game */
 #define TEXT_LAB_SEE_YOU "Well then, \\Tsee you!"
@@ -87,7 +100,7 @@
 #define TEXT_LAB_SEE_SIGNS_PAGE "First of all, see the\n\\hPKMN Sign\\p page!"
 
 /* After a course */
-#define TEXT_LAB_CHOOSE_GO_TO_COURSE US_PAL("You are doing a fine\njob, %s.\nChoose ”\\hGo to Course\\p.”", "You are doing a fine\njob, %s.\nChoose \"\\hGo to Course\\p.\"")
+#define TEXT_LAB_CHOOSE_GO_TO_COURSE US_PAL("You are doing a fine\njob, %s.\nChoose ”\\hGo to Course\\p.”", "You are doing a fine\njob, %s.\nChoose \"\\hGo to Course\\p.\""),
 #define TEXT_LAB_SPLIT_IN_PATH \
     "%s, you found a split\nin the path! According\nto my research, that split\n", \
     "should link to a new course.\nI've also made a link from my\nlab. You should go right away!",

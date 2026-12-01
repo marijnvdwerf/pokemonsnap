@@ -23,7 +23,7 @@
 #define IMG_LEVEL_PAUSE_INTRO "build/assets/app_level/level_pause_intro_en_pal.png.inc.h"
 #define IMG_LEVEL_END "build/assets/app_level/level_end_en_pal.png.inc.h"
 #else
-#define IMG_LEVEL_PAUSE "build/assets/app_level/level_pause_en_ntsc.png.inc.h"
-#define IMG_LEVEL_PAUSE_INTRO "build/assets/app_level/level_pause_intro_en_ntsc.png.inc.h"
-#define IMG_LEVEL_END "build/assets/app_level/level_end_en_ntsc.png.inc.h"
+#define IMG_LEVEL_PAUSE "build/assets/app_level/level_pause_ntsc.png.inc.h"
+#define IMG_LEVEL_PAUSE_INTRO "build/assets/app_level/level_pause_intro_ntsc.png.inc.h"
+#define IMG_LEVEL_END "build/assets/app_level/level_end_ntsc.png.inc.h"
 #endif

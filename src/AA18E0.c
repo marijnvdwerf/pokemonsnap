@@ -8,13 +8,17 @@ void func_801DC9D0_AA1A10(GObj*);
 u8 D_801E54BC_AAA4FC = 5;
 extern u8 D_801E54C0_AAA500;
 extern u8 D_801E54C4_AAA504;
+#ifdef VERSION_JP
+extern s32 D_801E54C8_AAA508[1];
+extern s32 D_801E54CC_AAA50C[16];
+#else
 extern s32 D_801E54C8_AAA508[211]; // All 0xBDEFBDEF
 extern s32 D_801E550C_AAA54C;
+extern s32 D_801E553C_AAA57C; // D_801E552C_AAA56C.gtlSetup.heapSize
+#endif
 extern ScreenSettings D_801E5510_AAA550;
 extern SceneSetup D_801E552C_AAA56C;
-extern s32 D_801E553C_AAA57C;
 extern f32 D_801E55C0_AAA600;
-extern UNK_PTR D_801E54CC_AAA50C;
 
 // bss
 s32 D_801E55D0_AAA610[2];
@@ -55,12 +59,17 @@ void func_801DC930_AA1970(OMCamera* cam, PhotoData* photoData) {
     }
 }
 
+#ifndef VERSION_JP
 void func_801DC9BC_AA19FC(void* unused) {
     D_801E550C_AAA54C = 1;
 }
+#endif
 
 void func_801DC9D0_AA1A10(GObj* arg0) {
     OMCamera* sp2C;
+#ifdef VERSION_JP
+    s32 pad[3];
+#endif
     s32 count;
     s32 idx;
     s32 i;
@@ -94,9 +103,14 @@ void func_801DC9D0_AA1A10(GObj* arg0) {
         PhotoData* photoData;
 
         func_8009FB50(D_801E54BC_AAA4FC, D_801E54C0_AAA500, D_801E54C4_AAA504);
+#ifdef VERSION_JP
+        photoData = D_801E55E0_AAA620[D_801E54CC_AAA50C[D_801E55D8_AAA618]];
+#else
         photoData = D_801E55E0_AAA620[D_801E54C8_AAA508[1 + D_801E55D8_AAA618]];
+        // set once the photo has been drawn
         D_801E550C_AAA54C = 0;
         scSetPostProcessFunc(func_801DC9BC_AA19FC);
+#endif
         func_801DC930_AA1970(sp2C, photoData);
         if (D_801E55D8_AAA618 == 0) {
             while (contPrinterGetStatus() == 8) {
@@ -107,6 +121,11 @@ void func_801DC9D0_AA1A10(GObj* arg0) {
                 ohWait(1);
             }
         }
+#ifdef VERSION_JP
+        // Japan gives the photo a fixed 10 frames to be drawn before printing it
+        ohWait(10);
+#else
+        // wait up to 180 frames for the photo to be drawn before printing it
         for (i = 0; i < 180; i++) {
             if (D_801E550C_AAA54C == 0) {
                 ohWait(1);
@@ -116,6 +135,7 @@ void func_801DC9D0_AA1A10(GObj* arg0) {
         }
         scRemovePostProcessFunc();
         ohWait(1);
+#endif
         contPrinterSendCommand(2);
         while (contPrinterGetStatus() == 8) {
             ohWait(1);
@@ -193,7 +213,11 @@ void func_801DCCDC_AA1D1C(void) {
 
 s32 func_801DD010_AA2050(s32 arg0) {
     D_801E55D8_AAA618 = arg0;
+#ifdef VERSION_JP
+    D_801E552C_AAA56C.gtlSetup.heapSize = 0x2D4000;
+#else
     D_801E553C_AAA57C = 0x2D4000;
+#endif
     gtlDisableNearClipping(1);
     omSetupScene(&D_801E552C_AAA56C);
     return D_801E54C8_AAA508[0];

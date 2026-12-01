@@ -7,6 +7,17 @@
 const char D_801C5530_98AD50[] = TEXT_LAB_NEXT_COURSE;
 #endif
 
+#ifdef VERSION_JP
+/* Not used: a summary of the PKMN Report and what it is worth */
+const char jp_unused_report_heading[] = "げんざい  ポケモンレポートは";
+const char jp_unused_report_species_heading[] = "そろったポケモンは";
+const char jp_unused_report_species_format[] = "%d";
+const char jp_unused_report_species_unit[] = "しゅるい";
+const char jp_unused_report_price_heading[] = "レポートのねだんは";
+const char jp_unused_report_price_format[] = "%d";
+const char jp_unused_report_price_unit[] = "えんに\nなったぞ";
+#endif
+
 // .bss
 SObj* D_80206B10_9CC330;
 SObj* D_80206B14_9CC334;
@@ -511,10 +522,13 @@ void func_800E235C_8A7B7C(s32 arg0) {
         case '\\U':
             auPlaySoundWithParams(0xB1, 0x7FFF, 0x40, 0.75f, 0);
             break;
+#ifndef VERSION_JP
         case '\\V':
             auPlaySoundWithParams(0xB2, 0x7FFF, 0x40, 0.75f, 0);
             break;
-        case '\\W':
+#endif
+        /* Japan has no sound 0xB2, and \V plays this one */
+        case JP_ELSE('\\V', '\\W'):
             auPlaySoundWithParams(0xA0, 0x7FFF, 0x40, 0.75f, 0);
             break;
         case '\\X':
@@ -633,6 +647,11 @@ void func_800E2A04_8A8224(void) {
 
 void func_800E2BAC_8A83CC(void) {
 }
+
+#ifdef VERSION_JP
+void func_800E1AD4_8CAE84(void) {
+}
+#endif
 
 s32 func_800E2BB4_8A83D4(void) {
     s32 i;
@@ -773,7 +792,7 @@ void func_800E30B8_8A88D8(void) {
     FocusMark_SetTargetSize(240, 56);
     UIText_SetPrintDelay(1);
     func_8036EB80_842330(0);
-    auSetBGMVolumeSmooth(0, 0x3F80, 60);
+    auSetBGMVolumeSmooth(0, LAB_BGM_VOLUME / 2, 60);
     UIElement_SetFont(D_80206B1C_9CC33C, FONT_12);
     UIText_SetShadowOffset(1);
     UIText_SetSpacing(-1, 3);

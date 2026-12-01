@@ -159,14 +159,23 @@ ControllerEventPrinterWrapper sContEventPrinter;
 OSPfs contPfs[MAXCONTROLLERS];
 OSPfsState contPfsGameNotes[MAXCONTROLLERS][16];
 GbpakInfo contGameBoyPakInfo[MAXCONTROLLERS];
+#ifdef VERSION_JP
+// Japan has the controller RAM block after the input globals
+u8 contUnknownInputState[8];
+#else
 u8 cont_padding2[0x10];
 u8 contRamDataBlock[BLOCKSIZE];
+#endif
 u16 gContInputCurrentButtons;
 u16 gContInputPressedButtons;
 u16 gContInputHeldButtons;
 u16 gContInputReleasedButtons;
 s8 gContInputStickX;
 s8 gContInputStickY;
+#ifdef VERSION_JP
+u8 cont_padding2[0x10];
+u8 contRamDataBlock[BLOCKSIZE];
+#endif
 
 void contUpdateControllerIndices(void) {
     s32 v0 = 0;
@@ -184,6 +193,26 @@ void contUpdateControllerIndices(void) {
     }
 }
 
+#ifdef VERSION_JP
+// The Japanese version only restarts a Rumble Pak plugged in while the game runs;
+// every other device is only recognized at boot
+void contDetectDevices(void) {
+    s32 i;
+
+    osContStartQuery(&contSIEvtQueue);
+    osRecvMesg(&contSIEvtQueue, NULL, OS_MESG_BLOCK);
+    osContGetQuery(sContStatus);
+    for (i = 0; i < MAXCONTROLLERS; i++) {
+        if (sContStatus[i].errno == 0 &&
+            (sContStatus[i].status & CONT_CARD_ON) &&
+            (!(sContInfo[i].status & CONT_CARD_ON) || sContInfo[i].errno != 0)) {
+            osMotorInit(&contSIEvtQueue, &contPfs[i], i);
+        }
+        sContInfo[i].errno = sContStatus[i].errno;
+        sContInfo[i].status = sContStatus[i].status;
+    }
+}
+#else
 void contDetectDevices(void) {
     s32 i, j, ret;
 
@@ -267,6 +296,7 @@ void contDetectDevices(void) {
         sContInfo[i].status = sContStatus[i].status;
     }
 }
+#endif
 
 void contReadData(void) {
     s32 i;
@@ -348,7 +378,10 @@ void contInitialize(void) {
 
     osCreateMesgQueue(&contSIEvtQueue, contSIEvtQueueMessages, ARRAY_COUNT(contSIEvtQueueMessages));
     osSetEventMesg(OS_EVENT_SI, &contSIEvtQueue, (OSMesg) 1);
+#ifndef VERSION_JP
+    // contDetectDevices creates the queues of devices plugged in later
     contGameBoyPakQueue.msg = contPrinterQueue.msg = contControllerPakQueue.msg = contRumblePakQueue.msg = NULL;
+#endif
     osContInit(&contSIEvtQueue, &pattern, sContStatus);
 
     for (i = 0; i < MAXCONTROLLERS; i++) {

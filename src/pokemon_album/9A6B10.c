@@ -1,6 +1,9 @@
 #include "common.h"
 #include "ld_addrs.h"
 #include "window/window.h"
+#ifdef VERSION_GATEWAY
+#include "app_render/gateway.h"
+#endif
 
 u8 album_Heap[0x46000];
 
@@ -32,10 +35,20 @@ ScreenSettings album_ScreenSettings = {
     0x16A99,
 };
 
+#ifdef VERSION_GATEWAY
+/* The rental Gateway 64 can pause the game: up and down on the D-pad together pause it, left and right resume it */
+void album_gatewayPauseHandler(void);
+s32 album_gatewayRunning = 1;
+#endif
+
 SceneSetup album_SceneSetup = {
     {
         0,
+#ifdef VERSION_GATEWAY
+        album_gatewayPauseHandler,
+#else
         omUpdateAll,
+#endif
         omDrawAll,
         pokemon_album_VRAM_END,
         0,
@@ -133,13 +146,29 @@ void album_Init(void) {
     func_800A7F68(1, 0x101);
     UIText_Initialize();
     auPlaySong(BGM_PLAYER_MAIN, SONG_ID_10);
-    auSetBGMVolume(0, 0x7F00);
+    auSetBGMVolume(0, AU_MAX_BGM_VOLUME);
     album_CreateUI();
 }
 
 void func_801DCC74_9A6EC4(void* arg0) {
     UIMem_Deallocate(arg0);
 }
+
+#ifdef VERSION_GATEWAY
+void album_gatewayPauseHandler(void) {
+    if (album_gatewayRunning && (gContInputCurrentButtons & U_JPAD) && (gContInputCurrentButtons & D_JPAD)) {
+        gatewayPause();
+        album_gatewayRunning = false;
+    }
+    if (!album_gatewayRunning && (gContInputCurrentButtons & L_JPAD) && (gContInputCurrentButtons & R_JPAD)) {
+        gatewayResume();
+        album_gatewayRunning = true;
+    }
+    if (album_gatewayRunning) {
+        omUpdateAll();
+    }
+}
+#endif
 
 s32 album_Start(s32 sceneId) {
     UNUSED s32 pad[3];

@@ -10,7 +10,12 @@ enum PlayerIds {
     BGM_PLAYER_AUX = 1
 };
 
+// The Japanese version keeps the volumes a little lower
+#define AU_MAX_SOUND_VOLUME JP_ELSE(120, 127)
+#define AU_MAX_BGM_VOLUME (AU_MAX_SOUND_VOLUME << 8)
+
 void auThreadMain(void* arg);
+void auSetPaused(u8 paused); // Gateway only
 void auSetSoundQuality(s32 quality);
 void auSetReverbType(s32 fxType);
 void auStopBGM(void);

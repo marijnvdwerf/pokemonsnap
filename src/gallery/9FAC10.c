@@ -19,6 +19,8 @@ s32 D_80230888_A4E548;
 s32 D_8023088C_A4E54C;
 s32 D_80230890_A4E550;
 
+#ifndef VERSION_JP
+/* Swaps the buttons when the printer is connected or removed */
 void func_801DCF50_9FAC10(GObj* arg0) {
     s32 sp24;
 
@@ -30,6 +32,9 @@ void func_801DCF50_9FAC10(GObj* arg0) {
                 UILayout_CreateButtons(func_801DF850_9FD510());
 
                 UILayout_DisableButton(contIsPrinterAvailable() ? 0 : 1, 0x20);
+#ifdef VERSION_STATION
+                UILayout_DisableButton(func_800BF864_5C704() == 0 ? 1 : 0, 2);
+#endif
             } else {
                 D_801EA1F8_A07EB8 &= ~2;
             }
@@ -43,6 +48,7 @@ void func_801DCF50_9FAC10(GObj* arg0) {
         ohWait(1);
     }
 }
+#endif
 
 void func_801DD074_9FAD34(u32 arg0) {
     UNUSED s32 pad;
@@ -71,18 +77,18 @@ UnkStruct800BEDF8* func_801DD1A8_9FAE68(void) {
     FocusMark_Show(false);
     func_801DE04C_9FBD0C(-1, -1);
     UIText_SetPrintDelay(0);
-    func_801DDCA8_9FB968(13);
+    func_801DDCA8_9FB968(GALLERY_MSG_HOWS_THIS);
 
     while (true) {
         ohWait(1);
         sp24 = func_800AA38C(0);
         if (sp24->pressedButtons & B_BUTTON) {
-            func_801DDCA8_9FB968(8);
+            func_801DDCA8_9FB968(GALLERY_MSG_WHERE_TO_PUT_AGAIN);
             break;
         }
         if (sp24->pressedButtons & A_BUTTON) {
             auPlaySoundWithParams(0xA0, 0x7FFF, 0x40, 0.75f, 0);
-            func_801DDCA8_9FB968(10);
+            func_801DDCA8_9FB968(GALLERY_MSG_SAVE_TO_RETURN);
             break;
         }
     }
@@ -237,7 +243,9 @@ void func_801DD860_9FB520(void) {
 void func_801DD8F8_9FB5B8(s32 arg0, s32 arg1) {
     s32 i;
     s32 sp48;
+#ifndef VERSION_JP
     char sp28[0x20];
+#endif
 
     switch (arg0) {
         case 0:
@@ -276,6 +284,16 @@ void func_801DD8F8_9FB5B8(s32 arg0, s32 arg1) {
     } else {
         UIElement_Draw(D_80230884_A4E544);
         UIText_SetPrintDelay(0);
+#ifdef VERSION_JP
+        /* The page number between two dashes, in full-width spaces up to 9 */
+        UIElement_SetTextPos(D_80230884_A4E544, 0, 0);
+        if (arg1 < 9) {
+            func_8037519C_84894C(D_80230884_A4E544, "−　%s　−", func_8037501C_8487CC("%1d", arg1 + 1));
+        } else {
+            func_8037519C_84894C(D_80230884_A4E544, "− %s −", func_8037501C_8487CC("%2d", arg1 + 1));
+        }
+#else
+        /* The page number, centered between the two dashes */
         UIText_SetFont(FONT_12);
         UIText_SetShadowOffset(0);
         UIText_SetSpacing(0, 4);
@@ -285,6 +303,7 @@ void func_801DD8F8_9FB5B8(s32 arg0, s32 arg1) {
         sprintf(sp28, "%d", arg1 + 1);
         UIElement_SetTextPos(D_80230884_A4E544, 30 - (UIText_GetStringWidth(sp28) / 2), 0);
         UIElement_PrintText(D_80230884_A4E544, sp28);
+#endif
         UIElement_SetState(D_80230884_A4E544, UI_NORMAL);
     }
 }
@@ -301,12 +320,21 @@ void func_801DDCA8_9FB968(s32 arg0) {
 
     UIElement_Draw(D_80230880_A4E540);
     UIElement_SetTextPos(D_80230880_A4E540, 0, 0);
+#ifndef VERSION_JP
     UIText_SetShadowOffset(1);
     UIText_SetSpacing(-1, 3);
+#endif
 
     switch (arg0) {
-        case 0:
+        case GALLERY_MSG_REPORT:
             sp28 = -1;
+#ifdef VERSION_STATION
+            /* With no pictures of your own, the Snap Station hangs four of its own */
+            if (func_800BF864_5C704() == 0) {
+                func_8037519C_84894C(D_80230880_A4E540, TEXT_GALLERY_READY_MADE_PICTURES);
+                break;
+            }
+#endif
             sp30 = func_800BF864_5C704();
             if (func_800BF3D4_5C274(PokemonID_1004)) {
                 sp30++;
@@ -335,7 +363,14 @@ void func_801DDCA8_9FB968(s32 arg0) {
             func_8037519C_84894C(D_80230880_A4E540, TEXT_GALLERY_REPORT_BEST_SHOT,
                                  func_8037501C_8487CC("%2d", sp30), getPokemonName(bestShotID));
             break;
-        case 1:
+        case GALLERY_MSG_ALBUM:
+#ifdef VERSION_JP
+            if (func_801E0F50_9FEC10() != 0) {
+                func_8037519C_84894C(D_80230880_A4E540, TEXT_GALLERY_ALBUM_PICTURES, func_8037501C_8487CC("%2d", func_801E0F50_9FEC10()));
+            } else {
+                UIElement_PrintText(D_80230880_A4E540, TEXT_GALLERY_ALBUM_EMPTY);
+            }
+#else
             switch (func_801E0F50_9FEC10()) {
                 case 0:
                     UIElement_PrintText(D_80230880_A4E540, TEXT_GALLERY_ALBUM_EMPTY);
@@ -347,34 +382,45 @@ void func_801DDCA8_9FB968(s32 arg0) {
                     func_8037519C_84894C(D_80230880_A4E540, TEXT_GALLERY_ALBUM_PICTURES, func_801E0F50_9FEC10(), "s");
                     break;
             }
+#endif
             break;
-        case 2:
+        case GALLERY_MSG_ARRANGE:
             UIElement_PrintText(D_80230880_A4E540, TEXT_GALLERY_ARRANGE);
             break;
-        case 3:
+        case GALLERY_MSG_ENLARGE:
             UIElement_PrintText(D_80230880_A4E540, TEXT_GALLERY_ENLARGE);
             break;
-        case 11:
+        case GALLERY_MSG_CHOOSE_PICTURE:
             UIElement_PrintText(D_80230880_A4E540, TEXT_GALLERY_CHOOSE_PICTURE);
             break;
-        case 12:
+        case GALLERY_MSG_WHERE_TO_PUT:
             UIElement_PrintText(D_80230880_A4E540, TEXT_GALLERY_WHERE_TO_PUT);
             break;
-        case 13:
+        case GALLERY_MSG_HOWS_THIS:
             UIElement_PrintText(D_80230880_A4E540, TEXT_GALLERY_HOWS_THIS);
             break;
-        case 8:
+        case GALLERY_MSG_WHERE_TO_PUT_AGAIN:
             UIElement_PrintText(D_80230880_A4E540, TEXT_GALLERY_WHERE_TO_PUT_AGAIN);
             break;
-        case 9:
+        case GALLERY_MSG_AMAZING_PICTURE:
             UIElement_PrintText(D_80230880_A4E540, TEXT_GALLERY_AMAZING_PICTURE);
             break;
-        case 10:
+        case GALLERY_MSG_SAVE_TO_RETURN:
             UIElement_PrintText(D_80230880_A4E540, TEXT_GALLERY_SAVE_TO_RETURN);
             break;
-        case 6:
+#ifndef VERSION_JP
+        case GALLERY_MSG_PRINT:
+#ifdef VERSION_STATION
+            if (contIsPrinterAvailable()) {
+                UIElement_PrintText(D_80230880_A4E540, TEXT_GALLERY_PRINT);
+            } else {
+                UIElement_PrintText(D_80230880_A4E540, TEXT_GALLERY_NO_PRINT_CREDIT);
+            }
+#else
             UIElement_PrintText(D_80230880_A4E540, TEXT_GALLERY_PRINT);
+#endif
             break;
+#endif
         default:
             UIElement_PrintText(D_80230880_A4E540, TEXT_GALLERY_RETURN_BY_SAVING);
             break;
@@ -500,31 +546,38 @@ void func_801DE5D0_9FC290(s32 arg0) {
     UIElement_Draw(D_8023087C_A4E53C);
     UIElement_SetTextPos(D_8023087C_A4E53C, 0, 0);
 
+    /* Japan prints the titles as they are; the others center them */
     switch (arg0) {
         case 0:
             func_801DE318_9FBFD8(0);
             func_801DD8F8_9FB5B8(0, 0);
+#ifndef VERSION_JP
             UIText_SetShadowOffset(1);
             UIText_SetSpacing(-1, 3);
             UIElement_SetTextPos(D_8023087C_A4E53C, (108 - UIText_GetStringWidth(TEXT_GALLERY_TITLE)) / 2, 0);
+#endif
             UIElement_PrintText(D_8023087C_A4E53C, TEXT_GALLERY_TITLE);
             break;
         case 1:
             func_801DE318_9FBFD8(1);
             func_801DD8F8_9FB5B8(1, D_8023088C_A4E54C);
+#ifndef VERSION_JP
             UIText_SetShadowOffset(1);
             UIText_SetSpacing(-1, 3);
             UIText_SetFont(FONT_12);
             UIElement_SetTextPos(D_8023087C_A4E53C, (108 - UIText_GetStringWidth(TEXT_GALLERY_ALBUM_TITLE)) / 2, 0);
+#endif
             UIElement_PrintText(D_8023087C_A4E53C, TEXT_GALLERY_ALBUM_TITLE);
             break;
         case 2:
             func_801DE318_9FBFD8(2);
             func_801DD8F8_9FB5B8(2, D_80230888_A4E548);
+#ifndef VERSION_JP
             UIText_SetShadowOffset(1);
             UIText_SetSpacing(-1, 3);
             UIText_SetFont(FONT_12);
             UIElement_SetTextPos(D_8023087C_A4E53C, (108 - UIText_GetStringWidth(TEXT_GALLERY_REPORT_TITLE)) / 2, 0);
+#endif
             UIElement_PrintText(D_8023087C_A4E53C, TEXT_GALLERY_REPORT_TITLE);
             break;
     }
@@ -595,7 +648,7 @@ void func_801DE87C_9FC53C(void) {
     sp4C->flags &= ~GOBJ_FLAG_HIDDEN;
     func_801DD074_9FAD34(0);
     func_801DD0AC_9FAD6C(0);
-    func_801DDCA8_9FB968(9);
+    func_801DDCA8_9FB968(GALLERY_MSG_AMAZING_PICTURE);
     func_800A7860(1, 1.0f);
 
     while (func_800A7460()) {
@@ -672,7 +725,7 @@ void func_801DE87C_9FC53C(void) {
     UIElement_SetState(D_80230880_A4E540, UI_NORMAL);
     sp4C->flags |= GOBJ_FLAG_HIDDEN;
     sp50->flags &= ~GOBJ_FLAG_HIDDEN;
-    func_801DDCA8_9FB968(10);
+    func_801DDCA8_9FB968(GALLERY_MSG_SAVE_TO_RETURN);
     func_801DD074_9FAD34(0xFF);
     func_801DD0AC_9FAD6C(0xFF);
     func_800A7860(1, 1.0f);
@@ -684,14 +737,21 @@ void func_801DE87C_9FC53C(void) {
     ohWait(1);
     UILayout_ShowHeaderElement(HEADER_TITLE);
     UILayout_CreateButtons(func_801DF850_9FD510());
+#ifndef VERSION_JP
     UILayout_DisableButton(contIsPrinterAvailable() ? 0 : 1, 0x20);
+#endif
+#ifdef VERSION_STATION
+    UILayout_DisableButton(func_800BF864_5C704() == 0 ? 1 : 0, 2);
+#endif
     ohWait(18);
     UIElement_SetState(D_8023087C_A4E53C, UI_NORMAL);
     UILayout_WaitPanelTransitionComplete();
     FocusMark_Show(true);
-    func_801DDCA8_9FB968(10);
+    func_801DDCA8_9FB968(GALLERY_MSG_SAVE_TO_RETURN);
 }
 
+#ifndef VERSION_JP
+/* Saves, then prints the pictures */
 void func_801DEE88_9FCB48(void) {
     s32 sp2C;
     GObj* sp28;
@@ -729,16 +789,17 @@ void func_801DEE88_9FCB48(void) {
         ohWait(32);
         UILayout_DisableButton(contIsPrinterAvailable() ? 0 : 1, 0x20);
         if (contIsPrinterAvailable()) {
-            sp2C = 6;
+            sp2C = GALLERY_MSG_PRINT;
             func_801DDCA8_9FB968(sp2C);
         } else {
-            sp2C = 7;
+            sp2C = GALLERY_MSG_RETURN_BY_SAVING;
             func_801DDCA8_9FB968(sp2C);
             auPlaySound(SOUND_ID_65);
         }
         FocusMark_Show(true);
     }
 }
+#endif
 
 void func_801DF078_9FCD38(GObj* arg0) {
     s32 pad[2];
@@ -747,26 +808,32 @@ void func_801DF078_9FCD38(GObj* arg0) {
     UIElement* sp34;
     ucolor sp30;
     GObj* gobj;
+#ifdef VERSION_JP
+    SObj* sobj;
+#endif
 
     UILayout_Init();
     FocusMark_Create();
     func_801E1384_9FF044();
     FocusMark_Show(false);
+#ifndef VERSION_JP
     D_801EA1F4_A07EB4 = 0;
+#endif
     func_801DD708_9FB3C8();
     func_801DD8F8_9FB5B8(0, 0);
     func_801DD0AC_9FAD6C(0);
     func_801DE0B8_9FBD78();
     func_801DE290_9FBF50(0);
-    sp34 = UIElement_Create(170, 153, 60, 18, UI_FLAG_32BIT);
+    /* The page number; Japan's is in the small font */
+    sp34 = UIElement_Create(JP_ELSE(178, 170), JP_ELSE(156, 153), 60, 18, UI_FLAG_32BIT);
     UIElement_SetColor(sp34, UI_FOREGROUND, 0, 0, 0, 255);
     UIElement_SetColor(sp34, UI_BACKGROUND, 0, 0, 0, 0);
     UIText_SetShadowOffset(0);
     UIText_SetSpacing(0, 4);
     UIElement_DrawBackground(sp34);
-    UIElement_SetFont(sp34, FONT_12);
+    UIElement_SetFont(sp34, JP_ELSE(FONT_8, FONT_12));
     UIElement_Draw(sp34);
-    UIElement_PrintText(sp34, US_PAL("\\i−\\g   \\i−\\g", "\\i-\\g   \\i-\\g"));
+    UIElement_PrintText(sp34, JP_ELSE("−　０　−", US_PAL("\\i−\\g   \\i−\\g", "\\i-\\g   \\i-\\g")));
     UIElement_SetState(sp34, UI_HIDDEN);
     D_80230884_A4E544 = sp34;
     sp38 = UIFrame_Create();
@@ -782,7 +849,7 @@ void func_801DF078_9FCD38(GObj* arg0) {
     UIElement_SetFont(sp34, FONT_12);
     UIText_SetShadowOffset(1);
     UIText_SetSpacing(-1, 3);
-    UIElement_SetTextPos(sp34, (108 - UIText_GetStringWidth(TEXT_GALLERY_TITLE)) / 2, 0);
+    UIElement_SetTextPos(sp34, JP_ELSE(0, (108 - UIText_GetStringWidth(TEXT_GALLERY_TITLE)) / 2), 0);
     UIElement_PrintText(sp34, TEXT_GALLERY_TITLE);
     UIElement_SetState(sp34, UI_HIDDEN);
     D_8023087C_A4E53C = sp34;
@@ -821,21 +888,30 @@ void func_801DF078_9FCD38(GObj* arg0) {
         UILayout_DisableButton(1, 3);
     }
 
+#ifndef VERSION_JP
     UILayout_DisableButton(contIsPrinterAvailable() ? 0 : 1, 0x20);
+#endif
+#ifdef VERSION_STATION
+    UILayout_DisableButton(func_800BF864_5C704() == 0 ? 1 : 0, 2);
+#endif
     UILayout_WaitPanelTransitionComplete();
+#ifndef VERSION_JP
     D_801EA1F4_A07EB4 = 1;
+#endif
 
     if (D_80230890_A4E550 != 0) {
+#ifndef VERSION_STATION
         UIElement_SetTextPos(D_80230880_A4E540, 0, 0);
         func_8037519C_84894C(D_80230880_A4E540, TEXT_GALLERY_PICK_FOUR);
         func_80374F30_8486E0(D_80230880_A4E540, true);
+#endif
         UIElement_SetTextPos(D_80230880_A4E540, 0, 0);
         func_8037519C_84894C(D_80230880_A4E540, TEXT_GALLERY_CHOOSE_FAVORITES);
         func_80374F30_8486E0(D_80230880_A4E540, true);
-        func_801DDCA8_9FB968(0);
+        func_801DDCA8_9FB968(GALLERY_MSG_REPORT);
         FocusMark_SetTargetPos(0x16, 0x1D);
     } else {
-        func_801DDCA8_9FB968(0xA);
+        func_801DDCA8_9FB968(GALLERY_MSG_SAVE_TO_RETURN);
         FocusMark_SetTargetSize(0x3E, 0xC);
         FocusMark_SetTargetPos(0x16, 0x65);
     }
@@ -848,14 +924,27 @@ void func_801DF078_9FCD38(GObj* arg0) {
         if (D_801EA1FC_A07EBC != 0) {
             func_801E1504_9FF1C4(0);
         } else {
+#ifdef VERSION_JP
+            /* The other versions fade the music out in func_801E1504_9FF1C4 */
+            auSetBGMVolumeSmooth(0, 0, 30);
+#endif
             UIElement_Draw(D_80230880_A4E540);
             UIElement_SetTextPos(D_80230880_A4E540, 0, US_PAL(32, 0));
             UIElement_PrintText(D_80230880_A4E540, TEXT_GALLERY_NOW_SAVING);
+#ifdef VERSION_JP
+            ohWait(30);
+#endif
             if (func_801E1504_9FF1C4(1) != 0) {
                 gobj = func_80371D14_8454C4(NULL, 6, &gallery_save_error_sprite);
+#ifdef VERSION_JP
+                sobj = gobj->data.sobj;
+                sobj->sprite.x = 40;
+                sobj->sprite.y = 92;
+#else
                 gobj->data.sobj->sprite.x = 40;
                 gobj->data.sobj->sprite.y = 92;
-                auSetBGMVolumeSmooth(0, 0x3F80, 60);
+#endif
+                auSetBGMVolumeSmooth(0, JP_ELSE(0x3C00, 0x3F80), 60);
 
                 while (true) {
                     ohWait(1);
@@ -863,9 +952,14 @@ void func_801DF078_9FCD38(GObj* arg0) {
             }
         }
 
+#ifndef VERSION_JP
         FocusMark_Show(false);
+#endif
         UIElement_Delete(D_80230880_A4E540);
         UIFrame_FadeOut(D_80230878_A4E538);
+#ifdef VERSION_JP
+        FocusMark_Show(false);
+#endif
         UILayout_SetHeaderFlags(0);
         UIElement_Delete(D_8023087C_A4E53C);
         UIElement_Delete(D_80230884_A4E544);
@@ -899,7 +993,9 @@ void func_801DF788_9FD448(void) {
 
     D_80230890_A4E550 = func_801DC904_9FA5C4();
     func_800A85E8(func_801DF078_9FCD38, LINK_6, DL_LINK_0, NULL);
+#ifndef VERSION_JP
     func_800A85E8(func_801DCF50_9FAC10, LINK_6, DL_LINK_0, NULL);
+#endif
     obj = func_80371D14_8454C4(NULL, 6, &gallery_bg_green_sprite);
     sobj = obj->data.sobj;
     sobj->sprite.width = SCREEN_WIDTH;

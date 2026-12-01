@@ -107,8 +107,8 @@ void func_beach_802CA5DC(GObj* obj) {
     steps = 240.0;
     for (i = 239; i > 0; i--) {
         var_f20 += -1.0f / steps;
-        auSetBGMVolume(0, (32512.0f * var_f20));
-        auSetBGMVolume(1, (32512.0f * var_f20));
+        auSetBGMVolume(0, (AU_MAX_BGM_VOLUME * var_f20));
+        auSetBGMVolume(1, (AU_MAX_BGM_VOLUME * var_f20));
         auSetSoundVolume(D_beach_80347578, (8192.0f * var_f20));
         auSetSoundVolume(D_beach_80347579, (8192.0f * var_f20));
         auSetSoundVolume(D_beach_8034757A, (14336.0f * var_f20));

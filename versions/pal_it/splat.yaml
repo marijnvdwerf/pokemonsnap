@@ -36969,7 +36969,8 @@ segments:
       header_rom: 0x9C4220
     - start: 0x9C4268
       type: snap_sprite
-      name: album_cursor
+      name: album_cursor_en
+      symbol: album_cursor
       header_rom: 0x9C42F0
     - start: 0x9C4338
       type: snap_sprite
@@ -37079,11 +37080,13 @@ segments:
       header_rom: 0x9DF020
     - start: 0x9DF068
       type: snap_sprite
-      name: report_best_shot_left
+      name: report_best_shot_left_en
+      symbol: report_best_shot_left
       header_rom: 0x9E06A0
     - start: 0x9E06E8
       type: snap_sprite
-      name: report_best_shot_right
+      name: report_best_shot_right_en
+      symbol: report_best_shot_right
       header_rom: 0x9E1D20
     - start: 0x9E1D68
       type: snap_sprite
@@ -37092,7 +37095,8 @@ segments:
       header_rom: 0x9E3148
     - start: 0x9E3190
       type: snap_sprite
-      name: report_best_shot_bottom
+      name: report_best_shot_bottom_en
+      symbol: report_best_shot_bottom
       header_rom: 0x9E4570
     - start: 0x9E45B8
       type: snap_sprite
@@ -37403,7 +37407,8 @@ segments:
       header_rom: 0xA8F768
     - start: 0xA8F7B0
       type: snap_sprite
-      name: new_game_cursor
+      name: new_game_cursor_en
+      symbol: new_game_cursor
       header_rom: 0xA8F838
   - start: auto
     type: .bss
@@ -37737,6 +37742,7 @@ segments:
 - start: 0xAF4B84
   type: bin
   name: audio/seq/AF7F88
+  dir: en
 - start: 0xAF560C
   type: bin
   name: audio/seq/AF8A10
@@ -37761,6 +37767,7 @@ segments:
 - start: 0xAF73F4
   type: bin
   name: audio/seq/AFA7F8
+  dir: en
 - start: 0xAF7568
   type: bin
   name: audio/seq/AFA96C

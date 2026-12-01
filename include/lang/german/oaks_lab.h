@@ -91,7 +91,7 @@
 #define TEXT_LAB_SEE_SIGNS_PAGE "Du solltest erst die Infos zu\nden \\hPKMN-Zeichen\\p lesen!"
 
 /* After a course */
-#define TEXT_LAB_CHOOSE_GO_TO_COURSE "Gute Arbeit, %s!\nWähle \"\\hStrecke wählen\\p\"\nund mach weiter so!"
+#define TEXT_LAB_CHOOSE_GO_TO_COURSE "Gute Arbeit, %s!\nWähle \"\\hStrecke wählen\\p\"\nund mach weiter so!",
 #define TEXT_LAB_SPLIT_IN_PATH \
     "%s, Du hast eine\nAbzweigung gefunden! Meinen\nForschungen nach führt sie", \
     "zu einer neuen Strecke. Es ist\nalles vorbereitet! Du kannst die\nStrecke nun erkunden!",

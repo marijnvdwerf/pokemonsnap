@@ -6,6 +6,7 @@
 #include "app_level/app_level.h"
 #include "app_render/app_render.h"
 #include "app_render/effect.h"
+#include "app_render/gateway.h"
 
 void beachSpawnMagikarpAtGObj(GObj* obj) {
     DObj* a0;
@@ -168,6 +169,29 @@ void func_beach_802C45C0(void) {
 
 void func_beach_802C4738(s32 arg0) {
 }
+
+#ifdef VERSION_GATEWAY
+extern s32 beach_gatewayRunning;
+
+// On the Gateway 64, Up+Down on the D-pad pauses the level and Left+Right resumes it
+void beach_gatewayPauseHandler(void) {
+    s32 running = beach_gatewayRunning;
+
+    if (running && (gContInputCurrentButtons & U_JPAD) && (gContInputCurrentButtons & D_JPAD)) {
+        gatewayPause();
+        running = false;
+    }
+    if (!running && (gContInputCurrentButtons & L_JPAD) && (gContInputCurrentButtons & R_JPAD)) {
+        beach_gatewayRunning = running;
+        gatewayResume();
+        running = true;
+    }
+    beach_gatewayRunning = running;
+    if (running) {
+        omUpdateAll();
+    }
+}
+#endif
 
 s32 func_beach_802C4740(s32 sceneID) {
     D_beach_802CC038.gtlSetup.heapSize = (uintptr_t) beach_code_VRAM - (uintptr_t) beach_assets_VRAM_END;

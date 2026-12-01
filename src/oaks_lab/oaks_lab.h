@@ -3,6 +3,9 @@
 
 #include "../window/window.h"
 
+/* Japan plays the lab's music a little quieter */
+#define LAB_BGM_VOLUME AU_MAX_BGM_VOLUME
+
 // Data
 extern Sprite lab_bg_sprite;
 extern Sprite lab_oak_sprite;
@@ -47,8 +50,8 @@ extern Sprite map_bg_sprite;
 extern s32 D_80195850_95B070;
 extern char* D_80195888_95B0A8[];
 extern s32 D_80195894_95B0B4;
-extern s32 D_801958C0_95B0E0;
-extern s32 D_801958F0_95B110;
+extern UIButton D_801958C0_95B0E0[];
+extern UIButton D_801958F0_95B110[];
 extern UIButton* D_80195CEC_95B50C[];
 extern Sprite map_zero_one_9_sprite;
 extern Sprite map_todd_14_sprite;

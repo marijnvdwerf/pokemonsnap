@@ -41,7 +41,7 @@ s32 func_80374F30_8486E0(UIElement* arg0, bool arg1) {
     return button;
 }
 
-/* Formats a number and writes its digits in the font's own characters, two-byte full-width ones in US */
+/* Formats a number and writes its digits in the font's own characters, two-byte full-width ones except in PAL */
 char* func_8037501C_8487CC(char* fmt, s32 value) {
     static char D_803A6FD0_87A780[16];
     static char* D_803A6FE0_87A790;
@@ -130,7 +130,7 @@ void func_80375224_8489D4(GObj* arg0) {
         D_803A66BC_879E6C--;
         if (D_803A66BC_879E6C == 0 && D_803A66C0_879E70 >= 0) {
             auPlaySong(0, D_803A66C0_879E70);
-            auSetBGMVolume(0, 0x7F00);
+            auSetBGMVolume(0, AU_MAX_BGM_VOLUME);
         }
     }
 }

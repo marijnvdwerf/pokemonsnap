@@ -15,9 +15,11 @@
 #define TEXT_ALBUM_PHOTO_BY "Foto de"
 #define TEXT_ALBUM_FOCUS "Enfocado"
 
-/* Deleting a photo */
-#define TEXT_ALBUM_DELETE_PROMPT "¿Borrar esta foto?"
+/* Deleting a photo: the question and a blank line, then the answers under it */
+#define TEXT_ALBUM_DELETE_PROMPT "¿Borrar esta foto?\n\n"
 #define TEXT_ALBUM_YES_NO "\\a Sí   \\b No"
 
 /* Images with text in them */
 #define IMG_ALBUM_TITLE "build/assets/pokemon_album/album_title_es.png.inc.h"
+/* The comment's cursor, a bar */
+#define IMG_ALBUM_CURSOR "build/assets/pokemon_album/album_cursor_en.png.inc.h"

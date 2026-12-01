@@ -14,7 +14,7 @@
 #define TEXT_CAMERA_CHECK_RECORD_POINTS "\\i%8d\\g pts"
 #define TEXT_CAMERA_CHECK_RESULT_PICTURES "Pictures"
 #define TEXT_CAMERA_CHECK_RESULT_POINTS "\\i%10d\\g pts"
-#define TEXT_CAMERA_CHECK_RESULT_KINDS US_PAL("\\i       x%2d\\g kinds", "\\i       x%2d\\g kind(s)")
+#define TEXT_CAMERA_CHECK_RESULT_KINDS EN_REVISED("\\i       x%2d\\g kinds", "\\i       x%2d\\g kind(s)")
 #define TEXT_CAMERA_CHECK_RESULT_SCORE "Score"
 #define TEXT_CAMERA_CHECK_ALBUM_MARK_HINT "I can use the \"\\hAlbum Mark\\p \\u\"\nto save my favorite pictures\nin the Album."
 
@@ -31,7 +31,7 @@
 
 /* The descriptions of the buttons */
 #define TEXT_CAMERA_CHECK_CHOOSE_FOR_OAK "I'll choose which pictures to\nshow to Prof. Oak!"
-#define TEXT_CAMERA_CHECK_CHOOSE_OAK_MARK_FIRST US_PAL("First choose the pictures with\n\"\\hOak's Mark\\p \\m.\"\n", "First, choose the pictures\nwith \"\\hOak's Mark\\p \\m.\"\n")
+#define TEXT_CAMERA_CHECK_CHOOSE_OAK_MARK_FIRST EN_REVISED("First choose the pictures with\n\"\\hOak's Mark\\p \\m.\"\n", "First, choose the pictures\nwith \"\\hOak's Mark\\p \\m.\"\n")
 #define TEXT_CAMERA_CHECK_SHOW_MARKED "Let's show the marked\npicture(s) to Prof. Oak."
 #define TEXT_CAMERA_CHECK_CHOOSE_FOR_ALBUM "I'll choose which pictures to\nsave in my PKMN Album."
 #define TEXT_CAMERA_CHECK_NOTHING_FOR_OAK "There's no picture to show to\nProf. Oak."
@@ -57,11 +57,11 @@
 /* Going through the pictures */
 /* The order in which the sentences about a Pokémon's pictures take the count and the name */
 #define CAMERA_CHECK_PICTURES_OF_PKMN_ARGS(count, name) count, name
-#define TEXT_CAMERA_CHECK_CHOSEN_GO_TO_OAK US_PAL("I've chosen pictures to show to\nProf. Oak! Press \\b to return\nand choose \"\\hTo Prof. Oak\\p!\"", "I've chosen pictures to show to\nProf. Oak! Press \\b to return\nand choose \"\\hTo Prof. Oak\\p.\"")
+#define TEXT_CAMERA_CHECK_CHOSEN_GO_TO_OAK EN_REVISED("I've chosen pictures to show to\nProf. Oak! Press \\b to return\nand choose \"\\hTo Prof. Oak\\p!\"", "I've chosen pictures to show to\nProf. Oak! Press \\b to return\nand choose \"\\hTo Prof. Oak\\p.\"")
 #define TEXT_CAMERA_CHECK_NO_PKMN "Umm... It looks like there are\nno " TEXT_POKEMON "."
 #define TEXT_CAMERA_CHECK_ODD "What's this?\nIt's kind of odd..."
-#define TEXT_CAMERA_CHECK_ONE_PICTURE_OF_PKMN_SEEN US_PAL("\\h%d\\p picture of %s\nhas been taken! Prof. Oak has\nseen it already. Check with \\a", "\\h%d\\p picture of %s\nhas been taken! Prof. Oak has\nseen it already. Check with \\a.")
-#define TEXT_CAMERA_CHECK_PICTURES_OF_PKMN_SEEN US_PAL("\\h%d\\p pictures of %s\nhave been taken! Prof. Oak has\nseen this one. Check with \\a", "\\h%d\\p pictures of %s\nhave been taken! Prof. Oak has\nseen this one. Check with \\a.")
+#define TEXT_CAMERA_CHECK_ONE_PICTURE_OF_PKMN_SEEN EN_REVISED("\\h%d\\p picture of %s\nhas been taken! Prof. Oak has\nseen it already. Check with \\a", "\\h%d\\p picture of %s\nhas been taken! Prof. Oak has\nseen it already. Check with \\a.")
+#define TEXT_CAMERA_CHECK_PICTURES_OF_PKMN_SEEN EN_REVISED("\\h%d\\p pictures of %s\nhave been taken! Prof. Oak has\nseen this one. Check with \\a", "\\h%d\\p pictures of %s\nhave been taken! Prof. Oak has\nseen this one. Check with \\a.")
 #define TEXT_CAMERA_CHECK_ONE_PICTURE_OF_PKMN "\\h%d\\p picture of %s\nhas been taken! Press \\a."
 #define TEXT_CAMERA_CHECK_PICTURES_OF_PKMN "\\h%d\\p pictures of %s\nhave been taken! Press \\a."
 #define TEXT_CAMERA_CHECK_DECIDED_TO_SHOW_PKMN "I have decided to show\n%s's picture."
@@ -85,7 +85,7 @@
 
 /* Before leaving */
 #define TEXT_CAMERA_CHECK_NO_PICTURES_FOR_OAK "No pictures to show to\nProf. Oak?\n\\a No.   \\b I have some."
-#define TEXT_CAMERA_CHECK_CONFIRM_SHOW_TO_OAK US_PAL("Show this picture to Prof. Oak?\n\\a Yeah!\n\\b Maybe not...", "Show picture(s) to Prof. Oak?\n\\a Yeah!\n\\b Maybe not...")
+#define TEXT_CAMERA_CHECK_CONFIRM_SHOW_TO_OAK EN_REVISED("Show this picture to Prof. Oak?\n\\a Yeah!\n\\b Maybe not...", "Show picture(s) to Prof. Oak?\n\\a Yeah!\n\\b Maybe not...")
 #define TEXT_CAMERA_CHECK_CONFIRM_SAVE_IN_ALBUM "Save this picture in the Album?\n\\a Yeah!\n\\b Maybe not..."
 
 /* Images with text in them; PAL English has its own titles */

@@ -14,6 +14,24 @@ typedef struct UnkEmeraldCod {
     s8 unk_01;
 } UnkEmeraldCod;
 
+/* The messages of func_801DDCA8_9FB968. Japan has no Print button, and numbers the picture messages from 4 */
+enum GalleryMessages {
+    GALLERY_MSG_REPORT = 0,
+    GALLERY_MSG_ALBUM = 1,
+    GALLERY_MSG_ARRANGE = 2,
+    GALLERY_MSG_ENLARGE = 3,
+#ifndef VERSION_JP
+    GALLERY_MSG_PRINT = 6,
+#endif
+    GALLERY_MSG_RETURN_BY_SAVING = 7,
+    GALLERY_MSG_WHERE_TO_PUT_AGAIN = 8,
+    GALLERY_MSG_AMAZING_PICTURE = 9,
+    GALLERY_MSG_SAVE_TO_RETURN = 10,
+    GALLERY_MSG_CHOOSE_PICTURE = JP_ELSE(4, 11),
+    GALLERY_MSG_WHERE_TO_PUT = JP_ELSE(5, 12),
+    GALLERY_MSG_HOWS_THIS = JP_ELSE(6, 13)
+};
+
 s32 func_801DC904_9FA5C4(void);
 void func_801DC920_9FA5E0(GObj** arg0, GObj** arg1);
 s32 func_801DCEBC_9FAB7C(s32);

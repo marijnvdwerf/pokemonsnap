@@ -60,9 +60,11 @@ typedef struct UnkBigBoy {
         /* 0x180 */ PhotoData unk_180[69];
         /* 0xFBA0 */ PhotoData unk_FBA0[4];
         /* 0x10A20 */ AlbumPhotoData albumPhotos[60];
+#ifndef VERSION_JP
         /* 0x1f2a0 */ u8 pad_1F2A0[4];
+#endif
     } data;
-} UnkBigBoy; // size = 0x1F2A4
+} UnkBigBoy; // size = 0x1F2A4 (JP: 0x1EB1C; its PlayerName is 4 bytes shorter, which moves everything after it)
 
 void func_800BF954_5C7F4(s32, PhotoData*, AlbumComment*);
 s32 func_800C0224_5D0C4(s32);

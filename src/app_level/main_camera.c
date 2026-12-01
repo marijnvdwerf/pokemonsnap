@@ -11,11 +11,20 @@ extern s32 MainCameraBorderXmin;
 extern s32 MainCameraBorderYmin;
 extern s32 MainCameraBorderXmax;
 extern s32 MainCameraBorderYmax;
+/* Japan defines these here, the other versions in player.c */
+#ifdef VERSION_JP
+s32 MainCameraBlinkTimeout = 0;
+s32 D_80382DA4_5231B4 = 0;
+s32 D_80382DA8_5231B8 = 0;
+s32 D_80382DAC_5231BC = 0;
+s32 D_80382DB0_5231C0 = 0;
+#else
 extern s32 MainCameraBlinkTimeout;
 extern s32 D_80382DA4_5231B4;
 extern s32 D_80382DA8_5231B8;
 extern s32 D_80382DAC_5231BC;
 extern s32 D_80382DB0_5231C0;
+#endif
 
 f32 isInScreenCenter(OMCamera* cam, f32 x, f32 y, f32 z) {
     Mtx4f viewMatrix;

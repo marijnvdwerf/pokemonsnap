@@ -14,7 +14,10 @@ s32 UIText_VerticalInterval = 12;
 ucolor UIText_ShadowColor = { 0, 0, 0, 255 };
 s32 UIText_PrintDelay = 3;
 s32 UIText_DelayDisabled = false;
+#ifndef VERSION_JP
+/* Bit 0: proportional text, turned on by \g and off by \i */
 s32 D_8037EACC_85227C = 1;
+#endif
 ucolor UIText_BlackColor = { 0, 0, 0, 255 };
 ucolor UIText_WhiteColor = { 255, 255, 255, 255 };
 ucolor UIText_RedColor = { 255, 0, 0, 255 };
@@ -69,11 +72,48 @@ u8 UIText_WidthTable[2][142] = {
     }
 };
 #else
-/*
- * US text is EUC-JP, two bytes per character, as in the Japanese version: the font has the kana,
- * and ASCII in a string is drawn with the full-width glyphs of UIText_AsciiTable.
- */
 typedef u16 UITextChar;
+#ifdef VERSION_JP
+/*
+ * Japanese text is EUC-JP, two bytes per character. The font has the kana, punctuation, digits and
+ * full-width letters, and ASCII in a string is drawn with the full-width glyphs of UIText_AsciiTable.
+ */
+UITextChar UIText_CharTable[272] = {
+    'あ', 'い', 'う', 'え', 'お', 'か', 'き', 'く', 'け', 'こ',
+    'さ', 'し', 'す', 'せ', 'そ', 'た', 'ち', 'つ', 'て', 'と',
+    'な', 'に', 'ぬ', 'ね', 'の', 'は', 'ひ', 'ふ', 'へ', 'ほ',
+    'ま', 'み', 'む', 'め', 'も', 'や', 'ゆ', 'よ', 'ら', 'り',
+    'る', 'れ', 'ろ', 'わ', 'ゐ', 'ゑ', 'を', 'ん', 'が', 'ぎ',
+    'ぐ', 'げ', 'ご', 'ざ', 'じ', 'ず', 'ぜ', 'ぞ', 'だ', 'ぢ',
+    'づ', 'で', 'ど', 'ば', 'び', 'ぶ', 'べ', 'ぼ', 'ぱ', 'ぴ',
+    'ぷ', 'ぺ', 'ぽ', 'ぁ', 'ぃ', 'ぅ', 'ぇ', 'ぉ', 'っ', 'ゃ',
+    'ゅ', 'ょ', 'ゎ', '…', '？', '！', '〜', '、', '。', '・',
+    '「', '」', '『', '』', '（', '）', 'mm', 'cm', '\\m', 'Km',
+    '\\g', 'Kg', '\\l', '０', '１', '２', '３', '４', '５', '６',
+    '７', '８', '９', '℃', 'No', '％', '♂', '♀', '→', '←',
+    '↑', '↓', '○', '◎', '●', '＆', '＊', 'ー', '＋', '×',
+    '÷', '＝', '▲', '▼', '：', '★', '☆', 'ア', 'イ', 'ウ',
+    'エ', 'オ', 'カ', 'キ', 'ク', 'ケ', 'コ', 'サ', 'シ', 'ス',
+    'セ', 'ソ', 'タ', 'チ', 'ツ', 'テ', 'ト', 'ナ', 'ニ', 'ヌ',
+    'ネ', 'ノ', 'ハ', 'ヒ', 'フ', 'ヘ', 'ホ', 'マ', 'ミ', 'ム',
+    'メ', 'モ', 'ヤ', 'ユ', 'ヨ', 'ラ', 'リ', 'ル', 'レ', 'ロ',
+    'ワ', 'ヰ', 'ヱ', 'ヲ', 'ン', 'ガ', 'ギ', 'グ', 'ゲ', 'ゴ',
+    'ザ', 'ジ', 'ズ', 'ゼ', 'ゾ', 'ダ', 'ヂ', 'ヅ', 'デ', 'ド',
+    'バ', 'ビ', 'ブ', 'ベ', 'ボ', 'パ', 'ピ', 'プ', 'ペ', 'ポ',
+    'ァ', 'ィ', 'ゥ', 'ェ', 'ォ', 'ッ', 'ャ', 'ュ', 'ョ', 'ヮ',
+    'Ａ', 'Ｂ', 'Ｃ', 'Ｄ', 'Ｅ', 'Ｆ', 'Ｇ', 'Ｈ', 'Ｉ', 'Ｊ',
+    'Ｋ', 'Ｌ', 'Ｍ', 'Ｎ', 'Ｏ', 'Ｐ', 'Ｑ', 'Ｒ', 'Ｓ', 'Ｔ',
+    'Ｕ', 'Ｖ', 'Ｗ', 'Ｘ', 'Ｙ', 'Ｚ', 'ａ', 'ｂ', 'ｃ', 'ｄ',
+    'ｅ', 'ｆ', 'ｇ', 'ｈ', 'ｉ', 'ｊ', 'ｋ', 'ｌ', 'ｍ', 'ｎ',
+    'ｏ', 'ｐ', 'ｑ', 'ｒ', 'ｓ', 'ｔ', 'ｕ', 'ｖ', 'ｗ', 'ｘ',
+    'ｙ', 'ｚ',
+};
+#else
+/*
+ * US text is EUC-JP as well, drawn with the Japanese font, but proportionally (UIText_WidthTable).
+ * Japan's punctuation and digits are moved to the end, with the rest of ASCII, and their places
+ * left unused.
+ */
 UITextChar UIText_CharTable[370] = {
     'あ', 'い', 'う', 'え', 'お', 'か', 'き', 'く', 'け', 'こ',
     'さ', 'し', 'す', 'せ', 'そ', 'た', 'ち', 'つ', 'て', 'と',
@@ -113,10 +153,11 @@ UITextChar UIText_CharTable[370] = {
     '’', '”', '；', '：', '／', '．', '，', '？', '＜', '＞',
     '♂', '♀', '†', '‡', '¶', '［', '］', 'ε', '→', '←'
 };
+#endif
 s32 unused_2 = 0;
 u16 UIText_AsciiTable[] = {
     '！', '”', '＃', '＄', '％', '＆', '’', '（', '）', '＊',
-    '＋', '，', 'ー', '．', '／', '０', '１', '２', '３', '４',
+    '＋', JP_ELSE('、', '，'), 'ー', JP_ELSE('。', '．'), '／', '０', '１', '２', '３', '４',
     '５', '６', '７', '８', '９', '：', '；', '＜', '＝', '＞',
     '？', '＠', 'Ａ', 'Ｂ', 'Ｃ', 'Ｄ', 'Ｅ', 'Ｆ', 'Ｇ', 'Ｈ',
     'Ｉ', 'Ｊ', 'Ｋ', 'Ｌ', 'Ｍ', 'Ｎ', 'Ｏ', 'Ｐ', 'Ｑ', 'Ｒ',
@@ -128,6 +169,7 @@ u16 UIText_AsciiTable[] = {
 };
 s32 unused_3 = 0;
 
+#ifndef VERSION_JP
 u8 UIText_WidthTable[2][370] = {
     {
         8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
@@ -209,6 +251,7 @@ u8 UIText_WidthTable[2][370] = {
     }
 };
 #endif
+#endif
 // clang-format on
 static u8 padding[0x10];
 static u32 UIText_TextPalette[16];
@@ -222,6 +265,7 @@ static void (*D_803A6A0C_87A1BC)(s32);
 s32 UIText_Ascii2WideChar(s32 arg0);
 void* UIButtonImage_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
+#ifndef VERSION_JP
 s32 UIText_GetCharIndex(s32 ch) {
     UITextChar* p = UIText_CharTable;
     s32 i;
@@ -233,6 +277,7 @@ s32 UIText_GetCharIndex(s32 ch) {
     }
     return 0;
 }
+#endif
 
 s32 UIText_SetFont(s32 font) {
     switch (font) {
@@ -276,6 +321,7 @@ void UIText_SetPrintDelay(s32 arg0) {
     UIText_DelayDisabled = false;
 }
 
+#ifndef VERSION_JP
 void func_8036D4B4_840C64(s32 flags, s32 set) {
     if (set) {
         D_8037EACC_85227C |= flags;
@@ -283,6 +329,7 @@ void func_8036D4B4_840C64(s32 flags, s32 set) {
         D_8037EACC_85227C &= ~flags;
     }
 }
+#endif
 
 #ifdef VERSION_PAL
 /* One byte per character, two for a control code (a backslash and a letter); follows \j and \k to the other font */
@@ -386,6 +433,11 @@ s32 UIText_GetStringWidth(char* ptr) {
     }
 
     return width;
+}
+#elif defined(VERSION_JP)
+/* Half a character's width per byte, which is right for two-byte text */
+s32 UIText_GetStringWidth(char* ptr) {
+    return strlen(ptr) * UIText_HorizontalInterval / 2;
 }
 #else
 /* Two bytes per character, except plain ASCII, which is measured as its full-width glyph */
@@ -803,16 +855,21 @@ void UIText_PrintString(UIText* text, s32* x, s32* y, char* str) {
 #else
 /*
  * Two bytes per character, except plain ASCII, which is drawn with the full-width glyphs: the
- * pointer steps back one byte for those.
+ * pointer steps back one byte for those. Japan's text is monospaced, an ASCII space is half a
+ * character wide, and there is one more button icon, \o. The US one adds proportional text
+ * (\g and \i) and the font switches \j and \k.
  */
 void UIText_PrintString(UIText* text, s32* x, s32* y, char* str) {
     s32 printedChar;
     u8* ptr = str;
+    u32 c;
     s32 i;
+#ifndef VERSION_JP
     s32 posX;
+#endif
 
     while (*ptr) {
-        u32 c = ptr[0] & 0xFF;
+        c = ptr[0] & 0xFF;
 
         if (c == '\n') {
             ptr--;
@@ -821,6 +878,9 @@ void UIText_PrintString(UIText* text, s32* x, s32* y, char* str) {
             printedChar = '　';
             if (c == ' ') {
                 ptr--;
+#ifdef VERSION_JP
+                *x -= UIText_HorizontalInterval / 2;
+#endif
             } else if ((s32) c > ' ' && c < 0x7F && c != '\\') {
                 ptr--;
                 printedChar = UIText_Ascii2WideChar(c);
@@ -837,6 +897,9 @@ void UIText_PrintString(UIText* text, s32* x, s32* y, char* str) {
             case '\\f':
             case '\\l':
             case '\\m':
+#ifdef VERSION_JP
+            case '\\o':
+#endif
             case '\\r':
             case '\\s':
             case '\\u':
@@ -859,6 +922,7 @@ void UIText_PrintString(UIText* text, s32* x, s32* y, char* str) {
             case '\\t':
                 D_8037EAE0_852290 = true;
                 goto END;
+#ifndef VERSION_JP
             case '\\g':
                 func_8036D4B4_840C64(1, true);
                 goto END;
@@ -871,6 +935,7 @@ void UIText_PrintString(UIText* text, s32* x, s32* y, char* str) {
             case '\\k':
                 UIText_SetFont(1); // BUG: 1 is not valid font
                 goto END;
+#endif
             case '\\n':
                 goto NEXT_LINE;
             case '　':
@@ -880,6 +945,15 @@ void UIText_PrintString(UIText* text, s32* x, s32* y, char* str) {
             case 0xA1DD:
                 printedChar = 'ー';
                 break;
+#ifdef VERSION_JP
+            /* The Japanese font has no full-width period and comma */
+            case 0xA1A5:
+                printedChar = '。';
+                break;
+            case 0xA1A4:
+                printedChar = '、';
+                break;
+#endif
             default:
                 if (c == '\\') {
                     if (UIText_PrintDelay != 0 && D_803A6A0C_87A1BC != NULL && !UIText_DelayDisabled) {
@@ -890,6 +964,13 @@ void UIText_PrintString(UIText* text, s32* x, s32* y, char* str) {
                 break;
         }
 
+#ifdef VERSION_JP
+        if (text->bpp == 4) {
+            UIText_PrintChar32(text, *x, *y, printedChar);
+        } else {
+            UIText_PrintChar16(text, *x, *y, printedChar);
+        }
+#else
         if (D_8037EACC_85227C & 1) {
             posX = *x;
         } else {
@@ -901,6 +982,7 @@ void UIText_PrintString(UIText* text, s32* x, s32* y, char* str) {
         } else {
             UIText_PrintChar16(text, posX, *y, printedChar);
         }
+#endif
         if (D_803A6A0C_87A1BC != NULL && !UIText_DelayDisabled) {
             D_803A6A0C_87A1BC(printedChar);
         }
@@ -911,6 +993,9 @@ void UIText_PrintString(UIText* text, s32* x, s32* y, char* str) {
             ohWait(1);
         }
 
+#ifdef VERSION_JP
+        *x += UIText_HorizontalInterval;
+#else
         if (D_8037EACC_85227C & 1) {
             if (printedChar == '　') {
                 *x += UIText_Charset != 0 ? 4 : 2;
@@ -920,6 +1005,7 @@ void UIText_PrintString(UIText* text, s32* x, s32* y, char* str) {
         } else {
             *x += UIText_Charset != 0 ? 9 : 6;
         }
+#endif
 
         if (*x > text->width - UIText_HorizontalInterval) {
         NEXT_LINE:

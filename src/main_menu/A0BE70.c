@@ -27,8 +27,8 @@ u8 D_800E832B_A0F8BB;
 u32 D_800E832C_A0F8BC;
 extern GObj* D_800E82A8_A0F838;
 
-/* A time in frames, given at 60 Hz: PAL runs at 50 Hz, so its counts are 5/6 of the US ones */
-#define FRAMES(n) US_PAL(n, (n) * 5 / 6)
+/* A time in frames, given at 60 Hz: PAL televisions run at 50 Hz, so their counts are 5/6 of these */
+#define FRAMES(n) NTSC_PAL(n, (n) * 5 / 6)
 
 extern Sprite D_803051F0_main_menu_vpk0;
 extern Sprite D_803072A0_main_menu_vpk0;
@@ -102,7 +102,7 @@ void func_800E4AF8_A0C088(void) {
 }
 
 void func_800E4B4C_A0C0DC(GObj* arg0) {
-#ifdef VERSION_PAL
+#ifdef VIDEO_PAL
     GObj* gobj;
     OMCamera* cam;
     f32 speed = 0.5f;
@@ -124,7 +124,7 @@ void func_800E4B4C_A0C0DC(GObj* arg0) {
     D_800E830C_A0F89C->fnAnimCallback = func_800E48E0_A0BE70;
     cam->animSpeed = speed;
     cam->perspMtx.persp.near = 47.0f;
-#ifdef VERSION_PAL
+#ifdef VIDEO_PAL
     unusedSpeed = 0.5f;
     unusedSpeed /= 0.8333333f;
 #endif
@@ -214,8 +214,12 @@ void func_800E5074_A0C604(void) {
     omCreateProcess(gobj, animUpdateModelTreeAnimation, 1, 1);
 }
 
+#ifdef VERSION_JP
+void func_800E5130_A0C6C0(SObj* sobj) {
+#else
 void func_800E5130_A0C6C0(GObj* gobj) {
     SObj* sobj = gobj->userData;
+#endif
     f32 color;
 
     sobj->sprite.red = sobj->sprite.green = sobj->sprite.blue = sobj->sprite.alpha = 0;
@@ -233,13 +237,23 @@ void func_800E5130_A0C6C0(GObj* gobj) {
     }
 
     sobj->sprite.attr |= SP_HIDDEN;
+#ifndef VERSION_JP
     omEndProcess(NULL);
+#endif
 }
 
+#ifdef VERSION_JP
+/* Japan fades a caption in and out within the timeline's process */
+#define SHOW_CAPTION(sobj) func_800E5130_A0C6C0(sobj)
+#else
+/* Fade a caption in and out in a process of its own, so the timeline carries on meanwhile */
 void func_800E5330_A0C8C0(SObj* sobj) {
     omCreateProcess(sobj->obj, func_800E5130_A0C6C0, 0, 1);
     sobj->obj->userData = sobj;
 }
+
+#define SHOW_CAPTION(sobj) func_800E5330_A0C8C0(sobj)
+#endif
 
 void func_800E5370_A0C900(GObj* arg0) {
     SObj* sobj0 = arg0->data.sobj;
@@ -253,13 +267,13 @@ void func_800E5370_A0C900(GObj* arg0) {
     while (true) {
         switch (D_800E832C_A0F8BC) {
             case FRAMES(210):
-                func_800E5330_A0C8C0(sobj1);
+                SHOW_CAPTION(sobj1);
                 break;
             case FRAMES(480):
-                func_800E5330_A0C8C0(sobj0);
+                SHOW_CAPTION(sobj0);
                 break;
             case FRAMES(750):
-                func_800E5330_A0C8C0(sobj2);
+                SHOW_CAPTION(sobj2);
                 break;
         }
         ohWait(1);
@@ -289,8 +303,8 @@ void func_800E5468_A0C9F8(void) {
 
 void func_800E5574_A0CB04(GObj* arg0) {
     func_800AB9A4();
-    auSetBGMVolume(0, 0x7F00);
-    auSetBGMVolume(1, 0x7F00);
+    auSetBGMVolume(0, AU_MAX_BGM_VOLUME);
+    auSetBGMVolume(1, AU_MAX_BGM_VOLUME);
 
     while (true) {
         switch (D_800E832C_A0F8BC) {

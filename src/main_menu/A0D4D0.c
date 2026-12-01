@@ -123,7 +123,7 @@ void func_800E61C8_A0D758(void) {
     omGObjAddSprite(gobj, &D_80341160_main_menu_vpk0);
 
     sobj = sobj->next;
-    SET_SPRITE_POS(sobj->sprite, 161, 41);
+    SET_SPRITE_POS(sobj->sprite, JP_ELSE(159, 161), 41);
     sobj->sprite.attr = SP_TEXSHUF | SP_TRANSPARENT;
 }
 

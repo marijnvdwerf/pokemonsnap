@@ -1,4 +1,4 @@
-#include "common_structs.h"
+#include "common.h"
 #include "app_render.h"
 #include "lang.h"
 
@@ -303,6 +303,21 @@ char* getPokemonName(s32 pkmnID) {
     switch (pkmnID) {
         case PokemonID_603:
             return D_800AE284[PokemonID_SHELLDER];
+#ifdef VERSION_JP
+        /* Japan returns each sign's name separately, though they are all the same */
+        case PokemonID_1004:
+            return TEXT_PKMN_NAME_SIGN;
+        case PokemonID_1010:
+            return TEXT_PKMN_NAME_SIGN;
+        case PokemonID_1018:
+            return TEXT_PKMN_NAME_SIGN;
+        case PokemonID_1022:
+            return TEXT_PKMN_NAME_SIGN;
+        case PokemonID_KOFFING_SMOKE:
+            return TEXT_PKMN_NAME_SIGN;
+        case PokemonID_1035:
+            return TEXT_PKMN_NAME_SIGN;
+#else
         case PokemonID_1004:
         case PokemonID_1010:
         case PokemonID_1018:
@@ -310,6 +325,7 @@ char* getPokemonName(s32 pkmnID) {
         case PokemonID_KOFFING_SMOKE:
         case PokemonID_1035:
             return TEXT_PKMN_NAME_SIGN;
+#endif
         case PokemonID_500:
         case PokemonID_MOLTRES_EGG:
         case PokemonID_601:

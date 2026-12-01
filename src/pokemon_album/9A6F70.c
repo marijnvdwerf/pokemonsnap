@@ -40,11 +40,12 @@ static u8 aligner_18[] = { 0, 0, 0, 0, 0, 0, 0, 0 };
 s32 D_80208B54_9D2DA4 = -1;
 s32 D_80208B58_9D2DA8[6] = { PokemonID_1004, PokemonID_1010, PokemonID_1018, PokemonID_1022, PokemonID_KOFFING_SMOKE, PokemonID_1035 };
 /*
- * The comment keyboard, five characters a row. US writes comments in full-width characters,
- * two bytes each. PAL has no full-width font: a character is one byte, and the accented
- * letters and signs are on a second page.
+ * The comment keyboard, five characters a row, in full-width characters of two bytes each.
+ * Japan has three pages: hiragana, katakana, and letters and numbers. US has one page of
+ * letters, numbers and signs in their place. PAL has no full-width font: a character is one
+ * byte, and the accented letters and signs are on a second page.
  */
-#ifdef VERSION_PAL
+#if defined(VERSION_PAL)
 #define ALBUM_CHAR_GRID_PAGES 2
 char* album_CharGrids[] = {
     "ABCDE"
@@ -86,8 +87,15 @@ char* album_CharGrids[] = {
     "     "
     "     "
 };
+#elif defined(VERSION_JP)
+#define ALBUM_CHAR_GRID_PAGES 3
+char* album_CharGrids[] = {
+    "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよ　　らりるれろわをん　　がぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽぁぃぅぇぉっゃゅょー",
+    "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨ　　ラリルレロワヲン　　ガギグゲゴザジズゼゾダヂヅデドバビブベボパピプペポァィゥェォッャュョー",
+    "ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ　　　　ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ　　　　０１２３４５６７８９！？，．・ー〜　　　　　　　　",
+};
 #else
-/* US pages through three, though the table has only the first */
+/* US still pages through Japan's three, though its table has only the one */
 #define ALBUM_CHAR_GRID_PAGES 3
 char* album_CharGrids[] = {
     "ＡＢＣＤＥ"
@@ -168,7 +176,11 @@ s32 func_801DCD3C_9A6F8C(s32 idx) {
     return D_80208B58_9D2DA8[idx];
 }
 
-/* A comment is stored one s16 per character; this makes it a string, and measures it */
+/*
+ * A comment is stored one s16 per character; this makes it a string, and measures it.
+ * Japan prints a comment as it is stored: its characters are all as wide.
+ */
+#ifndef VERSION_JP
 #ifdef VERSION_PAL
 /* A character is the low byte */
 s32 album_GetCommentTextWidth(s16* wideStr, char* dst) {
@@ -218,6 +230,7 @@ s32 album_GetCommentTextWidth(s16* wideStr, char* dst) {
     dstPtr[dstIndex] = 0;
     return UIText_GetStringWidth(dstPtr);
 }
+#endif
 #endif
 
 void album_BlinkCursor(GObj* obj) {
@@ -443,7 +456,9 @@ void album_CreatePhotos(void) {
 
 void album_DrawAlbumPage(s32 firstPhotoOnPage) {
     s32 i;
+#ifndef VERSION_JP
     char strPageNum[0x20];
+#endif
 
     album_AlbumPage = firstPhotoOnPage / 6;
 
@@ -459,6 +474,16 @@ void album_DrawAlbumPage(s32 firstPhotoOnPage) {
 
     UIElement_Draw(album_UiPageNumber);
     UIText_SetPrintDelay(0);
+#ifdef VERSION_JP
+    /* The number in full-width digits between the dashes, a narrow space each side once it has two */
+    UIElement_SetTextPos(album_UiPageNumber, 0, 0);
+    if (album_AlbumPage < 9) {
+        func_8037519C_84894C(album_UiPageNumber, "−　%s　−", func_8037501C_8487CC("%1d", album_AlbumPage + 1));
+    } else {
+        func_8037519C_84894C(album_UiPageNumber, "− %s −", func_8037501C_8487CC("%2d", album_AlbumPage + 1));
+    }
+#else
+    /* The number centred between the dashes */
     UIText_SetShadowOffset(0);
     UIText_SetSpacing(0, 4);
     UIElement_SetTextPos(album_UiPageNumber, 0, 0);
@@ -466,6 +491,7 @@ void album_DrawAlbumPage(s32 firstPhotoOnPage) {
     sprintf(strPageNum, "%d", album_AlbumPage + 1);
     UIElement_SetTextPos(album_UiPageNumber, 30 - (UIText_GetStringWidth(strPageNum) / 2), 0);
     UIElement_PrintText(album_UiPageNumber, strPageNum);
+#endif
     UIElement_SetState(album_UiPageNumber, UI_NORMAL);
 }
 
@@ -610,7 +636,9 @@ void* func_801DE0C8_9A8318(void) {
 }
 
 void album_PrintPhotoComment(s32 photoIndex) {
+#ifndef VERSION_JP
     char comment[0x40];
+#endif
 
     UIElement_Draw(album_UiPhotoComment);
     if (album_GetPhotoComment(photoIndex) == NULL) {
@@ -620,8 +648,12 @@ void album_PrintPhotoComment(s32 photoIndex) {
     UIText_SetShadowOffset(0);
     UIText_SetSpacing(0, 4);
     UIElement_SetTextPos(album_UiPhotoComment, 0, 0);
+#ifdef VERSION_JP
+    UIElement_PrintText(album_UiPhotoComment, (char*) album_GetPhotoComment(photoIndex));
+#else
     album_GetCommentTextWidth(album_GetPhotoComment(photoIndex), comment);
     UIElement_PrintText(album_UiPhotoComment, comment);
+#endif
     UIElement_SetState(album_UiPhotoComment, UI_NORMAL);
 }
 
@@ -787,17 +819,19 @@ void func_801DE9B0_9A8C00(bool arg0) {
 void func_801DEA4C_9A8C9C(bool arg0, s32 column, s32 row) {
     s16* sp64;
     char sp60[0x4];
+#ifndef VERSION_JP
     char sp20[0x40];
     s32 x;
+#endif
 
     sp64 = album_GetPhotoComment(D_80208B54_9D2DA4);
     if (sp64 == NULL) {
         return;
     }
-    sp64[31] = 0;
+    sp64[ALBUM_COMMENT_LENGTH] = 0;
 
     if (arg0) {
-        for (album_CommentCursorPos = 0; album_CommentCursorPos < 31; album_CommentCursorPos++) {
+        for (album_CommentCursorPos = 0; album_CommentCursorPos < ALBUM_COMMENT_LENGTH; album_CommentCursorPos++) {
             if (sp64[album_CommentCursorPos] == 0) {
                 break;
             }
@@ -847,6 +881,11 @@ void func_801DEA4C_9A8C9C(bool arg0, s32 column, s32 row) {
     }
 #endif
 
+    /* After the last character; out of sight once the comment is full */
+#ifdef VERSION_JP
+    UIElement_SetPos(album_UiCommentActiveLetter, (album_CommentCursorPos < 14 ? album_CommentCursorPos : 20) * 12 + 116, 197);
+    album_Cursor->sprite.x = (album_CommentCursorPos < 14 ? album_CommentCursorPos : 20) * 12 + 115;
+#else
     x = album_GetCommentTextWidth(sp64, sp20);
     if ((album_CommentCursorPos < 31) || 168 - UIText_GetStringWidth(sp60) < x) {
         x += 116;
@@ -855,6 +894,7 @@ void func_801DEA4C_9A8C9C(bool arg0, s32 column, s32 row) {
     }
     UIElement_SetPos(album_UiCommentActiveLetter, x, 197);
     album_Cursor->sprite.x = x;
+#endif
 }
 
 void* album_CreatePhotoDescBackground(void) {
@@ -880,11 +920,21 @@ void album_ShowPhotoDescBackground(bool show) {
     }
 }
 
+/*
+ * A photo's details, beside it. Japan has fifteen rows, a line each; the others have six,
+ * in three pairs of a label over its value.
+ */
+#define ALBUM_DESC_ROWS JP_ELSE(15, 6)
+
 void func_801DEDB0_9A9000(void) {
     s32 i;
 
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ALBUM_DESC_ROWS; i++) {
+#ifdef VERSION_JP
+        album_UiRows[i] = UIElement_Create(244, i * 12 + 31, 40, 8, UI_FLAG_32BIT);
+#else
         album_UiRows[i] = UIElement_Create(234, ((i / 2) * 36) + ((i % 2) * 12) + 67, 60, 8, UI_FLAG_32BIT);
+#endif
         UIElement_SetColor(album_UiRows[i], UI_FOREGROUND, 0, 0, 0, 255);
         UIElement_SetColor(album_UiRows[i], UI_BACKGROUND, 0, 0, 0, 0);
         UIText_SetShadowOffset(0);
@@ -898,7 +948,7 @@ void func_801DEDB0_9A9000(void) {
 void func_801DEF1C_9A916C(void) {
     s32 i;
 
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ALBUM_DESC_ROWS; i++) {
         UIElement_Delete(album_UiRows[i]);
     }
 }
@@ -907,11 +957,11 @@ void func_801DEF6C_9A91BC(bool arg0) {
     s32 i;
 
     if (arg0) {
-        for (i = 0; i < 6; i++) {
+        for (i = 0; i < ALBUM_DESC_ROWS; i++) {
             UIElement_SetState(album_UiRows[i], UI_NORMAL);
         }
     } else {
-        for (i = 0; i < 6; i++) {
+        for (i = 0; i < ALBUM_DESC_ROWS; i++) {
             UIElement_SetState(album_UiRows[i], UI_HIDDEN);
         }
     }
@@ -920,16 +970,22 @@ void func_801DEF6C_9A91BC(bool arg0) {
 void func_801DF00C_9A925C(s32 arg0) {
     s32 i;
 
-    for (i = 0; i < 6; i += 2) {
+#ifdef VERSION_JP
+    for (i = 0; i < ALBUM_DESC_ROWS; i++) {
+        UIElement_SetPos(album_UiRows[i], arg0 + 244, i * 12 + 31);
+    }
+#else
+    for (i = 0; i < ALBUM_DESC_ROWS; i += 2) {
         UIElement_SetPos(album_UiRows[i], arg0 + 234, ((i / 2) * 36) + 67);
         UIElement_SetPos(album_UiRows[i + 1], arg0 + 234, ((i / 2) * 36) + 79);
     }
+#endif
 }
 
 void func_801DF0D0_9A9320(void) {
     s32 i;
 
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ALBUM_DESC_ROWS; i++) {
         UIElement_Draw(album_UiRows[i]);
     }
 }
@@ -1004,12 +1060,32 @@ void func_801DF2E0_9A9530(void) {
 void album_PrintPhotoDescription(s32 descType, s32 entryIndex) {
     Unk803A6C18* sp4C;
     s32 i;
+#ifndef VERSION_JP
     char str[32];
+#endif
 
     sp4C = func_8037452C_847CDC(album_GetAlbumPhoto(entryIndex));
     if (descType == 0) {
         func_801DF0D0_9A9320();
 
+#ifdef VERSION_JP
+        /* The values left-aligned in fixed-width text, under their labels */
+        UIElement_SetTextPos(album_UiRows[3], 0, 0);
+        UIElement_PrintText(album_UiRows[3], TEXT_ALBUM_COURSE);
+        UIElement_SetTextPos(album_UiRows[4], 0, 0);
+        func_8037519C_84894C(album_UiRows[4], "%10s", getLevelName(getAlbumPhoto(entryIndex)->levelID));
+
+        UIElement_SetTextPos(album_UiRows[6], 0, 0);
+        UIElement_PrintText(album_UiRows[6], TEXT_ALBUM_PHOTO_BY);
+        UIElement_SetTextPos(album_UiRows[7], 0, 0);
+        func_8037519C_84894C(album_UiRows[7], "%10s", getPlayerName());
+
+        UIElement_SetTextPos(album_UiRows[9], 0, 0);
+        UIElement_PrintText(album_UiRows[9], TEXT_ALBUM_FOCUS);
+        UIElement_SetTextPos(album_UiRows[10], 0, 0);
+        func_8037519C_84894C(album_UiRows[10], "%10s", (sp4C->score.pokemonInFocus > 0 && sp4C->score.pokemonInFocus <= POKEDEX_MAX) ? getPokemonName(sp4C->score.pokemonInFocus) : "−−−−−");
+#else
+        /* The values right-aligned under their labels */
         UIText_SetFont(FONT_8);
         UIElement_SetTextPos(album_UiRows[0], 0, 0);
         UIElement_PrintText(album_UiRows[0], TEXT_ALBUM_COURSE);
@@ -1031,10 +1107,11 @@ void album_PrintPhotoDescription(s32 descType, s32 entryIndex) {
         sprintf(str, "%s", (sp4C->score.pokemonInFocus > 0 && sp4C->score.pokemonInFocus <= POKEDEX_MAX) ? getPokemonName(sp4C->score.pokemonInFocus) : US_PAL("−−−−−", "-----"));
         UIElement_SetTextPos(album_UiRows[5], 60 - UIText_GetStringWidth(str), 0);
         func_8037519C_84894C(album_UiRows[5], "%s", str);
+#endif
     } else {
         func_801DF0D0_9A9320();
 
-        for (i = 0; i < 6; i++) {
+        for (i = 0; i < ALBUM_DESC_ROWS; i++) {
             UIElement_SetTextPos(album_UiRows[i], 0, 0);
             if (i == 13) {
                 func_8037519C_84894C(album_UiRows[i], US_PAL("%sひき", "%s\xA4\xD2\xA4\xAD"), album_GetPhotoParam(sp4C, i));
@@ -1111,7 +1188,7 @@ void func_801DF744_9A9994(s32 arg0, s32 arg1) {
             UIElement_SetFont(album_UiAlbumHeader, FONT_12);
             UIText_SetShadowOffset(1);
             UIText_SetSpacing(-1, 3);
-            UIElement_SetTextPos(album_UiAlbumHeader, (108 - UIText_GetStringWidth(TEXT_ALBUM_TITLE)) / 2, 0);
+            UIElement_SetTextPos(album_UiAlbumHeader, JP_ELSE(0, (108 - UIText_GetStringWidth(TEXT_ALBUM_TITLE)) / 2), 0);
             UIElement_PrintText(album_UiAlbumHeader, TEXT_ALBUM_TITLE);
             UIElement_SetState(album_UiAlbumHeader, UI_NORMAL);
             break;
@@ -1122,18 +1199,24 @@ void func_801DFB48_9A9D98(void) {
     s32 i;
 
     for (i = 0; i < 17; i++) {
-        album_UiRows[i] = UIElement_Create(23, (i * 10) + 20, 60, 8, 0);
+        album_UiRows[i] = UIElement_Create(23, (i * 10) + 20, 60, 8, JP_ELSE(UI_FLAG_32BIT, 0));
         UIElement_SetColor(album_UiRows[i], UI_FOREGROUND, 255, 255, 255, 255);
         UIElement_SetColor(album_UiRows[i], UI_BACKGROUND, 0, 0, 0, 0);
+#ifdef VERSION_JP
+        /* Japan's characters have a shadow */
+        UIText_SetShadowOffset(2);
+        UIText_SetSpacing(-2, 2);
+#else
         UIText_SetShadowOffset(0);
         UIText_SetSpacing(0, 4);
+#endif
         UIElement_DrawBackground(album_UiRows[i]);
         UIElement_SetFont(album_UiRows[i], FONT_8);
         UIElement_SetState(album_UiRows[i], UI_HIDDEN);
     }
 
     for (i = 0; i < 3; i++) {
-        album_UiRows[17 + i] = UIElement_Create(23, (17 + i) * 10 + 20, 60, 8, 0);
+        album_UiRows[17 + i] = UIElement_Create(23, (17 + i) * 10 + 20, 60, 8, JP_ELSE(UI_FLAG_32BIT, 0));
         UIElement_SetColor(album_UiRows[17 + i], UI_FOREGROUND, 255, 255, 255, 255);
         UIElement_SetColor(album_UiRows[17 + i], UI_BACKGROUND, 0, 0, 0, 0);
         UIText_SetShadowOffset(0);
@@ -1157,9 +1240,11 @@ void album_DrawCharacterGrid(s32 page) {
     s32 j;
     char sp18[0x8];
 
+#ifndef VERSION_JP
     func_8036D4B4_840C64(1, 0);
+#endif
 
-    for (i = 0; i < ARRAY_COUNT(album_UiRows) - 1; i++) {
+    for (i = 0; i < ALBUM_KEYBOARD_KEY_ROW; i++) {
         UIElement_Draw(album_UiRows[i]);
 
 #ifdef VERSION_PAL
@@ -1188,6 +1273,18 @@ void album_DrawCharacterGrid(s32 page) {
         }
 #endif
     }
+#ifdef VERSION_JP
+    /* Three rows of two keys: the page on the left; back, forward and End on the right */
+    UIElement_Draw(album_UiRows[17]);
+    UIElement_SetTextPos(album_UiRows[17], 0, 0);
+    UIElement_PrintText(album_UiRows[17], "ひらがな もどる");
+    UIElement_Draw(album_UiRows[18]);
+    UIElement_SetTextPos(album_UiRows[18], 0, 0);
+    UIElement_PrintText(album_UiRows[18], "カタカナ すすむ");
+    UIElement_Draw(album_UiRows[19]);
+    UIElement_SetTextPos(album_UiRows[19], 0, 0);
+    UIElement_PrintText(album_UiRows[19], "えいすう おわり");
+#else
     func_8036D4B4_840C64(1, 1);
     UIElement_Draw(album_UiRows[ARRAY_COUNT(album_UiRows) - 1]);
     UIElement_SetTextPos(album_UiRows[ARRAY_COUNT(album_UiRows) - 1], 0, 0);
@@ -1202,6 +1299,7 @@ void album_DrawCharacterGrid(s32 page) {
 #else
     UIElement_SetTextPos(album_UiRows[ARRAY_COUNT(album_UiRows) - 1], 42, 0);
     UIElement_PrintText(album_UiRows[ARRAY_COUNT(album_UiRows) - 1], "End");
+#endif
 #endif
 }
 
@@ -1220,8 +1318,10 @@ void func_801DFFEC_9AA23C(s32 show) {
 }
 
 void func_801E008C_9AA2DC(s16* comment, s32 arg1) {
+#ifndef VERSION_JP
     char sp20[0x40];
     s32 width;
+#endif
 
     if (comment == NULL) {
         return;
@@ -1231,6 +1331,13 @@ void func_801E008C_9AA2DC(s16* comment, s32 arg1) {
     UIText_SetShadowOffset(0);
     UIText_SetSpacing(0, 4);
     UIElement_SetTextPos(album_UiPhotoComment, 0, 0);
+#ifdef VERSION_JP
+    if (*comment != 0) {
+        UIElement_PrintText(album_UiPhotoComment, (char*) comment);
+    }
+    UIElement_SetPos(album_UiCommentActiveLetter, (album_CommentCursorPos < 14 ? album_CommentCursorPos : 20) * 12 + 116, 197);
+    album_Cursor->sprite.x = (album_CommentCursorPos < 14 ? album_CommentCursorPos : 20) * 12 + 115;
+#else
     width = album_GetCommentTextWidth(comment, sp20);
     if (*comment != 0) {
         UIElement_PrintText(album_UiPhotoComment, sp20);
@@ -1242,6 +1349,7 @@ void func_801E008C_9AA2DC(s16* comment, s32 arg1) {
     }
     UIElement_SetPos(album_UiCommentActiveLetter, width, 197);
     album_Cursor->sprite.x = width;
+#endif
     func_801DE9B0_9A8C00(true);
 }
 
@@ -1306,14 +1414,75 @@ void album_PressedCharacterInGrid(s32 column, s32 row) {
     if (comment == NULL) {
         return;
     }
-    comment[31] = 0;
+    comment[ALBUM_COMMENT_LENGTH] = 0;
 
-    for (album_CommentCursorPos = 0; album_CommentCursorPos < 31; album_CommentCursorPos++) {
+    for (album_CommentCursorPos = 0; album_CommentCursorPos < ALBUM_COMMENT_LENGTH; album_CommentCursorPos++) {
         if (comment[album_CommentCursorPos] == 0) {
             break;
         }
     }
 
+#ifdef VERSION_JP
+    if (column < 3) {
+        /* the left-hand keys choose the page */
+        if (row < 17) {
+            auPlaySound(SOUND_ID_66);
+        }
+        switch (row) {
+            case 17:
+                if (album_CharGridId != 0) {
+                    album_SwitchCharacterGridPage(3);
+                    auPlaySound(0x4B);
+                }
+                return;
+            case 18:
+                if (album_CharGridId != 1) {
+                    album_SwitchCharacterGridPage(4);
+                    auPlaySound(0x4B);
+                }
+                return;
+            case 19:
+                if (album_CharGridId != 2) {
+                    album_SwitchCharacterGridPage(5);
+                    auPlaySound(0x4B);
+                }
+                return;
+        }
+    } else {
+        if (row < 17) {
+            auPlaySound(SOUND_ID_66);
+        }
+        switch (row) {
+            case 17:
+                // back
+                auPlaySound(SOUND_ID_74);
+                album_DeleteCharInComment();
+                return;
+            case 18:
+                // forward: over the next character, or a space at the end
+                auPlaySound(SOUND_ID_66);
+                if (album_CommentCursorPos < 14) {
+                    if (comment[album_CommentCursorPos] == 0) {
+                        comment[album_CommentCursorPos] = '　';
+                        album_CommentCursorPos++;
+                        comment[album_CommentCursorPos] = 0;
+                    } else {
+                        album_CommentCursorPos++;
+                    }
+                }
+                /* fallthrough */
+            case 19:
+                func_801E008C_9AA2DC(comment, album_CommentCursorPos);
+                return;
+        }
+    }
+    if (album_CommentCursorPos < 14) {
+        comment[album_CommentCursorPos] = (album_CharGrids[album_CharGridId][row * 10 + column * 2] << 8) |
+                                          album_CharGrids[album_CharGridId][row * 10 + column * 2 + 1];
+        comment[++album_CommentCursorPos] = 0;
+        func_801E008C_9AA2DC(comment, album_CommentCursorPos);
+    }
+#else
     if (row == 19) {
         // last row
         switch (column) {
@@ -1372,6 +1541,7 @@ void album_PressedCharacterInGrid(s32 column, s32 row) {
         }
         func_801E008C_9AA2DC(comment, album_CommentCursorPos);
     }
+#endif
 }
 
 void album_SetBackgroundTexture(bool arg0) {
@@ -1396,9 +1566,11 @@ void album_CreateCoverPage(void) {
     s32 sp54;
     s32 i;
     UIElement* sp4C;
-#ifdef VERSION_PAL
+#if defined(VERSION_PAL)
     UNUSED s32 pad[8];
     s32 textX;
+#elif defined(VERSION_JP)
+    UNUSED s32 pad;
 #else
     UNUSED s32 pad[7];
 #endif
@@ -1423,6 +1595,13 @@ void album_CreateCoverPage(void) {
     textX = ALBUM_STATS_X;
 #endif
     UIElement_SetFont(sp4C, FONT_8);
+#if defined(VERSION_JP)
+    /* The counts in full-width digits */
+    UIElement_SetTextPos(sp4C, 0, 0);
+    func_8037519C_84894C(sp4C, TEXT_ALBUM_PHOTOS_TAKEN, func_8037501C_8487CC("%2d", album_GetPhotoCount()));
+    UIElement_SetTextPos(sp4C, 0, 9);
+    func_8037519C_84894C(sp4C, TEXT_ALBUM_PHOTOS_LEFT, func_8037501C_8487CC("%2d", 60 - album_GetPhotoCount()));
+#else
 #ifdef LANG_IT
     /* One photo is written out ("una foto"), its end where a count's would be */
     if (album_GetPhotoCount() == 1) {
@@ -1441,6 +1620,7 @@ void album_CreateCoverPage(void) {
 #endif
     UIElement_SetTextPos(sp4C, US_PAL(10, textX), 9);
     func_8037519C_84894C(sp4C, TEXT_ALBUM_PHOTOS_LEFT, 60 - album_GetPhotoCount());
+#endif
     UIElement_SetState(sp4C, UI_HIDDEN);
     album_UiAlbumStats = sp4C;
 
@@ -1474,6 +1654,14 @@ void func_801E09A0_9AABF0(s32 arg0) {
     s32 i;
     s32 sp1C;
 
+#ifdef VERSION_JP
+    /* Japan puts the panel away before the music starts fading */
+    FocusMark_Show(false);
+    UILayout_SetHeaderFlags(0);
+    UILayout_HideButtons();
+    UILayout_WaitPanelTransitionComplete();
+
+#endif
     if (arg0 != 0) {
         sp1C = arg0;
         auSetBGMVolumeSmooth(0, 0, sp1C);
@@ -1481,11 +1669,13 @@ void func_801E09A0_9AABF0(s32 arg0) {
         sp1C = 10;
     }
 
+#ifndef VERSION_JP
     FocusMark_Show(false);
     UILayout_SetHeaderFlags(0);
     UILayout_HideButtons();
     UILayout_WaitPanelTransitionComplete();
 
+#endif
     for (i = sp1C; i >= 0; i--) {
         func_801DD684_9A78D4(album_UiAlbumStats, (i * 255) / sp1C);
         album_SetCoverColor((i * 255) / sp1C);
@@ -1520,7 +1710,7 @@ void func_801E0AF0_9AAD40(void) {
     UIElement_DrawBackground(el);
     UIElement_SetFont(el, FONT_12);
     UIElement_Draw(el);
-    UIElement_PrintText(el, US_PAL("\\i−\\g   \\i−\\g", "\\i-\\g   \\i-\\g"));
+    UIElement_PrintText(el, JP_ELSE("−　０　−", US_PAL("\\i−\\g   \\i−\\g", "\\i-\\g   \\i-\\g")));
     UIElement_SetState(el, UI_HIDDEN);
     album_UiPageNumber = el;
 
@@ -1531,7 +1721,8 @@ void func_801E0AF0_9AAD40(void) {
     UIElement_SetFont(el, FONT_12);
     UIText_SetShadowOffset(1);
     UIText_SetSpacing(-1, 3);
-    UIElement_SetTextPos(el, (108 - UIText_GetStringWidth(TEXT_ALBUM_TITLE)) / 2, 0);
+    /* Japan's title fills the box */
+    UIElement_SetTextPos(el, JP_ELSE(0, (108 - UIText_GetStringWidth(TEXT_ALBUM_TITLE)) / 2), 0);
     UIElement_PrintText(el, TEXT_ALBUM_TITLE);
     UIElement_SetState(el, UI_HIDDEN);
     album_UiAlbumHeader = el;
@@ -1670,7 +1861,7 @@ void album_DrawDeletePhotoPrompt(bool show) {
         UIText_SetShadowOffset(1);
         UIText_SetSpacing(-1, 3);
         UIElement_SetTextPos(message, 0, 0);
-        UIElement_PrintText(message, TEXT_ALBUM_DELETE_PROMPT "\n\n");
+        UIElement_PrintText(message, TEXT_ALBUM_DELETE_PROMPT);
         ohWait(1);
         UIFrame_FadeIn(frame, FRAME_STYLE_0);
         UIElement_SetState(message, UI_NORMAL);
@@ -1741,9 +1932,11 @@ void album_CreateAlbumUI(GObj* arg0) {
     UIElement* sp64;
     UNUSED s32 pad3;
     s32 sp5C;
-#ifdef VERSION_PAL
+#if defined(VERSION_PAL)
     UNUSED s32 pad4[11];
     s32 textX;
+#elif defined(VERSION_JP)
+    UNUSED s32 pad4[2];
 #else
     UNUSED s32 pad4[12];
 #endif
@@ -1776,6 +1969,12 @@ void album_CreateAlbumUI(GObj* arg0) {
     textX = ALBUM_STATS_X_ON_OPEN;
 #endif
     UIElement_SetFont(sp64, FONT_8);
+#if defined(VERSION_JP)
+    UIElement_SetTextPos(sp64, 0, 0);
+    func_8037519C_84894C(sp64, TEXT_ALBUM_PHOTOS_TAKEN, func_8037501C_8487CC("%2d", album_GetPhotoCount()));
+    UIElement_SetTextPos(sp64, 0, 9);
+    func_8037519C_84894C(sp64, TEXT_ALBUM_PHOTOS_LEFT, func_8037501C_8487CC("%2d", 60 - album_GetPhotoCount()));
+#else
 #ifdef LANG_IT
     if (album_GetPhotoCount() == 1) {
         UIElement_SetTextPos(sp64, textX - (UIText_GetStringWidth(TEXT_ALBUM_ONE) - UIText_GetStringWidth("\\j\\i44")), 0);
@@ -1790,6 +1989,7 @@ void album_CreateAlbumUI(GObj* arg0) {
 #endif
     UIElement_SetTextPos(sp64, US_PAL(10, textX), 9);
     func_8037519C_84894C(sp64, TEXT_ALBUM_PHOTOS_LEFT, 60 - album_GetPhotoCount());
+#endif
     UIElement_SetState(sp64, UI_HIDDEN);
     ohWait(1);
     album_UiAlbumStats = sp64;

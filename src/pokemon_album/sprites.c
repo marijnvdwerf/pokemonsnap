@@ -26,7 +26,7 @@ static u8 aligner_9[] = { 0, 0, 0, 0 };
 static u8 aligner_10[] = { 0, 0, 0, 0 };
 #include "build/assets/pokemon_album/D_801FFBB0_9C9E00.png.inc.h"
 static u8 aligner_11[] = { 0, 0, 0, 0 };
-#include "build/assets/pokemon_album/album_cursor.png.inc.h"
+#include IMG_ALBUM_CURSOR
 static u8 aligner_12[] = { 0, 0, 0, 0 };
 #include "build/assets/pokemon_album/album_frame_vertical.png.inc.h"
 static u8 aligner_13[] = { 0, 0, 0, 0 };

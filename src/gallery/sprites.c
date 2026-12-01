@@ -25,6 +25,12 @@ static u8 aligner_8[] = { 0, 0, 0, 0 };
 static Gfx aligner_9[] = { gsSPEndDisplayList() };
 #include "build/assets/gallery/gallery_frame_fill.png.inc.h"
 
+/* The printer state; Japan cannot print */
+#ifndef VERSION_JP
 s32 D_801EA1F4_A07EB4 = 1;
 s32 D_801EA1F8_A07EB8 = 0;
+#endif
 s32 D_801EA1FC_A07EBC = 0;
+#ifdef VERSION_JP
+s32 D_801EA204_A07EC4 = 0;
+#endif

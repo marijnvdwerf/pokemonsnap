@@ -3,6 +3,9 @@
 #include "lang.h"
 
 #include "../window/window.h"
+#ifdef VERSION_GATEWAY
+#include "app_render/gateway.h"
+#endif
 
 // .bss
 GObj* D_801DD240_A08E30;
@@ -36,10 +39,19 @@ ScreenSettings D_801DD130_A08D20 = {
     0x16A99,
 };
 
+#ifdef VERSION_GATEWAY
+void end_level_gatewayPauseHandler(void);
+s32 end_level_gatewayRunning = true;
+#endif
+
 SceneSetup D_801DD14C_A08D3C = {
     {
         0,
+#ifdef VERSION_GATEWAY
+        end_level_gatewayPauseHandler,
+#else
         omUpdateAll,
+#endif
         omDrawAll,
         unk_end_level_8_VRAM_END,
         0,
@@ -234,7 +246,7 @@ void func_801DCFE0_A08BD0(void) {
     func_800AAE28();
     func_801DCE64_A08A54();
     UIText_Initialize();
-    auSetBGMVolume(0, 0x7F00);
+    auSetBGMVolume(0, AU_MAX_BGM_VOLUME);
     func_800A7F68(1, 0x101);
     func_801DCE2C_A08A1C();
 }
@@ -242,6 +254,23 @@ void func_801DCFE0_A08BD0(void) {
 void func_801DD070_A08C60(UNK_PTR arg0) {
     UIMem_Deallocate(arg0);
 }
+
+#ifdef VERSION_GATEWAY
+// Up and Down on the D-pad together pause the scene, Left and Right together resume it
+void end_level_gatewayPauseHandler(void) {
+    if (end_level_gatewayRunning && (gContInputCurrentButtons & U_JPAD) && (gContInputCurrentButtons & D_JPAD)) {
+        gatewayPause();
+        end_level_gatewayRunning = false;
+    }
+    if (!end_level_gatewayRunning && (gContInputCurrentButtons & L_JPAD) && (gContInputCurrentButtons & R_JPAD)) {
+        gatewayResume();
+        end_level_gatewayRunning = true;
+    }
+    if (end_level_gatewayRunning) {
+        omUpdateAll();
+    }
+}
+#endif
 
 s32 func_801DD09C_A08C8C(s32 arg0) {
     D_801DD250_A08E40 = 0x10000000;

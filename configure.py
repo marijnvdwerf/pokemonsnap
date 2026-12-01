@@ -109,11 +109,25 @@ BIN2C = TOOLS_DIR / "bin2c.py"
 MKSPRITE = TOOLS_DIR / "mksprite.py"
 
 
+# What each version defines for its C: its region (the code base it is built from) and its
+# language, plus anything else that sets it apart.
+VERSION_DEFINES = {
+    "us": ["VERSION_US", "LANG_EN"],
+    "au": ["VERSION_AU", "LANG_EN"],
+    "gateway": ["VERSION_GATEWAY", "LANG_EN"],
+    "station": ["VERSION_STATION", "LANG_EN"],
+    "jp": ["VERSION_JP", "VERSION_JP_REV0", "LANG_JP"],
+    "jp_rev1": ["VERSION_JP", "LANG_JP"],
+    "pal_en": ["VERSION_PAL", "LANG_EN"],
+    "pal_de": ["VERSION_PAL", "LANG_DE"],
+    "pal_fr": ["VERSION_PAL", "LANG_FR"],
+    "pal_es": ["VERSION_PAL", "LANG_ES"],
+    "pal_it": ["VERSION_PAL", "LANG_IT"],
+}
+
+
 def version_defines(version: str) -> str:
-    """Preprocessor defines that select a version's code. A version is named
-    <region>[_<language>]: pal_de gets -DVERSION_PAL -DLANG_DE, us gets -DVERSION_US -DLANG_EN"""
-    region, _, language = version.partition("_")
-    return f"-DVERSION_{region.upper()} -DLANG_{(language or 'en').upper()}"
+    return " ".join(f"-D{define}" for define in VERSION_DEFINES[version])
 
 
 def available_versions() -> List[str]:

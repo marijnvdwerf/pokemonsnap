@@ -141,8 +141,8 @@ POKEMON_FUNC(volcano_gate_LowerVolume)
 
     for (i = 239; i > 0; i--) {
         volume += -1.0f / N;
-        auSetBGMVolume(BGM_PLAYER_MAIN, 32512.0f * volume);
-        auSetBGMVolume(BGM_PLAYER_AUX, 32512.0f * volume);
+        auSetBGMVolume(BGM_PLAYER_MAIN, AU_MAX_BGM_VOLUME * volume);
+        auSetBGMVolume(BGM_PLAYER_AUX, AU_MAX_BGM_VOLUME * volume);
         auSetSoundVolume(volcano_SoundHandle2, 22528.0f * volume);
         auSetSoundVolume(volcano_SoundHandle1, 26624.0f * volume);
         ohWait(1);

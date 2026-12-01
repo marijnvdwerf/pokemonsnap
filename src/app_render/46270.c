@@ -1,4 +1,5 @@
 #include "common.h"
+#include "gateway.h"
 #include "os_cache.h"
 #include "camera_check/camera_check.h"
 #include "gallery/gallery.h"
@@ -20,6 +21,9 @@ Overlay overlayMainMenu = OVERLAY(main_menu);
 Overlay overlayMenuNewGame = OVERLAY(menu_new_game);
 Overlay overlayCredits = OVERLAY(credits);
 Overlay D_800ABDA4 = OVERLAY(intro_code);
+#ifdef VERSION_GATEWAY
+Overlay overlayGateway = OVERLAY(rental_screen);
+#endif
 Overlay D_800ABDC8 = OVERLAY(app_level);
 Overlay overlayWorld = OVERLAY(world);
 Overlay overlayBeachAssets = OVERLAY(beach_assets);
@@ -37,13 +41,17 @@ Overlay overlayValley = OVERLAY(valley_code);
 Overlay overlayRainbowAssets = OVERLAY(rainbow_assets);
 Overlay overlayRainbow = OVERLAY(rainbow_code);
 
+#ifndef VERSION_JP
 static s32 padding[1] = { 0 };
+#endif
 s32 D_800AC00C = 0;
 s32 D_800AC010 = 0;
 
 static s32 padding2[2];
 IdleScript* D_800B0578;
+#ifndef VERSION_GATEWAY
 static s32 padding3[2];
+#endif
 
 void setIdleScript(IdleScript* arg0) {
     D_800B0578 = arg0;
@@ -235,17 +243,29 @@ void func_8009B40C(void) {
     PANIC();
 }
 
+#ifdef VERSION_GATEWAY
+void rentalScreenEntry(void);
+#endif
+
 void start_scene_manager(s32 arg0) {
     u32 sceneId;
     s32 sp38;
     s32 sp34;
 
+#ifdef VERSION_GATEWAY
+    gatewayResetState();
+#endif
     auSetReverbType(AL_FX_CUSTOM);
     func_800AAF20();
     dmaLoadOverlay(&D_800ABD14);
     dmaLoadOverlay(&D_800ABDA4);
     dmaReadVPK0((u32*) intro_code_vpk0_ROM_START, VPK_VRAM);
     func_800E1C5C_AA0A0C();
+#ifdef VERSION_GATEWAY
+    /* Gateway shows its rental screen before the game starts */
+    dmaLoadOverlay(&overlayGateway);
+    rentalScreenEntry();
+#endif
     if (func_8009B2BC() == 0) {
         func_8009B40C();
     }

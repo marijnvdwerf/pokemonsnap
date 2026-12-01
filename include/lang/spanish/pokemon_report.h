@@ -12,6 +12,8 @@
 /* Where the labels and numbers of the summary start once it counts the PKMN Signs */
 #define REPORT_SUMMARY_LABEL_X 8
 #define REPORT_SUMMARY_VALUE_X 88
+/* The box of the summary and the hint; it ends at 300 */
+#define REPORT_SUMMARY_BOX_X 118
 
 /* The hint under the summary */
 #define TEXT_REPORT_HINT_BOOST_SCORE "¡Mejora  los  Puntos  del  Informe!"
@@ -81,4 +83,7 @@
 
 /* Images with text in them */
 #define IMG_REPORT_TITLE "build/assets/pokemon_report/report_title_es.png.inc.h"
+#define IMG_REPORT_BEST_SHOT_LEFT "build/assets/pokemon_report/report_best_shot_left_en.png.inc.h"
+#define IMG_REPORT_BEST_SHOT_RIGHT "build/assets/pokemon_report/report_best_shot_right_en.png.inc.h"
 #define IMG_REPORT_BEST_SHOT_TOP "build/assets/pokemon_report/report_best_shot_top_es.png.inc.h"
+#define IMG_REPORT_BEST_SHOT_BOTTOM "build/assets/pokemon_report/report_best_shot_bottom_en.png.inc.h"

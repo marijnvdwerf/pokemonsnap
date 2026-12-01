@@ -29,7 +29,9 @@
 
 #define TEXT_POKEMON "Pok" CHAR_E_ACUTE "mon"
 
-#if defined(LANG_DE)
+#if defined(LANG_JP)
+#include "lang/japanese.h"
+#elif defined(LANG_DE)
 #include "lang/german.h"
 #elif defined(LANG_FR)
 #include "lang/french.h"

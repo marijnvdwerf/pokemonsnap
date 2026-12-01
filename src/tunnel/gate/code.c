@@ -71,7 +71,7 @@ POKEMON_FUNC(func_802ECC44_5E9D14)
 
     for (i = 239; i > 0; i--) {
         fader += -1.0f / steps;
-        vol = 32512.0f * fader;
+        vol = AU_MAX_BGM_VOLUME * fader;
         auSetBGMVolume(BGM_PLAYER_MAIN, vol);
         auSetBGMVolume(BGM_PLAYER_AUX, vol);
         ohWait(1);

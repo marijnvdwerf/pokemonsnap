@@ -3,12 +3,21 @@
 
 #define __ALIGNER_DF static Gfx __CONCAT2__(aligner, __LINE__)[] = { gsSPEndDisplayList() };
 
+#ifdef VERSION_JP
+/* The rows of EUC-JP that Japanese text uses: kana, punctuation, full-width letters */
+#include "build/assets/app_level/font/level_font_hiragana.png.inc.h"
+#include "build/assets/app_level/font/level_font_katakana.png.inc.h"
+#include "build/assets/app_level/font/level_font_symbols.png.inc.h"
+#include "build/assets/app_level/font/level_font_jp.png.inc.h"
+#include IMG_LEVEL_FONT_ICONS
+#else
 #include IMG_LEVEL_FONT_ICONS
 /* PAL's font adds the Latin-1 letters and signs to the US one */
 #ifdef VERSION_PAL
 #include "build/assets/app_level/font/level_font_pal.png.inc.h"
 #else
-#include "build/assets/app_level/font/level_font_ntsc.png.inc.h"
+#include "build/assets/app_level/font/level_font_en_ntsc.png.inc.h"
+#endif
 #endif
 
 u32 Msg_CameraObject = 0;
@@ -24,6 +33,14 @@ u32 Msg_LineSpacing = 4;
 u32 Msg_IsInteractive = 0;
 u32 Msg_IsPrinted = 0;
 u32 Msg_ShadowEnabled = 1;
+
+/*
+ * Japan's font is a grid: every character is two bytes of EUC-JP, 12 pixels wide, and its
+ * row in EUC-JP picks the image (see Msg_GetCharParams). The English font is proportional,
+ * so it needs a glyph for every character code and the width of every glyph, and its
+ * messages can blink, be scaled and play sounds.
+ */
+#ifndef VERSION_JP
 u32 Msg_BlinkEnabled = 0;
 f32 Msg_BlinkAlpha = 1.0f;
 u32 Msg_BlinkState = 0;
@@ -60,6 +77,55 @@ u8 D_803936B8_533AC8[] = {
 #endif
 };
 
+/*
+ * The EUC-JP symbols the US font has, from glyph 62 on (0xA6C5 is ε, drawn as é). PAL text
+ * is Latin-1 only and has no such table.
+ */
+#define FONT_EUC_JP_SYMBOLS \
+    0xA2A5, /* ▲ */ \
+    0xA2A7, /* ▼ */ \
+    0xA1A1, /* space */ \
+    0xA1C1, /* 〜 */ \
+    0xA1AA, /* ！ */ \
+    0xA1F7, /* ＠ */ \
+    0xA1F4, /* ＃ */ \
+    0xA1F0, /* ＄ */ \
+    0xA1F3, /* ％ */ \
+    0xA1F5, /* ＆ */ \
+    0xA1F6, /* ＊ */ \
+    0xA1CA, /* （ */ \
+    0xA1CB, /* ） */ \
+    0xA1B2, /* ＿ */ \
+    0xA1DC, /* ＋ */ \
+    0xA1E1, /* ＝ */ \
+    0xA1BC, /* ー */ \
+    0xA1C7, /* ’ */ \
+    0xA1C9, /* ” */ \
+    0xA1A8, /* ； */ \
+    0xA1A7, /* ： */ \
+    0xA1BF, /* ／ */ \
+    0xA1A5, /* ． */ \
+    0xA1A4, /* ， */ \
+    0xA1A9, /* ？ */ \
+    0xA1E3, /* ＜ */ \
+    0xA1E4, /* ＞ */ \
+    0xA1E9, /* ♂ */ \
+    0xA1EA, /* ♀ */ \
+    0xA2F7, /* † */ \
+    0xA2F8, /* ‡ */ \
+    0xA2F9, /* ¶ */ \
+    0xA1CE, /* ［ */ \
+    0xA1CF, /* ］ */ \
+    0xA6C5, /* é */ \
+    0xA2AA, /* → */ \
+    0xA2AB, /* ← */ \
+    0x0000
+
+/* Gateway has the symbols before the widths, the others after */
+#ifdef VERSION_GATEWAY
+s16 D_8039379C_533BAC[] = { FONT_EUC_JP_SYMBOLS };
+#endif
+
 /* The width of each glyph, leaving out glyph 64 (the space, see Msg_GetGlyphWidth) */
 u8 D_80393738_533B48[] = {
     0x08, 0x07, 0x08, 0x08, 0x07, 0x07, 0x07, 0x07, 0x05, 0x08, 0x07, 0x06, 0x08, 0x08, 0x08, 0x07,
@@ -80,48 +146,9 @@ u8 D_80393738_533B48[] = {
 #endif
 };
 
-#ifdef VERSION_US
-/* The EUC-JP symbols the US font has, from glyph 62 on (0xA6C5 is ε, drawn as é) */
-s16 D_8039379C_533BAC[] = {
-    0xA2A5, // ▲
-    0xA2A7, // ▼
-    0xA1A1, // space
-    0xA1C1, // 〜
-    0xA1AA, // ！
-    0xA1F7, // ＠
-    0xA1F4, // ＃
-    0xA1F0, // ＄
-    0xA1F3, // ％
-    0xA1F5, // ＆
-    0xA1F6, // ＊
-    0xA1CA, // （
-    0xA1CB, // ）
-    0xA1B2, // ＿
-    0xA1DC, // ＋
-    0xA1E1, // ＝
-    0xA1BC, // ー
-    0xA1C7, // ’
-    0xA1C9, // ”
-    0xA1A8, // ；
-    0xA1A7, // ：
-    0xA1BF, // ／
-    0xA1A5, // ．
-    0xA1A4, // ，
-    0xA1A9, // ？
-    0xA1E3, // ＜
-    0xA1E4, // ＞
-    0xA1E9, // ♂
-    0xA1EA, // ♀
-    0xA2F7, // †
-    0xA2F8, // ‡
-    0xA2F9, // ¶
-    0xA1CE, // ［
-    0xA1CF, // ］
-    0xA6C5, // é
-    0xA2AA, // →
-    0xA2AB, // ←
-    0x0000,
-};
+#if !defined(VERSION_PAL) && !defined(VERSION_GATEWAY)
+s16 D_8039379C_533BAC[] = { FONT_EUC_JP_SYMBOLS };
+#endif
 #endif
 
 u32 Msg_FrameCounter = 0;

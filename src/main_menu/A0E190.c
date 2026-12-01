@@ -32,6 +32,9 @@ extern Sprite D_80344388_main_menu_vpk0;
 extern Sprite D_803444D8_main_menu_vpk0;
 extern Sprite D_80344618_main_menu_vpk0;
 
+/* The options not selected are white; in Japan grey, and the selected one pulses up to white from there */
+#define OPTION_COLOR JP_ELSE(0x80, 0xFF)
+
 void func_800E6C00_A0E190(SObj* sobj, u8 color) {
     sobj->sprite.red = color;
     sobj->sprite.green = color;
@@ -118,9 +121,16 @@ void func_800E6D64_A0E2F4(void) {
     sobj->sprite.attr = SP_TEXSHUF | SP_TRANSPARENT;
 }
 
-/* How far the screen position can be adjusted, in each direction; PAL allows less up and down */
+/*
+ * How far the screen position can be adjusted, in each direction. PAL televisions allow less up and
+ * down, and so does the Gateway 64.
+ */
 #define SCREEN_ADJUST_MAX_X 12
-#define SCREEN_ADJUST_MAX_Y US_PAL(12, 9)
+#if defined(VIDEO_PAL) || defined(VERSION_GATEWAY)
+#define SCREEN_ADJUST_MAX_Y 9
+#else
+#define SCREEN_ADJUST_MAX_Y 12
+#endif
 
 void func_800E6F68_A0E4F8(void) {
     UNUSED s32 pad;
@@ -210,12 +220,14 @@ void func_800E71DC_A0E76C(void) {
     i = 0;
     while (sobj != NULL) {
         D_800E8378_A0F908[i++] = sobj;
-        func_800E6C00_A0E190(sobj, 0xFF);
+        func_800E6C00_A0E190(sobj, OPTION_COLOR);
         sobj = sobj->next;
     }
     D_800E8394_A0F924 = checkPlayerFlag(PFID_9);
     D_800E8395_A0F925 = checkPlayerFlag(PFID_ZOOM_SWITCH);
     D_800E8396_A0F926 = checkPlayerFlag(PFID_INVERTED_Y);
+    /* Each setting's value in orange; Japan colours a value only once it has been changed */
+#ifndef VERSION_JP
     if (D_800E8394_A0F924 == 0) {
         func_800E6C14_A0E1A4(D_800E8358_A0F8E8->data.sobj, 0xFF, 0x82, 0x41);
         func_800E6C00_A0E190(D_800E8358_A0F8E8->data.sobj->next, 0xFF);
@@ -237,6 +249,7 @@ void func_800E71DC_A0E76C(void) {
     }
     func_800E6C00_A0E190(D_800E8360_A0F8F0->data.sobj, 0xFF);
     func_800E6C14_A0E1A4(D_800E8360_A0F8F0->data.sobj->next, 0xFF, 0x82, 0x41);
+#endif
 }
 
 void func_800E7408_A0E998(void) {
@@ -264,13 +277,40 @@ void func_800E7478_A0EA08(GObj* arg0) {
 
     while (true) {
         if (var_s0 != D_800E8374_A0F904) {
-            func_800E6C00_A0E190(D_800E8378_A0F908[var_s0], 0xFF);
+            func_800E6C00_A0E190(D_800E8378_A0F908[var_s0], OPTION_COLOR);
             counter = 0;
             state = 0;
         }
         sobj = D_800E8378_A0F908[D_800E8374_A0F904];
 
+        /* From white: down to grey, up to white, and wait. Japan starts from grey: up, wait, down. */
         switch (state) {
+#ifdef VERSION_JP
+            case 0:
+                if (sobj->sprite.red < 0xE2) {
+                    sobj->sprite.red += 0x1E;
+                    func_800E6C00_A0E190(sobj, sobj->sprite.red);
+                } else {
+                    counter = 0;
+                    func_800E6C00_A0E190(sobj, 0xFF);
+                    state++;
+                }
+                break;
+            case 1:
+                if (counter++ > 30) {
+                    state++;
+                }
+                break;
+            case 2:
+                if (sobj->sprite.red >= 0x84) {
+                    sobj->sprite.red -= 4;
+                    func_800E6C00_A0E190(sobj, sobj->sprite.red);
+                } else {
+                    func_800E6C00_A0E190(sobj, 0x80);
+                    state = 0;
+                }
+                break;
+#else
             case 0:
                 if (sobj->sprite.red >= 0x84) {
                     sobj->sprite.red -= 4;
@@ -295,6 +335,7 @@ void func_800E7478_A0EA08(GObj* arg0) {
                     state = 0;
                 }
                 break;
+#endif
         }
 
         var_s0 = D_800E8374_A0F904;
@@ -374,7 +415,12 @@ s8 func_800E7700_A0EC90(void) {
     }
     omDeleteGObj(gobj);
     ohWait(1);
+    /* Marks the option chosen: orange, in Japan white */
+#ifdef VERSION_JP
+    func_800E6C00_A0E190(D_800E8378_A0F908[D_800E8374_A0F904], 0xFF);
+#else
     func_800E6C14_A0E1A4(D_800E8378_A0F908[D_800E8374_A0F904], 0xFF, 0x82, 0x41);
+#endif
     ohWait(1);
     if (!pressedB) {
         return D_800E8374_A0F904;
@@ -408,13 +454,42 @@ void func_800E7950_A0EEE0(GObj* arg0) {
 
     while (true) {
         if (var_s0 != D_800E8375_A0F905) {
-            func_800E6C00_A0E190(sp40[var_s0], 0xFF);
-            color = 0xFF;
+            func_800E6C00_A0E190(sp40[var_s0], OPTION_COLOR);
+            color = OPTION_COLOR;
             state = 0;
         }
         sobj = sp40[D_800E8375_A0F905];
 
+        /* The same pulse; color also counts the wait */
         switch (state) {
+#ifdef VERSION_JP
+            case 0:
+                if (color < 0xE2) {
+                    func_800E6C00_A0E190(sobj, color);
+                    color += 0x1E;
+                } else {
+                    func_800E6C00_A0E190(sobj, 0xFF);
+                    color = 0;
+                    state++;
+                }
+                break;
+            case 1:
+                if (color++ > 30) {
+                    state++;
+                    color = 0xFF;
+                }
+                break;
+            case 2:
+                if (color >= 0x84) {
+                    func_800E6C00_A0E190(sobj, color);
+                    color -= 4;
+                } else {
+                    func_800E6C00_A0E190(sobj, 0x80);
+                    color = 0x80;
+                    state = 0;
+                }
+                break;
+#else
             case 0:
                 if (color >= 0x84) {
                     func_800E6C00_A0E190(sobj, color);
@@ -441,6 +516,7 @@ void func_800E7950_A0EEE0(GObj* arg0) {
                     state = 0;
                 }
                 break;
+#endif
         }
 
         var_s0 = D_800E8375_A0F905;
@@ -558,7 +634,7 @@ void func_800E7C40_A0F1D0(void) {
     func_800E6C14_A0E1A4(sp44[setting], 0xFF, 0x82, 0x41);
     setting ^= 1;
     settingInv = setting;
-    func_800E6C00_A0E190(sp44[settingInv], 0xFF);
+    func_800E6C00_A0E190(sp44[settingInv], OPTION_COLOR);
     ohWait(1);
 }
 
@@ -568,7 +644,7 @@ void func_800E7F98_A0F528(void) {
 
     func_800E71DC_A0E76C();
     func_800E7408_A0E998();
-    auSetBGMVolume(0, 0x7F00);
+    auSetBGMVolume(0, AU_MAX_BGM_VOLUME);
     auPlaySong(0, 0x1B);
 
     do {

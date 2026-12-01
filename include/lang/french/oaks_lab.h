@@ -91,7 +91,7 @@
 #define TEXT_LAB_SEE_SIGNS_PAGE "Tout d'abord, regarde la page\ndes \\hPaysages PKMN\\p!"
 
 /* After a course */
-#define TEXT_LAB_CHOOSE_GO_TO_COURSE "Tu te débrouilles bien,\n%s.\nVa choisir un \"\\hParcours\\p\"."
+#define TEXT_LAB_CHOOSE_GO_TO_COURSE "Tu te débrouilles bien,\n%s.\nVa choisir un \"\\hParcours\\p\".",
 #define TEXT_LAB_SPLIT_IN_PATH \
     "%s, tu as trouvé un\nnouveau chemin! D'après mes\nrecherches, ce passage", \
     "te mènera à un nouveau\nparcours. J'y ai aussi ouvert un\nchemin vers mon Labo.",

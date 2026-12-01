@@ -2,5 +2,10 @@
 
 #define TEXT_NEW_GAME_INSTRUCTIONS "Gib Deinen Namen ein. Wähle\nBuchstaben mit dem Analog-\nStick und bestätige mit \\a!"
 
+/* Where the name is written on the card, and the width of a key on the keyboard */
+#define NEW_GAME_NAME_X 203
+#define NEW_GAME_NAME_WIDTH 62
+#define NEW_GAME_KEY_WIDTH 4
+
 /* Images with text in them */
 #define IMG_NEW_GAME_CARD "build/assets/menu_new_game/new_game_card_de.png.inc.h"

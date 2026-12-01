@@ -1,29 +1,44 @@
 #include "common.h"
 #include "../window/window.h"
+#include "lang.h"
 
 extern Sprite new_game_cursor_sprite; // cursor
 
 /*
- * A name is up to 7 characters. US writes them in full-width EUC-JP, two bytes each;
- * PAL has one-byte Latin-1 letters.
+ * A name is up to 7 characters, in Japan 5. US and Japan write them in full-width EUC-JP, two
+ * bytes each; PAL has one-byte Latin-1 letters.
  */
+#define NAME_LENGTH JP_ELSE(5, 7)
 #define NAME_CHAR_SIZE US_PAL(2, 1)
-#define NAME_MAX_SIZE (7 * NAME_CHAR_SIZE)
+#define NAME_MAX_SIZE (NAME_LENGTH * NAME_CHAR_SIZE)
 /* The blank character: an empty place on the keyboard, and what the space key types */
 #define NAME_SPACE US_PAL("　", " ")
+/* A name of only blanks, and the name it is replaced with */
+#define NAME_BLANK JP_ELSE("　　　　　", US_PAL("　　　　　　　", "       "))
+#define NAME_DEFAULT JP_ELSE("トオル", US_PAL("Ｔｏｄｄ", "Todd"))
 
 /*
- * The keys in the row under the keyboard. PAL's keyboard has two pages of letters
- * and a key to switch between them.
+ * The keys under the keyboard, from KEY_ROW to the last row. US has one row: delete, space and
+ * end. PAL's keyboard has two pages of letters and a key in that row to switch between them.
+ * Japan's has three pages and three rows of keys in two columns: a key for each page, and
+ * delete, space and end.
  */
+#define LAST_ROW 19
+#ifdef VERSION_JP
+#define KEY_ROW 17
+#define KEY_END 1
+#define PAGE_COUNT 3
+#else
 #define KEY_ROW 19
 #define KEY_DELETE 0
 #define KEY_SPACE 1
 #ifdef VERSION_PAL
 #define KEY_PAGE 2
 #define KEY_END 3
+#define PAGE_COUNT 2
 #else
 #define KEY_END 2
+#endif
 #endif
 
 // BSS
@@ -43,15 +58,29 @@ static u8 D_8016814C;
 void func_800E2800_A5DBB0(void);
 void func_800E2758_A5DB08(void);
 void func_800E28C0_A5DC70(void);
-u8** func_800E18B4_A5CC64(s8 arg0);
+char** func_800E18B4_A5CC64(s8 arg0);
+void func_800E1CF8_A5D0A8(s8 arg0);
 
 void func_800E2200_A5D5B0(void) {
+#ifdef VERSION_JP
+    s32 spacing;
+
+#endif
     if (menu_new_game_CursorY < KEY_ROW) {
-        FocusMark_SetTargetSize(4, 5);
+        FocusMark_SetTargetSize(NEW_GAME_KEY_WIDTH, 5);
         FocusMark_SetTargetPos(menu_new_game_CursorX * 13 + 25, menu_new_game_CursorY * 10 + 22);
         return;
     }
-#ifdef VERSION_PAL
+#if defined(VERSION_JP)
+    spacing = 37;
+    if (menu_new_game_CursorX == 0) {
+        FocusMark_SetTargetSize(28, 5);
+    } else {
+        FocusMark_SetTargetSize(20, 5);
+        spacing = 36;
+    }
+    FocusMark_SetTargetPos(menu_new_game_CursorX * spacing + 25, menu_new_game_CursorY * 10 + 22);
+#elif defined(VERSION_PAL)
     switch (menu_new_game_CursorX) {
         case KEY_DELETE:
         case KEY_SPACE:
@@ -81,7 +110,7 @@ void func_800E2200_A5D5B0(void) {
 
 void func_800E2314_A5D6C4(void) {
     menu_new_game_CursorX = KEY_END;
-    menu_new_game_CursorY = KEY_ROW;
+    menu_new_game_CursorY = LAST_ROW;
     func_800E2200_A5D5B0();
     auPlaySound(SOUND_ID_65);
 }
@@ -89,7 +118,8 @@ void func_800E2314_A5D6C4(void) {
 void func_800E2350_A5D700(void) {
     s8 i;
 
-    for (i = 0; i < 8; i++) {
+    /* (counts characters, not bytes) */
+    for (i = 0; i < NAME_LENGTH + 1; i++) {
         D_80168130[i] = 0;
     }
     D_80168143 = 0;
@@ -111,7 +141,7 @@ void func_800E23E0_A5D790(s32 buttons) {
         if (buttons & 0x10000) {
             menu_new_game_CursorY--;
             if (menu_new_game_CursorY < 0) {
-                menu_new_game_CursorY = KEY_ROW;
+                menu_new_game_CursorY = LAST_ROW;
             }
         }
         if (buttons & 0x20000) {
@@ -184,6 +214,14 @@ void func_800E23E0_A5D790(s32 buttons) {
             menu_new_game_CursorY++;
             menu_new_game_CursorY = menu_new_game_CursorY % 20;
         }
+#ifdef VERSION_JP
+        if (buttons & 0x80000) {
+            menu_new_game_CursorX = 0;
+        }
+        if (buttons & 0x40000) {
+            menu_new_game_CursorX = 1;
+        }
+#else
         if (buttons & 0x80000) {
             menu_new_game_CursorX--;
             if (menu_new_game_CursorX < 0) {
@@ -196,6 +234,7 @@ void func_800E23E0_A5D790(s32 buttons) {
                 menu_new_game_CursorX = KEY_END;
             }
         }
+#endif
         if (menu_new_game_CursorY < KEY_ROW) {
             menu_new_game_CursorX = D_80168128;
             auPlaySound(69);
@@ -210,11 +249,11 @@ void func_800E2590_A5D940(UnkStruct800BEDF8* arg0) {
     func_800E2200_A5D5B0();
 }
 
-#ifdef VERSION_PAL
-/* Switches the keyboard to its other page */
+#ifdef PAGE_COUNT
+/* Switches the keyboard to its next page */
 void func_800E25B8_A5D968(UnkStruct800BEDF8* arg0) {
     D_8016812C += 1;
-    D_8016812C %= 2;
+    D_8016812C %= PAGE_COUNT;
     func_800E1CF8_A5D0A8(D_8016812C);
     auPlaySound(SOUND_ID_75);
 }
@@ -256,6 +295,37 @@ void func_800E25C0_A5D970(void) {
 }
 
 void func_800E26A0_A5DA50(void) {
+#ifdef VERSION_JP
+    /* The left column picks the page; the right one has delete, space and end */
+    if (menu_new_game_CursorX == 0) {
+        switch (menu_new_game_CursorY) {
+            case KEY_ROW:
+                D_8016812C = 0;
+                break;
+            case KEY_ROW + 1:
+                D_8016812C = 1;
+                break;
+            case KEY_ROW + 2:
+                D_8016812C = 2;
+                break;
+        }
+        func_800E1CF8_A5D0A8(D_8016812C);
+        auPlaySound(SOUND_ID_75);
+    } else {
+        switch (menu_new_game_CursorY) {
+            case KEY_ROW:
+                func_800E2800_A5DBB0();
+                break;
+            case KEY_ROW + 1:
+                func_800E2758_A5DB08();
+                break;
+            case KEY_ROW + 2:
+                func_800E28C0_A5DC70();
+                D_80168144 = 2;
+                break;
+        }
+    }
+#else
     switch (menu_new_game_CursorX) {
         case KEY_DELETE:
             func_800E2800_A5DBB0();
@@ -276,6 +346,7 @@ void func_800E26A0_A5DA50(void) {
             D_80168144 = 2;
             break;
     }
+#endif
 }
 
 void func_800E270C_A5DABC(void) {
@@ -336,8 +407,8 @@ void func_800E2800_A5DBB0(void) {
 }
 
 void func_800E28C0_A5DC70(void) {
-    u8 sp44[] = US_PAL("Ｔｏｄｄ", "Todd");
-    u8 sp34[] = US_PAL("　　　　　　　", "       ");
+    u8 sp44[] = NAME_DEFAULT;
+    u8 sp34[] = NAME_BLANK;
     u8* sp30;
     u8* sp2C;
     u8* sp28;
@@ -387,12 +458,17 @@ s32 func_800E2A24_A5DDD4(char* arg0) {
 }
 
 void func_800E2A84_A5DE34(char* arg0) {
-    u8** temp_v0;
+    char** temp_v0;
     s16 sp1A;
     SObj* unk_48;
 
+    /* The cursor goes after the name: Japan's characters are all 12 wide */
+#ifdef VERSION_JP
+    sp1A = D_80168143 / 2 * 12 + NEW_GAME_NAME_X;
+#else
     UIText_SetFont(FONT_12);
-    sp1A = UIText_GetStringWidth(D_80168130) + 203;
+    sp1A = UIText_GetStringWidth(D_80168130) + NEW_GAME_NAME_X;
+#endif
     unk_48 = D_80168148->data.sobj;
     SET_SPRITE_POS(unk_48->sprite, sp1A, 64);
     if (D_80168143 >= NAME_MAX_SIZE || menu_new_game_CursorY >= KEY_ROW) {
@@ -478,7 +554,7 @@ void func_800E2E00_A5E1B0(void) {
     D_80168148 = ohCreateSprite(14, ohUpdateDefault, 0, 0x80000000, renDrawSprite, 1, 0x80000000, -1, &new_game_cursor_sprite, 0, func_800E2D18_A5E0C8, 1);
     unk_48 = D_80168148->data.sobj;
     unk_48->sprite.attr = SP_TEXSHUF | SP_TRANSPARENT;
-    SET_SPRITE_POS(unk_48->sprite, 203, 64);
+    SET_SPRITE_POS(unk_48->sprite, NEW_GAME_NAME_X, 64);
 }
 
 void func_800E2ED0_A5E280(void) {
@@ -492,8 +568,13 @@ void func_800E2ED0_A5E280(void) {
         if (temp_v1 & 0xF0000) {
             func_800E2590_A5D940(temp_v0);
             func_800E2A84_A5DE34(D_80168140);
-#ifdef VERSION_PAL
-        } else if (temp_v1 & 0x2000) {
+#if defined(VERSION_JP)
+        } else if (temp_v1 & Z_TRIG) {
+            /* Z switches the page */
+            func_800E25B8_A5D968(temp_v0);
+            func_800E2A84_A5DE34(D_80168140);
+#elif defined(VERSION_PAL)
+        } else if (temp_v1 & Z_TRIG) {
             /* Z switches the page, and moves the cursor onto the shorter one */
             if (D_8016812C == 1 && menu_new_game_CursorY >= 14 && menu_new_game_CursorY < KEY_ROW) {
                 menu_new_game_CursorY = 13;

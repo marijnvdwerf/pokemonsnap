@@ -1,5 +1,6 @@
 #include "tunnel.h"
 #include "app_render/effect.h"
+#include "app_render/gateway.h"
 
 // .bss
 u8 D_803430E0_6401B0[0x8];
@@ -165,10 +166,19 @@ ScreenSettings tunnel_ScreenSettings = {
     0x00000A99     /* flags*/
 };
 
+#ifdef VERSION_GATEWAY
+void tunnel_gatewayPauseHandler(void);
+s32 tunnel_gatewayRunning = 1;
+#endif
+
 SceneSetup tunnel_SceneSetup = {
     {
         0,                      /* unk_00*/
+#ifdef VERSION_GATEWAY
+        tunnel_gatewayPauseHandler, /* fnUpdate */
+#else
         omUpdateAll,            /* fnUpdate */
+#endif
         omDrawAll,              /* fnDraw */
         tunnel_assets_VRAM_END, /* heapBase */
         0,                      /* heapSize */
@@ -368,6 +378,27 @@ void tunnel_Init(void) {
 
 void func_802E2BB0_5DFC80(s32 arg0) {
 }
+
+#ifdef VERSION_GATEWAY
+// On the Gateway 64, Up+Down on the D-pad pauses the level and Left+Right resumes it
+void tunnel_gatewayPauseHandler(void) {
+    s32 running = tunnel_gatewayRunning;
+
+    if (running && (gContInputCurrentButtons & U_JPAD) && (gContInputCurrentButtons & D_JPAD)) {
+        gatewayPause();
+        running = false;
+    }
+    if (!running && (gContInputCurrentButtons & L_JPAD) && (gContInputCurrentButtons & R_JPAD)) {
+        tunnel_gatewayRunning = running;
+        gatewayResume();
+        running = true;
+    }
+    tunnel_gatewayRunning = running;
+    if (running) {
+        omUpdateAll();
+    }
+}
+#endif
 
 s32 tunnel_Start(s32 arg0) {
     tunnel_SceneSetup.gtlSetup.heapSize = (uintptr_t) tunnel_code_VRAM - (uintptr_t) tunnel_assets_VRAM_END;

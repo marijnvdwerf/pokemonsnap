@@ -5,6 +5,7 @@
 #include "macros.h"
 #include "types.h"
 #include "PR/rcp.h"
+#include "versions.h"
 
 typedef struct {
     u32 unk_b80 : 1;      // b0 0 80 => unknown game control (arg2 & 0x1) [aa & resamp enabled?]
@@ -288,7 +289,7 @@ void scSetNewViMode(void) {
     scViModeCurrent = scViModeNext;
     osViSetMode(&scViModeCurrent);
     osViBlack(scViSettings.blackout);
-#ifdef VERSION_PAL
+#ifdef VIDEO_PAL
     // Stretch the 240 lines over the 288 of a PAL TV
     if (osTvType == OS_TV_PAL) {
         osViSetYScale(0.833f);
@@ -298,9 +299,12 @@ void scSetNewViMode(void) {
 }
 
 void func_80000F40(u32, u32, s32, s16, s16, s16, s16);
-// The TV the video registers are set up for: the PAL version only runs on PAL TVs, so it does not ask
-#ifdef VERSION_PAL
+// The TV the video registers are set up for: the PAL versions only run on PAL TVs and the Japanese
+// version only on NTSC ones, so they do not ask
+#if defined(VIDEO_PAL)
 #define VI_TV_TYPE OS_TV_PAL
+#elif defined(VERSION_JP)
+#define VI_TV_TYPE OS_TV_NTSC
 #else
 #define VI_TV_TYPE osTvType
 #endif
@@ -451,7 +455,7 @@ void func_80000F40(u32 width, u32 height, s32 flags, s16 edgeOffsetLeft, s16 edg
             scViModeNext.fldRegs[0].vStart = 0x2501FFU;
             scViModeNext.fldRegs[0].vBurst = 0xE0204;
         }
-#ifdef VERSION_PAL
+#ifdef VIDEO_PAL
         if (VI_TV_TYPE == OS_TV_PAL) {
             scViModeNext.comRegs.burst = 0x404233A;
             scViModeNext.comRegs.vSync = 0x270;
@@ -1013,7 +1017,9 @@ void scPreNMIDefault(void);
 
 void scMain(UNUSED void* arg) {
     OSMesg intrMsg;
+#ifndef VERSION_JP
     UNUSED u32 pad;
+#endif
     OSViMode mode;
 
     scClientList = NULL;
@@ -1028,9 +1034,15 @@ void scMain(UNUSED void* arg) {
     scPreNMIProc = scPreNMIDefault;
     scBeforeReset = false;
 
+#ifdef VERSION_JP
+    // The Japanese version assumes an NTSC TV
+    mode = osViModeNtscLan1;
+    scViModeCurrent = mode;
+    scViModeNext = mode;
+#else
     // Each version stops on the other region's TVs
     switch (osTvType) {
-#ifdef VERSION_PAL
+#ifdef VIDEO_PAL
         case OS_TV_NTSC:
             PANIC();
             break;
@@ -1058,6 +1070,7 @@ void scMain(UNUSED void* arg) {
             break;
 #endif
     }
+#endif
 
     scViModeCurrent.comRegs.ctrl = VI_CTRL_TYPE_16 | VI_CTRL_GAMMA_DITHER_ON | VI_CTRL_DIVOT_ON | VI_CTRL_DITHER_FILTER_ON;
     scViModeNext.comRegs.ctrl = VI_CTRL_TYPE_16 | VI_CTRL_GAMMA_DITHER_ON | VI_CTRL_DIVOT_ON | VI_CTRL_DITHER_FILTER_ON;
@@ -1085,7 +1098,7 @@ void scMain(UNUSED void* arg) {
     while (true) {
         osRecvMesg(&scTaskQueue, &intrMsg, OS_MESG_BLOCK);
 
-        switch ((uintptr_t) intrMsg) {
+        switch ((s32) intrMsg) {
             case INTR_VRETRACE:
                 scHandleVRetrace();
                 break;

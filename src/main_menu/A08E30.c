@@ -2,13 +2,21 @@
 #include "ld_addrs.h"
 
 #include "main_menu.h"
+#include "app_render/gateway.h"
+
+/* The Snap Station's menu has a fourth layout, with the Gallery but without Continue */
+#ifdef VERSION_STATION
+#define MENU_LAYOUT_COUNT 4
+#else
+#define MENU_LAYOUT_COUNT 3
+#endif
 
 typedef struct PanData {
     /* 0x00 */ s32 data[4];
 } PanData;
 
 typedef struct YValues {
-    /* 0x00 */ s16 data[3][4];
+    /* 0x00 */ s16 data[MENU_LAYOUT_COUNT][4];
 } YValues;
 
 /*
@@ -21,13 +29,82 @@ typedef struct YValues {
 #define MENU_CENTERED_X(sobj, us_x) (us_x)
 #endif
 
+/* Where the title is drawn; the Japanese title is a different shape */
+#define MENU_TITLE_X JP_ELSE(40, 35)
+#define MENU_TITLE_Y JP_ELSE(45, 35)
+
+/* The colour of the options that are not selected: yellow, in Japan grey */
+#ifdef VERSION_JP
+#define MENU_OPTION_RGB 0x80, 0x80, 0x80
+#else
+#define MENU_OPTION_RGB 0xC0, 0xC0, 0
+#endif
+
+/*
+ * After 1800 frames without a button pressed the menu goes back to the title; Japan does so
+ * whatever D_800BF051 is.
+ */
+#ifdef VERSION_JP
+#define MENU_IDLE_TIMED_OUT() (D_800E82E8_A0F878 >= 1800)
+#else
+#define MENU_IDLE_TIMED_OUT() (D_800E82E8_A0F878 >= 1800 && D_800BF051 == 0)
+#endif
+
+/* station and jp have this file's data in C; the other versions take it from data/A0F660 */
+#if defined(VERSION_STATION) || defined(VERSION_JP)
+#ifdef VERSION_STATION
+s8 D_800E80D0_A0F660 = 0;
+#endif
+PanData D_800E80D4_A0F664 = { { 0, 42, 84, 127 } };
+YValues D_800E80E4_A0F674 = { {
+    { 138, 162, 0, 0 },
+    { 132, 150, 168, 0 },
+    { 120, 138, 155, 174 },
+#ifdef VERSION_STATION
+    { 132, 0, 150, 168 },
+#endif
+} };
+ScreenSettings D_800E80FC_A0F68C = {
+    D_803B5000, D_803DA800, NULL, NULL, SCREEN_WIDTH, SCREEN_HEIGHT, 0x16A99
+};
+Lights1 mainMenuLights = gdSPDefLights1(97, 97, 97, 207, 207, 207, 26, 77, 127);
+Gfx D_800E8130_A0F6C0[] = {
+    gsDPPipeSync(),
+    gsDPSetCycleType(G_CYC_2CYCLE),
+    gsDPSetRenderMode(G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2),
+    gsSPFogFactor(256, -512),
+    gsDPSetFogColor(0, 0, 0, 255),
+    gsSPSetGeometryMode(G_FOG),
+    gsSPSetGeometryMode(G_LIGHTING),
+    gsSPSetLights1(mainMenuLights),
+    gsSPEndDisplayList(),
+};
+void func_800E4610_A0BBA0(Gfx**);
+void func_800E4634_A0BBC4(void);
+SceneSetup D_800E8188_A0F718 = {
+    {
+        0, omUpdateAll, omDrawAll, main_menu_VRAM_END, 0,
+        1, 2, 0x5000, 0x2000, 0, 0, 0xC800, 0, 0,
+        func_800E4610_A0BBA0, contUpdate
+    },
+    32, 1024, 128, 0, 64, 64, sizeof(GObj), 1024, NULL, NULL,
+    16, 8, 16, sizeof(DObj), 128, 0x58, 8, sizeof(OMCamera),
+    func_800E4634_A0BBC4
+};
+#define D_800E8198_A0F728 D_800E8188_A0F718.gtlSetup.heapSize
+#else
 extern s8 D_800E80D0_A0F660;
 extern PanData D_800E80D4_A0F664;
 extern YValues D_800E80E4_A0F674;
 extern ScreenSettings D_800E80FC_A0F68C;
 extern Gfx D_800E8130_A0F6C0[];
 extern SceneSetup D_800E8188_A0F718;
-extern s32 D_800E8198_A0F728;
+extern s32 D_800E8198_A0F728; /* D_800E8188_A0F718.gtlSetup.heapSize */
+#endif
+
+#ifdef VERSION_GATEWAY
+extern s32 main_menu_gatewayRunning;
+#endif
 
 // .bss
 u8 D_800E82A0_A0F830[0x4];
@@ -51,6 +128,9 @@ u8 D_800E82E4_A0F874;
 u32 D_800E82E8_A0F878;
 u8 D_800E82EC_A0F87C;
 s8 D_800E82ED_A0F87D;
+#ifdef VERSION_JP
+s8 D_800E80D0_A0F660;
+#endif
 
 extern Sprite D_802DABC0_main_menu_vpk0;
 extern Sprite D_802DB328_main_menu_vpk0;
@@ -160,7 +240,11 @@ void func_800E1AEC_A0907C(void) {
 
 void func_800E1B04_A09094(GObj* gobj) {
     while (true) {
+#ifdef VERSION_JP
+        if (D_800E82EC_A0F87C == 1) {
+#else
         if (D_800E82EC_A0F87C == 1 && D_800E82E8_A0F878 < 1800) {
+#endif
             D_800E82E8_A0F878++;
         }
         ohWait(1);
@@ -199,7 +283,10 @@ void func_800E1CAC_A0923C(void) {
     func_800C042C_5D2CC();
 }
 
-// Returns whether you've caught(?) more than 3 pokemon
+/*
+ * Whether the menu offers the Gallery: once you've caught(?) more than 3 pokemon. The Snap Station
+ * counts them but offers it once all four of the photos to print (func_800BF574_5C414) are chosen.
+ */
 s32 func_800E1CCC_A0925C(void) {
     u16 sum = 0;
     s32 ret;
@@ -211,7 +298,17 @@ s32 func_800E1CCC_A0925C(void) {
         }
     }
 
+#ifdef VERSION_STATION
+    for (i = 0; i < 4; i++) {
+        if (func_800BF574_5C414(i) == NULL) {
+            break;
+        }
+    }
+
+    if (i > 3) {
+#else
     if (sum > 3) {
+#endif
         ret = true;
     } else {
         ret = false;
@@ -245,56 +342,56 @@ void func_800E1E10_A093A0(void) {
                                               &D_802DB328_main_menu_vpk0, 0, NULL, 1);
 
     sobj = gobj->data.sobj;
-    func_800E18FC_A08E8C(sobj, 42, 51);
+    func_800E18FC_A08E8C(sobj, JP_ELSE(44, 42), JP_ELSE(49, 51));
     func_800E18A0_A08E30(sobj, SP_TEXSHUF | SP_SCALE | SP_HIDDEN | SP_TRANSPARENT);
     sobj->sprite.scalex = 1.2f;
     sobj->sprite.scaley = 1.2f;
     omGObjAddSprite(gobj, &D_802DB588_main_menu_vpk0);
 
     sobj = sobj->next;
-    func_800E18FC_A08E8C(sobj, 67, 60);
+    func_800E18FC_A08E8C(sobj, JP_ELSE(73, 67), JP_ELSE(49, 60));
     func_800E18A0_A08E30(sobj, SP_TEXSHUF | SP_SCALE | SP_HIDDEN | SP_TRANSPARENT);
     sobj->sprite.scalex = 1.2f;
     sobj->sprite.scaley = 1.2f;
     omGObjAddSprite(gobj, &D_802DBCE8_main_menu_vpk0);
 
     sobj = sobj->next;
-    func_800E18FC_A08E8C(sobj, 78, 48);
+    func_800E18FC_A08E8C(sobj, JP_ELSE(110, 78), JP_ELSE(49, 48));
     func_800E18A0_A08E30(sobj, SP_TEXSHUF | SP_SCALE | SP_HIDDEN | SP_TRANSPARENT);
     sobj->sprite.scalex = 1.2f;
     sobj->sprite.scaley = 1.2f;
     omGObjAddSprite(gobj, &D_802DC1A8_main_menu_vpk0);
 
     sobj = sobj->next;
-    func_800E18FC_A08E8C(sobj, 98, 39);
+    func_800E18FC_A08E8C(sobj, JP_ELSE(135, 98), JP_ELSE(49, 39));
     func_800E18A0_A08E30(sobj, SP_TEXSHUF | SP_SCALE | SP_HIDDEN | SP_TRANSPARENT);
     sobj->sprite.scalex = 1.2f;
     sobj->sprite.scaley = 1.2f;
     omGObjAddSprite(gobj, &D_802DC718_main_menu_vpk0);
 
     sobj = sobj->next;
-    func_800E18FC_A08E8C(sobj, 117, 46);
+    func_800E18FC_A08E8C(sobj, JP_ELSE(159, 117), JP_ELSE(49, 46));
     func_800E18A0_A08E30(sobj, SP_TEXSHUF | SP_SCALE | SP_HIDDEN | SP_TRANSPARENT);
     sobj->sprite.scalex = 1.2f;
     sobj->sprite.scaley = 1.2f;
     omGObjAddSprite(gobj, &D_802DC978_main_menu_vpk0);
 
     sobj = sobj->next;
-    func_800E18FC_A08E8C(sobj, 134, 55);
+    func_800E18FC_A08E8C(sobj, JP_ELSE(189, 134), JP_ELSE(49, 55));
     func_800E18A0_A08E30(sobj, SP_TEXSHUF | SP_SCALE | SP_HIDDEN | SP_TRANSPARENT);
     sobj->sprite.scalex = 1.2f;
     sobj->sprite.scaley = 1.2f;
     omGObjAddSprite(gobj, &D_802DCE88_main_menu_vpk0);
 
     sobj = sobj->next;
-    func_800E18FC_A08E8C(sobj, 146, 48);
+    func_800E18FC_A08E8C(sobj, JP_ELSE(212, 146), JP_ELSE(80, 48));
     func_800E18A0_A08E30(sobj, SP_TEXSHUF | SP_SCALE | SP_HIDDEN | SP_TRANSPARENT);
     sobj->sprite.scalex = 1.2f;
     sobj->sprite.scaley = 1.2f;
     omGObjAddSprite(gobj, &D_802DFAB0_main_menu_vpk0);
 
     sobj = sobj->next;
-    func_800E18FC_A08E8C(sobj, 166, 53);
+    func_800E18FC_A08E8C(sobj, JP_ELSE(235, 166), JP_ELSE(49, 53));
     func_800E18A0_A08E30(sobj, SP_TEXSHUF | SP_SCALE | SP_HIDDEN | SP_TRANSPARENT);
     sobj->sprite.scalex = 1.2f;
     sobj->sprite.scaley = 1.2f;
@@ -308,7 +405,7 @@ void func_800E2058_A095E8(void) {
                                               &D_802F20F0_main_menu_vpk0, 0, NULL, 1);
     sobj = gobj->data.sobj;
 
-    func_800E18FC_A08E8C(sobj, 35, 35);
+    func_800E18FC_A08E8C(sobj, MENU_TITLE_X, MENU_TITLE_Y);
     func_800E18A0_A08E30(sobj, SP_TEXSHUF | SP_TRANSPARENT);
     omGObjAddSprite(gobj, &D_802F82C8_main_menu_vpk0);
 
@@ -556,7 +653,7 @@ void func_800E28CC_A09E5C(void) {
     omGObjAddSprite(gobj, &D_802E8DD0_main_menu_vpk0);
 
     sobj = gobj->data.sobj;
-    func_800E18FC_A08E8C(sobj, 35, 35);
+    func_800E18FC_A08E8C(sobj, MENU_TITLE_X, MENU_TITLE_Y);
     func_800E18A0_A08E30(sobj, SP_TEXSHUF | SP_TRANSPARENT);
     func_800E1930_A08EC0(1, 0xFF, 0xFF, 0xFF, 17.0f / 120.0f);
     omDeleteGObj(gobj);
@@ -564,8 +661,8 @@ void func_800E28CC_A09E5C(void) {
 }
 
 void func_800E2BD8_A0A168(u8 arg0) {
-    auSetBGMVolume(0, 0x7F00);
-    auSetBGMVolume(1, 0x7F00);
+    auSetBGMVolume(0, AU_MAX_BGM_VOLUME);
+    auSetBGMVolume(1, AU_MAX_BGM_VOLUME);
     auPlaySong(0, 0x17);
 
     if (arg0 == 0xD) {
@@ -732,7 +829,7 @@ s32 func_800E30EC_A0A67C(s8 arg0) {
             func_800E1AD4_A09064();
         }
 
-        if (D_800E82E8_A0F878 >= 1800 && D_800BF051 == 0) {
+        if (MENU_IDLE_TIMED_OUT()) {
             func_800E1B78_A09108(false);
             if (arg0 == 0xF) {
                 ret = 0xB;
@@ -800,6 +897,28 @@ void func_800E3240_A0A7D0(GObj* gobj) {
     }
 }
 
+/* The Snap Station's Gallery option is a different image */
+#ifdef VERSION_STATION
+#define MENU_GALLERY_X 112
+#else
+#define MENU_GALLERY_X 116
+#endif
+
+/* Puts an option at x and the y of its row in the layout, unselected */
+#define SHOW_OPTION(gobj, x, row)                                                                     \
+    gobjs[ret] = gobj;                                                                                \
+    func_800E18FC_A08E8C(gobjs[ret]->data.sobj, MENU_CENTERED_X(gobjs[ret]->data.sobj, x), yVals.data[sp4E][row]); \
+    func_800E18AC_A08E3C(gobjs[ret]->data.sobj, true);                                                \
+    func_800E18E0_A08E70(gobjs[ret]->data.sobj, MENU_OPTION_RGB);                                     \
+    ret++
+
+/* The Gateway 64 leaves out the last option, the screen settings */
+#ifdef VERSION_GATEWAY
+#define SHOW_SCREEN_OPTION(row)
+#else
+#define SHOW_SCREEN_OPTION(row) SHOW_OPTION(D_800E82D8_A0F868, 128, row)
+#endif
+
 u8 func_800E33C8_A0A958(GObj** gobjs) {
     u8 ret;
     u8 sp4E;
@@ -807,7 +926,13 @@ u8 func_800E33C8_A0A958(GObj** gobjs) {
 
     ret = 0;
 
+#ifdef VERSION_STATION
+    if (D_800E82ED_A0F87D == 0 && D_800E80D0_A0F660 == true) {
+        sp4E = 3;
+    } else if (D_800E82ED_A0F87D == 0) {
+#else
     if (D_800E82ED_A0F87D == 0) {
+#endif
         sp4E = 0;
     } else if (D_800E80D0_A0F660 == false) {
         sp4E = 1;
@@ -816,68 +941,57 @@ u8 func_800E33C8_A0A958(GObj** gobjs) {
     }
 
     switch (sp4E) {
+#ifdef VERSION_STATION
+        case 3:
+            SHOW_OPTION(D_800E82CC_A0F85C, 127, 0);
+            SHOW_OPTION(D_800E82D4_A0F864, 112, 2);
+            SHOW_OPTION(D_800E82D8_A0F868, 128, 3);
+            break;
+#endif
         case 0:
-            gobjs[ret] = D_800E82CC_A0F85C;
-            func_800E18FC_A08E8C(gobjs[ret]->data.sobj, MENU_CENTERED_X(gobjs[ret]->data.sobj, 127), yVals.data[sp4E][ret]);
-            func_800E18AC_A08E3C(gobjs[ret]->data.sobj, true);
-            func_800E18E0_A08E70(gobjs[ret]->data.sobj, 0xC0, 0xC0, 0);
-            ret++;
-
-            gobjs[ret] = D_800E82D8_A0F868;
-            func_800E18FC_A08E8C(gobjs[ret]->data.sobj, MENU_CENTERED_X(gobjs[ret]->data.sobj, 128), yVals.data[sp4E][ret]);
-            func_800E18AC_A08E3C(gobjs[ret]->data.sobj, true);
-            func_800E18E0_A08E70(gobjs[ret]->data.sobj, 0xC0, 0xC0, 0);
-            ret++;
+            SHOW_OPTION(D_800E82CC_A0F85C, 127, ret);
+            SHOW_SCREEN_OPTION(ret);
             break;
         case 1:
-            gobjs[ret] = D_800E82CC_A0F85C;
-            func_800E18FC_A08E8C(gobjs[ret]->data.sobj, MENU_CENTERED_X(gobjs[ret]->data.sobj, 127), yVals.data[sp4E][ret]);
-            func_800E18AC_A08E3C(gobjs[ret]->data.sobj, true);
-            func_800E18E0_A08E70(gobjs[ret]->data.sobj, 0xC0, 0xC0, 0);
-            ret++;
-
-            gobjs[ret] = D_800E82D0_A0F860;
-            func_800E18FC_A08E8C(gobjs[ret]->data.sobj, MENU_CENTERED_X(gobjs[ret]->data.sobj, 128), yVals.data[sp4E][ret]);
-            func_800E18AC_A08E3C(gobjs[ret]->data.sobj, true);
-            func_800E18E0_A08E70(gobjs[ret]->data.sobj, 0xC0, 0xC0, 0);
-            ret++;
-
-            gobjs[ret] = D_800E82D8_A0F868;
-            func_800E18FC_A08E8C(gobjs[ret]->data.sobj, MENU_CENTERED_X(gobjs[ret]->data.sobj, 128), yVals.data[sp4E][ret]);
-            func_800E18AC_A08E3C(gobjs[ret]->data.sobj, true);
-            func_800E18E0_A08E70(gobjs[ret]->data.sobj, 0xC0, 0xC0, 0);
-            ret++;
+            SHOW_OPTION(D_800E82CC_A0F85C, 127, ret);
+            SHOW_OPTION(D_800E82D0_A0F860, 128, ret);
+            SHOW_SCREEN_OPTION(ret);
             break;
         case 2:
-            gobjs[ret] = D_800E82CC_A0F85C;
-            func_800E18FC_A08E8C(gobjs[ret]->data.sobj, MENU_CENTERED_X(gobjs[ret]->data.sobj, 127), yVals.data[sp4E][ret]);
-            func_800E18AC_A08E3C(gobjs[ret]->data.sobj, true);
-            func_800E18E0_A08E70(gobjs[ret]->data.sobj, 0xC0, 0xC0, 0);
-            ret++;
-
-            gobjs[ret] = D_800E82D0_A0F860;
-            func_800E18FC_A08E8C(gobjs[ret]->data.sobj, MENU_CENTERED_X(gobjs[ret]->data.sobj, 128), yVals.data[sp4E][ret]);
-            func_800E18AC_A08E3C(gobjs[ret]->data.sobj, true);
-            func_800E18E0_A08E70(gobjs[ret]->data.sobj, 0xC0, 0xC0, 0);
-            ret++;
-
-            gobjs[ret] = D_800E82D4_A0F864;
-            func_800E18FC_A08E8C(gobjs[ret]->data.sobj, MENU_CENTERED_X(gobjs[ret]->data.sobj, 116), yVals.data[sp4E][ret]);
-            func_800E18AC_A08E3C(gobjs[ret]->data.sobj, true);
-            func_800E18E0_A08E70(gobjs[ret]->data.sobj, 0xC0, 0xC0, 0);
-            ret++;
-
-            gobjs[ret] = D_800E82D8_A0F868;
-            func_800E18FC_A08E8C(gobjs[ret]->data.sobj, MENU_CENTERED_X(gobjs[ret]->data.sobj, 128), yVals.data[sp4E][ret]);
-            func_800E18AC_A08E3C(gobjs[ret]->data.sobj, true);
-            func_800E18E0_A08E70(gobjs[ret]->data.sobj, 0xC0, 0xC0, 0);
-            ret++;
+            SHOW_OPTION(D_800E82CC_A0F85C, 127, ret);
+            SHOW_OPTION(D_800E82D0_A0F860, 128, ret);
+            SHOW_OPTION(D_800E82D4_A0F864, MENU_GALLERY_X, ret);
+            SHOW_SCREEN_OPTION(ret);
             break;
     }
     return ret;
 }
 
 s32 func_800E37E8_A0AD78(s32 arg0, s8 arg1) {
+#ifdef VERSION_STATION
+    s32 i;
+
+    /* The fourth layout: Gallery and the screen settings come second and third */
+    for (i = 0; i < 4; i++) {
+        if (func_800BF574_5C414(i) == NULL) {
+            break;
+        }
+    }
+
+    if (D_800E82ED_A0F87D == 0 && i >= 4) {
+        switch (arg1) {
+            case 1:
+                auPlaySoundWithParams(0x42, 0x7FFF, 0x40, 1.0f, 0);
+                func_800E1B78_A09108(0);
+                return 9;
+            case 2:
+                auPlaySoundWithParams(0x42, 0x7FFF, 0x40, 1.0f, 0);
+                func_800E1B78_A09108(1);
+                return 8;
+        }
+    }
+
+#endif
     if (D_800E82ED_A0F87D == 0) {
         switch (arg1) {
             case 0:
@@ -892,12 +1006,19 @@ s32 func_800E37E8_A0AD78(s32 arg0, s8 arg1) {
     } else {
         switch (arg1) {
             case 0:
+#ifdef VERSION_STATION
+                /* The Snap Station does not ask: every game starts over */
+                func_800E1CAC_A0923C();
+                func_800E1B78_A09108(1);
+                return 6;
+#else
                 if (func_800E3E28_A0B3B8() == 6) {
                     func_800E1B78_A09108(1);
                     return 6;
                 } else {
                     return 4;
                 }
+#endif
             case 1:
                 auPlaySoundWithParams(0x40, 0x7FFF, 0x40, 1.0f, 0);
                 func_800E1B78_A09108(0);
@@ -952,7 +1073,7 @@ s32 func_800E3974_A0AF04(s8 arg0) {
             func_800E1AD4_A09064();
         }
 
-        if (D_800E82E8_A0F878 >= 1800 && D_800BF051 == 0) {
+        if (MENU_IDLE_TIMED_OUT()) {
             func_800E1B78_A09108(0);
             if (arg0 == 0xF) {
                 ret = 11;
@@ -965,7 +1086,7 @@ s32 func_800E3974_A0AF04(s8 arg0) {
         if (temp_v0->pressedButtons & STICK_SLOW_UP) {
             auPlaySoundWithParams(0x41, 0x7FFF, 0x40, 1.0f, 0);
             ohEndAllObjectProcesses(sp54[var_s0]);
-            func_800E18E0_A08E70((sp54[var_s0])->data.sobj, 0xC0, 0xC0, 0);
+            func_800E18E0_A08E70((sp54[var_s0])->data.sobj, MENU_OPTION_RGB);
             var_s0--;
             if (var_s0 < 0) {
                 var_s0 = temp_s3 - 1;
@@ -974,7 +1095,7 @@ s32 func_800E3974_A0AF04(s8 arg0) {
         } else if (temp_v0->pressedButtons & STICK_SLOW_DOWN) {
             auPlaySoundWithParams(0x41, 0x7FFF, 0x40, 1.0f, 0);
             ohEndAllObjectProcesses(sp54[var_s0]);
-            func_800E18E0_A08E70(sp54[var_s0]->data.sobj, 0xC0, 0xC0, 0);
+            func_800E18E0_A08E70(sp54[var_s0]->data.sobj, MENU_OPTION_RGB);
             var_s0++;
             var_s0 %= temp_s3;
             omCreateProcess(sp54[var_s0], func_800E3240_A0A7D0, 0, 1);
@@ -1071,7 +1192,7 @@ s32 func_800E3E28_A0B3B8(void) {
     cond = false;
     gobj->userData = NULL;
     omCreateProcess(gobj, func_800E3C7C_A0B20C, 0, 1);
-    auSetBGMVolume(1, 0x7F00);
+    auSetBGMVolume(1, AU_MAX_BGM_VOLUME);
     auPlaySong(1, 0x23);
     auSetBGMVolumeSmooth(0, 0x4000, 30);
     ohWait(30);
@@ -1183,7 +1304,7 @@ s32 func_800E426C_A0B7FC(s8 arg0) {
     func_800E18AC_A08E3C(sobj, true);
 
     while (true) {
-        if (D_800E82E8_A0F878 >= 1800 && D_800BF051 == 0) {
+        if (MENU_IDLE_TIMED_OUT()) {
             func_800E1B78_A09108(0);
             if (arg0 == 0xF) {
                 ret = 0xB;
@@ -1317,6 +1438,27 @@ void func_800E4634_A0BBC4(void) {
     gobj = omAddGObj(0xE, NULL, 0, 0x80000000);
     omCreateProcess(gobj, func_800E455C_A0BAEC, 0, 1);
 }
+
+#ifdef VERSION_GATEWAY
+/* Up and down on the D-pad together pause the rental time, left and right together resume it */
+void main_menu_gatewayPauseHandler(void) {
+    s32 running = main_menu_gatewayRunning;
+
+    if (running && (gContInputCurrentButtons & U_JPAD) && (gContInputCurrentButtons & D_JPAD)) {
+        gatewayPause();
+        running = false;
+    }
+    if (!running && (gContInputCurrentButtons & L_JPAD) && (gContInputCurrentButtons & R_JPAD)) {
+        main_menu_gatewayRunning = running;
+        gatewayResume();
+        running = true;
+    }
+    main_menu_gatewayRunning = running;
+    if (running) {
+        omUpdateAll();
+    }
+}
+#endif
 
 s32 func_800E4830_A0BDC0(s32 sceneId) {
     D_800E8198_A0F728 = VPK_VRAM - (s32) main_menu_VRAM_END;

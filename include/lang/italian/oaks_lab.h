@@ -94,7 +94,7 @@
 #define TEXT_LAB_SEE_SIGNS_PAGE "Innanzitutto consulta la\npagina \\hImmagini PKMN\\p!"
 
 /* After a course */
-#define TEXT_LAB_CHOOSE_GO_TO_COURSE "Stai andando bene,\n%s! Scegli\n\"\\hPercorsi\\p\"!"
+#define TEXT_LAB_CHOOSE_GO_TO_COURSE "Stai andando bene,\n%s! Scegli\n\"\\hPercorsi\\p\"!",
 #define TEXT_LAB_SPLIT_IN_PATH \
     "%s, hai visto? C'è un\nbivio per strada! Secondo le mie\nricerche dovrebbe condurre", \
     "ad un nuovo percorso che ho\ngià provveduto a collegare in\nLaboratorio. Vacci subito!",

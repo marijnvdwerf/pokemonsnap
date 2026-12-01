@@ -3,6 +3,17 @@
 
 #include "../window/window.h"
 
+/* The report's own buttons. Japan numbers its buttons differently (see enum Buttons). */
+enum ReportButtons {
+    BUTTON_SORT_BY_NUMBER = JP_ELSE(18, 13),
+    BUTTON_SORT_BY_NAME = JP_ELSE(19, 14),
+    BUTTON_SORT_BY_COURSE = JP_ELSE(24, 15),
+    BUTTON_SORT_BY_SCORE = JP_ELSE(25, 16),
+    BUTTON_PKMN_SIGNS = JP_ELSE(32, 18),
+    BUTTON_BEST_SHOT = JP_ELSE(42, 25),
+    BUTTON_VIEW = JP_ELSE(46, 29) /* Japan's is the Album's "みる" (BUTTON_ENLARGE) */
+};
+
 s32 func_801DCCF0_9D3660(s32);
 void func_801DDCD4_9D4644(s32);
 void func_801DE078_9D49E8(s32);

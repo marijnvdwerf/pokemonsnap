@@ -1,6 +1,9 @@
 #include "common.h"
 #include "ld_addrs.h"
 #include "camera_check.h"
+#ifdef VERSION_GATEWAY
+#include "app_render/gateway.h"
+#endif
 
 void func_camera_check_801DCA60(void);
 
@@ -28,10 +31,20 @@ ScreenSettings D_camera_check_801E4060 = {
     0x16A99,
 };
 
+#ifdef VERSION_GATEWAY
+/* The rental Gateway 64 can pause the game: up and down on the D-pad together pause it, left and right resume it */
+void camera_check_gatewayPauseHandler(void);
+s32 camera_check_gatewayRunning = 1;
+#endif
+
 SceneSetup D_camera_check_801E407C = {
     {
         0,
+#ifdef VERSION_GATEWAY
+        camera_check_gatewayPauseHandler,
+#else
         omUpdateAll,
+#endif
         omDrawAll,
         camera_check_VRAM_END,
         0,
@@ -114,9 +127,29 @@ void func_camera_check_801DCA60(void) {
     UIText_Initialize();
     func_80375284_848A34(3);
     func_80375284_848A34(2);
-    auSetBGMVolume(0, 0x7F00);
+    auSetBGMVolume(0, AU_MAX_BGM_VOLUME);
     func_camera_check_801DF938();
 }
+
+#ifdef VERSION_GATEWAY
+void camera_check_gatewayPauseHandler(void) {
+    s32 running = camera_check_gatewayRunning;
+
+    if (running && (gContInputCurrentButtons & U_JPAD) && (gContInputCurrentButtons & D_JPAD)) {
+        gatewayPause();
+        running = false;
+    }
+    if (!running && (gContInputCurrentButtons & L_JPAD) && (gContInputCurrentButtons & R_JPAD)) {
+        camera_check_gatewayRunning = running;
+        gatewayResume();
+        running = true;
+    }
+    camera_check_gatewayRunning = running;
+    if (running) {
+        omUpdateAll();
+    }
+}
+#endif
 
 s32 func_camera_check_801DCACC(s32 arg0) {
     gtlDisableNearClipping(1);

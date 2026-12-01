@@ -1600,7 +1600,7 @@ segments:
       height: 0x000020
   - start: 0x078260
     type: bin
-    name: 78260_en_ntsc
+    name: 78260_us
 - start: 0x07D3B0
   type: code
   name: pikachu1
@@ -1874,7 +1874,7 @@ segments:
     - - 0x086708
   - start: 0x086710
     type: bin
-    name: 86710_en_ntsc
+    name: 86710_us
 - start: 0x098470
   type: code
   name: zubat1
@@ -1929,7 +1929,7 @@ segments:
     - - 0x099700
   - start: 0x099700
     type: bin
-    name: 99700_en_ntsc
+    name: 99700_us
 - start: 0x099F70
   type: code
   name: bulbasaur1
@@ -2074,7 +2074,7 @@ segments:
       height: 0x000040
   - start: 0x09C4F0
     type: bin
-    name: 9C4F0_en_ntsc
+    name: 9C4F0_us
 - start: 0x0A74E0
   type: code
   name: beach_assets
@@ -2088,7 +2088,7 @@ segments:
     name: A74E0
   - start: 0x0A74F0
     type: databin
-    name: A74F0_en_ntsc
+    name: A74F0_us
   - start: auto
     type: c
     name: butterfree/textures
@@ -5816,7 +5816,7 @@ segments:
     name: world/blocks
   - start: 0x175FF0
     type: bin
-    name: 175FF0_en_ntsc
+    name: 175FF0_us
   - start: 0x180CF0
     type: .data
     name: computer/model
@@ -5852,7 +5852,7 @@ segments:
       name: model
   - start: 0x182390
     type: bin
-    name: 182390_en_ntsc
+    name: 182390_us
   - start: 0x188280
     type: .data
     name: textures_0
@@ -7943,7 +7943,7 @@ segments:
       name: anim_3
   - start: 0x1CEE60
     type: databin
-    name: 1CEE60_en_ntsc
+    name: 1CEE60_us
   - start: auto
     type: .bss
     name: world/world
@@ -8966,7 +8966,7 @@ segments:
     name: weepinbell/anim/material/anim_4
   - start: 0x1F5E80
     type: databin
-    name: 1F5E80_en_ntsc
+    name: 1F5E80_us
   - start: 0x220000
     type: .data
     name: grimer/textures
@@ -9750,7 +9750,7 @@ segments:
       name: anim_3
   - start: 0x246530
     type: databin
-    name: 246530_en_ntsc
+    name: 246530_us
   - start: 0x2492C0
     type: .data
     name: ditto/textures
@@ -11470,7 +11470,7 @@ segments:
     name: 29A190
   - start: 0x29A1A0
     type: databin
-    name: 29A1A0_en_ntsc
+    name: 29A1A0_us
   - start: auto
     type: c
     name: psyduck/textures
@@ -19372,7 +19372,7 @@ segments:
     name: squirtle/anim/material/anim_12
   - start: 0x3F63E0
     type: databin
-    name: 3F63E0_en_ntsc
+    name: 3F63E0_us
   - start: 0x425530
     type: .data
     name: graveler/textures
@@ -22626,7 +22626,7 @@ segments:
     name: mew/anim/material/anim_7
   - start: 0x4A8170
     type: databin
-    name: 4A8170_en_ntsc
+    name: 4A8170_us
   - start: 0x4D8CE0
     type: .data
     name: mew/textures
@@ -23192,12 +23192,12 @@ segments:
       header_rom: 0x5192E8
     - start: 0x519330
       type: snap_sprite
-      name: level_pause_en_ntsc
+      name: level_pause_ntsc
       symbol: level_pause
       header_rom: 0x51ADB0
     - start: 0x51ADF8
       type: snap_sprite
-      name: level_pause_intro_en_ntsc
+      name: level_pause_intro_ntsc
       symbol: level_pause_intro
       header_rom: 0x51C878
     - start: 0x51C8C0
@@ -23232,7 +23232,7 @@ segments:
       header_rom: 0x521DC8
     - start: 0x521E10
       type: snap_sprite
-      name: level_end_en_ntsc
+      name: level_end_ntsc
       symbol: level_end
       header_rom: 0x521F68
     - start: 0x521FB0
@@ -23388,7 +23388,7 @@ segments:
       header_rom: 0x52C420
     - start: 0x52C468
       type: snap_sprite
-      name: level_font_ntsc
+      name: level_font_en_ntsc
       symbol: level_font
       header_rom: 0x533A38
   - start: 0x533C00
@@ -26205,7 +26205,7 @@ segments:
     name: pikachu/code
   - start: 0x5EC3E0
     type: bin
-    name: 5EC3E0_en_ntsc
+    name: 5EC3E0_us
   - start: 0x5ED360
     type: .rodata
     name: sounds
@@ -27264,7 +27264,7 @@ segments:
     name: weepinbell/model
   - start: 0x648600
     type: bin
-    name: 648600_en_ntsc
+    name: 648600_us
   - start: 0x64A500
     type: .rodata
     name: 6401B0
@@ -29288,7 +29288,7 @@ segments:
     name: 6C9EB0
   - start: 0x6CA400
     type: bin
-    name: 6CA400_en_ntsc
+    name: 6CA400_us
   - start: auto
     type: c
     name: psyduck/model
@@ -32972,7 +32972,7 @@ segments:
     name: 7ABB10
   - start: 0x7ABCD0
     type: bin
-    name: 7ABCD0_en_ntsc
+    name: 7ABCD0_us
   - start: 0x7AD7C0
     type: .data
     name: sprites
@@ -33036,7 +33036,7 @@ segments:
       header_rom: 0x7C5A68
   - start: 0x7C5AB0
     type: bin
-    name: 7C5AB0_en_ntsc
+    name: 7C5AB0_us
   - start: auto
     type: c
     name: graveler/model
@@ -36959,7 +36959,8 @@ segments:
       header_rom: 0x9C9E00
     - start: 0x9C9E48
       type: snap_sprite
-      name: album_cursor
+      name: album_cursor_en
+      symbol: album_cursor
       header_rom: 0x9C9ED0
     - start: 0x9C9F18
       type: snap_sprite
@@ -37069,11 +37070,13 @@ segments:
       header_rom: 0x9E4AC0
     - start: 0x9E4B08
       type: snap_sprite
-      name: report_best_shot_left
+      name: report_best_shot_left_en
+      symbol: report_best_shot_left
       header_rom: 0x9E6140
     - start: 0x9E6188
       type: snap_sprite
-      name: report_best_shot_right
+      name: report_best_shot_right_en
+      symbol: report_best_shot_right
       header_rom: 0x9E77C0
     - start: 0x9E7808
       type: snap_sprite
@@ -37082,7 +37085,8 @@ segments:
       header_rom: 0x9E8BE8
     - start: 0x9E8C30
       type: snap_sprite
-      name: report_best_shot_bottom
+      name: report_best_shot_bottom_en
+      symbol: report_best_shot_bottom
       header_rom: 0x9EA010
     - start: 0x9EA058
       type: snap_sprite
@@ -37309,7 +37313,7 @@ segments:
     name: A0E190
   - start: 0xA0F660
     type: bin
-    name: A0F660_en_ntsc
+    name: A0F660_us
   - start: 0xA0F7B0
     type: .rodata
     name: A08E30
@@ -37348,7 +37352,7 @@ segments:
 - start: 0xA0F830
   type: vpk0
   name: main_menu_vpk0
-  dir: en_ntsc
+  dir: us
   align: 0x000010
 - - 0xA5CC46
 - start: 0xA5CC50
@@ -37393,7 +37397,8 @@ segments:
       header_rom: 0xA93348
     - start: 0xA93390
       type: snap_sprite
-      name: new_game_cursor
+      name: new_game_cursor_en
+      symbol: new_game_cursor
       header_rom: 0xA93418
   - start: auto
     type: .bss
@@ -37674,7 +37679,7 @@ segments:
 - start: 0xAEFC10
   type: bin
   name: audio/sbk
-  dir: ntsc
+  dir: en_ntsc
 - start: 0xAEFD3C
   type: bin
   name: audio/seq/AEFD3C
@@ -37727,6 +37732,7 @@ segments:
 - start: 0xAF7F88
   type: bin
   name: audio/seq/AF7F88
+  dir: en
 - start: 0xAF8A10
   type: bin
   name: audio/seq/AF8A10
@@ -37751,6 +37757,7 @@ segments:
 - start: 0xAFA7F8
   type: bin
   name: audio/seq/AFA7F8
+  dir: en
 - start: 0xAFA96C
   type: bin
   name: audio/seq/AFA96C
@@ -37791,6 +37798,7 @@ segments:
 - start: 0xAFEED8
   type: bin
   name: AFEED8
+  dir: en_ntsc
 - start: 0xAFEEE0
   type: bin
   name: audio/bank1
@@ -37810,5 +37818,5 @@ segments:
 - start: 0xF53540
   type: bin
   name: padding
-  dir: en_ntsc
+  dir: us
 - - 0x1000000

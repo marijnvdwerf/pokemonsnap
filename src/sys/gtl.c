@@ -57,7 +57,9 @@ s32 gtlDrawnFrameCounter = 0;
 UcodeInfo gtlD_80040CFC[] = { { NULL, NULL }, { NULL, NULL }, { gspF3DEX2_NoN_fifoTextStart, gspF3DEX2_NoN_fifoDataStart }, { NULL, NULL }, { NULL, NULL }, { NULL, NULL }, { NULL, NULL }, { NULL, NULL }, { gspL3DEX2_fifoTextStart, gspL3DEX2_fifoDataStart }, { NULL, NULL }, { NULL, NULL } };
 
 // BSS
+#ifndef VERSION_JP
 u8 gtlPadding[16];
+#endif
 OSMesg gtlGameTickQueueMsgs[4];
 OSMesgQueue gtlGameTickQueue;
 u16 gtlUpdateInterval;

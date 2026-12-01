@@ -35,29 +35,43 @@ enum UiFonts {
     FONT_12 = 12
 };
 
+/* Japan has more buttons, so its ids are different */
 enum Buttons {
     BUTTON_RETURN = 5,
-    BUTTON_GO_TO_LAB = 17,
-    BUTTON_DELETE = 19,
-    BUTTON_ENLARGE = 20,
-    BUTTON_22 = 22,
-    BUTTON_23 = 23,
-    BUTTON_24 = 24,
-    BUTTON_ARRANGE = 26,
-    BUTTON_COMMENT = 27,
-    BUTTON_CHECK = 28,
-    BUTTON_OPEN = 30,
-    BUTTON_RETURN_TO_COVER = 31,
-    BUTTON_MAX = 32,
-    BUTTON_SPLITTER = 34,
-    BUTTON_NONE = 35
+    BUTTON_GO_TO_LAB = JP_ELSE(30, 17),
+    BUTTON_DELETE = JP_ELSE(33, 19),
+    BUTTON_ENLARGE = JP_ELSE(46, 20),
+    BUTTON_22 = JP_ELSE(38, 22),
+    BUTTON_23 = JP_ELSE(39, 23),
+    BUTTON_24 = JP_ELSE(41, 24),
+    BUTTON_ARRANGE = JP_ELSE(43, 26),
+    BUTTON_COMMENT = JP_ELSE(44, 27),
+    BUTTON_CHECK = JP_ELSE(45, 28),
+    BUTTON_OPEN = JP_ELSE(47, 30),
+    BUTTON_RETURN_TO_COVER = JP_ELSE(49, 31),
+    BUTTON_MAX = JP_ELSE(51, 32),
+    BUTTON_SPLITTER = JP_ELSE(53, 34),
+    BUTTON_NONE = JP_ELSE(54, 35)
 };
 
+#ifdef VERSION_JP
+enum HeaderFlags {
+    HEADER_PREV = 1,
+    HEADER_SAVE_ALBUM = 2,
+    HEADER_SAVE_SIGN = 4,
+    HEADER_SAVE_REPORT = 8,
+    HEADER_NEXT = 16,
+    HEADER_TITLE = 32,
+    HEADER_COMPARE_PREVIOUS = 64,
+    HEADER_ALL = 127
+};
+#else
 enum HeaderFlags {
     HEADER_PREV = 1,
     HEADER_NEXT = 2,
     HEADER_TITLE = 4
 };
+#endif
 
 enum HeaderStates {
     PANEL_STATE_COLLAPSING = 0,
@@ -145,7 +159,9 @@ s32 UIText_SetFont(s32);
 void UIText_SetSpacing(s32, s32);
 void UIText_SetShadowOffset(s32);
 void UIText_SetPrintDelay(s32);
+#ifndef VERSION_JP
 void func_8036D4B4_840C64(s32, s32);
+#endif
 s32 UIText_GetStringWidth(char*);
 s32 UIText_GetCharsWidth(void);
 s32 func_8036D774_840F24(void);
@@ -189,6 +205,11 @@ void UILayout_CreateButtons(UIButton*);
 void UILayout_SetHeaderFlags(s32);
 void UILayout_ShowHeaderElement(s32);
 void UILayout_HideHeaderElement(s32);
+#ifdef VERSION_JP
+void func_8036D01C_8528CC(s32);
+void func_8036D024_8528D4(s32, s32);
+void func_8036D100_8529B0(s32 shifted);
+#endif
 void UILayout_ShowPanel(s32);
 char* UILayout_GetButtonText(UIButton*, s32);
 void UILayout_Init(void);
@@ -208,6 +229,9 @@ s32 func_803750CC_84887C(char*, char*);
 s32 func_8037519C_84894C(UIElement*, const char*, ...);
 s32 func_803751F8_8489A8(s32);
 void func_80375284_848A34(s32);
+#ifdef VERSION_JP
+char* func_80361020_8568D0(s32 course);
+#endif
 UIButton* UILayout_GetButtons(void);
 
 #if !defined(M2CTX) && !defined(PERMUTER)

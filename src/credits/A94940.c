@@ -13,163 +13,176 @@ s32 D_credits_801ED010;
 /* A line of the credits; "" leaves a line empty */
 #define CREDIT(text) { 50, 320.0f, text, 0 }
 
+/*
+ * The staff are the same in every language but Japanese, which has them in kana.
+ * Where the languages also differ in who is credited, the lines are in the language headers.
+ */
+
 Credit D_credits_801E8BA0[] = {
-    { 50, 240.0f, "POK" CHAR_E_ACUTE "MON SNAP Staff", 0 },
+    { 50, 240.0f, JP_ELSE("ポケモンスナップ　スタッフ", "POK" CHAR_E_ACUTE "MON SNAP Staff"), 0 },
     CREDIT(""),
     CREDIT(""),
     CREDIT(""),
     CREDIT(""),
-#ifdef VERSION_PAL
+/* US and the Snap Station start the staff two lines sooner */
+#if !defined(VERSION_US) && !defined(VERSION_STATION)
     CREDIT(""),
     CREDIT(""),
 #endif
-    CREDIT("JACK and BEANS"),
+    CREDIT(JP_ELSE("ジャック　アンド　ビーンズ", "JACK and BEANS")),
     CREDIT(""),
     CREDIT(""),
     CREDITS_EXTRA_SPACE
-    CREDIT("Director"),
+    CREDIT(JP_ELSE("ディレクター", "Director")),
     CREDIT(""),
-    CREDIT("Yoichi Yamamoto"),
-    CREDIT("Koji Inokuchi"),
-    CREDIT("Akira Takeshima"),
+    CREDIT(JP_ELSE("やまもと　よーいち", "Yoichi Yamamoto")),
+    CREDIT(JP_ELSE("いのくち　こうじ", "Koji Inokuchi")),
+    CREDIT(JP_ELSE("たけしま　あきら", "Akira Takeshima")),
     CREDIT(""),
     CREDIT(""),
-    CREDITS_EXTRA_SPACE
-    CREDIT("Designer"),
+    CREDITS_ROLE_SPACE
+    CREDIT(JP_ELSE("デザイナー", "Designer")),
     CREDIT(""),
-    CREDIT("Shigezo Kawase"),
-    CREDIT("Takeyuki Machida"),
-    CREDIT("Masanobu Yamamoto"),
-    CREDIT("Shizu Higashiyama"),
+    CREDIT(JP_ELSE("かわせ　しげぞー", "Shigezo Kawase")),
+    CREDIT(JP_ELSE("まちだ　たけゆき", "Takeyuki Machida")),
+    CREDIT(JP_ELSE("やまもと　まさのぶ", "Masanobu Yamamoto")),
+    CREDIT(JP_ELSE("ひがしやま　しず", "Shizu Higashiyama")),
     { 0, 0, NULL, 0 },
 };
 
 Credit D_credits_801E8D00[] = {
-    CREDIT("Sound Designer"),
+    CREDIT(JP_ELSE("サウンドデザイナー", "Sound Designer")),
     CREDIT(""),
     TEXT_CREDITS_SOUND_DESIGNERS
     CREDIT(""),
     CREDIT(""),
-    CREDITS_EXTRA_SPACE
-    CREDIT("Programmer"),
+    CREDITS_ROLE_SPACE
+    CREDIT(JP_ELSE("プログラマー", "Programmer")),
     CREDIT(""),
-    CREDIT("Yoshiaki Shinohara"),
-    CREDIT("Kazuki Sekimori"),
-    CREDIT("Jinji Horagai"),
-    CREDIT("Tomoyuki Sumi"),
-    CREDIT("Hirotaka Kato"),
-    CREDIT("Hideaki Kiko"),
+    CREDIT(JP_ELSE("しのはら　よしあき", "Yoshiaki Shinohara")),
+    CREDIT(JP_ELSE("せきもり　かずき", "Kazuki Sekimori")),
+    CREDIT(JP_ELSE("ほらがい　じんじ", "Jinji Horagai")),
+    CREDIT(JP_ELSE("すみ　ともゆき", "Tomoyuki Sumi")),
+    CREDIT(JP_ELSE("かとう　ひろたか", "Hirotaka Kato")),
+    CREDIT(JP_ELSE("きこう　ひであき", "Hideaki Kiko")),
     CREDIT(""),
     CREDIT(""),
-    CREDITS_EXTRA_SPACE
-    CREDIT("Technical Support"),
+    CREDITS_ROLE_SPACE
+    CREDIT(JP_ELSE("テクニカルサポート", "Technical Support")),
     CREDIT(""),
-    CREDIT("Makoto Kanai"),
+    CREDIT(JP_ELSE("かない　まこと", "Makoto Kanai")),
     { 0, 0, NULL, 0 },
 };
 
 Credit D_credits_801E8E30[] = {
-    CREDIT("Supervisor"),
+    CREDIT(JP_ELSE("スーパーバイザー", "Supervisor")),
     CREDIT(""),
-    CREDIT("Kensuke Tanabe"),
+    CREDIT(JP_ELSE("たなべ　けんすけ", "Kensuke Tanabe")),
     CREDIT(""),
     CREDIT(""),
-    CREDITS_EXTRA_SPACE
+    CREDITS_ROLE_SPACE
+/* The localization staff */
+#ifndef VERSION_JP
     TEXT_CREDITS_COORDINATION
     CREDIT(""),
     CREDIT(""),
     CREDIT(""),
-    CREDIT("N64 Modeling Center Tokyo"),
+#endif
+    CREDIT(JP_ELSE("６４モデリングセンターとうきょう", "N64 Modeling Center Tokyo")),
     CREDIT(""),
     CREDITS_SPARE_LINE
-    CREDIT("Super Duper Special Chief Designer"),
+    CREDIT(JP_ELSE("スーパースペシャルチーフデザイナー", "Super Duper Special Chief Designer")),
     CREDIT(""),
-    CREDIT("Benimaru \"ASHURA\" Ito"),
+    CREDIT(JP_ELSE("いとう　べにまる", "Benimaru \"ASHURA\" Ito")),
     CREDIT(""),
-    CREDIT("Takeshi Iizuka"),
-    CREDIT("Hiroshi Ishikawa"),
-    CREDIT("Takemi Ichikawa"),
-    CREDIT("Atsuko Ujiie"),
-    CREDIT("Ryuta Kusumi"),
-    CREDIT("Izuru Kumasaka"),
-    CREDIT("Toru Kurashige"),
-    CREDIT("Satomi Kokubo"),
-    CREDIT("Hitoshi Kobayashi"),
-    CREDIT("Mitsuteru Sato"),
-    CREDIT("Yuichi Sawayama"),
-    CREDIT("Hikaru Jinguji"),
-    CREDIT("Nachi Sugiyama"),
-    CREDIT("Jyungo Suzuki"),
-    CREDIT("Yoshiyuki Tagawa"),
-    CREDIT("Kazuo Yazawa"),
-    CREDIT("Akira Yamazaki"),
-    CREDIT("Shinichi Yoshikawa"),
+    CREDIT(JP_ELSE("いいづか　たけし", "Takeshi Iizuka")),
+    CREDIT(JP_ELSE("いしかわ　ひろし", "Hiroshi Ishikawa")),
+    CREDIT(JP_ELSE("いちかわ　たけみ", "Takemi Ichikawa")),
+    CREDIT(JP_ELSE("うじいえ　あつこ", "Atsuko Ujiie")),
+    CREDIT(JP_ELSE("くすみ　りゅーた", "Ryuta Kusumi")),
+    CREDIT(JP_ELSE("くまさか　いづる", "Izuru Kumasaka")),
+    CREDIT(JP_ELSE("くらしげ　とおる", "Toru Kurashige")),
+    CREDIT(JP_ELSE("こくぼ　さとみ", "Satomi Kokubo")),
+    CREDIT(JP_ELSE("こばやし　ひとし", "Hitoshi Kobayashi")),
+    CREDIT(JP_ELSE("さとう　みつてる", "Mitsuteru Sato")),
+    CREDIT(JP_ELSE("さわやま　ゆういち", "Yuichi Sawayama")),
+    CREDIT(JP_ELSE("じんぐうじ　ひかる", "Hikaru Jinguji")),
+    CREDIT(JP_ELSE("すぎやま　なち", "Nachi Sugiyama")),
+    CREDIT(JP_ELSE("すずき　じゅんご", "Jyungo Suzuki")),
+    CREDIT(JP_ELSE("たがわ　よしゆき", "Yoshiyuki Tagawa")),
+    CREDIT(JP_ELSE("やざわ　かずお", "Kazuo Yazawa")),
+    CREDIT(JP_ELSE("やまざき　あきら", "Akira Yamazaki")),
+    CREDIT(JP_ELSE("よしかわ　しんいち", "Shinichi Yoshikawa")),
     { 0, 0, NULL, 0 },
 };
 
 Credit D_credits_801E9080[] = {
-    CREDIT("Voice Actor"),
+    CREDIT(JP_ELSE("こえの　しゅつえん", "Voice Actor")),
     CREDIT(""),
     TEXT_CREDITS_VOICE_ACTORS
+#ifdef VERSION_JP
+    CREDIT("ほか"),
+#else
     CREDIT("and"),
     CREDIT("Others..."),
+#endif
     CREDIT(""),
     CREDIT(""),
     CREDITS_SPARE_LINE
-    CREDITS_EXTRA_SPACE
-    CREDIT("Special Thanks"),
+    CREDITS_CLOSING_SPACE
+    CREDIT(JP_ELSE("スペシャル　サンクス", "Special Thanks")),
     CREDIT(""),
-    CREDIT("Hiroyuki Jinnai"),
-    CREDIT("Gakuji Nomoto"),
-    CREDIT("Jyun Yamazaki"),
-    CREDIT("Chiharu Ito"),
-    CREDIT("Masayoshi Tanimura"),
-    CREDIT("Satoshi Ishida"),
-    CREDIT("Tetsuya Notoya"),
-    CREDIT("Chieko Obikane"),
-    CREDIT("Hisatoshi Takeuchi"),
-    CREDIT("Keita Oriuchi"),
+    CREDIT(JP_ELSE("じんない　ひろゆき", "Hiroyuki Jinnai")),
+    CREDIT(JP_ELSE("のもと　がくじ", "Gakuji Nomoto")),
+    CREDIT(JP_ELSE("やまざき　じゅん", "Jyun Yamazaki")),
+    CREDIT(JP_ELSE("いとう　ちはる", "Chiharu Ito")),
+    CREDIT(JP_ELSE("たにむら　まさよし", "Masayoshi Tanimura")),
+    CREDIT(JP_ELSE("いしだ　さとし", "Satoshi Ishida")),
+    CREDIT(JP_ELSE("のとや　てつや", "Tetsuya Notoya")),
+    CREDIT(JP_ELSE("おびかね　ちえこ", "Chieko Obikane")),
+    CREDIT(JP_ELSE("たけうち　ひさとし", "Hisatoshi Takeuchi")),
+    CREDIT(JP_ELSE("おりうち　けいた", "Keita Oriuchi")),
     CREDIT(""),
     CREDITS_EXTRA_SPACE
-    CREDIT("N64 Modeling Center Kyoto"),
-    CREDIT("System Development #2 (HAL)"),
-    CREDIT("HAL Debug Team"),
-    CREDIT("Super Mario Club"),
-    CREDIT("Creatures inc."),
-    CREDIT("GAME FREAK inc."),
+    CREDIT(JP_ELSE("６４モデリングセンターきょうと", "N64 Modeling Center Kyoto")),
+    CREDIT(JP_ELSE("ハルけん　システム２か", "System Development #2 (HAL)")),
+    CREDIT(JP_ELSE("ハルけん　デバッグチーム", "HAL Debug Team")),
+    CREDIT(JP_ELSE("スーパーマリオクラブ", "Super Mario Club")),
+    CREDIT(JP_ELSE("クリーチャーズ", "Creatures inc.")),
+    CREDIT(JP_ELSE("ゲームフリーク", "GAME FREAK inc.")),
     { 0, 0, NULL, 0 },
 };
 
 Credit D_credits_801E9260[] = {
-    CREDIT("Character Supervisor"),
+    CREDIT(JP_ELSE("キャラクターかんしゅう", "Character Supervisor")),
     CREDIT(""),
-    CREDIT("Yoichi Kotabe"),
-    CREDIT(""),
-    CREDIT(""),
-    CREDITS_EXTRA_SPACE
-    CREDIT(TEXT_POKEMON " Created by"),
-    CREDIT(""),
-    CREDIT("Satoshi Tajiri"),
+    CREDIT(JP_ELSE("こたべ　よういち", "Yoichi Kotabe")),
     CREDIT(""),
     CREDIT(""),
-    CREDITS_EXTRA_SPACE
-    CREDIT(TEXT_POKEMON " Producer"),
+    CREDITS_CLOSING_SPACE
+    CREDIT(JP_ELSE("ポケモンげんさくしゃ", TEXT_POKEMON " Created by")),
     CREDIT(""),
-    CREDIT("Tsunekaz Ishihara"),
-    CREDIT(""),
-    CREDIT(""),
-    CREDITS_EXTRA_SPACE
-    CREDIT("Producer"),
-    CREDIT(""),
-    CREDIT("Satoru Iwata"),
-    CREDIT("Kenji Miki"),
-    CREDIT("Shigeru Miyamoto"),
+    CREDIT(JP_ELSE("たじり　さとし", "Satoshi Tajiri")),
     CREDIT(""),
     CREDIT(""),
-    CREDITS_EXTRA_SPACE
-    CREDIT("Executive Producer"),
+    CREDITS_CLOSING_SPACE
+    CREDIT(JP_ELSE("ポケモンプロデューサー", TEXT_POKEMON " Producer")),
     CREDIT(""),
-    CREDIT("Hiroshi Yamauchi"),
+    CREDIT(JP_ELSE("いしはら　つねかず", "Tsunekaz Ishihara")),
+    CREDIT(""),
+    CREDIT(""),
+    CREDITS_CLOSING_SPACE
+    CREDIT(JP_ELSE("プロデューサー", "Producer")),
+    CREDIT(""),
+    CREDIT(JP_ELSE("いわた　さとる", "Satoru Iwata")),
+    CREDIT(JP_ELSE("みき　けんじ", "Kenji Miki")),
+    CREDIT(JP_ELSE("みやもと　しげる", "Shigeru Miyamoto")),
+    CREDIT(""),
+    CREDIT(""),
+    CREDITS_CLOSING_SPACE
+    CREDIT(JP_ELSE("エグゼクティブプロデューサー", "Executive Producer")),
+    CREDIT(""),
+    CREDIT(JP_ELSE("やまうち　ひろし", "Hiroshi Yamauchi")),
     { 0, 0, NULL, 0 },
 };
 
@@ -393,7 +406,11 @@ void func_credits_801DE35C(void) {
     }
 
     func_credits_801DD980();
+#if defined(VERSION_AU) || defined(VERSION_GATEWAY)
+    ohWait(120);
+#else
     ohWait(US_PAL(180, 60));
+#endif
     func_credits_801DD744();
     ohWait(180);
 
@@ -423,7 +440,7 @@ void func_credits_801DE734(GObj* arg0) {
 }
 
 void func_credits_801DE7B4(s32 arg0) {
-    auSetBGMVolume(0, 0x7F00);
+    auSetBGMVolume(0, AU_MAX_BGM_VOLUME);
     switch (arg0) {
         case 18:
             auPlaySong(0, 0xB);

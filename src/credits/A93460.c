@@ -2,6 +2,11 @@
 #include "ld_addrs.h"
 #include "../window/window.h"
 #include "credits.h"
+#ifdef VERSION_GATEWAY
+#include "app_render/gateway.h"
+
+extern s32 credits_gatewayRunning;
+#endif
 
 // .bss
 OSThread D_credits_801E9A90;
@@ -37,6 +42,27 @@ void func_credits_801DC9FC(void* arg1) {
     UIMem_Deallocate(arg1);
 }
 
+#ifdef VERSION_GATEWAY
+// Up and Down on the D-pad together pause the scene, Left and Right together resume it
+void credits_gatewayPauseHandler(void) {
+    s32 running = credits_gatewayRunning;
+
+    if (running && (gContInputCurrentButtons & U_JPAD) && (gContInputCurrentButtons & D_JPAD)) {
+        gatewayPause();
+        running = false;
+    }
+    if (!running && (gContInputCurrentButtons & L_JPAD) && (gContInputCurrentButtons & R_JPAD)) {
+        credits_gatewayRunning = running;
+        gatewayResume();
+        running = true;
+    }
+    credits_gatewayRunning = running;
+    if (running) {
+        omUpdateAll();
+    }
+}
+#endif
+
 void func_credits_801DCA1C(void* arg0) {
     void* sp34;
     s32 temp_v0;
@@ -67,7 +93,9 @@ s32 func_credits_801DCB24(s32 sceneId) {
     D_credits_801ECDA0 = sceneId;
     D_credits_801DEC40 = (uintptr_t) window_VRAM - (uintptr_t) credits_VRAM_END;
     gtlDisableNearClipping(1);
+#ifndef VERSION_JP
     gtlSetIntervals(1, 2);
+#endif
     osCreateMesgQueue(&D_credits_801ECC68, D_credits_801ECC40, ARRAY_COUNT(D_credits_801ECC40));
     osCreateThread(&D_credits_801E9A90, 0x64, func_credits_801DCA1C, NULL, &D_credits_801ECC40, 0x31);
     osStartThread(&D_credits_801E9A90);

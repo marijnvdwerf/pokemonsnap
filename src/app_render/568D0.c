@@ -13,6 +13,10 @@ typedef struct Struct_800BEFD8 {
 static Struct_800BEFD8 D_800BEF60[5];
 static Struct_800BEFD8 D_800BEFD8[5];
 
+/* The Japanese version starts the music and sound a little quieter */
+#define START_BGM_VOLUME AU_MAX_BGM_VOLUME
+#define START_SOUND_VOLUME AU_MAX_SOUND_VOLUME
+
 void func_800AAF20(void) {
     s32 i;
 
@@ -20,9 +24,9 @@ void func_800AAF20(void) {
     auSetBGMExtraReverb(BGM_PLAYER_MAIN, 0);
     auSetBGMExtraReverb(BGM_PLAYER_AUX, 0);
     auStopBGM();
-    auSetBGMVolume(BGM_PLAYER_MAIN, 0x7F00);
-    auSetBGMVolume(BGM_PLAYER_AUX, 0x7F00);
-    auSetSoundGlobalVolume(0x7F);
+    auSetBGMVolume(BGM_PLAYER_MAIN, START_BGM_VOLUME);
+    auSetBGMVolume(BGM_PLAYER_AUX, START_BGM_VOLUME);
+    auSetSoundGlobalVolume(START_SOUND_VOLUME);
     for (i = 0; i < 16; i++)
         auSetBGMChannelVolume(BGM_PLAYER_MAIN, i, 0x7F);
 }

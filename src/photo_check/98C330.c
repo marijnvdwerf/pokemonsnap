@@ -6,6 +6,11 @@
 #include "../window/window.h"
 
 #include "photo_check.h"
+#ifdef VERSION_GATEWAY
+#include "app_render/gateway.h"
+
+extern s32 photo_check_gatewayRunning;
+#endif
 
 
 // data
@@ -177,9 +182,26 @@ void func_801DCBF4_98C664(void) {
     func_800A7F68(1, 0x101);
     UIText_Initialize();
     auPlaySong(0, 0x10);
-    auSetBGMVolume(0, 0x7F00);
+    auSetBGMVolume(0, AU_MAX_BGM_VOLUME);
     func_801E3FFC_993A6C();
 }
+
+#ifdef VERSION_GATEWAY
+/* Up and down on the D-pad together pause the scene, left and right together resume it */
+void photo_check_gatewayPauseHandler(void) {
+    if (photo_check_gatewayRunning && (gContInputCurrentButtons & U_JPAD) && (gContInputCurrentButtons & D_JPAD)) {
+        gatewayPause();
+        photo_check_gatewayRunning = false;
+    }
+    if (!photo_check_gatewayRunning && (gContInputCurrentButtons & L_JPAD) && (gContInputCurrentButtons & R_JPAD)) {
+        gatewayResume();
+        photo_check_gatewayRunning = true;
+    }
+    if (photo_check_gatewayRunning) {
+        omUpdateAll();
+    }
+}
+#endif
 
 s32 func_801DCC74_98C6E4(s32 arg0) {
     UNUSED s32 pad[3];

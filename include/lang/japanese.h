@@ -1,0 +1,15 @@
+/* Japanese. One file per part of the game. */
+
+#include "lang/japanese/app_level.h"
+#include "lang/japanese/app_render.h"
+#include "lang/japanese/camera_check.h"
+#include "lang/japanese/credits.h"
+#include "lang/japanese/end_level.h"
+#include "lang/japanese/gallery.h"
+#include "lang/japanese/main_menu.h"
+#include "lang/japanese/menu_new_game.h"
+#include "lang/japanese/oaks_lab.h"
+#include "lang/japanese/photo_check.h"
+#include "lang/japanese/pokemon_album.h"
+#include "lang/japanese/pokemon_report.h"
+#include "lang/japanese/window.h"

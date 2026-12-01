@@ -2,6 +2,11 @@
 #include "common.h"
 #include "../window/window.h"
 #include "gallery.h"
+#ifdef VERSION_GATEWAY
+#include "app_render/gateway.h"
+
+extern s32 gallery_gatewayRunning;
+#endif
 
 // .bss
 s32 D_801EA7F0_A084B0;
@@ -109,7 +114,7 @@ void func_801DCDDC_9FAA9C(void) {
     UIText_Initialize();
     if (D_801EA7F0_A084B0 != 0) {
         auPlaySong(0, 0x22);
-        auSetBGMVolume(0, 0x7F00);
+        auSetBGMVolume(0, AU_MAX_BGM_VOLUME);
     }
     func_800A7F68(1, 0x101);
     func_801DF788_9FD448();
@@ -118,6 +123,23 @@ void func_801DCDDC_9FAA9C(void) {
 void func_801DCE90_9FAB50(void* arg0) {
     UIMem_Deallocate(arg0);
 }
+
+#ifdef VERSION_GATEWAY
+// Up and Down on the D-pad together pause the scene, Left and Right together resume it
+void gallery_gatewayPauseHandler(void) {
+    if (gallery_gatewayRunning && (gContInputCurrentButtons & U_JPAD) && (gContInputCurrentButtons & D_JPAD)) {
+        gatewayPause();
+        gallery_gatewayRunning = false;
+    }
+    if (!gallery_gatewayRunning && (gContInputCurrentButtons & L_JPAD) && (gContInputCurrentButtons & R_JPAD)) {
+        gatewayResume();
+        gallery_gatewayRunning = true;
+    }
+    if (gallery_gatewayRunning) {
+        omUpdateAll();
+    }
+}
+#endif
 
 s32 func_801DCEBC_9FAB7C(s32 arg0) {
     if (arg0 == SCENE_GALLERY) {

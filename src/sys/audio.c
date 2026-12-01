@@ -10,6 +10,7 @@
 #include "ucode.h"
 #include "versions.h"
 
+
 #define NUM_DMA_BUFFERS 4
 #define MAX_BUFFERS 50
 #define MAX_BUFFER_LENGTH 1024
@@ -253,12 +254,19 @@ s32 auCurrentFxType = 0;
 s32 auRestarting = 0;
 s32 auFrameCounter = 1;
 s16 auSampleCount[] = { 0, 0, 0, 0 };
-u8 auGlobalSoundVolume = 127;
+u8 auGlobalSoundVolume = AU_MAX_SOUND_VOLUME;
 u8 auGlobalSoundReverbAmt = 0;
-u32 D_800423E0 = 0x7F00;
+u32 D_800423E0 = AU_MAX_BGM_VOLUME;
+#ifdef VERSION_GATEWAY
+u8 auPaused = 0;
+#endif
 
-// PAL makes room for the longer audio frames at 50 Hz
-u8 auHeapBuffer[US_PAL(0x4B000, 0x4B000 + 0xC00)];
+// The PAL versions make room for the longer audio frames at 50 Hz; Gateway has the same heap
+#if defined(VIDEO_PAL) || defined(VERSION_GATEWAY)
+u8 auHeapBuffer[0x4B000 + 0xC00];
+#else
+u8 auHeapBuffer[0x4B000];
+#endif
 u32 D_80096250;
 ALHeap auHeap;
 void* auHeapBase;
@@ -842,7 +850,7 @@ void auCreatePlayers(void) {
     alInit(&auGlobals, &synConfig);
 
     // Samples per video frame; PAL runs at 50 Hz on a PAL TV
-#ifdef VERSION_PAL
+#ifdef VIDEO_PAL
     auFrequency = (s32) (synConfig.outputRate / (osTvType == OS_TV_PAL ? 50.0f : 60.0f)) + 1;
 #else
     auFrequency = (s32) (synConfig.outputRate / (f32) 60) + 1;
@@ -908,7 +916,7 @@ void auCreatePlayers(void) {
         auBGMPlayerStatus[i] = 0;
         auBGMSongId[i] = -1;
         auBGMVolTimer[i] = 0;
-        auBGMVolume[i] = 32512.0f;
+        auBGMVolume[i] = AU_MAX_BGM_VOLUME;
         auSongVolRate[i] = 0.0f;
     }
 }
@@ -983,6 +991,15 @@ void auThreadMain(UNUSED void* arg) {
                 auDataBuffers[bufferIndex][i + 1] = j;
             }
         }
+
+#ifdef VERSION_GATEWAY
+        // silence while the game is paused
+        if (auPaused) {
+            for (i = 0; i < 2 * auSampleCount[bufferIndex]; i++) {
+                auDataBuffers[bufferIndex][i] = 0;
+            }
+        }
+#endif
 
         osWritebackDCacheAll();
         osAiSetNextBuffer(auDataBuffers[bufferIndex], auSampleCount[bufferIndex] << 2);
@@ -1064,8 +1081,8 @@ void auThreadMain(UNUSED void* arg) {
                 auBGMVolume[i] += auSongVolRate[i];
                 if (auBGMVolume[i] < 0.0f) {
                     auBGMVolume[i] = 0.0f;
-                } else if (auBGMVolume[i] > 32512.0f) {
-                    auBGMVolume[i] = 32512.0f;
+                } else if (auBGMVolume[i] > AU_MAX_BGM_VOLUME) {
+                    auBGMVolume[i] = AU_MAX_BGM_VOLUME;
                 }
                 alCSPSetVol(auBGMPlayers[i], auBGMVolume[i]);
             }
@@ -1187,8 +1204,8 @@ void auStopSong(s32 playerId) {
 }
 
 void auSetBGMVolume(s32 playerID, u32 vol) {
-    if (vol > 0x7F00) {
-        vol = 0x7F00;
+    if (vol > AU_MAX_BGM_VOLUME) {
+        vol = AU_MAX_BGM_VOLUME;
     }
 
     alCSPSetVol(auBGMPlayers[playerID], vol);
@@ -1197,8 +1214,8 @@ void auSetBGMVolume(s32 playerID, u32 vol) {
 }
 
 void auSetBGMVolumeSmooth(s32 playerID, u32 vol, u32 time) {
-    if (vol > 0x7F00) {
-        vol = 0x7F00;
+    if (vol > AU_MAX_BGM_VOLUME) {
+        vol = AU_MAX_BGM_VOLUME;
     }
 
     if (time != 0) {
@@ -1357,8 +1374,8 @@ void auStopAllSounds(void) {
 }
 
 void func_80022C0C(u32 arg0) {
-    if (arg0 > 0x7F00) {
-        arg0 = 0x7F00;
+    if (arg0 > AU_MAX_BGM_VOLUME) {
+        arg0 = AU_MAX_BGM_VOLUME;
     }
     D_800423E0 = arg0;
 }
@@ -1462,6 +1479,12 @@ void func_8002311C(void) {
     osRecvMesg(&gThreadingQueue, NULL, OS_MESG_BLOCK);
 }
 
+#ifdef VERSION_GATEWAY
+void auSetPaused(u8 paused) {
+    auPaused = paused;
+}
+#endif
+
 s32 func_80023168(u32 soundID, u32 reverbAmt) {
     s32 i;
 
@@ -1528,8 +1551,8 @@ void auSetSoundGlobalVolume(u8 arg0) {
     s32 i;
     OSIntMask mask;
 
-    if (arg0 > 127) {
-        arg0 = 127;
+    if (arg0 > AU_MAX_SOUND_VOLUME) {
+        arg0 = AU_MAX_SOUND_VOLUME;
     }
 
     auGlobalSoundVolume = arg0;

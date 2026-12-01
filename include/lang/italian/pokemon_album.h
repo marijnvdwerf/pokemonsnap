@@ -18,9 +18,11 @@
 #define TEXT_ALBUM_PHOTO_BY "Foto di"
 #define TEXT_ALBUM_FOCUS "Soggetto"
 
-/* Deleting a photo */
-#define TEXT_ALBUM_DELETE_PROMPT "Cancellare questa foto?"
+/* Deleting a photo: the question and a blank line, then the answers under it */
+#define TEXT_ALBUM_DELETE_PROMPT "Cancellare questa foto?\n\n"
 #define TEXT_ALBUM_YES_NO "\\a Sì   \\b No"
 
 /* Images with text in them. The title is the French one. */
 #define IMG_ALBUM_TITLE "build/assets/pokemon_album/album_title_fr.png.inc.h"
+/* The comment's cursor, a bar */
+#define IMG_ALBUM_CURSOR "build/assets/pokemon_album/album_cursor_en.png.inc.h"

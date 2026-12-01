@@ -6,18 +6,94 @@ extern s32 D_camera_check_80208960 = 0;
 extern s32 D_camera_check_80208964 = 0;
 extern f32 D_camera_check_80208968 = 1.0f; // unused
 
+#ifdef VERSION_JP
+/* Japan has other buttons in the first table, and three more tables that nothing uses */
+char D_camera_check_jp_8020808C[] = "しゃしんを  ならべかえることが\nできます";
+char D_camera_check_jp_802080B4[] = "オンラインヘルプです";
+char D_camera_check_jp_802080CC[] = "いま  いってきた  コースに\nもういちど  しゃしんを\nとりなおしに  いきます";
+char D_camera_check_jp_80208118[] = "\\fマークをつけた  しゃしんを\nほぞん  します．";
+char D_camera_check_jp_80208148[] = "しゃしんを  のこさずに\nけんきゅうじょに  もどります";
+
+UIButton D_camera_check_8020896C[] = {
+    { 0, D_camera_check_jp_8020808C },
+    { 13, D_camera_check_jp_802080B4 },
+    { 14, D_camera_check_jp_802080CC },
+    { BUTTON_SPLITTER, NULL },
+    { 15, D_camera_check_jp_80208118 },
+    { BUTTON_NONE, NULL },
+};
+
+UIButton D_camera_check_jp_802081AC[] = {
+    { 27, "しんきレポート" },
+    { 28, "しんきオブジェ" },
+    { 29, "しんきアルバム" },
+    { BUTTON_SPLITTER, NULL },
+    { 30, "けんきゅうじょへ" },
+    { BUTTON_NONE, NULL },
+};
+
+UIButton D_camera_check_jp_802081DC[] = {
+    { 34, NULL },
+    { 35, NULL },
+    { BUTTON_NONE, NULL },
+};
+
+UIButton D_camera_check_jp_802081F4[] = {
+    { BUTTON_23, "はかせに  みせる  ポケモンの\nしゃしんを  えらぶぞ！" },
+    { BUTTON_SPLITTER, NULL },
+    { BUTTON_22, "\\mマークを  つけたしゃしんを\nはかせにみせるぞ・・・" },
+    { BUTTON_NONE, NULL },
+};
+
+/* What to say when choosing the pictures to save: how many more the Album can take */
+char D_camera_check_jp_80208214[] = "どの  しゃしんを  アルバムに\nのこしますか\n〜あと  %sまい  のこせます〜";
+char D_camera_check_jp_8020825C[] = "どの  しゃしんを  アルバムに\nのこしますか\n〜これいじょう  のこせません〜";
+#else
 UIButton D_camera_check_8020896C[] = {
     { BUTTON_23, TEXT_CAMERA_CHECK_CHOOSE_FOR_OAK },
     { BUTTON_SPLITTER, NULL },
+    /* The Snap Station prints stickers and has no Album: none of its menus has the button for it */
+#ifndef VERSION_STATION
     { BUTTON_24, TEXT_CAMERA_CHECK_CHOOSE_OAK_MARK_FIRST },
+#endif
     { BUTTON_22, TEXT_CAMERA_CHECK_SHOW_MARKED },
     { BUTTON_NONE, NULL },
 };
+#endif
+
+void (*D_camera_check_80249AA0)(s32, s32);
+UIButton* D_camera_check_80249AA4;
+UIButton* D_camera_check_80249AA8;
+char D_camera_check_80249AB0[128];
+
+#ifdef VERSION_JP
+/* Mode 1 writes into D_camera_check_80249AB0 how many more pictures the Album can take */
+void func_camera_check_801DE770(s32 mode) {
+    UNUSED s32 pad[2];
+    s32 count;
+
+    switch (mode) {
+        case 0:
+            break;
+        case 1:
+            if (func_camera_check_801E2E04() < 60) {
+                count = func_camera_check_801E2E04();
+                sprintf(D_camera_check_80249AB0, D_camera_check_jp_80208214,
+                        func_8037501C_8487CC("%d", -count - func_camera_check_801E2CC0() + 60));
+            } else {
+                sprintf(D_camera_check_80249AB0, D_camera_check_jp_8020825C);
+            }
+            break;
+    }
+}
+#endif
 
 UIButton D_camera_check_80208994[] = {
     { BUTTON_23, TEXT_CAMERA_CHECK_CHOOSE_FOR_OAK },
     { BUTTON_SPLITTER, NULL },
+#ifndef VERSION_STATION
     { BUTTON_24, TEXT_CAMERA_CHECK_CHOOSE_OAK_MARK_FIRST },
+#endif
     { BUTTON_22, TEXT_CAMERA_CHECK_SHOW_MARKED },
     { BUTTON_NONE, NULL },
 };
@@ -25,15 +101,12 @@ UIButton D_camera_check_80208994[] = {
 UIButton D_camera_check_802089BC[] = {
     { BUTTON_23, TEXT_CAMERA_CHECK_CHOOSE_FOR_OAK },
     { BUTTON_SPLITTER, NULL },
+#ifndef VERSION_STATION
     { BUTTON_24, TEXT_CAMERA_CHECK_CHOOSE_FOR_ALBUM },
+#endif
     { BUTTON_22, TEXT_CAMERA_CHECK_SHOW_MARKED },
     { BUTTON_NONE, NULL },
 };
-
-void (*D_camera_check_80249AA0)(s32, s32);
-UIButton* D_camera_check_80249AA4;
-UIButton* D_camera_check_80249AA8;
-char D_camera_check_80249AB0[128];
 
 UIButton* func_camera_check_801DF9B0(void) {
     if (!checkPlayerFlag(PFID_HAS_FINISHED_TUTORIAL)) {
@@ -46,11 +119,13 @@ UIButton* func_camera_check_801DF9B0(void) {
         D_camera_check_802089BC[0].text = TEXT_CAMERA_CHECK_CHOOSE_FOR_OAK;
     }
 
+#ifndef VERSION_STATION
     if (func_camera_check_801E2E04() != 0) {
         D_camera_check_802089BC[2].text = TEXT_CAMERA_CHECK_CHOOSE_FOR_ALBUM;
     } else {
         D_camera_check_802089BC[2].text = TEXT_CAMERA_CHECK_ALBUM_FULL_NO_SAVING;
     }
+#endif
     return D_camera_check_802089BC;
 }
 
@@ -283,7 +358,13 @@ void func_camera_check_801E0258(s32 arg0) {
     if (arg0 == 0) {
         func_camera_check_801DD6D0(D_camera_check_80208960 - (D_camera_check_80208960 % 6), 21);
     }
+#ifdef VERSION_JP
+    /* Japan also has the buttons to save in the header, and moves its next page arrow for the photo */
+    UILayout_HideHeaderElement(HEADER_ALL);
+    func_8036D100_8529B0(0);
+#else
     UILayout_HideHeaderElement(HEADER_PREV | HEADER_NEXT);
+#endif
 }
 
 void func_camera_check_801E02D0(void) {
@@ -293,13 +374,16 @@ void func_camera_check_801E02D0(void) {
     func_camera_check_801DE80C(1, D_camera_check_80208960, 0);
     func_camera_check_801DE288(func_camera_check_801E24D8(D_camera_check_80208960));
     func_camera_check_801DDD28(1);
+#ifdef VERSION_JP
+    func_8036D100_8529B0(1);
+#endif
 }
 
 void func_camera_check_801E0330(void) {
-    func_camera_check_801DDD28(0);
+    func_camera_check_801DDD28(JP_ELSE(1, 0));
     func_camera_check_801DE80C(0, D_camera_check_80208960, 0);
     func_camera_check_801DDA44(0);
-    UILayout_HideHeaderElement(HEADER_PREV | HEADER_NEXT | HEADER_TITLE);
+    UILayout_HideHeaderElement(JP_ELSE(HEADER_ALL, HEADER_PREV | HEADER_NEXT | HEADER_TITLE));
 }
 
 void func_camera_check_801E0374(void) {
@@ -731,6 +815,12 @@ s32 func_camera_check_801E0F10(void) {
                                 }
                                 break;
                             case 4:
+#ifdef LANG_JP
+                                if (prevMode != mode || prevPokemonName != pokemonName || prevNumPics != numPics) {
+                                    UIElement_Draw(func_camera_check_801DCB40());
+                                    func_8037519C_84894C(func_camera_check_801DCB40(), TEXT_CAMERA_CHECK_PICTURES_OF_PKMN_SEEN, CAMERA_CHECK_PICTURES_OF_PKMN_ARGS(numPics, pokemonName));
+                                }
+#else
                                 if (numPics < 2) {
                                     if (prevMode != mode || prevPokemonName != pokemonName || prevNumPics != numPics) {
                                         UIElement_Draw(func_camera_check_801DCB40());
@@ -740,8 +830,15 @@ s32 func_camera_check_801E0F10(void) {
                                     UIElement_Draw(func_camera_check_801DCB40());
                                     func_8037519C_84894C(func_camera_check_801DCB40(), TEXT_CAMERA_CHECK_PICTURES_OF_PKMN_SEEN, CAMERA_CHECK_PICTURES_OF_PKMN_ARGS(numPics, pokemonName));
                                 }
+#endif
                                 break;
                             case 5:
+#ifdef LANG_JP
+                                if (prevMode != mode || prevPokemonName != pokemonName || prevNumPics != numPics) {
+                                    UIElement_Draw(func_camera_check_801DCB40());
+                                    func_8037519C_84894C(func_camera_check_801DCB40(), TEXT_CAMERA_CHECK_PICTURES_OF_PKMN, CAMERA_CHECK_PICTURES_OF_PKMN_ARGS(numPics, pokemonName));
+                                }
+#else
                                 if (numPics < 2) {
                                     if (prevMode != mode || prevPokemonName != pokemonName || prevNumPics != numPics) {
                                         UIElement_Draw(func_camera_check_801DCB40());
@@ -751,6 +848,7 @@ s32 func_camera_check_801E0F10(void) {
                                     UIElement_Draw(func_camera_check_801DCB40());
                                     func_8037519C_84894C(func_camera_check_801DCB40(), TEXT_CAMERA_CHECK_PICTURES_OF_PKMN, CAMERA_CHECK_PICTURES_OF_PKMN_ARGS(numPics, pokemonName));
                                 }
+#endif
                                 break;
                             case 6:
                             case 7:
@@ -780,6 +878,12 @@ s32 func_camera_check_801E0F10(void) {
                                 }
                                 break;
                             case 13:
+#ifdef LANG_JP
+                                if (prevMode != mode || prevNumPics != numPics) {
+                                    UIElement_Draw(func_camera_check_801DCB40());
+                                    func_8037519C_84894C(func_camera_check_801DCB40(), TEXT_CAMERA_CHECK_SIGN_PICTURES_SEEN, numPics);
+                                }
+#else
                                 if (numPics <= 1) {
                                     if (prevMode != mode || prevNumPics != numPics) {
                                         UIElement_Draw(func_camera_check_801DCB40());
@@ -791,6 +895,7 @@ s32 func_camera_check_801E0F10(void) {
                                         func_8037519C_84894C(func_camera_check_801DCB40(), TEXT_CAMERA_CHECK_SIGN_PICTURES_SEEN, numPics);
                                     }
                                 }
+#endif
                                 break;
                         }
                         prevMode = mode;
@@ -916,7 +1021,7 @@ s32 func_camera_check_801E15B4(s32 arg0) {
 }
 
 s32 func_camera_check_801E1918(void) {
-#if defined(LANG_DE) || defined(LANG_IT)
+#if defined(LANG_DE) || defined(LANG_IT) || defined(LANG_JP)
     UnkStruct800BEDF8* temp_v0;
     UNUSED s32 pad;
     s32 sp5C;
@@ -944,6 +1049,9 @@ s32 func_camera_check_801E1918(void) {
     D_camera_check_80208960 -= D_camera_check_80208960 % 6;
     FocusMark_SetTargetSize(0x33, 0x26);
     func_camera_check_801DFCD4(NULL, &sp5C, &sp58, 0);
+#ifdef VERSION_JP
+    func_camera_check_801DE770(1);
+#endif
     UIElement_Draw(func_camera_check_801DCB40());
     UIElement_PrintText(func_camera_check_801DCB40(), D_camera_check_80249AB0);
     temp_s3 = func_camera_check_801E2E04();
@@ -962,8 +1070,8 @@ s32 func_camera_check_801E1918(void) {
             } else if (temp_s3 == temp_s0) {
                 UIElement_PrintText(func_camera_check_801DCB40(), TEXT_CAMERA_CHECK_DELETE_ALBUM_MARKS);
             } else {
-#if defined(LANG_DE)
-                /* "Bild(er)" fits any number */
+#if defined(LANG_DE) || defined(LANG_JP)
+                /* "Bild(er)" fits any number, and Japanese has no plural */
                 func_8037519C_84894C(func_camera_check_801DCB40(), TEXT_CAMERA_CHECK_WHICH_TO_SAVE, temp_s3 - temp_s0);
 #elif defined(LANG_IT)
                 /* One more is a sentence of its own */
@@ -1011,18 +1119,21 @@ s32 func_camera_check_801E1BD4(void) {
     sp30 = func_camera_check_801E2E04();
     UILayout_CreateButtons(func_camera_check_801DF9B0());
     if (checkPlayerFlag(PFID_HAS_FINISHED_TUTORIAL) == 0) {
-        UILayout_DisableButton(1, 0x18);
+        UILayout_DisableButton(1, BUTTON_24);
     }
     if (!func_camera_check_801E3140()) {
-        UILayout_DisableButton(1, 0x17);
+        UILayout_DisableButton(1, BUTTON_23);
     }
     if (sp30 == 0) {
-        UILayout_DisableButton(1, 0x18);
+        UILayout_DisableButton(1, BUTTON_24);
     }
     func_camera_check_801E0258(0);
     func_camera_check_801E0480();
     func_camera_check_801E3910(0);
     FocusMark_Show(true);
+#ifdef VERSION_JP
+    func_camera_check_801DE770(0);
+#endif
     ohWait(1);
 
     while (1) {
@@ -1033,7 +1144,7 @@ s32 func_camera_check_801E1BD4(void) {
 
             switch (D_camera_check_80249AA8[sp38].id) {
 
-                case 23:
+                case BUTTON_23:
                     if (func_camera_check_801E3140()) {
                         func_camera_check_801E31E4(1, 0);
                         func_camera_check_801DD630(D_camera_check_80208960 - (D_camera_check_80208960 % 6), 0x15);
@@ -1049,10 +1160,13 @@ s32 func_camera_check_801E1BD4(void) {
                     }
                     break;
 
-                case 24:
+                case BUTTON_24:
                     if ((checkPlayerFlag(PFID_HAS_FINISHED_TUTORIAL) != 0) && (sp30 != 0)) {
                         func_camera_check_801E1918();
                         auPlaySound(SOUND_ID_67);
+#ifdef VERSION_JP
+                        func_camera_check_801DE770(0);
+#endif
                         func_camera_check_801E0480();
                         func_camera_check_801DD630(D_camera_check_80208960 - (D_camera_check_80208960 % 6), 0x15);
                         FocusMark_SetTargetSize(0x3E, 0xD);
@@ -1060,7 +1174,7 @@ s32 func_camera_check_801E1BD4(void) {
                     }
                     break;
 
-                case 22:
+                case BUTTON_22:
                     return 4;
             }
         }
@@ -1076,7 +1190,7 @@ u32 func_camera_check_801E1EA4(void) {
     D_camera_check_80208960 = 0;
     func_camera_check_801E3C24(1);
     func_camera_check_801DD6D0(D_camera_check_80208960 - (D_camera_check_80208960 % 6), 0x15);
-    UILayout_DisableAllButtonsExcept(1, 0x16);
+    UILayout_DisableAllButtonsExcept(1, BUTTON_22);
     UIElement_Draw(func_camera_check_801DCB40());
     if (!func_camera_check_801E27FC()) {
         UIElement_PrintText(func_camera_check_801DCB40(), TEXT_CAMERA_CHECK_NO_PICTURES_FOR_OAK);
