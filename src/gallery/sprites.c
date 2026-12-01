@@ -1,7 +1,8 @@
 #include <common.h>
 #include <PR/sp.h>
+#include "lang.h"
 
-#include "build/assets/gallery/gallery_save_error.png.inc.h"
+#include IMG_GALLERY_SAVE_ERROR
 static u8 aligner_0[] = { 0, 0, 0, 0 };
 
 #include "build/assets/gallery/gallery_frame_vertical.png.inc.h"

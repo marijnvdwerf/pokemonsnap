@@ -27,6 +27,9 @@ u8 D_800E832B_A0F8BB;
 u32 D_800E832C_A0F8BC;
 extern GObj* D_800E82A8_A0F838;
 
+/* A time in frames, given at 60 Hz: PAL runs at 50 Hz, so its counts are 5/6 of the US ones */
+#define FRAMES(n) US_PAL(n, (n) * 5 / 6)
+
 extern Sprite D_803051F0_main_menu_vpk0;
 extern Sprite D_803072A0_main_menu_vpk0;
 extern Sprite D_80308A00_main_menu_vpk0;
@@ -72,7 +75,7 @@ void func_800E48E0_A0BE70(DObj* dobj, s32 arg1, f32 arg2) {
 void func_800E4960_A0BEF0(GObj* gobj) {
     while (true) {
         if (D_800E832B_A0F8BB == 5) {
-            if (D_800E832C_A0F8BC >= 3600.0) {
+            if (D_800E832C_A0F8BC >= FRAMES(3600.0)) {
                 D_800E832B_A0F8BB = 1;
             } else if (D_800BF051 == 0 && D_800E832C_A0F8BC > 1.0 && gContInputPressedButtons & (A_BUTTON | START_BUTTON)) {
                 D_800E832B_A0F8BB = 4;
@@ -99,38 +102,57 @@ void func_800E4AF8_A0C088(void) {
 }
 
 void func_800E4B4C_A0C0DC(GObj* arg0) {
+#ifdef VERSION_PAL
+    GObj* gobj;
+    OMCamera* cam;
+    f32 speed = 0.5f;
+    f32 unusedSpeed;
+
+    /* The animations advance once a frame, so on a 50 Hz TV they run faster to take as long */
+    if (osTvType == OS_TV_PAL) {
+        speed /= 0.8333333f;
+    }
+    gobj = D_800E82A8_A0F838;
+    cam = D_800E82A8_A0F838->data.cam;
+#else
     GObj* gobj = D_800E82A8_A0F838;
     OMCamera* cam = D_800E82A8_A0F838->data.cam;
+    f32 speed = 0.5f;
+#endif
 
     D_800E8308_A0F898->fnAnimCallback = func_800E48E0_A0BE70;
     D_800E830C_A0F89C->fnAnimCallback = func_800E48E0_A0BE70;
-    cam->animSpeed = 0.5f;
+    cam->animSpeed = speed;
     cam->perspMtx.persp.near = 47.0f;
+#ifdef VERSION_PAL
+    unusedSpeed = 0.5f;
+    unusedSpeed /= 0.8333333f;
+#endif
     animSetCameraAnimation(cam, &D_803A80D0_main_menu_vpk0, 0.0f);
     omCreateProcess(gobj, animUpdateCameraAnimation, 1, 1);
 
     animSetModelTreeAnimation(D_800E8300_A0F890, &D_80381D60_main_menu_vpk0, 0.0f);
-    animSetModelAnimationSpeed(D_800E8300_A0F890, 0.5f);
+    animSetModelAnimationSpeed(D_800E8300_A0F890, speed);
     animSetModelTreeTextureAnimation(D_800E8300_A0F890, &D_80385700_main_menu_vpk0, 0.0f);
-    animSetTextureAnimationSpeed(D_800E8300_A0F890, 0.5f);
+    animSetTextureAnimationSpeed(D_800E8300_A0F890, speed);
 
     animSetModelTreeAnimation(D_800E8304_A0F894, &D_803A1BE0_main_menu_vpk0, 0.0f);
-    animSetModelAnimationSpeed(D_800E8304_A0F894, 0.5f);
+    animSetModelAnimationSpeed(D_800E8304_A0F894, speed);
     animSetModelTreeTextureAnimation(D_800E8304_A0F894, &D_803A7F90_main_menu_vpk0, 0.0f);
-    animSetTextureAnimationSpeed(D_800E8304_A0F894, 0.5f);
+    animSetTextureAnimationSpeed(D_800E8304_A0F894, speed);
 
     animSetModelTreeAnimation(D_800E8308_A0F898, &D_80359B30_main_menu_vpk0, 0.0f);
-    animSetModelAnimationSpeed(D_800E8308_A0F898, 0.5f);
+    animSetModelAnimationSpeed(D_800E8308_A0F898, speed);
     animSetModelTreeTextureAnimation(D_800E8308_A0F898, &D_80359CD0_main_menu_vpk0, 0.0f);
-    animSetTextureAnimationSpeed(D_800E8308_A0F898, 0.5f);
+    animSetTextureAnimationSpeed(D_800E8308_A0F898, speed);
 
     animSetModelTreeAnimation(D_800E830C_A0F89C, &D_8038F9C0_main_menu_vpk0, 0.0f);
-    animSetModelAnimationSpeed(D_800E830C_A0F89C, 0.5f);
+    animSetModelAnimationSpeed(D_800E830C_A0F89C, speed);
     animSetModelTreeTextureAnimation(D_800E830C_A0F89C, &D_80393AE0_main_menu_vpk0, 0.0f);
-    animSetTextureAnimationSpeed(D_800E830C_A0F89C, 0.5f);
+    animSetTextureAnimationSpeed(D_800E830C_A0F89C, speed);
 
     animSetModelTreeAnimation(D_800E8310_A0F8A0, &D_80393DC0_main_menu_vpk0, 0.0f);
-    animSetModelAnimationSpeed(D_800E8310_A0F8A0, 0.5f);
+    animSetModelAnimationSpeed(D_800E8310_A0F8A0, speed);
 
     while (true) {
         ohWait(1);
@@ -204,7 +226,7 @@ void func_800E5130_A0C6C0(GObj* gobj) {
         sobj->sprite.red = sobj->sprite.green = sobj->sprite.blue = sobj->sprite.alpha = color;
     }
 
-    ohWait(180);
+    ohWait(FRAMES(180));
 
     for (color = 255.0f; color >= 8.5f; color -= 8.5f, ohWait(1)) {
         sobj->sprite.red = sobj->sprite.green = sobj->sprite.blue = sobj->sprite.alpha = color;
@@ -230,13 +252,13 @@ void func_800E5370_A0C900(GObj* arg0) {
 
     while (true) {
         switch (D_800E832C_A0F8BC) {
-            case 0xD2:
+            case FRAMES(210):
                 func_800E5330_A0C8C0(sobj1);
                 break;
-            case 0x1E0:
+            case FRAMES(480):
                 func_800E5330_A0C8C0(sobj0);
                 break;
-            case 0x2EE:
+            case FRAMES(750):
                 func_800E5330_A0C8C0(sobj2);
                 break;
         }
@@ -282,98 +304,98 @@ void func_800E5574_A0CB04(GObj* arg0) {
                 auSetBGMVolumeSmooth(1, 0x6400, 0x3C);
                 func_800AB700(D_800E82F4_A0F884, 0x2000, 0x4800, 60);
                 break;
-            case 0x46:
+            case FRAMES(70):
                 func_800AB700(D_800E82F4_A0F884, 0x4800, 0x2000, 600);
                 func_800AB41C(D_800E82F4_A0F884, 0x40, 0, 0x190);
                 break;
-            case 0x2EE:
+            case FRAMES(750):
                 auPlaySoundWithParams(0x18, 0x3800, 0, 1.0f, 0);
                 func_800AB700(D_800E82F4_A0F884, 0x2000, 0x400, 90);
                 break;
-            case 0x318:
+            case FRAMES(792):
                 auPlaySoundWithParams(0x18, 0x6800, 0x40, 1.0f, 0);
                 break;
-            case 0x348:
+            case FRAMES(840):
                 auPlaySoundWithParams(0x18, 0x3800, 0x7F, 1.0f, 0);
                 auStopSound(D_800E82F4_A0F884);
                 break;
-            case 0x370:
+            case FRAMES(880):
                 auPlaySoundWithParams(0x18, 0x2000, 0x40, 1.0f, 0);
                 break;
-            case 0x398:
+            case FRAMES(920):
                 auPlaySoundWithParams(0x18, 0x2000, 0x40, 1.0f, 0);
                 break;
-            case 0x3C0:
+            case FRAMES(960):
                 auPlaySoundWithParams(0x18, 0x3800, 0x40, 1.0f, 0);
                 break;
-            case 0x3E8:
+            case FRAMES(1000):
                 auPlaySoundWithParams(0x18, 0x4000, 0x40, 1.0f, 0);
                 break;
-            case 0x410:
+            case FRAMES(1040):
                 auPlaySoundWithParams(0x18, 0x3800, 0x40, 1.0f, 0);
                 break;
-            case 0x438:
+            case FRAMES(1080):
                 auPlaySoundWithParams(0x18, 0x4000, 0x40, 1.0f, 0);
                 break;
-            case 0x456:
+            case FRAMES(1110):
                 auPlaySoundWithParams(0x18, 0x3000, 0x40, 1.0f, 0);
                 break;
-            case 0x69A:
+            case FRAMES(1690):
                 D_800E82F8_A0F888 = auPlaySoundWithParams(0x12, 0x6800, 0x14, 1.0f, 0xA);
                 auSetBGMVolumeSmooth(1, 0, 30);
                 break;
-            case 0x6A4:
+            case FRAMES(1700):
                 func_800AB41C(D_800E82F8_A0F888, 0x18, 0x5E, 30);
                 break;
-            case 0x6CC:
+            case FRAMES(1740):
                 D_800E82FC_A0F88C = auPlaySoundWithParams(0x75, 0x3800, 40, 1.0f, 30);
                 break;
-            case 0x6D6:
+            case FRAMES(1750):
                 func_800AB41C(D_800E82FC_A0F88C, 0x2C, 0x7C, 0x14);
                 break;
-            case 0x726:
+            case FRAMES(1830):
                 auPlaySoundWithParams(0x12, 0x4000, 0x40, 0.9f, 0x14);
                 break;
-            case 0x744:
+            case FRAMES(1860):
                 break;
-            case 0x76C:
-            case 0x7A8:
-            case 0x7E4:
-            case 0x85C:
-            case 0x898:
-            case 0x8D4:
+            case FRAMES(1900):
+            case FRAMES(1960):
+            case FRAMES(2020):
+            case FRAMES(2140):
+            case FRAMES(2200):
+            case FRAMES(2260):
                 auPlaySoundWithParams(0, 0x7FFF, 0x40, 1.0f, 0xA);
                 break;
-            case 0x910:
+            case FRAMES(2320):
                 D_800E82F8_A0F888 = auPlaySoundWithParams(0x9B, 0x6000, 0x36, 0.7f, 40);
                 break;
-            case 0x91A:
+            case FRAMES(2330):
                 func_800AB41C(D_800E82F8_A0F888, 0x36, 0xE, 0x28);
                 break;
-            case 0x942:
+            case FRAMES(2370):
                 auPlaySoundWithParams(0x9B, 0x4800, 0x18, 0.7f, 0x14);
                 break;
-            case 0x96A:
+            case FRAMES(2410):
                 auPlaySoundWithParams(0x9B, 0x3C00, 0x5E, 1.0f, 30);
                 break;
-            case 0x992:
+            case FRAMES(2450):
                 auPlaySoundWithParams(0x9B, 0x2C00, 0xE, 0.7f, 30);
                 break;
-            case 0x9B0:
+            case FRAMES(2480):
                 auPlaySoundWithParams(0x9B, 0x2000, 0x54, 0.68f, 30);
                 break;
-            case 0x9D8:
+            case FRAMES(2520):
                 break;
-            case 0x9C4:
+            case FRAMES(2500):
                 auPlaySoundWithParams(0x9B, 0x1800, 0x2C, 0.65f, 40);
                 break;
-            case 0xAAA:
+            case FRAMES(2730):
                 auSetBGMVolumeSmooth(1, 0x6400, 120);
                 break;
-            case 0xD56:
+            case FRAMES(3414):
                 auPlaySoundWithParams(0x12, 0x1C00, 0x40, 0.9f, 30);
                 break;
-            case 0xE2C:
+            case FRAMES(3628):
                 break;
         }
 
@@ -439,12 +461,12 @@ void func_800E5D2C_A0D2BC(void) {
     }
 
     if (D_800E832B_A0F8BB == 1) {
-        func_800AB918(0x5A);
+        func_800AB918(FRAMES(90));
         func_800E1930_A08EC0(1, 0, 0, 0, 1.5f);
         auStopAllSounds();
         auStopBGM();
     } else if (D_800E832B_A0F8BB == 4) {
-        func_800AB918(0x1E);
+        func_800AB918(FRAMES(30));
         func_800E1930_A08EC0(1, 0, 0, 0, 0.5f);
         auStopAllSounds();
         auStopBGM();

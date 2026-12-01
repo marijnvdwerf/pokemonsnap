@@ -1,0 +1,15 @@
+/* Italian. One file per part of the game. */
+
+#include "lang/italian/app_level.h"
+#include "lang/italian/app_render.h"
+#include "lang/italian/camera_check.h"
+#include "lang/italian/credits.h"
+#include "lang/italian/end_level.h"
+#include "lang/italian/gallery.h"
+#include "lang/italian/main_menu.h"
+#include "lang/italian/menu_new_game.h"
+#include "lang/italian/oaks_lab.h"
+#include "lang/italian/photo_check.h"
+#include "lang/italian/pokemon_album.h"
+#include "lang/italian/pokemon_report.h"
+#include "lang/italian/window.h"

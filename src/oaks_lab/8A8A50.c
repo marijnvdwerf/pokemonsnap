@@ -1,4 +1,5 @@
 #include "common.h"
+#include "lang.h"
 #include "oaks_lab.h"
 #include "more_funcs/more_funcs.h"
 
@@ -153,12 +154,12 @@ s32 func_800E3774_8A8F94(void) {
     return ret;
 }
 
-const char D_801C5650_98AE70[] = "Press \\a to do it!";
-const char D_801C5664_98AE84[] = "Do you want to save\ntoday's trip?";
-const char D_801C5688_98AEA8[] = "Press \\a to do it!";
-const char D_801C569C_98AEBC[] = "Do you want to save\ntoday's trip?";
-const char D_801C56C0_98AEE0[] = "Press \\a to do it!";
-const char D_801C56D4_98AEF4[] = "Do you want to save\ntoday's trip?";
+const char D_801C5650_98AE70[] = TEXT_LAB_PRESS_A;
+const char D_801C5664_98AE84[] = TEXT_LAB_SAVE_TODAYS_TRIP;
+const char D_801C5688_98AEA8[] = TEXT_LAB_PRESS_A;
+const char D_801C569C_98AEBC[] = TEXT_LAB_SAVE_TODAYS_TRIP;
+const char D_801C56C0_98AEE0[] = TEXT_LAB_PRESS_A;
+const char D_801C56D4_98AEF4[] = TEXT_LAB_SAVE_TODAYS_TRIP;
 
 s32 func_800E37CC_8A8FEC(void) {
     s32 i;
@@ -170,7 +171,7 @@ s32 func_800E37CC_8A8FEC(void) {
     s32 numKinds;
     s32 numPics;
     s32 numPts;
-    char sp4C[0x18];
+    char sp4C[US_PAL(0x18, 0x1C)];
 
     sp78 = -1;
     sp80 = 0;
@@ -230,30 +231,64 @@ s32 func_800E37CC_8A8FEC(void) {
                     }
 
                     if (numPics != 0) {
-                        if (numPics == 1) {
-                            UIElement_PrintText(func_800E1B40_8A7360(), "Saved Picture");
+#ifdef LANG_IT
+                        /* One picture is written out ("una foto."), ending where the number would */
+                        if (numPics < 2) {
+                            UIElement_PrintText(func_800E1B40_8A7360(), TEXT_LAB_SAVED_PICTURE);
                         } else {
-                            UIElement_PrintText(func_800E1B40_8A7360(), "Saved Pictures");
+                            UIElement_PrintText(func_800E1B40_8A7360(), TEXT_LAB_SAVED_PICTURES);
                         }
-                        UIElement_SetTextPos(func_800E1B40_8A7360(), 124, 0);
                         if (numPics == 1) {
-                            sprintf(sp4C, "\\i%2d\\g picture", numPics);
+                            UIElement_SetTextPos(func_800E1B40_8A7360(), 124 - UIText_GetStringWidth(TEXT_LAB_ONE_PICTURE_WORD) + UIText_GetStringWidth("44"), 0);
                         } else {
-                            sprintf(sp4C, "\\i%2d\\g pictures", numPics);
+                            UIElement_SetTextPos(func_800E1B40_8A7360(), 124, 0);
+                        }
+                        if (numPics == 1) {
+                            sprintf(sp4C, TEXT_LAB_PICTURE_COUNT, numPics);
+                        } else {
+                            sprintf(sp4C, TEXT_LAB_PICTURES_COUNT, numPics);
                         }
                         UIElement_PrintText(func_800E1B40_8A7360(), sp4C);
                         UIElement_SetTextPos(func_800E1B40_8A7360(), 0, 16);
-                        UIElement_PrintText(func_800E1B40_8A7360(), "Space left for");
-                        UIElement_SetTextPos(func_800E1B40_8A7360(), 124, 16);
+                        UIElement_PrintText(func_800E1B40_8A7360(), TEXT_LAB_SPACE_LEFT_FOR);
                         spaceLeft = 60 - numPics;
                         if (spaceLeft == 1) {
-                            sprintf(sp4C, "\\i%2d\\g picture", spaceLeft);
+                            UIElement_SetTextPos(func_800E1B40_8A7360(), 124 - UIText_GetStringWidth(TEXT_LAB_ONE_PICTURE_WORD) + UIText_GetStringWidth("44"), 16);
                         } else {
-                            sprintf(sp4C, "\\i%2d\\g pictures", spaceLeft);
+                            UIElement_SetTextPos(func_800E1B40_8A7360(), 124, 16);
+                        }
+                        if (60 - numPics == 1) {
+                            sprintf(sp4C, TEXT_LAB_PICTURE_COUNT, spaceLeft);
+                        } else {
+                            sprintf(sp4C, TEXT_LAB_PICTURES_COUNT, spaceLeft);
                         }
                         UIElement_PrintText(func_800E1B40_8A7360(), sp4C);
+#else
+                        if (!PLURAL(numPics)) {
+                            UIElement_PrintText(func_800E1B40_8A7360(), TEXT_LAB_SAVED_PICTURE);
+                        } else {
+                            UIElement_PrintText(func_800E1B40_8A7360(), TEXT_LAB_SAVED_PICTURES);
+                        }
+                        UIElement_SetTextPos(func_800E1B40_8A7360(), 124, 0);
+                        if (!PLURAL(numPics)) {
+                            sprintf(sp4C, TEXT_LAB_PICTURE_COUNT, numPics);
+                        } else {
+                            sprintf(sp4C, TEXT_LAB_PICTURES_COUNT, numPics);
+                        }
+                        UIElement_PrintText(func_800E1B40_8A7360(), sp4C);
+                        UIElement_SetTextPos(func_800E1B40_8A7360(), 0, 16);
+                        UIElement_PrintText(func_800E1B40_8A7360(), TEXT_LAB_SPACE_LEFT_FOR);
+                        UIElement_SetTextPos(func_800E1B40_8A7360(), 124, 16);
+                        spaceLeft = 60 - numPics;
+                        if (!PLURAL(spaceLeft)) {
+                            sprintf(sp4C, TEXT_LAB_PICTURE_COUNT, spaceLeft);
+                        } else {
+                            sprintf(sp4C, TEXT_LAB_PICTURES_COUNT, spaceLeft);
+                        }
+                        UIElement_PrintText(func_800E1B40_8A7360(), sp4C);
+#endif
                     } else {
-                        UIElement_PrintText(func_800E1B40_8A7360(), "Use the \"\\hAlbum Mark\\p \\u\" in\nthe Camera Check mode to\nsave pictures in your Album.");
+                        UIElement_PrintText(func_800E1B40_8A7360(), TEXT_LAB_ALBUM_EMPTY);
                     }
                     break;
                 case 2:
@@ -266,15 +301,51 @@ s32 func_800E37CC_8A8FEC(void) {
                         }
                     }
                     UIElement_SetTextPos(func_800E1B40_8A7360(), 0, 0);
-                    UIElement_PrintText(func_800E1B40_8A7360(), "No. of PKMN seen");
+                    UIElement_PrintText(func_800E1B40_8A7360(), TEXT_LAB_PKMN_SEEN);
                     UIElement_SetTextPos(func_800E1B40_8A7360(), 0, 16);
-                    UIElement_PrintText(func_800E1B40_8A7360(), "Report Score");
-                    sprintf(sp4C, "\\i%8d\\g kind%s", numKinds, numKinds != 1 ? "s" : "");
+                    UIElement_PrintText(func_800E1B40_8A7360(), TEXT_LAB_REPORT_SCORE);
+#if defined(LANG_EN)
+                    sprintf(sp4C, TEXT_LAB_KINDS_COUNT, numKinds, PLURAL(numKinds) ? TEXT_LAB_KINDS_PLURAL : "");
                     UIElement_SetTextPos(func_800E1B40_8A7360(), 86, 0);
                     UIElement_PrintText(func_800E1B40_8A7360(), sp4C);
-                    sprintf(sp4C, "\\i%8d\\g pts", numPts);
+                    sprintf(sp4C, TEXT_LAB_POINTS_COUNT, numPts);
                     UIElement_SetTextPos(func_800E1B40_8A7360(), 86, 16);
                     UIElement_PrintText(func_800E1B40_8A7360(), sp4C);
+#elif defined(LANG_IT)
+                    /* Right-aligned to the box, as far left as the wider of the two needs. One kind is written out ("un tipo"). */
+                    sprintf(sp4C, TEXT_LAB_POINTS_COUNT, 0);
+                    spaceLeft = 191 - UIText_GetStringWidth(sp4C);
+                    if (numKinds == 1) {
+                        sprintf(sp4C, TEXT_LAB_ONE_KIND);
+                    } else {
+                        sprintf(sp4C, TEXT_LAB_KINDS_COUNT, numKinds);
+                    }
+                    if (191 - UIText_GetStringWidth(sp4C) < spaceLeft) {
+                        spaceLeft = 191 - UIText_GetStringWidth(sp4C);
+                    }
+                    if (numKinds == 1) {
+                        UIElement_SetTextPos(func_800E1B40_8A7360(), UIText_GetStringWidth("44444444") - UIText_GetStringWidth(TEXT_LAB_ONE_KIND_WORD) + spaceLeft, 0);
+                    } else {
+                        UIElement_SetTextPos(func_800E1B40_8A7360(), spaceLeft, 0);
+                    }
+                    UIElement_PrintText(func_800E1B40_8A7360(), sp4C);
+                    sprintf(sp4C, TEXT_LAB_POINTS_COUNT, numPts);
+                    UIElement_SetTextPos(func_800E1B40_8A7360(), spaceLeft, LAB_REPORT_SCORE_Y);
+                    UIElement_PrintText(func_800E1B40_8A7360(), sp4C);
+#else
+                    /* Right-aligned to the box, as far left as the wider of the two needs */
+                    sprintf(sp4C, TEXT_LAB_POINTS_COUNT, 0);
+                    spaceLeft = 191 - UIText_GetStringWidth(sp4C);
+                    sprintf(sp4C, TEXT_LAB_KINDS_COUNT, numKinds, PLURAL(numKinds) ? TEXT_LAB_KINDS_PLURAL : "");
+                    if (191 - UIText_GetStringWidth(sp4C) < spaceLeft) {
+                        spaceLeft = 191 - UIText_GetStringWidth(sp4C);
+                    }
+                    UIElement_SetTextPos(func_800E1B40_8A7360(), spaceLeft, 0);
+                    UIElement_PrintText(func_800E1B40_8A7360(), sp4C);
+                    sprintf(sp4C, TEXT_LAB_POINTS_COUNT, numPts);
+                    UIElement_SetTextPos(func_800E1B40_8A7360(), spaceLeft, LAB_REPORT_SCORE_Y);
+                    UIElement_PrintText(func_800E1B40_8A7360(), sp4C);
+#endif
                     break;
                 default:
                     UIElement_PrintText(func_800E1B40_8A7360(), UILayout_GetButtonText(func_800E3230_8A8A50(), D_80206B44_9CC364[sp80].id));
@@ -297,7 +368,7 @@ s32 func_800E3CE8_8A9508(void) {
     sp2C = func_800E1B40_8A7360();
     UIElement_Draw(sp2C);
     ohWait(1);
-    UIElement_PrintText(sp2C, "Shall I save your progress?\n\\a Yes!   \\b No!");
+    UIElement_PrintText(sp2C, TEXT_LAB_SAVE_PROMPT);
     func_800E3264_8A8A84(func_800AA740(0), &sp38);
     FocusMark_Show(false);
 
@@ -307,8 +378,9 @@ s32 func_800E3CE8_8A9508(void) {
             auPlaySoundWithParams(0xA0, 0x7FFF, 0x40, 0.75f, 0);
             auPlaySound(0x53);
             UIElement_Draw(sp2C);
-            UIElement_SetTextPos(sp2C, 0, 32);
-            UIElement_PrintText(sp2C, "\\eSaving...\\p");
+            /* PAL's warning not to switch off takes the whole box */
+            UIElement_SetTextPos(sp2C, 0, US_PAL(32, 0));
+            UIElement_PrintText(sp2C, TEXT_LAB_SAVING);
             ohWait(48);
             auSetBGMVolumeSmooth(0, 0, 30);
             ohWait(33);
@@ -321,13 +393,13 @@ s32 func_800E3CE8_8A9508(void) {
             auSetBGMVolumeSmooth(0, 0x7F00, 0x12);
             ohWait(21);
             UIElement_Draw(sp2C);
-            UIElement_PrintText(sp2C, "Would you like to keep going?\n\\a Yes!  \\b No!");
+            UIElement_PrintText(sp2C, TEXT_LAB_KEEP_GOING_PROMPT);
             while (1) {
                 temp_v1_2 = func_800AA38C(0)->pressedButtons;
                 if (temp_v1_2 & 0x4000) {
                     auPlaySound(0x53);
                     UIElement_Draw(sp2C);
-                    UIElement_PrintText(sp2C, "I'm looking forward to seeing\nyour new shots!");
+                    UIElement_PrintText(sp2C, TEXT_LAB_LOOKING_FORWARD);
                     ohWait(120);
                     D_80195894_95B0B4 = 8;
                     return 4;
@@ -355,6 +427,9 @@ s32 func_800E3ED4_8A96F4(void) {
     s32 temp_v1;
     char sp44[0x18];
     s32 var_s0;
+#ifdef VERSION_PAL
+    s32 x;
+#endif
 
     var_s0 = 0;
     D_80206B40_9CC360 = func_800E3230_8A8A50();
@@ -422,8 +497,14 @@ s32 func_800E3ED4_8A96F4(void) {
                 UIText_SetShadowOffset(1);
                 UIText_SetSpacing(-1, 3);
                 if (!checkPlayerFlag(PFID_11)) {
-                    UIElement_PrintText(func_800E1B40_8A7360(), "Should I take this course?\n\\a Let's go!   \\b Maybe later.");
+                    UIElement_PrintText(func_800E1B40_8A7360(), TEXT_LAB_TAKE_COURSE_PROMPT);
                 } else {
+#ifdef VERSION_PAL
+                    /* The scores are right-aligned to the box */
+                    sprintf(sp44, "\\k" TEXT_LAB_POINTS_COUNT, 0);
+                    x = UIText_GetStringWidth(sp44);
+                    x = MAX(0, 191 - x);
+#endif
                     temp_s1 = func_800E1B40_8A7360();
                     temp_s0 = func_803751F8_8489A8(D_80195894_95B0B4);
                     if (temp_s0 < func_800C0224_5D0C4(D_80195894_95B0B4)) {
@@ -432,9 +513,9 @@ s32 func_800E3ED4_8A96F4(void) {
                         UIElement_SetColor(temp_s1, UI_FOREGROUND, 255, 255, 255, 255);
                     }
                     UIElement_SetTextPos(temp_s1, 0, 0);
-                    UIElement_PrintText(temp_s1, "HI-SCORE");
-                    sprintf(sp44, "\\i%8d\\g pts", func_800C0224_5D0C4(D_80195894_95B0B4));
-                    UIElement_SetTextPos(temp_s1, 96, 0);
+                    UIElement_PrintText(temp_s1, TEXT_LAB_HI_SCORE);
+                    sprintf(sp44, TEXT_LAB_POINTS_COUNT, func_800C0224_5D0C4(D_80195894_95B0B4));
+                    UIElement_SetTextPos(temp_s1, US_PAL(96, x), 0);
                     UIElement_PrintText(temp_s1, sp44);
                     temp_s0 = func_803751F8_8489A8(D_80195894_95B0B4);
                     if (temp_s0 < func_800C0224_5D0C4(D_80195894_95B0B4)) {
@@ -443,9 +524,9 @@ s32 func_800E3ED4_8A96F4(void) {
                         UIElement_SetColor(temp_s1, UI_FOREGROUND, 255, 255, 0, 255);
                     }
                     UIElement_SetTextPos(temp_s1, 0, 16);
-                    UIElement_PrintText(temp_s1, "CHALLENGE SCORE");
-                    sprintf(sp44, "\\i%8d\\g pts", func_803751F8_8489A8(D_80195894_95B0B4));
-                    UIElement_SetTextPos(temp_s1, 96, 32);
+                    UIElement_PrintText(temp_s1, TEXT_LAB_CHALLENGE_SCORE);
+                    sprintf(sp44, TEXT_LAB_POINTS_COUNT, func_803751F8_8489A8(D_80195894_95B0B4));
+                    UIElement_SetTextPos(temp_s1, US_PAL(96, x), 32);
                     UIElement_PrintText(temp_s1, sp44);
                     UIElement_SetColor(temp_s1, UI_FOREGROUND, 255, 255, 255, 255);
                 }

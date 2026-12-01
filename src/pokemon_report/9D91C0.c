@@ -145,11 +145,20 @@ s32 func_801E2CF8_9D9668(UnkStruct800BEDF8* arg0, s32* arg1) {
     return 0;
 }
 
+/* PAL passes an argument (always 0) on to func_801E0DB4_9D7724, which does not use it */
+#ifdef VERSION_PAL
+s32 func_801E2EB0_9D9820(s32 arg0) {
+#else
 s32 func_801E2EB0_9D9820(void) {
+#endif
     UnkStruct800BEDF8* sp2C;
     UNUSED s32 pad;
 
+#ifdef VERSION_PAL
+    func_801E1378_9D7CE8(arg0);
+#else
     func_801E1378_9D7CE8();
+#endif
     func_800AA85C(0x18, 0xC);
     UILayout_CreateButtons(func_801E2850_9D91C0());
     FocusMark_SetTargetSize(0x3E, 0xC);
@@ -490,7 +499,11 @@ void func_801E3B18_9DA488(void) {
     while (true) {
         switch (sp18) {
             case 0:
+#ifdef VERSION_PAL
+                sp18 = func_801E2EB0_9D9820(0);
+#else
                 sp18 = func_801E2EB0_9D9820();
+#endif
                 break;
             case 1:
                 sp18 = func_801E3000_9D9970();
@@ -502,6 +515,9 @@ void func_801E3B18_9DA488(void) {
                 sp18 = func_801E38DC_9DA24C();
                 break;
             case 5:
+#ifdef VERSION_PAL
+            default:
+#endif
                 return;
         }
     }

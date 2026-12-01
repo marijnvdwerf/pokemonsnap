@@ -1,5 +1,6 @@
 #include <common.h>
 #include <PR/sp.h>
+#include "lang.h"
 
 #include "build/assets/photo_check/D_801E5850_9952C0.png.inc.h"
 static u8 aligner_0[] = { 0, 0, 0, 0 };
@@ -9,9 +10,9 @@ static u8 aligner_1[] = { 0, 0, 0, 0 };
 static u8 aligner_2[] = { 0, 0, 0, 0 };
 #include "build/assets/photo_check/photo_check_frame_horizontal.png.inc.h"
 static u8 aligner_3[] = { 0, 0, 0, 0 };
-#include "build/assets/photo_check/photo_check_title.png.inc.h"
+#include IMG_PHOTO_CHECK_TITLE
 static u8 aligner_4[] = { 0, 0, 0, 0 };
-#include "build/assets/photo_check/photo_check_new.png.inc.h"
+#include IMG_PHOTO_CHECK_NEW
 static u8 aligner_5[] = { 0, 0, 0, 0 };
 #include "build/assets/photo_check/photo_check_bg.png.inc.h"
 static u8 aligner_6[] = { 0, 0, 0, 0 };

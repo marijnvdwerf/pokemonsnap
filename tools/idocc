@@ -1,0 +1,93 @@
+#!/bin/sh
+# gcc-shaped front end for the game's C compiler, so that ccache can wrap it:
+#
+#   ccache tools/idocc <cflags> -c -o out.o in.c
+#
+# 1. Preprocess with IDO's own preprocessor (acpp), so that headers are part of the text.
+# 2. Compile that with asm-processor + IDO 7.1. asm-processor converts the text from UTF-8
+#    to the region's encoding: EUC-JP, or Latin-1 for the PAL versions.
+#
+# -E (how ccache asks for the text it uses as cache key) prints the result of 1.
+#
+# -MD -MF <file> writes the files the source includes to <file>, for ninja.
+#
+# Environment (set by the cc rule in build.ninja):
+#   IDOCC_AS   assembler command asm-processor uses for GLOBAL_ASM blocks
+
+dir=$(dirname "$0")
+probe=0
+encoding=EUC-JP
+out=
+src=
+depfile=
+ppargs=
+prev=
+for a in "$@"; do
+    case "$prev" in
+        -I | -D | -U) ppargs="$ppargs $prev $a" ;;
+        -o) out=$a ;;
+        -MF) depfile=$a ;;
+    esac
+    case "$a" in
+        -E) probe=1 ;;
+        -DVERSION_PAL) encoding=latin1 ;;
+    esac
+    case "$a" in
+        -I?* | -D?* | -U?*) ppargs="$ppargs $a" ;;
+        *.c) src=$a ;;
+    esac
+    prev=$a
+done
+
+preprocess() {
+    # -Wp,-+ : // comments
+    "$dir/ido7.1/cc" -E -acpp -Wp,-+ -nostdinc $ppargs "$src" > "$1" || return 1
+    if [ -n "$depfile" ]; then
+        # every file the preprocessor opened, from its # line markers
+        { printf 'obj:'; sed -n 's/^# [0-9]* "\(.*\)".*/\1/p' "$1" | sort -u | tr '\n' ' ' | sed 's/^/ /'; echo; } > "$depfile"
+    fi
+}
+
+if [ $probe = 1 ]; then
+    tmp=$(mktemp -t idocc.XXXXXX) || exit 1
+    preprocess "$tmp"
+    status=$?
+    if [ $status = 0 ]; then
+        cat "$tmp"
+        # The same text gives other bytes in another encoding, unless it is plain ASCII
+        LC_ALL=C grep -q '[^ -~[:space:]]' "$tmp" && echo "#pragma text_encoding $encoding"
+    fi
+    rm -f "$tmp"
+    exit $status
+fi
+
+# Keep the preprocessed file next to the object: compiler messages refer to it by name,
+# and its # line markers point back at the real source.
+pp="${out%.o}.i.c"
+preprocess "$pp" || exit 1
+
+# Replace the source in the arguments by the preprocessed file, and drop the dependency
+# options, which IDO does not know
+n=$#
+skip=0
+while [ $n -gt 0 ]; do
+    a=$1
+    shift
+    n=$((n - 1))
+    if [ $skip = 1 ]; then
+        skip=0
+        continue
+    fi
+    case "$a" in
+        -MD) continue ;;
+        -MF | -MT)
+            skip=1
+            continue
+            ;;
+    esac
+    [ "$a" = "$src" ] && a=$pp
+    set -- "$@" "$a"
+done
+
+exec "$dir/asm_proc/asm-processor" --input-enc=utf-8 --output-enc=$encoding "$dir/ido7.1/cc" -- \
+    ${IDOCC_AS:?IDOCC_AS is not set} -- "$@"

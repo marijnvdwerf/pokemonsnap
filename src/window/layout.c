@@ -1,169 +1,170 @@
 #include "common.h"
 #include "sp.h"
 #include "window.h"
+#include "lang.h"
 
-#include "build/assets/window/window_btn_rearrange.png.inc.h"
+#include IMG_WINDOW_BTN_REARRANGE
 
 static u8 aligner_a[] = { 0, 0, 0, 0 };
 
 __ALIGNER
 u8 D_80382D30_8564E0[] = {
-#include "assets/window/8564E0.png.bin.c"
+#include IMG_WINDOW_BTN_GO_TO_COURSE
 };
 
 __ALIGNER
 u8 D_80383C50_857400[] = {
-#include "assets/window/857400.png.bin.c"
+#include IMG_WINDOW_BTN_PKMN_REPORT
 };
 
 __ALIGNER
 u8 D_80384B70_858320[] = {
-#include "assets/window/858320.png.bin.c"
+#include IMG_WINDOW_BTN_PKMN_ALBUM
 };
 
 __ALIGNER
 u8 D_80385A90_859240[] = {
-#include "assets/window/859240.png.bin.c"
+#include IMG_WINDOW_BTN_SAVE
 };
 
 __ALIGNER
 u8 D_803869B0_85A160[] = {
-#include "assets/window/85A160.png.bin.c"
+#include IMG_WINDOW_BTN_RETURN
 };
 
 __ALIGNER
 u8 D_803878D0_85B080[] = {
-#include "assets/window/85B080.png.bin.c"
+#include IMG_WINDOW_BTN_BEACH
 };
 
 __ALIGNER
 u8 D_803887F0_85BFA0[] = {
-#include "assets/window/85BFA0.png.bin.c"
+#include IMG_WINDOW_BTN_TUNNEL
 };
 
 __ALIGNER
 u8 D_80389710_85CEC0[] = {
-#include "assets/window/85CEC0.png.bin.c"
+#include IMG_WINDOW_BTN_CAVE
 };
 
 __ALIGNER
 u8 D_8038A630_85DDE0[] = {
-#include "assets/window/85DDE0.png.bin.c"
+#include IMG_WINDOW_BTN_RIVER
 };
 
 __ALIGNER
 u8 D_8038B550_85ED00[] = {
-#include "assets/window/85ED00.png.bin.c"
+#include IMG_WINDOW_BTN_VOLCANO
 };
 
 __ALIGNER
 u8 D_8038C470_85FC20[] = {
-#include "assets/window/85FC20.png.bin.c"
+#include IMG_WINDOW_BTN_VALLEY
 };
 
 __ALIGNER
 u8 D_8038D390_860B40[] = {
-#include "assets/window/860B40.png.bin.c"
+#include IMG_WINDOW_BTN_RAINBOW_CLOUD
 };
 
 __ALIGNER
 u8 D_8038E2B0_861A60[] = {
-#include "assets/window/861A60.png.bin.c"
+#include IMG_WINDOW_BTN_PKMN_NO
 };
 
 __ALIGNER
 u8 D_8038F1D0_862980[] = {
-#include "assets/window/862980.png.bin.c"
+#include IMG_WINDOW_BTN_A_TO_Z
 };
 
 __ALIGNER
 u8 D_803900F0_8638A0[] = {
-#include "assets/window/8638A0.png.bin.c"
+#include IMG_WINDOW_BTN_COURSE
 };
 
 __ALIGNER
 u8 D_80391010_8647C0[] = {
-#include "assets/window/8647C0.png.bin.c"
+#include IMG_WINDOW_BTN_SCORE
 };
 
 __ALIGNER
 u8 D_80391F30_8656E0[] = {
-#include "assets/window/8656E0.png.bin.c"
+#include IMG_WINDOW_BTN_GO_TO_LAB
 };
 
 __ALIGNER
 u8 D_80392E50_866600[] = {
-#include "assets/window/866600.png.bin.c"
+#include IMG_WINDOW_BTN_PKMN_SIGN
 };
 
 __ALIGNER
 u8 D_80393D70_867520[] = {
-#include "assets/window/867520.png.bin.c"
+#include IMG_WINDOW_BTN_DELETE
 };
 
 __ALIGNER
 u8 D_80394C90_868440[] = {
-#include "assets/window/868440.png.bin.c"
+#include IMG_WINDOW_BTN_ENLARGE
 };
 
 __ALIGNER
 u8 D_80395BB0_869360[] = {
-#include "assets/window/869360.png.bin.c"
+#include IMG_WINDOW_BTN_SWAP
 };
 
 __ALIGNER
 u8 D_80396AD0_86A280[] = {
-#include "assets/window/86A280.png.bin.c"
+#include IMG_WINDOW_BTN_TO_PROF_OAK
 };
 
 __ALIGNER
 u8 D_803979F0_86B1A0[] = {
-#include "assets/window/86B1A0.png.bin.c"
+#include IMG_WINDOW_BTN_OAKS_MARK
 };
 
 __ALIGNER
 u8 D_80398910_86C0C0[] = {
-#include "assets/window/86C0C0.png.bin.c"
+#include IMG_WINDOW_BTN_ALBUM_MARK
 };
 
 __ALIGNER
 u8 D_80399830_86CFE0[] = {
-#include "assets/window/86CFE0.png.bin.c"
+#include IMG_WINDOW_BTN_BEST_SHOT
 };
 
 __ALIGNER
 u8 D_8039A750_86DF00[] = {
-#include "assets/window/86DF00.png.bin.c"
+#include IMG_WINDOW_BTN_ARRANGE
 };
 
 __ALIGNER
 u8 D_8039B670_86EE20[] = {
-#include "assets/window/86EE20.png.bin.c"
+#include IMG_WINDOW_BTN_COMMENT
 };
 
 __ALIGNER
 u8 D_8039C590_86FD40[] = {
-#include "assets/window/86FD40.png.bin.c"
+#include IMG_WINDOW_BTN_CHECK
 };
 
 __ALIGNER
 u8 D_8039D4B0_870C60[] = {
-#include "assets/window/870C60.png.bin.c"
+#include IMG_WINDOW_BTN_VIEW
 };
 
 __ALIGNER
 u8 D_8039E3D0_871B80[] = {
-#include "assets/window/871B80.png.bin.c"
+#include IMG_WINDOW_BTN_OPEN
 };
 
 __ALIGNER
 u8 D_8039F2F0_872AA0[] = {
-#include "assets/window/872AA0.png.bin.c"
+#include IMG_WINDOW_BTN_RETURN_TO_COVER
 };
 
 __ALIGNER
 u8 D_803A0210_8739C0[] = {
-#include "assets/window/8739C0.png.bin.c"
+#include IMG_WINDOW_BTN_PRINT
 };
 
 Bitmap D_803A1128_8748D8[] = {

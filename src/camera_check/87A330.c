@@ -2,14 +2,15 @@
 #include "camera_check.h"
 #include "more_funcs/more_funcs.h"
 #include "string.h"
+#include "lang.h"
 
-#include "build/assets/camera_check/camera_check_title.png.inc.h"
+#include IMG_CAMERA_CHECK_TITLE
 static u8 aligner_0[] = { 0, 0, 0, 0 };
-#include "build/assets/camera_check/camera_check_oak_title.png.inc.h"
+#include IMG_CAMERA_CHECK_OAK_TITLE
 static u8 aligner_1[] = { 0, 0, 0, 0 };
 #include "build/assets/camera_check/camera_check_background.png.inc.h"
 static u8 aligner_2[] = { 0, 0, 0, 0 };
-#include "build/assets/camera_check/camera_check_new_sm.png.inc.h"
+#include IMG_CAMERA_CHECK_NEW_SMALL
 static u8 aligner_3[] = { 0, 0, 0, 0 };
 #include "build/assets/camera_check/camera_check_good.png.inc.h"
 static u8 aligner_4[] = { 0, 0, 0, 0 };
@@ -27,7 +28,7 @@ static u8 aligner_9[] = { 0, 0, 0, 0 };
 static u8 aligner_10[] = { 0, 0, 0, 0 };
 #include "build/assets/camera_check/camera_check_container_t.png.inc.h"
 static u8 aligner_11[] = { 0, 0, 0, 0 };
-#include "build/assets/camera_check/camera_check_new.png.inc.h"
+#include IMG_CAMERA_CHECK_NEW
 static u8 aligner_12[] = { 0, 0, 0, 0 };
 #include "build/assets/camera_check/camera_check_frame_vertical.png.inc.h"
 static u8 aligner_13[] = { 0, 0, 0, 0 };
@@ -475,18 +476,28 @@ void func_camera_check_801DDB80(s32 arg0, s32 arg1, s32 arg2) {
     if (var_a2 != NULL) {
         func_camera_check_801DD238(&D_camera_check_802499C0[6], func_camera_check_801E2948(var_a2), arg2 | 0x10 | 0x20);
         if (!(arg2 & 0x40)) {
-            sp1C = "\\i    \\g I choose this!";
+            sp1C = US_PAL(TEXT_CAMERA_CHECK_LABEL_CHOSEN, "\\j\\g" TEXT_CAMERA_CHECK_LABEL_CHOSEN "\\k");
         }
     } else {
         func_camera_check_801DD238(&D_camera_check_802499C0[6], -1, arg2 | 0x10 | 0x20);
         if (!(arg2 & 0x40)) {
-            sp1C = "\\i    \\gAlready Shown";
+            sp1C = US_PAL(TEXT_CAMERA_CHECK_LABEL_ALREADY_SHOWN, "\\j\\g" TEXT_CAMERA_CHECK_LABEL_ALREADY_SHOWN "\\k");
         }
     }
+#ifdef LANG_EN
+    /* The English labels start with spaces of their own */
     if (!(arg2 & 0x40)) {
         UIElement_SetTextPos(D_camera_check_8024991C, 0, 2);
     }
     UIElement_SetTextPos(D_camera_check_8024991C, 0, 2);
+#else
+    /* The translations centre the label in its box */
+    if (54 - UIText_GetStringWidth(sp1C) / 2 < 0) {
+        UIElement_SetTextPos(D_camera_check_8024991C, 0, 2);
+    } else {
+        UIElement_SetTextPos(D_camera_check_8024991C, 54 - UIText_GetStringWidth(sp1C) / 2, 2);
+    }
+#endif
     UIElement_PrintText(D_camera_check_8024991C, sp1C);
     UIElement_SetState(D_camera_check_8024991C, UI_NORMAL);
 }
@@ -623,9 +634,9 @@ void* func_camera_check_801DDFC4(void) {
     UIText_SetSpacing(-1, 3);
     UIElement_SetFont(temp_v0_2, FONT_8);
     UIElement_SetTextPos(temp_v0_2, 0, 0);
-    UIElement_PrintText(temp_v0_2, "Course");
+    UIElement_PrintText(temp_v0_2, TEXT_CAMERA_CHECK_INFO_COURSE);
     UIElement_SetTextPos(temp_v0_2, 0, 28);
-    UIElement_PrintText(temp_v0_2, "Photo by");
+    UIElement_PrintText(temp_v0_2, TEXT_CAMERA_CHECK_INFO_PHOTO_BY);
 
     return temp_v0;
 }
@@ -648,8 +659,14 @@ void func_camera_check_801DE288(UnkIndigoHalibut* arg0) {
         UIElement_SetFont(temp_s0, FONT_8);
         levelName = getLevelName(arg0->unk_00->levelID);
         if (levelName == NULL) {
-            levelName = "ーーー";
+            levelName = US_PAL("ーーー", "---");
         }
+#if defined(LANG_DE) || defined(LANG_FR)
+        /* The Rainbow Cloud's name is too long for the box */
+        if (arg0->unk_00->levelID == SCENE_RAINBOW) {
+            levelName = TEXT_COURSE_RAINBOW_SHORT;
+        }
+#endif
         sprintf(sp48, "%s", levelName);
         UIElement_SetFont(temp_s0, FONT_8);
         UIElement_SetTextPos(temp_s0, 45 - UIText_GetStringWidth(sp48), 0xC);
@@ -663,9 +680,9 @@ void func_camera_check_801DE288(UnkIndigoHalibut* arg0) {
             levelName = sp48;
             if (func_camera_check_801E2EA0(arg0->unk_08)) {
                 if (arg0->unk_18_0x80000000) {
-                    levelName = "Sign?";
+                    levelName = TEXT_CAMERA_CHECK_SIGN_UNIDENTIFIED;
                 } else {
-                    levelName = "Sign";
+                    levelName = TEXT_CAMERA_CHECK_SIGN;
                 }
             }
         } else {
@@ -677,9 +694,9 @@ void func_camera_check_801DE288(UnkIndigoHalibut* arg0) {
         UIElement_PrintText(D_camera_check_80249918, levelName);
     } else {
         UIElement_SetTextPos(temp_s0, 0, 12);
-        UIElement_PrintText(temp_s0, "ーーーーー");
+        UIElement_PrintText(temp_s0, TEXT_CAMERA_CHECK_INFO_NONE);
         UIElement_SetTextPos(temp_s0, 0, 40);
-        UIElement_PrintText(temp_s0, "ーーーーー");
+        UIElement_PrintText(temp_s0, TEXT_CAMERA_CHECK_INFO_NONE);
     }
 }
 
@@ -696,7 +713,7 @@ void func_camera_check_801DE59C(UnkIndigoHalibut* arg0) {
     UIElement_FillRect(temp_s0, 0, 68, 83, 78, 0, 0, 0, 0);
     UIElement_FillRect(temp_s0, 0, 84, 83, 106, 0, 0, 0, 0);
     UIElement_SetTextPos(temp_s0, 0, 56);
-    UIElement_PrintText(temp_s0, "Score");
+    UIElement_PrintText(temp_s0, TEXT_CAMERA_CHECK_INFO_SCORE);
 
     if (sp6C) {
         UIText_SetShadowOffset(1);
@@ -704,8 +721,14 @@ void func_camera_check_801DE59C(UnkIndigoHalibut* arg0) {
         UIElement_SetFont(temp_s0, FONT_8);
         levelName = getLevelName(arg0->unk_00->levelID);
         if (levelName == NULL) {
-            levelName = "ーーー";
+            levelName = US_PAL("ーーー", "---");
         }
+#if defined(LANG_DE) || defined(LANG_FR)
+        /* The Rainbow Cloud's name is too long for the box */
+        if (arg0->unk_00->levelID == SCENE_RAINBOW) {
+            levelName = TEXT_COURSE_RAINBOW_SHORT;
+        }
+#endif
         sprintf(sp44, "%s", levelName);
         UIElement_SetTextPos(temp_s0, 45 - UIText_GetStringWidth(sp44), 12);
         UIElement_PrintText(temp_s0, sp44);
@@ -717,11 +740,11 @@ void func_camera_check_801DE59C(UnkIndigoHalibut* arg0) {
         UIElement_PrintText(temp_s0, sp44);
     } else {
         UIElement_SetTextPos(temp_s0, 0, 12);
-        UIElement_PrintText(temp_s0, "ーーーーー");
+        UIElement_PrintText(temp_s0, TEXT_CAMERA_CHECK_INFO_NONE);
         UIElement_SetTextPos(temp_s0, 0, 40);
-        UIElement_PrintText(temp_s0, "ーーーーー");
+        UIElement_PrintText(temp_s0, TEXT_CAMERA_CHECK_INFO_NONE);
         UIElement_SetTextPos(temp_s0, 0, 68);
-        UIElement_PrintText(temp_s0, "ーーーーー");
+        UIElement_PrintText(temp_s0, TEXT_CAMERA_CHECK_INFO_NONE);
     }
 }
 
@@ -861,6 +884,63 @@ void func_camera_check_801DEC84(void) {
     UIElement_Delete(D_camera_check_80249910);
 }
 
+/* Counts the pictures taken up to arg0 + 1: the whole sentence when it changes, otherwise only the number */
+#ifdef VERSION_PAL
+void func_camera_check_801DECCC(s32 arg0) {
+    UIElement* sp4C;
+    char sp24[0x28];
+    s32 x;
+
+    sp4C = D_camera_check_80249914;
+    switch (arg0) {
+#if defined(LANG_ES) || defined(LANG_IT)
+        /* The sentence for one picture stays as it is */
+        case 0:
+            break;
+#endif
+        case 1:
+        case 9:
+            UIElement_FillRectDefault(sp4C, 0, 0, 191, 14);
+            sprintf(sp24, TEXT_CAMERA_CHECK_PICTURES_TAKEN, arg0 + 1);
+            UIElement_SetTextPos(sp4C, 0, 0);
+            UIElement_PrintText(sp4C, sp24);
+            break;
+#if defined(LANG_DE)
+        case 0:
+            x = UIText_GetStringWidth(TEXT_CAMERA_CHECK_ONE_PICTURE_TAKEN_BEFORE_COUNT);
+            UIElement_FillRectDefault(sp4C, x, 0, x + 9, 14);
+            sprintf(sp24, "\\i%d\\g", arg0 + 1);
+            UIElement_SetTextPos(sp4C, x, 0);
+            UIElement_PrintText(sp4C, sp24);
+            break;
+#elif defined(LANG_EN) || defined(LANG_FR)
+        case 0:
+#endif
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+            x = CAMERA_CHECK_PICTURES_TAKEN_COUNT_X;
+            UIElement_FillRectDefault(sp4C, x, 0, x + 9, 14);
+            sprintf(sp24, "\\i%d\\g", arg0 + 1);
+            UIElement_SetTextPos(sp4C, x, 0);
+            UIElement_PrintText(sp4C, sp24);
+            break;
+        default:
+            x = CAMERA_CHECK_PICTURES_TAKEN_COUNT_X;
+            UIElement_FillRectDefault(sp4C, x, 0, x + 18, 14);
+            sprintf(sp24, "\\i%d\\g", arg0 + 1);
+            UIElement_SetTextPos(sp4C, x, 0);
+            UIElement_PrintText(sp4C, sp24);
+            break;
+    }
+    auPlaySound(0x5C);
+    ohWait(1);
+}
+#else
 void func_camera_check_801DECCC(s32 arg0) {
     UIElement* sp4C;
     char sp24[0x28];
@@ -870,7 +950,7 @@ void func_camera_check_801DECCC(s32 arg0) {
         case 1:
         case 9:
             UIElement_FillRectDefault(sp4C, 0, 0, 191, 14);
-            sprintf(sp24, "\\i%d\\g pictures have been taken.", arg0 + 1);
+            sprintf(sp24, TEXT_CAMERA_CHECK_PICTURES_TAKEN, arg0 + 1);
             break;
         case 0:
         case 2:
@@ -893,10 +973,17 @@ void func_camera_check_801DECCC(s32 arg0) {
     auPlaySound(0x5C);
     ohWait(1);
 }
+#endif
 
+/* The course's name, and its high score and challenge score */
+#ifdef LANG_EN
 void func_camera_check_801DEDEC(UIElement* arg0) {
     char* sp34;
+#ifdef VERSION_PAL
+    s32 pad[2];
+#else
     s32 pad;
+#endif
     s32 sp2C;
     s32 pad2;
 
@@ -904,17 +991,26 @@ void func_camera_check_801DEDEC(UIElement* arg0) {
     if (sp34 != NULL) {
         UIElement_Draw(arg0);
         UIElement_SetFont(arg0, FONT_12);
+#ifndef VERSION_PAL
         UIElement_SetTextPos(arg0, 54 - (strlen(sp34) * 3), 0);
+#endif
         UIText_SetShadowOffset(0);
         UIText_SetSpacing(0, 4);
         UIElement_SetColor(arg0, UI_BACKGROUND, 64, 64, 64, 0);
-        func_8037519C_84894C(arg0, "%s Course", sp34);
+#ifdef VERSION_PAL
+        UIElement_SetTextPos(arg0, 54 - (strlen(sp34) * 3), 0);
+#endif
+        func_8037519C_84894C(arg0, TEXT_CAMERA_CHECK_TITLE_COURSE, sp34);
         UIElement_SetFont(arg0, FONT_8);
         UIText_SetShadowOffset(1);
         UIText_SetSpacing(-1, 3);
         UIElement_SetColor(arg0, UI_BACKGROUND, 0, 0, 0, 0);
 
         if (checkPlayerFlag(PFID_11)) {
+#ifdef VERSION_PAL
+            /* What the translations measure to right-align the scores; English does not use it */
+            sprintf(D_camera_check_80249928, "\\j" TEXT_CAMERA_CHECK_RECORD_POINTS, 0);
+#endif
             sp2C = func_803751F8_8489A8(getLevelId());
             if (sp2C < func_800C0224_5D0C4(getLevelId())) {
                 UIElement_SetColor(arg0, UI_FOREGROUND, 255, 255, 0, 255);
@@ -922,8 +1018,8 @@ void func_camera_check_801DEDEC(UIElement* arg0) {
                 UIElement_SetColor(arg0, UI_FOREGROUND, 255, 255, 255, 255);
             }
             UIElement_SetTextPos(arg0, 0, 16);
-            UIElement_PrintText(arg0, "HI-SCORE");
-            sprintf(D_camera_check_80249928, "\\i%8d\\g pts", func_800C0224_5D0C4(getLevelId()));
+            UIElement_PrintText(arg0, TEXT_CAMERA_CHECK_HISCORE);
+            sprintf(D_camera_check_80249928, TEXT_CAMERA_CHECK_RECORD_POINTS, func_800C0224_5D0C4(getLevelId()));
             UIElement_SetTextPos(arg0, 85, 16);
             UIElement_PrintText(arg0, D_camera_check_80249928);
             sp2C = func_803751F8_8489A8(getLevelId());
@@ -933,26 +1029,110 @@ void func_camera_check_801DEDEC(UIElement* arg0) {
                 UIElement_SetColor(arg0, UI_FOREGROUND, 255, 255, 0, 255);
             }
             UIElement_SetTextPos(arg0, 0, 28);
-            UIElement_PrintText(arg0, "CHALLENGE SCORE");
-            sprintf(D_camera_check_80249928, "\\i%8d\\g pts", func_803751F8_8489A8(getLevelId()));
+            UIElement_PrintText(arg0, TEXT_CAMERA_CHECK_CHALLENGE_SCORE);
+            sprintf(D_camera_check_80249928, TEXT_CAMERA_CHECK_RECORD_POINTS, func_803751F8_8489A8(getLevelId()));
             UIElement_SetTextPos(arg0, 85, 28);
             UIElement_PrintText(arg0, D_camera_check_80249928);
             UIElement_SetColor(arg0, UI_FOREGROUND, 255, 255, 255, 255);
         }
     }
 }
+#else
+/* The translations centre the course's name and right-align the scores */
+void func_camera_check_801DEDEC(UIElement* arg0) {
+    char* sp34;
+    s32 scoreX;
+    char sp38[0x50];
+    UNUSED s32 pad;
+    s32 sp2C;
 
+    sp34 = getLevelName(getLevelId());
+    if (sp34 != NULL) {
+        UIElement_Draw(arg0);
+        UIElement_SetFont(arg0, FONT_12);
+        UIText_SetShadowOffset(0);
+        UIText_SetSpacing(0, 4);
+        UIElement_SetColor(arg0, UI_BACKGROUND, 64, 64, 64, 0);
+        sprintf(sp38, "%s", sp34);
+        if (76 - UIText_GetStringWidth(sp38) / 2 < 0) {
+            UIElement_SetTextPos(arg0, 0, 0);
+        } else {
+            UIElement_SetTextPos(arg0, 76 - UIText_GetStringWidth(sp38) / 2, 0);
+        }
+        func_8037519C_84894C(arg0, sp38);
+        UIElement_SetFont(arg0, FONT_8);
+        UIText_SetShadowOffset(1);
+        UIText_SetSpacing(-1, 3);
+        UIElement_SetColor(arg0, UI_BACKGROUND, 0, 0, 0, 0);
+
+        if (checkPlayerFlag(PFID_11)) {
+            sprintf(D_camera_check_80249928, "\\j" TEXT_CAMERA_CHECK_RECORD_POINTS, 0);
+            scoreX = 159 - UIText_GetStringWidth(D_camera_check_80249928);
+            sp2C = func_803751F8_8489A8(getLevelId());
+            if (sp2C < func_800C0224_5D0C4(getLevelId())) {
+                UIElement_SetColor(arg0, UI_FOREGROUND, 255, 255, 0, 255);
+            } else {
+                UIElement_SetColor(arg0, UI_FOREGROUND, 255, 255, 255, 255);
+            }
+            UIElement_SetTextPos(arg0, 0, 16);
+            UIElement_PrintText(arg0, TEXT_CAMERA_CHECK_HISCORE);
+            sprintf(D_camera_check_80249928, TEXT_CAMERA_CHECK_RECORD_POINTS, func_800C0224_5D0C4(getLevelId()));
+            UIElement_SetTextPos(arg0, scoreX, 16);
+            UIElement_PrintText(arg0, D_camera_check_80249928);
+            sp2C = func_803751F8_8489A8(getLevelId());
+            if (sp2C < func_800C0224_5D0C4(getLevelId())) {
+                UIElement_SetColor(arg0, UI_FOREGROUND, 255, 255, 255, 255);
+            } else {
+                UIElement_SetColor(arg0, UI_FOREGROUND, 255, 255, 0, 255);
+            }
+            UIElement_SetTextPos(arg0, 0, 28);
+            UIElement_PrintText(arg0, TEXT_CAMERA_CHECK_CHALLENGE_SCORE);
+            sprintf(D_camera_check_80249928, TEXT_CAMERA_CHECK_RECORD_POINTS, func_803751F8_8489A8(getLevelId()));
+            UIElement_SetTextPos(arg0, scoreX, 28);
+            UIElement_PrintText(arg0, D_camera_check_80249928);
+            UIElement_SetColor(arg0, UI_FOREGROUND, 255, 255, 255, 255);
+        }
+    }
+}
+#endif
+
+/* The pictures, the kinds of Pokémon and, once arg3 is set, the score of this course */
 void func_camera_check_801DF0D4(UIElement* arg0, UIElement* arg1, s32 arg2, s32 arg3) {
+#ifdef VERSION_PAL
+    s32 x;
+    char buffer[80];
+
+    /* The numbers end at the right edge, as far as the widest of them goes */
+    sprintf(buffer, "\\k" TEXT_CAMERA_CHECK_RESULT_POINTS, 0);
+    x = UIText_GetStringWidth(buffer);
+    sprintf(buffer, "\\k" TEXT_CAMERA_CHECK_RESULT_KINDS, 0);
+    if (x < UIText_GetStringWidth(buffer)) {
+        x = UIText_GetStringWidth(buffer);
+    }
+    x = MAX(0, 191 - x);
+#ifdef LANG_IT
+    x -= 16;
+#endif
+
+#endif
     UIElement_Draw(arg0);
     UIElement_SetTextPos(arg0, 0, 0);
-    UIElement_PrintText(arg0, "Pictures");
-    sprintf(D_camera_check_80249928, "\\i%10d\\g pts", func_camera_check_801E246C());
-    UIElement_SetTextPos(arg0, 56, 0);
+    UIElement_PrintText(arg0, TEXT_CAMERA_CHECK_RESULT_PICTURES);
+    sprintf(D_camera_check_80249928, TEXT_CAMERA_CHECK_RESULT_POINTS, func_camera_check_801E246C());
+    UIElement_SetTextPos(arg0, US_PAL(56, x), 0);
     UIElement_PrintText(arg0, D_camera_check_80249928);
     UIElement_SetTextPos(arg0, 0, 16);
-    UIElement_PrintText(arg0, "Pokεmon");
-    sprintf(D_camera_check_80249928, "\\i       x%2d\\g kinds", func_camera_check_801E2478());
-    UIElement_SetTextPos(arg0, 56, 16);
+    UIElement_PrintText(arg0, TEXT_POKEMON);
+#ifdef LANG_IT
+    if (func_camera_check_801E2478() == 1) {
+        sprintf(D_camera_check_80249928, TEXT_CAMERA_CHECK_RESULT_ONE_KIND, func_camera_check_801E2478());
+    } else {
+        sprintf(D_camera_check_80249928, TEXT_CAMERA_CHECK_RESULT_KINDS, func_camera_check_801E2478());
+    }
+#else
+    sprintf(D_camera_check_80249928, TEXT_CAMERA_CHECK_RESULT_KINDS, func_camera_check_801E2478());
+#endif
+    UIElement_SetTextPos(arg0, US_PAL(56, x), 16);
     UIElement_PrintText(arg0, D_camera_check_80249928);
 
     if (arg3) {
@@ -965,9 +1145,9 @@ void func_camera_check_801DF0D4(UIElement* arg0, UIElement* arg1, s32 arg2, s32 
             func_camera_check_801DEDEC(arg1);
         }
         UIElement_SetTextPos(arg0, 0, 32);
-        UIElement_PrintText(arg0, "Score");
-        sprintf(D_camera_check_80249928, "\\i%10d\\g pts", arg2);
-        UIElement_SetTextPos(arg0, 56, 32);
+        UIElement_PrintText(arg0, TEXT_CAMERA_CHECK_RESULT_SCORE);
+        sprintf(D_camera_check_80249928, TEXT_CAMERA_CHECK_RESULT_POINTS, arg2);
+        UIElement_SetTextPos(arg0, US_PAL(56, x), 32);
         UIElement_PrintText(arg0, D_camera_check_80249928);
         UIElement_SetColor(arg0, UI_FOREGROUND, 255, 255, 255, 255);
     }
@@ -1055,7 +1235,7 @@ void func_camera_check_801DF2D8(GObj* arg0) {
     gobj->data.sobj->sprite.x = 96;
     gobj->data.sobj->sprite.y = 42;
 
-    sp44 = UIElement_Create(128, 110, 160, 38, 0);
+    sp44 = UIElement_Create(CAMERA_CHECK_RECORDS_X, 110, 160, 38, 0);
     new_var = sp44;
     UIElement_SetColor(new_var, UI_FOREGROUND, 255, 255, 255, 255);
     UIElement_SetColor(sp44, UI_BACKGROUND, 0, 0, 0, 0);
@@ -1065,13 +1245,16 @@ void func_camera_check_801DF2D8(GObj* arg0) {
     temp_s0 = D_camera_check_80249914;
     UIText_SetPrintDelay(2);
     UIElement_SetTextPos(temp_s0, 0, 0);
-    UIElement_PrintText(temp_s0, "\\i1\\g picture has been taken.");
+    UIElement_PrintText(temp_s0, TEXT_CAMERA_CHECK_ONE_PICTURE_TAKEN);
     UIText_SetPrintDelay(0);
     func_camera_check_801E3EEC(func_camera_check_801DECCC);
     temp_s2 = func_camera_check_801E246C();
     temp_s1 = func_camera_check_801E2478() * temp_s2;
 
     if (checkPlayerFlag(PFID_11)) {
+#ifdef VERSION_PAL
+        func_80374F30_8486E0(temp_s0, true);
+#endif
         func_camera_check_801DF0D4(temp_s0, new_var, temp_s1, false);
         func_80374F30_8486E0(temp_s0, true);
         func_camera_check_801DF0D4(temp_s0, new_var, temp_s1, true);
@@ -1083,7 +1266,7 @@ void func_camera_check_801DF2D8(GObj* arg0) {
         UIElement_Draw(temp_s0);
         func_8036EB80_842330(0);
         UIText_SetPrintDelay(2);
-        UIElement_PrintText(temp_s0, "I can use the \"\\hAlbum Mark\\p \\u\"\nto save my favorite pictures\nin the Album.");
+        UIElement_PrintText(temp_s0, TEXT_CAMERA_CHECK_ALBUM_MARK_HINT);
         func_8036EB80_842330(1);
     }
 

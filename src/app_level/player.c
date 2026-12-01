@@ -1,6 +1,7 @@
 #include "common.h"
 #include "world/world.h"
 #include "app_level.h"
+#include "lang.h"
 
 enum CamMessageIds {
     MESSAGE_NONE = 0,
@@ -40,15 +41,15 @@ u8 aligner_0[] = { 0, 0, 0, 0, 0, 0, 0, 0 };
 #include "build/assets/app_level/level_viewfinder_shutter_top.png.inc.h"    // 508490
 #include "build/assets/app_level/level_viewfinder_shutter_bottom.png.inc.h" // 510B38
 #include "build/assets/app_level/level_viewfinder_frame.png.inc.h"          // 5191E0 white square
-#include "build/assets/app_level/level_pause.png.inc.h"                     // 519330 Pause
-#include "build/assets/app_level/level_pause_intro.png.inc.h"               // 51ADF8 Pause Pressed
-#include "build/assets/app_level/level_btn_quit_active.png.inc.h"           // 51C8C0 Quit Course
-#include "build/assets/app_level/level_btn_quit.png.inc.h"                  // 51D6F8 Quit Course Pressed
-#include "build/assets/app_level/level_btn_continue_active.png.inc.h"       // 51E530 Continue
-#include "build/assets/app_level/level_btn_continue.png.inc.h"              // 51F368 Continue Pressed
-#include "build/assets/app_level/level_btn_retry_active.png.inc.h"          // 5201A0 Retry
-#include "build/assets/app_level/level_btn_retry.png.inc.h"                 // 520FD8 Retry Pressed
-#include "build/assets/app_level/level_end.png.inc.h"                       // 521E10 END
+#include IMG_LEVEL_PAUSE                                                    // 519330 Pause
+#include IMG_LEVEL_PAUSE_INTRO                                              // 51ADF8 Pause Pressed
+#include IMG_LEVEL_BTN_QUIT_ACTIVE                                          // 51C8C0 Quit Course
+#include IMG_LEVEL_BTN_QUIT                                                 // 51D6F8 Quit Course Pressed
+#include IMG_LEVEL_BTN_CONTINUE_ACTIVE                                      // 51E530 Continue
+#include IMG_LEVEL_BTN_CONTINUE                                             // 51F368 Continue Pressed
+#include IMG_LEVEL_BTN_RETRY_ACTIVE                                         // 5201A0 Retry
+#include IMG_LEVEL_BTN_RETRY                                                // 520FD8 Retry Pressed
+#include IMG_LEVEL_END                                                      // 521E10 END
 #include "build/assets/app_level/level_warning.png.inc.h"                   // WARNING
 
 s32 gDirectionIndex = 2;
@@ -1187,12 +1188,12 @@ void showPokemonLabel(s32 pokemonID, s32 arg1, s32* arg2) {
         *arg2 = 0;
         pokemonName = getPokemonName(pokemonID);
         if (pokemonName != NULL) {
-            if (func_80350200_4F0610(pokemonID) && strcmp2(pokemonName, "？")) {
+            if (func_80350200_4F0610(pokemonID) && strcmp2(pokemonName, US_PAL("？", "\xA1\xA9"))) {
                 sprintf(sp40, "%s%s", pokemonName, D_80382D68_523178);
                 pokemonName = sp40;
             }
         } else {
-            pokemonName = "？";
+            pokemonName = US_PAL("？", "\xA1\xA9");
         }
         Msg_ShowMessage(pokemonName, 160, 200, 255, 255, 255, 255, 0, MSG_ALIGN_CENTER);
     }
@@ -1867,16 +1868,16 @@ void Tutorial_ShowMessage(s32 msgID) {
     if (msgID != 0) {
         switch (msgID) {
             case MESSAGE_PRESS_Z:
-                message = "Press \\z to aim.";
+                message = TEXT_LEVEL_TUTORIAL_AIM;
                 break;
             case MESSAGE_PRESS_A:
-                message = "Press \\a to shoot.";
+                message = TEXT_LEVEL_TUTORIAL_SHOOT;
                 break;
             case MESSAGE_TAKE_PICTURES:
-                message = "Try to take a lot of Pokεmon pictures!";
+                message = TEXT_LEVEL_TUTORIAL_TAKE_PICTURES;
                 break;
             case MESSAGE_USE_CONTROL_STICK:
-                message = "Please use the Control Stick.";
+                message = TEXT_LEVEL_TUTORIAL_CONTROL_STICK;
                 break;
         }
 
@@ -2132,7 +2133,7 @@ void processOutOfFilm(GObj* arg0) {
         spColor(&sobj2->sprite, 255, 255, 255, var_s2);
         ohWait(1);
     }
-    Msg_ShowMessage("You're out of film!", 160, 130, 255, 255, 255, 255, 5, MSG_ALIGN_CENTER);
+    Msg_ShowMessage(TEXT_LEVEL_OUT_OF_FILM, 160, 130, 255, 255, 255, 255, 5, MSG_ALIGN_CENTER);
     auStopBGM();
     auStopAllSounds();
     for (i = 0; i < 16; i++) {

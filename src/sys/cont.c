@@ -219,9 +219,10 @@ void contDetectDevices(void) {
             if (ret == 0 && contRamDataBlock[0x1F] == OS_PFS_CHECK_ID) {
                 sContDeviceTypes[i] = CONT_DEV_TYPE_NONE;
             } else {
-                for (j = 0; j < BLOCKSIZE; j++) {
-                    contRamDataBlock[j] = 0x85; // what does 0x85 mean?
-                }
+                // what does 0x85 mean? (the loop is on one line for PAL's codegen)
+                // clang-format off
+                for (j = 0; j < BLOCKSIZE; j++) { contRamDataBlock[j] = 0x85; }
+                // clang-format on
                 ret = __osContRamWrite(&contSIEvtQueue, i, CONT_BLOCK_DETECT, contRamDataBlock, 0);
                 if (ret == PFS_ERR_NEW_PACK) {
                     ret = __osContRamWrite(&contSIEvtQueue, i, CONT_BLOCK_DETECT, contRamDataBlock, 0);
@@ -236,6 +237,8 @@ void contDetectDevices(void) {
                     if (contPrinterQueue.msg == NULL) {
                         osCreateMesgQueue(&contPrinterQueue, contPrinterMessages, ARRAY_COUNT(contPrinterMessages));
                     }
+                    // PAL only recognizes a printer plugged in while the game runs; the paks only at boot
+#ifndef VERSION_PAL
                 } else if (osGbpakInit(&contSIEvtQueue, &contPfs[i], i) == 0) {
                     sContDeviceTypes[i] = CONT_DEV_TYPE_GAME_BOY_PAK;
                     if (contGameBoyPakQueue.msg == NULL) {
@@ -256,6 +259,7 @@ void contDetectDevices(void) {
                     for (j = 0; j < 0x10; j++) {
                         osPfsFileState(&contPfs[i], j, &contPfsGameNotes[i][j]);
                     }
+#endif
                 }
             }
         }

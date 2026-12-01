@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ld_addrs.h"
+#include "lang.h"
 
 #include "../window/window.h"
 
@@ -95,11 +96,7 @@ void func_801DC8C0_A084B0(void) {
     UIText_SetShadowOffset(1);
     UIText_SetSpacing(-1, 3);
     UIText_SetPrintDelay(0);
-    UIElement_PrintText(
-        sp28,
-        "ほれぼれする　しゃしんだね!\n"
-        "\\aつぎをみる　\\bもういいや\n"
-        "\\zメッセージを　けす・ひょうじ");
+    UIElement_PrintText(sp28, TEXT_END_LEVEL_AMAZING_PICTURE);
     UIElement_SetState(sp28, true);
     D_801DD258_A08E48 = sp28;
 }

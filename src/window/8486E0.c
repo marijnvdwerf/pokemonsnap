@@ -41,19 +41,25 @@ s32 func_80374F30_8486E0(UIElement* arg0, bool arg1) {
     return button;
 }
 
+/* Formats a number and writes its digits in the font's own characters, two-byte full-width ones in US */
 char* func_8037501C_8487CC(char* fmt, s32 value) {
     static char D_803A6FD0_87A780[16];
     static char* D_803A6FE0_87A790;
+#ifdef VERSION_PAL
+    static u8 D_803A6FE8_87A798[17];
+    static u8* D_803A700C_87A7BC;
+#else
     static s16 D_803A6FE8_87A798[17];
     static s16* D_803A700C_87A7BC;
+#endif
 
     sprintf(D_803A6FD0_87A780, fmt, value);
 
     for (D_803A6FE0_87A790 = D_803A6FD0_87A780, D_803A700C_87A7BC = D_803A6FE8_87A798; *D_803A6FE0_87A790; D_803A6FE0_87A790++, D_803A700C_87A7BC++) {
         if (*D_803A6FE0_87A790 >= '0' && *D_803A6FE0_87A790 <= '9') {
-            *D_803A700C_87A7BC = *D_803A6FE0_87A790 - '0' + (u16) '０';
+            *D_803A700C_87A7BC = *D_803A6FE0_87A790 - '0' + US_PAL((u16) '０', '0');
         } else {
-            *D_803A700C_87A7BC = '　';
+            *D_803A700C_87A7BC = US_PAL('　', ' ');
         }
     }
 

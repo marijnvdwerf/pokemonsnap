@@ -27,7 +27,7 @@ u8 gate_tex3_png[] = {
 
 __ALIGNER
 u8 gate_tex4_png[] = {
-#include "assets/world/gate/tex4.png.bin.c"
+#include "assets/world/gate/tex4_ntsc.png.bin.c"
 };
 
 __ALIGNER

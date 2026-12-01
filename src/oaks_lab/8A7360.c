@@ -1,5 +1,11 @@
 #include "common.h"
+#include "lang.h"
 #include "oaks_lab.h"
+
+#ifndef LANG_EN
+/* Read by the course data. English has the string in a rodata segment of its own (98AD50). */
+const char D_801C5530_98AD50[] = TEXT_LAB_NEXT_COURSE;
+#endif
 
 // .bss
 SObj* D_80206B10_9CC330;
@@ -18,7 +24,7 @@ static u8 aligner_0[] = { 0, 0, 0, 0 };
 static u8 aligner_1[] = { 0, 0, 0, 0 };
 #include "build/assets/oaks_lab/lab_screen.png.inc.h"
 static u8 aligner_2[] = { 0, 0, 0, 0 };
-#include "build/assets/oaks_lab/lab_save_error.png.inc.h"
+#include IMG_LAB_SAVE_ERROR
 static u8 aligner_3[] = { 0, 0, 0, 0 };
 #include "build/assets/oaks_lab/lab_stage_tunnel.png.inc.h"
 static u8 aligner_4[] = { 0, 0, 0, 0 };
@@ -515,6 +521,10 @@ void func_800E235C_8A7B7C(s32 arg0) {
             auPlaySoundWithParams(0xA1, 0x7FFF, 0x40, 0.75f, 0);
             break;
         default:
+#ifdef VERSION_PAL
+            /* No kana to move Oak's mouth to */
+            D_80195858_95B078 = -1;
+#else
             if (arg0 >= 'あ' && arg0 <= 'も') {
                 D_80195858_95B078 = D_80195874_95B094[(arg0 - 'あ') % ARRAY_COUNT(D_80195874_95B094)];
                 return;
@@ -526,6 +536,7 @@ void func_800E235C_8A7B7C(s32 arg0) {
             } else if (arg0 & 0x8000) {
                 D_80195858_95B078 = -1;
             }
+#endif
             break;
     }
 }
@@ -767,7 +778,7 @@ void func_800E30B8_8A88D8(void) {
     UIText_SetShadowOffset(1);
     UIText_SetSpacing(-1, 3);
     UIElement_Draw(D_80206B1C_9CC33C);
-    UIElement_PrintText(D_80206B1C_9CC33C, "\n\\OThis is... awful!");
+    UIElement_PrintText(D_80206B1C_9CC33C, TEXT_LAB_SAVE_ERROR);
 
     while (1) {
         ohWait(1);

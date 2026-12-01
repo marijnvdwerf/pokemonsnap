@@ -1,11 +1,12 @@
 #include <common.h>
 #include <PR/sp.h>
+#include "lang.h"
 
 #include "build/assets/menu_new_game/new_game_bg.png.inc.h"
 
 static u8 aligner_0[] = { 0, 0, 0, 0, 0, 0, 0, 0 };
 
-#include "build/assets/menu_new_game/new_game_card.png.inc.h"
+#include IMG_NEW_GAME_CARD
 
 #include "build/assets/menu_new_game/new_game_cursor.png.inc.h"
 

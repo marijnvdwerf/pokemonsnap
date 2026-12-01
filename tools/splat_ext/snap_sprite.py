@@ -146,6 +146,10 @@ class N64SegSnap_sprite(Segment):
         ), f"snap_sprite segment at 0x{rom_start:X} missing required 'header_rom' in YAML"
         self.header_rom: int = yaml["header_rom"]
         self.override_name = yaml.get("name")
+        # C name of the sprite, when it differs from the file name. A sprite that differs
+        # between versions has its own file (name: title_pal) but the same C name in each
+        # (symbol: title).
+        self.symbol_name = yaml.get("symbol")
         self._metadata = None
 
     def out_path(self) -> Path:
@@ -215,7 +219,8 @@ class N64SegSnap_sprite(Segment):
         self.tile_height = header.bmheight
         self.format_name = fmt[3]
         self.has_dl = bool(header.rsp_dl)
-        self.bitmaps_name = f"{self.name}_bitmaps"
+        self.sprite_name = self.symbol_name or self.name
+        self.bitmaps_name = f"{self.sprite_name}_bitmaps"
         self.has_sp_z = bool(header.attr & SpriteAttributes.SP_Z)
         self.has_sp_fastcopy = bool(header.attr & SpriteAttributes.SP_FASTCOPY)
         self.has_sp_transparent = bool(header.attr & SpriteAttributes.SP_TRANSPARENT)
@@ -279,7 +284,7 @@ class N64SegSnap_sprite(Segment):
             sym = self.create_symbol(
                 bitmap.buf, in_segment=True, type="data", define=True
             )
-            sym.given_name = f"{self.name}_bm{row}_{col}"
+            sym.given_name = f"{self.sprite_name}_bm{row}_{col}"
 
         canvas = np.zeros((header.height, header.width, png_bpp), dtype=np.uint8)
 

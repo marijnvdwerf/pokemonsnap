@@ -2,6 +2,7 @@
 #define _COMMON_H
 
 #include "ultra64.h"
+#include "versions.h"
 #include "sys.h"
 #include "enums.h"
 #include "common_structs.h"

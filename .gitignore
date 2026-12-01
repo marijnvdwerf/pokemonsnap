@@ -5,15 +5,16 @@ asm/
 assets/
 build/
 expected/
-tools/ido5.3/
-tools/ido7.1/
-tools/asm_proc/
+tools/ido5.3
+tools/ido7.1
+tools/asm_proc
 
 *.bin
 *.ld
 *.o
 *.z64
 
+.ninja_deps
 .ninja_log
 .splache
 build.ninja

@@ -8,6 +8,7 @@
 #include "PR/rcp.h"
 #include "ld_addrs.h"
 #include "ucode.h"
+#include "versions.h"
 
 #define NUM_DMA_BUFFERS 4
 #define MAX_BUFFERS 50
@@ -256,7 +257,8 @@ u8 auGlobalSoundVolume = 127;
 u8 auGlobalSoundReverbAmt = 0;
 u32 D_800423E0 = 0x7F00;
 
-u8 auHeapBuffer[0x4B000];
+// PAL makes room for the longer audio frames at 50 Hz
+u8 auHeapBuffer[US_PAL(0x4B000, 0x4B000 + 0xC00)];
 u32 D_80096250;
 ALHeap auHeap;
 void* auHeapBase;
@@ -839,7 +841,12 @@ void auCreatePlayers(void) {
 
     alInit(&auGlobals, &synConfig);
 
+    // Samples per video frame; PAL runs at 50 Hz on a PAL TV
+#ifdef VERSION_PAL
+    auFrequency = (s32) (synConfig.outputRate / (osTvType == OS_TV_PAL ? 50.0f : 60.0f)) + 1;
+#else
     auFrequency = (s32) (synConfig.outputRate / (f32) 60) + 1;
+#endif
     if (auFrequency & 0xf) {
         auFrequency = (auFrequency & ~0xf) + 0x10;
     }

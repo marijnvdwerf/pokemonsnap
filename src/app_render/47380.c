@@ -1,5 +1,6 @@
 #include "common_structs.h"
 #include "app_render.h"
+#include "lang.h"
 
 #include "beach/beach.h"
 #if !defined(M2CTX) && !defined(PERMUTER)
@@ -79,157 +80,157 @@ extern s8 D_800AE4E4[];
 // Manually define this RODATA here until data is migrated for D_800AE284
 // These are the names of all pokemon in order, used for returning their names when needed.
 const char D_800AF420[] = ""; // Blank first entry as there's no Pokedex zero.
-const char D_800AF424[] = "ＢＵＬＢＡＳＡＵＲ";
-const char D_800AF438[] = "ＩＶＹＳＡＵＲ";
-const char D_800AF448[] = "ＶＥＮＵＳＡＵＲ";
-const char D_800AF45C[] = "ＣＨＡＲＭＡＮＤＥＲ";
-const char D_800AF474[] = "ＣＨＡＲＭＥＬＥＯＮ";
-const char D_800AF48C[] = "ＣＨＡＲＩＺＡＲＤ";
-const char D_800AF4A0[] = "ＳＱＵＩＲＴＬＥ";
-const char D_800AF4B4[] = "ＷＡＲＴＯＲＴＬＥ";
-const char D_800AF4C8[] = "ＢＬＡＳＴＯＩＳＥ";
-const char D_800AF4DC[] = "ＣＡＴＥＲＰＩＥ";
-const char D_800AF4F0[] = "ＭＥＴＡＰＯＤ";
-const char D_800AF500[] = "ＢＵＴＴＥＲＦＲＥＥ";
-const char D_800AF518[] = "ＷＥＥＤＬＥ";
-const char D_800AF528[] = "ＫＡＫＵＮＡ";
-const char D_800AF538[] = "ＢＥＥＤＲＩＬＬ";
-const char D_800AF54C[] = "ＰＩＤＧＥＹ";
-const char D_800AF55C[] = "ＰＩＤＧＥＯＴＴＯ";
-const char D_800AF570[] = "ＰＩＤＧＥＯＴ";
-const char D_800AF580[] = "ＲＡＴＴＡＴＡ";
-const char D_800AF590[] = "ＲＡＴＩＣＡＴＥ";
-const char D_800AF5A4[] = "ＳＰＥＡＲＯＷ";
-const char D_800AF5B4[] = "ＦＥＡＲＯＷ";
-const char D_800AF5C4[] = "ＥＫＡＮＳ";
-const char D_800AF5D0[] = "ＡＲＢＯＫ";
-const char D_800AF5DC[] = "ＰＩＫＡＣＨＵ";
-const char D_800AF5EC[] = "ＲＡＩＣＨＵ";
-const char D_800AF5FC[] = "ＳＡＮＤＳＨＲＥＷ";
-const char D_800AF610[] = "ＳＡＮＤＳＬＡＳＨ";
-const char D_800AF624[] = "ＮＩＤＲＡＮｆ";
-const char D_800AF634[] = "ＮＩＤＯＲＩＮＡ";
-const char D_800AF648[] = "ＮＩＤＯＱＵＥＥＮ";
-const char D_800AF65C[] = "ＮＩＤＯＲＡＮｍ";
-const char D_800AF670[] = "ＮＩＤＯＲＩＮＯ";
-const char D_800AF684[] = "ＮＩＤＯＫＩＮＧ";
-const char D_800AF698[] = "ＣＬＥＦＡＩＲＹ";
-const char D_800AF6AC[] = "ＣＬＥＦＡＢＬＥ";
-const char D_800AF6C0[] = "ＶＵＬＰＩＸ";
-const char D_800AF6D0[] = "ＮＩＮＥＴＡＬＥＳ";
-const char D_800AF6E4[] = "ＪＩＧＧＬＹＰＵＦＦ";
-const char D_800AF6FC[] = "ＷＩＧＧＬＹＴＵＦＦ";
-const char D_800AF714[] = "ＺＵＢＡＴ";
-const char D_800AF720[] = "ＧＯＬＢＡＴ";
-const char D_800AF730[] = "ＯＤＤＩＳＨ";
-const char D_800AF740[] = "ＧＬＯＯＭ";
-const char D_800AF74C[] = "ＶＩＬＥＰＬＵＭＥ";
-const char D_800AF760[] = "ＰＡＲＡＳ";
-const char D_800AF76C[] = "ＰＡＲＡＳＥＣＴ";
-const char D_800AF780[] = "ＶＥＮＯＮＡＴ";
-const char D_800AF790[] = "ＶＥＮＯＭＯＴＨ";
-const char D_800AF7A4[] = "ＤＩＧＬＥＴＴ";
-const char D_800AF7B4[] = "ＤＵＧＴＲＩＯ";
-const char D_800AF7C4[] = "ＭＥＯＷＴＨ";
-const char D_800AF7D4[] = "ＰＥＲＳＩＡＮ";
-const char D_800AF7E4[] = "ＰＳＹＤＵＣＫ";
-const char D_800AF7F4[] = "ＧＯＬＤＵＣＫ";
-const char D_800AF804[] = "ＭＡＮＫＥＹ";
-const char D_800AF814[] = "ＰＲＩＭＥＡＰＥ";
-const char D_800AF828[] = "ＧＲＯＷＬＩＴＨＥ";
-const char D_800AF83C[] = "ＡＲＣＡＮＩＮＥ";
-const char D_800AF850[] = "ＰＯＬＩＷＡＧ";
-const char D_800AF860[] = "ＰＯＬＩＷＨＩＲＬ";
-const char D_800AF874[] = "ＰＯＬＩＷＲＡＴＨ";
-const char D_800AF888[] = "ＡＢＲＡ";
-const char D_800AF894[] = "ＫＡＤＡＢＲＡ";
-const char D_800AF8A4[] = "ＡＬＡＫＡＺＡＭ";
-const char D_800AF8B8[] = "ＭＡＣＨＯＰ";
-const char D_800AF8C8[] = "ＭＡＣＨＯＫＥ";
-const char D_800AF8D8[] = "ＭＡＣＨＡＭＰ";
-const char D_800AF8E8[] = "ＢＥＬＬＳＰＲＯＵＴ";
-const char D_800AF900[] = "ＷＥＥＰＩＮＢＥＬＬ";
-const char D_800AF918[] = "ＶＩＣＴＲＥＥＢＥＬ";
-const char D_800AF930[] = "ＴＥＮＴＡＣＯＯＬ";
-const char D_800AF944[] = "ＴＥＮＴＡＣＲＵＥＬ";
-const char D_800AF95C[] = "ＧＥＯＤＵＤＥ";
-const char D_800AF96C[] = "ＧＲＡＶＥＬＥＲ";
-const char D_800AF980[] = "ＧＯＬＥＭ";
-const char D_800AF98C[] = "ＰＯＮＹＴＡ";
-const char D_800AF99C[] = "ＲＡＰＩＤＡＳＨ";
-const char D_800AF9B0[] = "ＳＬＯＷＰＯＫＥ";
-const char D_800AF9C4[] = "ＳＬＯＷＢＲＯ";
-const char D_800AF9D4[] = "ＭＡＧＮＥＭＩＴＥ";
-const char D_800AF9E8[] = "ＭＡＧＮＥＴＯＮ";
-const char D_800AF9FC[] = "ＦＡＲＦＥＴＣＨ’Ｄ";
-const char D_800AFA14[] = "ＤＯＤＵＯ";
-const char D_800AFA20[] = "ＤＯＤＲＩＯ";
-const char D_800AFA30[] = "ＳＥＥＬ";
-const char D_800AFA3C[] = "ＤＥＷＧＯＮＧ";
-const char D_800AFA4C[] = "ＧＲＩＭＥＲ";
-const char D_800AFA5C[] = "ＭＵＫ";
-const char D_800AFA64[] = "ＳＨＥＬＬＤＥＲ";
-const char D_800AFA78[] = "ＣＬＯＹＳＴＥＲ";
-const char D_800AFA8C[] = "ＧＡＳＴＬＹ";
-const char D_800AFA9C[] = "ＨＡＵＮＴＥＲ";
-const char D_800AFAAC[] = "ＧＥＮＧＡＲ";
-const char D_800AFABC[] = "ＯＮＩＸ";
-const char D_800AFAC8[] = "ＤＲＯＷＺＥＥ";
-const char D_800AFAD8[] = "ＨＹＰＮＯ";
-const char D_800AFAE4[] = "ＫＲＡＢＢＹ";
-const char D_800AFAF4[] = "ＫＩＮＧＬＥＲ";
-const char D_800AFB04[] = "ＶＯＬＴＯＲＢ";
-const char D_800AFB14[] = "ＥＬＥＣＴＲＯＤＥ";
-const char D_800AFB28[] = "ＥＸＥＧＧＣＵＴＥ";
-const char D_800AFB3C[] = "ＥＸＥＧＧＵＴＯＲ";
-const char D_800AFB50[] = "ＣＵＢＯＮＥ";
-const char D_800AFB60[] = "ＭＡＲＯＷＡＫ";
-const char D_800AFB70[] = "ＨＩＴＭＯＮＬＥＥ";
-const char D_800AFB84[] = "ＨＩＴＭＯＮＣＨＡＮ";
-const char D_800AFB9C[] = "ＬＩＣＫＩＴＵＮＧ";
-const char D_800AFBB0[] = "ＫＯＦＦＩＮＧ";
-const char D_800AFBC0[] = "ＷＥＥＺＩＮＧ";
-const char D_800AFBD0[] = "ＲＨＹＨＯＲＮ";
-const char D_800AFBE0[] = "ＲＨＹＤＯＮ";
-const char D_800AFBF0[] = "ＣＨＡＮＳＥＹ";
-const char D_800AFC00[] = "ＴＡＮＧＥＬＡ";
-const char D_800AFC10[] = "ＫＡＮＧＡＳＫＨＡＮ";
-const char D_800AFC28[] = "ＨＯＲＳＥＡ";
-const char D_800AFC38[] = "ＳＥＡＤＲＡ";
-const char D_800AFC48[] = "ＧＯＬＤＥＥＮ";
-const char D_800AFC58[] = "ＳＥＡＫＩＮＧ";
-const char D_800AFC68[] = "ＳＴＡＲＹＵ";
-const char D_800AFC78[] = "ＳＴＡＲＭＩＥ";
-const char D_800AFC88[] = "ＭＲ．ＭＩＭＥ";
-const char D_800AFC98[] = "ＳＣＹＴＨＥＲ";
-const char D_800AFCA8[] = "ＪＹＮＸ";
-const char D_800AFCB4[] = "ＥＬＥＣＴＡＢＵＺＺ";
-const char D_800AFCCC[] = "ＭＡＧＭＡＲ";
-const char D_800AFCDC[] = "ＰＩＮＳＥＲ";
-const char D_800AFCEC[] = "ＴＡＵＲＯＳ";
-const char D_800AFCFC[] = "ＭＡＧＩＫＡＲＰ";
-const char D_800AFD10[] = "ＧＹＡＲＡＤＯＳ";
-const char D_800AFD24[] = "ＬＡＰＲＡＳ";
-const char D_800AFD34[] = "ＤＩＴＴＯ";
-const char D_800AFD40[] = "ＥＥＶＥＥ";
-const char D_800AFD4C[] = "ＶＡＰＯＥＲＯＮ";
-const char D_800AFD60[] = "ＪＯＬＴＥＯＮ";
-const char D_800AFD70[] = "ＦＬＡＲＥＯＮ";
-const char D_800AFD80[] = "ＰＯＲＹＧＯＮ";
-const char D_800AFD90[] = "ＯＭＡＮＹＴＥ";
-const char D_800AFDA0[] = "ＯＭＡＳＴＡＲ";
-const char D_800AFDB0[] = "ＫＡＢＵＴＯ";
-const char D_800AFDC0[] = "ＫＡＢＵＴＯＰＳ";
-const char D_800AFDD4[] = "ＡＥＲＯＤＡＣＴＹＬ";
-const char D_800AFDEC[] = "ＳＮＯＲＬＡＸ";
-const char D_800AFDFC[] = "ＡＲＴＩＣＵＮＯ";
-const char D_800AFE10[] = "ＺＡＰＤＯＳ";
-const char D_800AFE20[] = "ＭＯＬＴＲＥＳ";
-const char D_800AFE30[] = "ＤＲＡＴＩＮＩ";
-const char D_800AFE40[] = "ＤＲＡＧＯＮＡＩＲ";
-const char D_800AFE54[] = "ＤＲＡＧＯＮＩＴＥ";
-const char D_800AFE68[] = "ＭＥＷＴＷＯ";
-const char D_800AFE78[] = "ＭＥＷ";
+const char D_800AF424[] = TEXT_PKMN_NAME_BULBASAUR;
+const char D_800AF438[] = TEXT_PKMN_NAME_IVYSAUR;
+const char D_800AF448[] = TEXT_PKMN_NAME_VENUSAUR;
+const char D_800AF45C[] = TEXT_PKMN_NAME_CHARMANDER;
+const char D_800AF474[] = TEXT_PKMN_NAME_CHARMELEON;
+const char D_800AF48C[] = TEXT_PKMN_NAME_CHARIZARD;
+const char D_800AF4A0[] = TEXT_PKMN_NAME_SQUIRTLE;
+const char D_800AF4B4[] = TEXT_PKMN_NAME_WARTORTLE;
+const char D_800AF4C8[] = TEXT_PKMN_NAME_BLASTOISE;
+const char D_800AF4DC[] = TEXT_PKMN_NAME_CATERPIE;
+const char D_800AF4F0[] = TEXT_PKMN_NAME_METAPOD;
+const char D_800AF500[] = TEXT_PKMN_NAME_BUTTERFREE;
+const char D_800AF518[] = TEXT_PKMN_NAME_WEEDLE;
+const char D_800AF528[] = TEXT_PKMN_NAME_KAKUNA;
+const char D_800AF538[] = TEXT_PKMN_NAME_BEEDRILL;
+const char D_800AF54C[] = TEXT_PKMN_NAME_PIDGEY;
+const char D_800AF55C[] = TEXT_PKMN_NAME_PIDGEOTTO;
+const char D_800AF570[] = TEXT_PKMN_NAME_PIDGEOT;
+const char D_800AF580[] = TEXT_PKMN_NAME_RATTATA;
+const char D_800AF590[] = TEXT_PKMN_NAME_RATICATE;
+const char D_800AF5A4[] = TEXT_PKMN_NAME_SPEAROW;
+const char D_800AF5B4[] = TEXT_PKMN_NAME_FEAROW;
+const char D_800AF5C4[] = TEXT_PKMN_NAME_EKANS;
+const char D_800AF5D0[] = TEXT_PKMN_NAME_ARBOK;
+const char D_800AF5DC[] = TEXT_PKMN_NAME_PIKACHU;
+const char D_800AF5EC[] = TEXT_PKMN_NAME_RAICHU;
+const char D_800AF5FC[] = TEXT_PKMN_NAME_SANDSHREW;
+const char D_800AF610[] = TEXT_PKMN_NAME_SANDSLASH;
+const char D_800AF624[] = TEXT_PKMN_NAME_NIDORAN_F;
+const char D_800AF634[] = TEXT_PKMN_NAME_NIDORINA;
+const char D_800AF648[] = TEXT_PKMN_NAME_NIDOQUEEN;
+const char D_800AF65C[] = TEXT_PKMN_NAME_NIDORAN_M;
+const char D_800AF670[] = TEXT_PKMN_NAME_NIDORINO;
+const char D_800AF684[] = TEXT_PKMN_NAME_NIDOKING;
+const char D_800AF698[] = TEXT_PKMN_NAME_CLEFAIRY;
+const char D_800AF6AC[] = TEXT_PKMN_NAME_CLEFABLE;
+const char D_800AF6C0[] = TEXT_PKMN_NAME_VULPIX;
+const char D_800AF6D0[] = TEXT_PKMN_NAME_NINETALES;
+const char D_800AF6E4[] = TEXT_PKMN_NAME_JIGGLYPUFF;
+const char D_800AF6FC[] = TEXT_PKMN_NAME_WIGGLYTUFF;
+const char D_800AF714[] = TEXT_PKMN_NAME_ZUBAT;
+const char D_800AF720[] = TEXT_PKMN_NAME_GOLBAT;
+const char D_800AF730[] = TEXT_PKMN_NAME_ODDISH;
+const char D_800AF740[] = TEXT_PKMN_NAME_GLOOM;
+const char D_800AF74C[] = TEXT_PKMN_NAME_VILEPLUME;
+const char D_800AF760[] = TEXT_PKMN_NAME_PARAS;
+const char D_800AF76C[] = TEXT_PKMN_NAME_PARASECT;
+const char D_800AF780[] = TEXT_PKMN_NAME_VENONAT;
+const char D_800AF790[] = TEXT_PKMN_NAME_VENOMOTH;
+const char D_800AF7A4[] = TEXT_PKMN_NAME_DIGLETT;
+const char D_800AF7B4[] = TEXT_PKMN_NAME_DUGTRIO;
+const char D_800AF7C4[] = TEXT_PKMN_NAME_MEOWTH;
+const char D_800AF7D4[] = TEXT_PKMN_NAME_PERSIAN;
+const char D_800AF7E4[] = TEXT_PKMN_NAME_PSYDUCK;
+const char D_800AF7F4[] = TEXT_PKMN_NAME_GOLDUCK;
+const char D_800AF804[] = TEXT_PKMN_NAME_MANKEY;
+const char D_800AF814[] = TEXT_PKMN_NAME_PRIMEAPE;
+const char D_800AF828[] = TEXT_PKMN_NAME_GROWLITHE;
+const char D_800AF83C[] = TEXT_PKMN_NAME_ARCANINE;
+const char D_800AF850[] = TEXT_PKMN_NAME_POLIWAG;
+const char D_800AF860[] = TEXT_PKMN_NAME_POLIWHIRL;
+const char D_800AF874[] = TEXT_PKMN_NAME_POLIWRATH;
+const char D_800AF888[] = TEXT_PKMN_NAME_ABRA;
+const char D_800AF894[] = TEXT_PKMN_NAME_KADABRA;
+const char D_800AF8A4[] = TEXT_PKMN_NAME_ALAKAZAM;
+const char D_800AF8B8[] = TEXT_PKMN_NAME_MACHOP;
+const char D_800AF8C8[] = TEXT_PKMN_NAME_MACHOKE;
+const char D_800AF8D8[] = TEXT_PKMN_NAME_MACHAMP;
+const char D_800AF8E8[] = TEXT_PKMN_NAME_BELLSPROUT;
+const char D_800AF900[] = TEXT_PKMN_NAME_WEEPINBELL;
+const char D_800AF918[] = TEXT_PKMN_NAME_VICTREEBEL;
+const char D_800AF930[] = TEXT_PKMN_NAME_TENTACOOL;
+const char D_800AF944[] = TEXT_PKMN_NAME_TENTACRUEL;
+const char D_800AF95C[] = TEXT_PKMN_NAME_GEODUDE;
+const char D_800AF96C[] = TEXT_PKMN_NAME_GRAVELER;
+const char D_800AF980[] = TEXT_PKMN_NAME_GOLEM;
+const char D_800AF98C[] = TEXT_PKMN_NAME_PONYTA;
+const char D_800AF99C[] = TEXT_PKMN_NAME_RAPIDASH;
+const char D_800AF9B0[] = TEXT_PKMN_NAME_SLOWPOKE;
+const char D_800AF9C4[] = TEXT_PKMN_NAME_SLOWBRO;
+const char D_800AF9D4[] = TEXT_PKMN_NAME_MAGNEMITE;
+const char D_800AF9E8[] = TEXT_PKMN_NAME_MAGNETON;
+const char D_800AF9FC[] = TEXT_PKMN_NAME_FARFETCHD;
+const char D_800AFA14[] = TEXT_PKMN_NAME_DODUO;
+const char D_800AFA20[] = TEXT_PKMN_NAME_DODRIO;
+const char D_800AFA30[] = TEXT_PKMN_NAME_SEEL;
+const char D_800AFA3C[] = TEXT_PKMN_NAME_DEWGONG;
+const char D_800AFA4C[] = TEXT_PKMN_NAME_GRIMER;
+const char D_800AFA5C[] = TEXT_PKMN_NAME_MUK;
+const char D_800AFA64[] = TEXT_PKMN_NAME_SHELLDER;
+const char D_800AFA78[] = TEXT_PKMN_NAME_CLOYSTER;
+const char D_800AFA8C[] = TEXT_PKMN_NAME_GASTLY;
+const char D_800AFA9C[] = TEXT_PKMN_NAME_HAUNTER;
+const char D_800AFAAC[] = TEXT_PKMN_NAME_GENGAR;
+const char D_800AFABC[] = TEXT_PKMN_NAME_ONIX;
+const char D_800AFAC8[] = TEXT_PKMN_NAME_DROWZEE;
+const char D_800AFAD8[] = TEXT_PKMN_NAME_HYPNO;
+const char D_800AFAE4[] = TEXT_PKMN_NAME_KRABBY;
+const char D_800AFAF4[] = TEXT_PKMN_NAME_KINGLER;
+const char D_800AFB04[] = TEXT_PKMN_NAME_VOLTORB;
+const char D_800AFB14[] = TEXT_PKMN_NAME_ELECTRODE;
+const char D_800AFB28[] = TEXT_PKMN_NAME_EXEGGCUTE;
+const char D_800AFB3C[] = TEXT_PKMN_NAME_EXEGGUTOR;
+const char D_800AFB50[] = TEXT_PKMN_NAME_CUBONE;
+const char D_800AFB60[] = TEXT_PKMN_NAME_MAROWAK;
+const char D_800AFB70[] = TEXT_PKMN_NAME_HITMONLEE;
+const char D_800AFB84[] = TEXT_PKMN_NAME_HITMONCHAN;
+const char D_800AFB9C[] = TEXT_PKMN_NAME_LICKITUNG;
+const char D_800AFBB0[] = TEXT_PKMN_NAME_KOFFING;
+const char D_800AFBC0[] = TEXT_PKMN_NAME_WEEZING;
+const char D_800AFBD0[] = TEXT_PKMN_NAME_RHYHORN;
+const char D_800AFBE0[] = TEXT_PKMN_NAME_RHYDON;
+const char D_800AFBF0[] = TEXT_PKMN_NAME_CHANSEY;
+const char D_800AFC00[] = TEXT_PKMN_NAME_TANGELA;
+const char D_800AFC10[] = TEXT_PKMN_NAME_KANGASKHAN;
+const char D_800AFC28[] = TEXT_PKMN_NAME_HORSEA;
+const char D_800AFC38[] = TEXT_PKMN_NAME_SEADRA;
+const char D_800AFC48[] = TEXT_PKMN_NAME_GOLDEEN;
+const char D_800AFC58[] = TEXT_PKMN_NAME_SEAKING;
+const char D_800AFC68[] = TEXT_PKMN_NAME_STARYU;
+const char D_800AFC78[] = TEXT_PKMN_NAME_STARMIE;
+const char D_800AFC88[] = TEXT_PKMN_NAME_MR_MIME;
+const char D_800AFC98[] = TEXT_PKMN_NAME_SCYTHER;
+const char D_800AFCA8[] = TEXT_PKMN_NAME_JYNX;
+const char D_800AFCB4[] = TEXT_PKMN_NAME_ELECTABUZZ;
+const char D_800AFCCC[] = TEXT_PKMN_NAME_MAGMAR;
+const char D_800AFCDC[] = TEXT_PKMN_NAME_PINSIR;
+const char D_800AFCEC[] = TEXT_PKMN_NAME_TAUROS;
+const char D_800AFCFC[] = TEXT_PKMN_NAME_MAGIKARP;
+const char D_800AFD10[] = TEXT_PKMN_NAME_GYARADOS;
+const char D_800AFD24[] = TEXT_PKMN_NAME_LAPRAS;
+const char D_800AFD34[] = TEXT_PKMN_NAME_DITTO;
+const char D_800AFD40[] = TEXT_PKMN_NAME_EEVEE;
+const char D_800AFD4C[] = TEXT_PKMN_NAME_VAPOREON;
+const char D_800AFD60[] = TEXT_PKMN_NAME_JOLTEON;
+const char D_800AFD70[] = TEXT_PKMN_NAME_FLAREON;
+const char D_800AFD80[] = TEXT_PKMN_NAME_PORYGON;
+const char D_800AFD90[] = TEXT_PKMN_NAME_OMANYTE;
+const char D_800AFDA0[] = TEXT_PKMN_NAME_OMASTAR;
+const char D_800AFDB0[] = TEXT_PKMN_NAME_KABUTO;
+const char D_800AFDC0[] = TEXT_PKMN_NAME_KABUTOPS;
+const char D_800AFDD4[] = TEXT_PKMN_NAME_AERODACTYL;
+const char D_800AFDEC[] = TEXT_PKMN_NAME_SNORLAX;
+const char D_800AFDFC[] = TEXT_PKMN_NAME_ARTICUNO;
+const char D_800AFE10[] = TEXT_PKMN_NAME_ZAPDOS;
+const char D_800AFE20[] = TEXT_PKMN_NAME_MOLTRES;
+const char D_800AFE30[] = TEXT_PKMN_NAME_DRATINI;
+const char D_800AFE40[] = TEXT_PKMN_NAME_DRAGONAIR;
+const char D_800AFE54[] = TEXT_PKMN_NAME_DRAGONITE;
+const char D_800AFE68[] = TEXT_PKMN_NAME_MEWTWO;
+const char D_800AFE78[] = TEXT_PKMN_NAME_MEW;
 
 static s32 padding[2];
 PhotoData D_800B0598[60]; // Size: 0xD980 - All photos taken in a level
@@ -290,13 +291,13 @@ char* getPokemonName(s32 pkmnID) {
     if (pkmnID == PokemonID_1004 || pkmnID == PokemonID_1010 || pkmnID == PokemonID_1018 || pkmnID == PokemonID_1022 ||
         pkmnID == PokemonID_KOFFING_SMOKE || pkmnID == PokemonID_1035) {
         if (checkPlayerFlag(PFID_HAS_DASH_ENGINE) == 0) {
-            return "？";
+            return US_PAL("？", "?");
         }
     }
     if (pkmnID == PokemonID_1004 || pkmnID == PokemonID_1010 || pkmnID == PokemonID_1018 || pkmnID == PokemonID_1022 ||
         pkmnID == PokemonID_KOFFING_SMOKE || pkmnID == PokemonID_1035) {
         if (!func_800BF3D4_5C274(pkmnID)) {
-            return "Ｓｉｇｎ？";
+            return TEXT_PKMN_NAME_SIGN_UNIDENTIFIED;
         }
     }
     switch (pkmnID) {
@@ -308,12 +309,12 @@ char* getPokemonName(s32 pkmnID) {
         case PokemonID_1022:
         case PokemonID_KOFFING_SMOKE:
         case PokemonID_1035:
-            return "Ｓｉｇｎ";
+            return TEXT_PKMN_NAME_SIGN;
         case PokemonID_500:
         case PokemonID_MOLTRES_EGG:
         case PokemonID_601:
         case PokemonID_ZAPDOS_EGG:
-            return "？";
+            return US_PAL("？", "?");
         default:
             return NULL;
     }

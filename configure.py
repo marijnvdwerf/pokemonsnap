@@ -2,6 +2,9 @@
 
 import argparse
 import glob
+import hashlib
+import json
+import multiprocessing
 import os
 import shutil
 import sys
@@ -17,20 +20,18 @@ from splat.segtypes.linker_entry import LinkerEntry
 
 ROOT = Path(__file__).parent.relative_to(os.getcwd())
 TOOLS_DIR = ROOT / "tools"
+VERSIONS_DIR = ROOT / "versions"
 
 # Allow importing from the tools/build directory
 sys.path.insert(0, str((TOOLS_DIR / "build").resolve()))
 
-YAML_FILE = Path("splat.yaml")
 BASENAME = "pokemonsnap"
-LD_PATH = f"{BASENAME}.ld"
-MAP_PATH = f"build/{BASENAME}.map"
-ELF_PATH = f"build/{BASENAME}.elf"
-Z64_PATH = f"build/{BASENAME}.z64"
-OK_PATH = f"build/{BASENAME}.ok"
 
-COMMON_INCLUDES = "-I include -I src -I ultralib/include -I ultralib/include/ido -I ultralib/include/PR -I ultralib/src -I build/include -I build -I ."
-IDO_DEFS = "-DF3DEX_GBI_2 -D_LANGUAGE_C -DNDEBUG -D_FINALROM"
+# Everything below that mentions $ver is a ninja variable, set per build edge. Per-version
+# outputs live in build/<version>; converted assets live in build/assets and are shared,
+# so an asset that is the same in two versions is converted once.
+COMMON_INCLUDES = "-I include -I src -I ultralib/include -I ultralib/include/ido -I ultralib/include/PR -I ultralib/src -I build/$ver/include -I build -I ."
+IDO_DEFS = "-DF3DEX_GBI_2 -D_LANGUAGE_C -DNDEBUG -D_FINALROM $verdefs"
 
 CROSS_PREFIXES = ["mips-linux-gnu-", "mips-elf-"]
 
@@ -59,12 +60,39 @@ AS_FLAGS = f"-G 0 {COMMON_INCLUDES} -EB -mtune=vr4300 -march=vr4300 -mabi=32"
 
 IDO_72_CC = TOOLS_DIR / "ido7.1" / "cc"
 IDO_53_CC = TOOLS_DIR / "ido5.3" / "cc"
+ASM_PROC = TOOLS_DIR / "asm_proc" / "asm-processor"
+IDOCC = TOOLS_DIR / "idocc"
 
 O32_TOOL = ROOT / "ultralib/tools/set_o32abi_bit.py"
 
 RAW_BUILD_PREAMBLE = f"$ido -G 0 -non_shared -fullwarn -verbose -Wab,-r4300_mul -woff 513,516,649,838,712 -Xcpluscomm -nostdinc $flags {COMMON_INCLUDES} {IDO_DEFS}"
 
-GAME_CC_CMD = f"tools/asm_proc/asm-processor --input-enc=utf-8 --output-enc=EUC-JP {IDO_72_CC} -- {CROSS_AS} {AS_FLAGS} -- -G 0 -non_shared -fullwarn -verbose -Xcpluscomm -nostdinc -Wab,-r4300_mul $flags -mips2 {COMMON_INCLUDES} {IDO_DEFS} -DBUILD_VERSION=VERSION_I -c -o $out $in"
+GAME_CC_FLAGS = f"-G 0 -non_shared -fullwarn -verbose -Xcpluscomm -nostdinc -Wab,-r4300_mul $flags -mips2 {COMMON_INCLUDES} {IDO_DEFS} -DBUILD_VERSION=VERSION_I"
+
+
+def toolchain_hash() -> str:
+    """Identifies the compiler to ccache: tools/idocc is only a front end, the real work is
+    done by asm-processor and IDO."""
+    h = hashlib.sha1()
+    for tool in [IDOCC, ASM_PROC, IDO_72_CC, IDO_72_CC.with_name("cfe"), IDO_72_CC.with_name("acpp"), IDO_72_CC.with_name("uopt"), IDO_72_CC.with_name("ugen"), IDO_72_CC.with_name("as1")]:
+        if tool.exists():
+            h.update(tool.read_bytes())
+    return h.hexdigest()
+
+
+def game_cc_cmd(use_ccache: bool) -> str:
+    """Game C goes through tools/idocc: IDO's preprocessor, then asm-processor + IDO 7.1,
+    with the text converted to the region's encoding. With ccache, a file whose
+    preprocessed text is the same in several versions is only compiled once."""
+    env = f"IDOCC_AS='{CROSS_AS} {AS_FLAGS}'"
+    ccache = ""
+    if use_ccache:
+        # No direct mode: the cache key has to be the text idocc produces, not the source files.
+        env += f" CCACHE_COMPILERCHECK=string:{toolchain_hash()} CCACHE_NOHASHDIR=1 CCACHE_NODIRECT=1"
+        ccache = "ccache "
+    # -MT with a fixed name keeps the object's path out of the cache key
+    return f"{env} {ccache}{IDOCC} {GAME_CC_FLAGS} -MD -MF $out.d -MT obj -c -o $out $in"
+
 
 RAW_CC_CMD = (
     f"{RAW_BUILD_PREAMBLE} -DBUILD_VERSION=VERSION_I -c -o $out $in && {O32_TOOL} $out"
@@ -81,9 +109,23 @@ BIN2C = TOOLS_DIR / "bin2c.py"
 MKSPRITE = TOOLS_DIR / "mksprite.py"
 
 
+def version_defines(version: str) -> str:
+    """Preprocessor defines that select a version's code. A version is named
+    <region>[_<language>]: pal_de gets -DVERSION_PAL -DLANG_DE, us gets -DVERSION_US -DLANG_EN"""
+    region, _, language = version.partition("_")
+    return f"-DVERSION_{region.upper()} -DLANG_{(language or 'en').upper()}"
+
+
+def available_versions() -> List[str]:
+    """Versions that have a splat config, in versions/<name>/splat.yaml"""
+    return sorted(p.parent.name for p in VERSIONS_DIR.glob("*/splat.yaml"))
+
+
+def baserom(version: str) -> Path:
+    return VERSIONS_DIR / version / "baserom.z64"
+
+
 def clean():
-    if os.path.exists(".splache"):
-        os.remove(".splache")
     shutil.rmtree("asm", ignore_errors=True)
     shutil.rmtree("assets", ignore_errors=True)
     shutil.rmtree("build", ignore_errors=True)
@@ -207,42 +249,11 @@ NULL = "int"
         )
 
 
-def create_build_script(linker_entries: List[LinkerEntry]):
-    built_objects: Set[Path] = set()
-    img_incs = []
-    rom_bytes = Path(f"{BASENAME}.z64").read_bytes()
+# Rules whose command uses $ver / $verdefs
+VERSIONED_RULES = {"as", "as_libultra", "cc", "cc_raw", "cc_libultra"}
 
-    def build(
-        object_paths: Union[Path, List[Path]],
-        src_paths: List[Path],
-        task: str,
-        implicit=[],
-        variables: Dict[str, str] = {},
-        implicit_outputs: List[str] = [],
-    ):
-        if not isinstance(object_paths, list):
-            object_paths = [object_paths]
 
-        object_strs = [str(obj) for obj in object_paths]
-
-        if task == "cc":
-            implicit = ["img_incs"]  # all standard c files depend on all image incs
-
-        for object_path in object_paths:
-            if object_path.suffix == ".o":
-                built_objects.add(object_path)
-            ninja.build(
-                outputs=object_strs,
-                rule=task,
-                inputs=[str(s) for s in src_paths],
-                implicit=implicit,
-                variables=variables,
-                implicit_outputs=implicit_outputs,
-            )
-
-    ninja = ninja_syntax.Writer(open(str(ROOT / "build.ninja"), "w"), width=9999)
-
-    # Rules
+def write_rules(ninja: ninja_syntax.Writer, use_ccache: bool):
     ninja.rule(
         "bin",
         description="bin $in",
@@ -264,7 +275,9 @@ def create_build_script(linker_entries: List[LinkerEntry]):
     ninja.rule(
         "cc",
         description="cc $in",
-        command=f"{GAME_CC_CMD}",
+        command=game_cc_cmd(use_ccache),
+        depfile="$out.d",
+        deps="gcc",
     )
 
     ninja.rule(
@@ -282,7 +295,7 @@ def create_build_script(linker_entries: List[LinkerEntry]):
     ninja.rule(
         "ld",
         description="link $out",
-        command=f"{CROSS_LD} -T undefined_syms.txt -T undefined_syms_auto.txt -Map $mapfile -T $in -o $out",
+        command=f"{CROSS_LD} -T undefined_syms.txt -T build/$ver/undefined_syms_auto.txt -Map $mapfile -T $in -o $out",
     )
 
     ninja.rule(
@@ -332,6 +345,55 @@ def create_build_script(linker_entries: List[LinkerEntry]):
         description="mksprite $in",
         command=f"{sys.executable} {MKSPRITE} $src_png -f $fmt --tile-width $tile_w --tile-height $tile_h --aligner $aligner_mode --name $sprite_name $sprite_flags -o $out",
     )
+
+
+
+def collect_edges(version: str, linker_entries: List[LinkerEntry]) -> List[dict]:
+    """The build edges for one version, as plain dicts so they can be merged with the
+    other versions' edges (shared asset conversions appear once per version)."""
+    edges: List[dict] = []
+    built_objects: Set[Path] = set()
+    img_incs = []
+    rom_bytes = baserom(version).read_bytes()
+    build_dir = f"build/{version}"
+    ver_vars = {"ver": version, "verdefs": version_defines(version)}
+
+    def build(
+        object_paths: Union[Path, List[Path]],
+        src_paths: List[Path],
+        task: str,
+        implicit=[],
+        variables: Dict[str, str] = {},
+        implicit_outputs: List[str] = [],
+    ):
+        if not isinstance(object_paths, list):
+            object_paths = [object_paths]
+
+        order_only = []
+        if task == "cc":
+            # The converted images have to exist before the C that includes them is
+            # compiled; which ones a file really includes comes from its depfile.
+            order_only = [f"img_incs_{version}"]
+            implicit = [str(IDOCC)]
+
+        variables = {k: str(v) for k, v in variables.items()}
+        if task in VERSIONED_RULES:
+            variables = {**variables, **ver_vars}
+
+        for object_path in object_paths:
+            if object_path.suffix == ".o":
+                built_objects.add(object_path)
+        edges.append(
+            dict(
+                outputs=[str(obj) for obj in object_paths],
+                rule=task,
+                inputs=[str(s) for s in src_paths],
+                implicit=list(implicit),
+                order_only=order_only,
+                variables=variables,
+                implicit_outputs=list(implicit_outputs),
+            )
+        )
 
     for entry in linker_entries:
         seg = entry.segment
@@ -413,7 +475,7 @@ def create_build_script(linker_entries: List[LinkerEntry]):
                             "aligner_mode": seg.aligner_mode,
                             "tile_w": str(seg.tile_width),
                             "tile_h": str(seg.tile_height),
-                            "sprite_name": str(seg.name),
+                            "sprite_name": str(seg.sprite_name),
                             "sprite_flags": sprite_flags.strip(),
                         },
                     )
@@ -623,28 +685,170 @@ def create_build_script(linker_entries: List[LinkerEntry]):
             print(f"ERROR: Unsupported build segment type {seg.type}")
             sys.exit(1)
 
-    ninja.build(
-        ELF_PATH,
-        "ld",
-        LD_PATH,
-        implicit=[str(obj) for obj in built_objects],
-        variables={"mapfile": MAP_PATH},
-    )
+    elf_path = f"{build_dir}/{BASENAME}.elf"
+    z64_path = f"{build_dir}/{BASENAME}.z64"
+    ok_path = f"{build_dir}/{BASENAME}.ok"
 
-    ninja.build(
-        Z64_PATH,
-        "z64",
-        ELF_PATH,
+    edges.append(
+        dict(
+            outputs=[elf_path],
+            rule="ld",
+            inputs=[f"{build_dir}/{BASENAME}.ld"],
+            implicit=sorted(str(obj) for obj in built_objects),
+            variables={"mapfile": f"{build_dir}/{BASENAME}.map", **ver_vars},
+        )
     )
-
-    ninja.build(
-        OK_PATH,
-        "sha1sum",
-        "checksum.sha1",
-        implicit=[Z64_PATH],
+    edges.append(dict(outputs=[z64_path], rule="z64", inputs=[elf_path]))
+    edges.append(
+        dict(
+            outputs=[ok_path],
+            rule="sha1sum",
+            inputs=[str(VERSIONS_DIR / version / "checksum.sha1")],
+            implicit=[z64_path],
+        )
     )
+    edges.append(dict(outputs=[f"img_incs_{version}"], rule="phony", inputs=img_incs))
+    edges.append(dict(outputs=[version], rule="phony", inputs=[ok_path]))
 
-    ninja.build("img_incs", "phony", img_incs)
+    return edges
+
+
+def split_version(args) -> List[dict]:
+    """Run splat for one version and return its build edges. Runs in its own process:
+    splat keeps its state in module globals, so it can only handle one config per process."""
+    version, disassemble_all = args
+    # No splat cache: a cached segment is not scanned, which loses the symbols it refers
+    # to. configure_version() skips the whole split instead when nothing changed.
+    split.main(
+        [VERSIONS_DIR / version / "splat.yaml"],
+        modes=["all"],
+        verbose=False,
+        use_cache=False,
+        disassemble_all=disassemble_all,
+    )
+    return collect_edges(version, split.linker_writer.entries)
+
+
+def generated_files(version: str) -> List[Path]:
+    """What splat writes for a version: the shared assets and the version's own files"""
+    roots = [Path("assets"), Path("asm") / version, Path("build") / version / "include"]
+    files = [p for root in roots for p in root.rglob("*") if p.is_file()]
+    files += [p for p in (Path("build") / version).glob("*") if p.suffix in (".ld", ".txt")]
+    return files
+
+
+def snapshot(version: str) -> Dict[Path, tuple]:
+    return {p: (hashlib.sha1(p.read_bytes()).hexdigest(), p.stat().st_mtime_ns) for p in generated_files(version)}
+
+
+def version_fingerprint(version: str, disassemble_all: bool) -> str:
+    """Changes when the version has to be split again"""
+    h = hashlib.sha1(f"{splat.__version__} {disassemble_all}".encode())
+    inputs = [Path(__file__), baserom(version)]
+    inputs += sorted((VERSIONS_DIR / version).glob("*.yaml")) + sorted((VERSIONS_DIR / version).glob("*.txt"))
+    inputs += sorted((TOOLS_DIR / "splat_ext").glob("*.py"))
+    for path in inputs:
+        h.update(path.read_bytes())
+    return h.hexdigest()
+
+
+def configure_version(version: str, disassemble_all: bool) -> List[dict]:
+    """Split a version and return its build edges, or reuse the edges of the last run when
+    its config, symbols, rom and the tools are unchanged."""
+    state_path = Path("build") / version / "configure.json"
+    fingerprint = version_fingerprint(version, disassemble_all)
+    if state_path.exists():
+        state = json.loads(state_path.read_text())
+        if state["fingerprint"] == fingerprint:
+            print(f"== {version}: unchanged")
+            return state["edges"]
+
+    print(f"== {version}")
+    before = snapshot(version)
+
+    # One fresh process per version (see split_version)
+    ctx = multiprocessing.get_context("spawn")
+    with ctx.Pool(1) as pool:
+        edges = pool.map(split_version, [(version, disassemble_all)])[0]
+
+    # splat rewrites every file. Find the ones whose content changed, and give the others
+    # their old timestamp back so ninja does not rebuild them.
+    written = {}
+    for path in generated_files(version):
+        mtime = path.stat().st_mtime_ns
+        if path in before and before[path][1] == mtime:
+            continue
+        digest = hashlib.sha1(path.read_bytes()).hexdigest()
+        if path.parts[0] == "assets":
+            written[str(path)] = digest
+        if path in before and before[path][0] == digest:
+            os.utime(path, ns=(before[path][1], before[path][1]))
+
+    # assets/ is shared between versions, so a file name stands for one content. A version
+    # whose asset differs has to extract it under its own name (see README).
+    clashes = []
+    for other in available_versions():
+        other_state = Path("build") / other / "configure.json"
+        if other == version or not other_state.exists():
+            continue
+        theirs = json.loads(other_state.read_text())["assets"]
+        mine = sorted(p for p, digest in written.items() if theirs.get(p, digest) != digest)
+        if mine:
+            clashes += [(p, other) for p in mine]
+            other_state.unlink()  # its files were overwritten: split it again next time
+    if clashes:
+        print(f"ERROR: {version} extracted {len(clashes)} assets that differ from another version's file of the same name:")
+        for path, other in clashes[:20]:
+            print(f"  {path} ({other})")
+        if len(clashes) > 20:
+            print(f"  ... and {len(clashes) - 20} more")
+        print(f"Give them their own name in versions/{version}/splat.yaml (e.g. a _{version} suffix).")
+        sys.exit(1)
+
+    state_path.parent.mkdir(parents=True, exist_ok=True)
+    state_path.write_text(json.dumps({"fingerprint": fingerprint, "assets": written, "edges": edges}))
+    return edges
+
+
+def write_build_script(edges_per_version: Dict[str, List[dict]], use_ccache: bool):
+    ninja = ninja_syntax.Writer(open(str(ROOT / "build.ninja"), "w"), width=9999)
+    write_rules(ninja, use_ccache)
+
+    # Merge the versions. Outputs outside build/<version> are shared: each version asks
+    # for the same edge, and it must be the same edge.
+    seen: Dict[tuple, dict] = {}
+    owner: Dict[tuple, str] = {}
+    clashes = []
+    for version, edges in edges_per_version.items():
+        for edge in edges:
+            key = tuple(edge["outputs"])
+            if key in seen:
+                if seen[key] != edge:
+                    clashes.append((key[0], owner[key], seen[key], version, edge))
+                continue
+            seen[key] = edge
+            owner[key] = version
+    if clashes:
+        # e.g. a sprite with the same image but other attributes in its header
+        print(f"ERROR: {len(clashes)} shared files are built differently by two versions:")
+        for out, v1, e1, v2, e2 in clashes:
+            diff = {k: (e1["variables"].get(k), e2["variables"].get(k)) for k in {**e1["variables"], **e2["variables"]} if e1["variables"].get(k) != e2["variables"].get(k)}
+            print(f"  {out}: {v1} / {v2}: {diff or (e1['inputs'], e2['inputs'])}")
+        print("Give the differing one its own name in its splat.yaml, then configure with --clean.")
+        sys.exit(1)
+    for key, edge in seen.items():
+        if True:
+            ninja.build(
+                outputs=edge["outputs"],
+                rule=edge["rule"],
+                inputs=edge["inputs"],
+                implicit=edge.get("implicit", []),
+                order_only=edge.get("order_only", []),
+                variables=edge.get("variables", {}),
+                implicit_outputs=edge.get("implicit_outputs", []),
+            )
+
+    ninja.default(list(edges_per_version))
 
 
 def graph_segments():
@@ -686,6 +890,11 @@ def graph_segments():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Configure the project")
     parser.add_argument(
+        "versions",
+        nargs="*",
+        help="Versions to configure (default: every version in versions/ that has a baserom.z64)",
+    )
+    parser.add_argument(
         "-c",
         "--clean",
         help="Clean extraction and build artifacts",
@@ -700,7 +909,12 @@ if __name__ == "__main__":
     parser.add_argument(
         "-d",
         "--disassemble-all",
-        help="Download and extract IDO compiler",
+        help="Disassemble matched functions and migrated data too",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--no-ccache",
+        help="Don't use ccache for game C, even if it is installed",
         action="store_true",
     )
     args = parser.parse_args()
@@ -712,18 +926,23 @@ if __name__ == "__main__":
         setup()
         sys.exit(0)
 
-    if not Path(f"{BASENAME}.z64").exists():
-        print(f"{BASENAME}.z64 is missing!")
+    known = available_versions()
+    versions = args.versions or [v for v in known if baserom(v).exists()]
+    for version in versions:
+        if version not in known:
+            print(f"Unknown version {version} (have: {', '.join(known)})")
+            sys.exit(1)
+        if not baserom(version).exists():
+            print(f"{baserom(version)} is missing!")
+            sys.exit(1)
+    if not versions:
+        print(f"No ROM found. Put one at versions/<version>/baserom.z64 ({', '.join(known)})")
         sys.exit(1)
 
-    split.main(
-        [YAML_FILE], modes=["all"], verbose=False, disassemble_all=args.disassemble_all
-    )
+    use_ccache = not args.no_ccache and shutil.which("ccache") is not None
 
-    linker_entries = split.linker_writer.entries
+    edges_per_version = {v: configure_version(v, args.disassemble_all) for v in versions}
 
-    # graph_segments()
-
-    create_build_script(linker_entries)
+    write_build_script(edges_per_version, use_ccache)
 
     write_permuter_settings()

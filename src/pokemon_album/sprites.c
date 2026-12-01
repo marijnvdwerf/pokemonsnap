@@ -1,11 +1,12 @@
 #include <common.h>
 #include <PR/sp.h>
+#include "lang.h"
 
 #include "build/assets/pokemon_album/album_bg_red.png.inc.h"
 static u8 aligner_0[] = { 0, 0, 0, 0 };
 #include "build/assets/pokemon_album/album_silhouette.png.inc.h"
 static u8 aligner_1[] = { 0, 0, 0, 0 };
-#include "build/assets/pokemon_album/album_title.png.inc.h"
+#include IMG_ALBUM_TITLE
 static u8 aligner_2[] = { 0, 0, 0, 0 };
 #include "build/assets/pokemon_album/album_bg_tan.png.inc.h"
 static u8 aligner_3[] = { 0, 0, 0, 0 };

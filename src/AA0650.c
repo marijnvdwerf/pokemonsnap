@@ -121,9 +121,17 @@ void func_800E1A34_AA07E4(s32 unused) {
 void func_800E1A94_AA0844(s32 unused) {
     func_800ABB94();
     D_800E1DD0_AA0B80 = func_800E18A0_AA0650();
+#ifdef VERSION_PAL
+    // PAL keeps the sprite hidden for 30 more frames before showing it
+    D_800E1DD0_AA0B80->flags |= GOBJ_FLAG_HIDDEN;
+#endif
     ohWait(1);
     func_800C05D4_5D474();
     ohWait(1);
+#ifdef VERSION_PAL
+    ohWait(0x1E);
+    D_800E1DD0_AA0B80->flags &= ~GOBJ_FLAG_HIDDEN;
+#endif
     if (D_800E1DD4_AA0B84 < 60) {
         ohWait(60 - D_800E1DD4_AA0B84);
     }

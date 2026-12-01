@@ -1,15 +1,8 @@
 #include "common.h"
+#include "lang.h"
 
 s32 gLevelID = -1;
-char* gLevelNames[] = {
-    "Beach",
-    "Tunnel",
-    "Volcano",
-    "River",
-    "Cave",
-    "Valley",
-    "Rainbow",
-};
+char* gLevelNames[] = { TEXT_COURSE_NAMES };
 
 s32 getLevelId(void) {
     return gLevelID;

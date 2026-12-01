@@ -1,5 +1,6 @@
 #include "common.h"
 #include "window.h"
+#include "lang.h"
 
 extern u8* D_8037EA68_852218[];
 
@@ -20,7 +21,60 @@ ucolor UIText_RedColor = { 255, 0, 0, 255 };
 ucolor UIText_YellowColor = { 255, 255, 0, 255 };
 s32 D_8037EAE0_852290 = false;
 // clang-format off
-u16 UIText_CharTable[370] = {
+#ifdef VERSION_PAL
+/*
+ * PAL text is Latin-1, one byte per character (plus the arrows ▲ ▼ ← →). The font has a glyph
+ * for each character of this string, in this order.
+ */
+typedef u8 UITextChar;
+UITextChar UIText_CharTable[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+                                "abcdefghijklmnopqrstuvwxyz"
+                                "1234567890"
+                                CHAR_UP CHAR_DOWN "~!@#$%&*()_+=-'\";:/.,?<>" CHAR_MALE CHAR_FEMALE CHAR_PKMN CHAR_PILCROW "[]"
+                                "é" CHAR_RIGHT CHAR_LEFT "ÉÄÖÜäöüâàîïûùèêëôóÁÍÓÚÑñáíìúòÀÈÒÙ¡¿ºªçßÂÔÇÌ";
+u8 UIText_WidthTable[2][142] = {
+    {
+        5, 5, 5, 5, 5, 5, 5, 5, 3, 5,
+        5, 4, 5, 5, 5, 5, 5, 5, 4, 5,
+        5, 5, 5, 5, 5, 5, 5, 4, 3, 4,
+        4, 4, 4, 4, 2, 3, 4, 1, 5, 4,
+        4, 3, 4, 3, 3, 4, 4, 4, 5, 4,
+        4, 4, 3, 5, 5, 5, 5, 5, 5, 5,
+        5, 5, 5, 5, 5, 2, 5, 5, 4, 5,
+        5, 5, 2, 2, 4, 5, 3, 3, 1, 3,
+        2, 1, 3, 1, 2, 4, 3, 3, 5, 5,
+        5, 5, 5, 2, 2, 4, 5, 5, 5, 5,
+        5, 5, 5, 4, 4, 5, 5, 3, 3, 4,
+        4, 4, 4, 4, 4, 4, 5, 3, 5, 5,
+        5, 4, 5, 4, 4, 4, 4, 5, 5, 5,
+        5, 2, 4, 4, 5, 3, 5, 5, 5, 5,
+        3, 0,
+    },
+    {
+        8, 7, 8, 8, 7, 7, 7, 7, 5, 8,
+        7, 6, 8, 8, 8, 7, 8, 7, 6, 8,
+        8, 8, 8, 8, 8, 7, 7, 6, 5, 6,
+        6, 6, 5, 6, 2, 4, 5, 2, 8, 6,
+        6, 5, 6, 5, 4, 6, 6, 6, 7, 5,
+        6, 6, 3, 7, 8, 8, 7, 6, 7, 6,
+        6, 8, 8, 8, 8, 3, 8, 8, 6, 8,
+        7, 8, 4, 4, 6, 8, 5, 5, 2, 5,
+        2, 2, 5, 2, 2, 6, 5, 5, 8, 7,
+        8, 8, 8, 4, 4, 6, 8, 7, 7, 8,
+        8, 8, 7, 6, 6, 7, 7, 5, 3, 6,
+        6, 6, 6, 6, 6, 6, 8, 5, 8, 8,
+        8, 6, 7, 3, 3, 6, 6, 8, 7, 8,
+        8, 3, 6, 6, 7, 5, 7, 8, 8, 7,
+        5, 0,
+    }
+};
+#else
+/*
+ * US text is EUC-JP, two bytes per character, as in the Japanese version: the font has the kana,
+ * and ASCII in a string is drawn with the full-width glyphs of UIText_AsciiTable.
+ */
+typedef u16 UITextChar;
+UITextChar UIText_CharTable[370] = {
     'あ', 'い', 'う', 'え', 'お', 'か', 'き', 'く', 'け', 'こ',
     'さ', 'し', 'す', 'せ', 'そ', 'た', 'ち', 'つ', 'て', 'と',
     'な', 'に', 'ぬ', 'ね', 'の', 'は', 'ひ', 'ふ', 'へ', 'ほ',
@@ -154,6 +208,7 @@ u8 UIText_WidthTable[2][370] = {
         8, 7, 8, 8, 8, 4, 4, 6, 8, 7,
     }
 };
+#endif
 // clang-format on
 static u8 padding[0x10];
 static u32 UIText_TextPalette[16];
@@ -168,10 +223,11 @@ s32 UIText_Ascii2WideChar(s32 arg0);
 void* UIButtonImage_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
 s32 UIText_GetCharIndex(s32 ch) {
+    UITextChar* p = UIText_CharTable;
     s32 i;
 
     for (i = 0; i < ARRAY_COUNT(UIText_CharTable); i++) {
-        if (ch == UIText_CharTable[i]) {
+        if (ch == p[i]) {
             return i;
         }
     }
@@ -180,9 +236,11 @@ s32 UIText_GetCharIndex(s32 ch) {
 
 s32 UIText_SetFont(s32 font) {
     switch (font) {
+#ifndef VERSION_PAL
         case FONT_8:
             UIText_Charset = 0;
             break;
+#endif
         case FONT_12:
             UIText_Charset = 1;
             break;
@@ -226,6 +284,111 @@ void func_8036D4B4_840C64(s32 flags, s32 set) {
     }
 }
 
+#ifdef VERSION_PAL
+/* One byte per character, two for a control code (a backslash and a letter); follows \j and \k to the other font */
+s32 UIText_GetStringWidth(char* ptr) {
+    u8* text;
+    s32 printedChar;
+    s32 charset;
+    s32 width = 0;
+    s32 s4 = D_8037EACC_85227C & 1;
+    s32 v1;
+
+    charset = UIText_Charset;
+    text = ptr;
+
+    while (*text) {
+        s32 isSpecial = false;
+        s32 c = *text;
+
+        switch (*text) {
+            case '\n':
+                printedChar = '\n';
+                break;
+            case '\\':
+                printedChar = ((text[0] << 8) & 0xFF00) | (text[1] & 0xFF);
+                if (text[1]) {
+                    text++;
+                }
+                break;
+            default:
+                if (*text < ' ') {
+                    printedChar = ' ';
+                } else {
+                    printedChar = *text;
+                }
+                break;
+        }
+
+        switch (printedChar) {
+            case '\\a':
+            case '\\b':
+            case '\\c':
+            case '\\d':
+            case '\\f':
+            case '\\l':
+            case '\\m':
+            case '\\r':
+            case '\\s':
+            case '\\u':
+            case '\\z':
+                width += 12;
+                isSpecial = true;
+                break;
+            case '\\i':
+                s4 = 0;
+                isSpecial = true;
+                break;
+            case '\\g':
+                s4 = 1;
+                isSpecial = true;
+                break;
+            case '\\j':
+                charset = 0;
+                isSpecial = true;
+                break;
+            case '\\k':
+                charset = 1;
+                isSpecial = true;
+                break;
+            case '\\e':
+            case '\\h':
+            case '\\n':
+            case '\\p':
+            case '\\t':
+            case '\\w':
+                isSpecial = true;
+                break;
+            case ' ':
+                if (s4 != 0) {
+                    width += charset ? 4 : 2;
+                } else {
+                    width += charset ? 9 : 6;
+                }
+                isSpecial = true;
+                break;
+            default:
+                if (c == '\\') {
+                    isSpecial = true;
+                }
+                break;
+        }
+
+        if (!isSpecial) {
+            if (s4 != 0) {
+                width += UIText_WidthTable[charset][UIText_GetCharIndex(printedChar)] + 1;
+            } else {
+                width += charset ? 9 : 6;
+            }
+        }
+
+        text++;
+    }
+
+    return width;
+}
+#else
+/* Two bytes per character, except plain ASCII, which is measured as its full-width glyph */
 s32 UIText_GetStringWidth(char* ptr) {
     s32 width = 0;
     s32 printedChar;
@@ -315,6 +478,7 @@ s32 UIText_GetStringWidth(char* ptr) {
 
     return width;
 }
+#endif
 
 s32 UIText_GetCharsWidth(void) {
     return UIText_GlyphSize[UIText_Charset];
@@ -360,11 +524,12 @@ void func_8036DC4C_8413FC(s32 r, s32 g, s32 b, s32 a) {
 }
 
 u8* UIText_GetGlyph(s32 ch) {
+    UITextChar* p = UIText_CharTable;
     s32 i;
 
     for (i = 0; i < ARRAY_COUNT(UIText_CharTable); i++) {
         u8* tmp = D_8037EA68_852218[UIText_Charset];
-        if (UIText_CharTable[i] == ch) {
+        if (p[i] == ch) {
             return i * UIText_GlyphSize[UIText_Charset] * UIText_GlyphSize[UIText_Charset] / 2 + tmp;
         }
     }
@@ -478,6 +643,7 @@ s32 UIText_PrintChar32(UIText* arg0, s32 x, s32 y, s32 ch) {
     return UIText_GlyphSize[UIText_Charset] + UIText_ShadowOffset;
 }
 
+#ifndef VERSION_PAL
 s32 UIText_Ascii2WideChar(s32 c) {
     if (c > 0x20 && (u32) c < 0x7F) {
         c = ((((u8*) UIText_AsciiTable)[(c - 0x21) * 2] << 8) & 0xFF00) | (((u8*) UIText_AsciiTable)[(c - 0x21) * 2 + 1] & 0xFF);
@@ -486,7 +652,159 @@ s32 UIText_Ascii2WideChar(s32 c) {
     }
     return c;
 }
+#endif
 
+#ifdef VERSION_PAL
+/*
+ * One byte per character, two for a control code (a backslash and a letter). In proportional
+ * text a pad button icon (\a, \b, ...) gets the room it takes up.
+ */
+void UIText_PrintString(UIText* text, s32* x, s32* y, char* str) {
+    s32 printedChar;
+    u8* ptr = str;
+    s32 i;
+    s32 posX;
+    s32 tmp;
+
+    while (*ptr) {
+        u32 c = ptr[0] & 0xFF;
+
+        switch (*ptr) {
+            case '\n':
+                goto NEXT_LINE;
+            case '\\':
+                printedChar = ((ptr[0] << 8) & 0xFF00) | (ptr[1] & 0xFF);
+                ptr++;
+                break;
+            default:
+                printedChar = *ptr < ' ' ? ' ' : *ptr;
+                break;
+        }
+        switch (printedChar) {
+            case ' ':
+                goto SKIP_PRINTING;
+            case '\\a':
+            case '\\b':
+            case '\\c':
+            case '\\d':
+            case '\\f':
+            case '\\l':
+            case '\\m':
+            case '\\r':
+            case '\\s':
+            case '\\u':
+            case '\\z':
+                UIButtonImage_Create(*x + text->screenX, *y + text->screenY, printedChar, UIText_GlyphSize[UIText_Charset]);
+                goto SKIP_PRINTING;
+            case '\\e':
+                UIText_MakePalettes(text, &UIText_RedColor, &D_803A6A08_87A1B8);
+                goto END;
+            case '\\h':
+                UIText_MakePalettes(text, &UIText_YellowColor, &D_803A6A08_87A1B8);
+                goto END;
+            case '\\p':
+                UIText_MakePalettes(text, &UIText_WhiteColor, &D_803A6A08_87A1B8);
+                goto END;
+            case '\\w':
+                UIText_DelayDisabled = false;
+                D_8037EAE0_852290 = false;
+                goto END;
+            case '\\t':
+                D_8037EAE0_852290 = true;
+                goto END;
+            case '\\g':
+                func_8036D4B4_840C64(1, true);
+                goto END;
+            case '\\i':
+                func_8036D4B4_840C64(1, false);
+                goto END;
+            case '\\j':
+                UIText_SetFont(0); // BUG: 0 is not valid font
+                goto END;
+            case '\\k':
+                UIText_SetFont(1); // BUG: 1 is not valid font
+                goto END;
+            default:
+                if (c == '\\') {
+                    if (UIText_PrintDelay != 0 && D_803A6A0C_87A1BC != NULL && !UIText_DelayDisabled) {
+                        D_803A6A0C_87A1BC(printedChar);
+                    }
+                    goto END;
+                }
+                break;
+        }
+
+        if (D_8037EACC_85227C & 1) {
+            posX = *x;
+        } else {
+            tmp = UIText_Charset != 0 ? 9 : 6;
+            posX = *x + (s32) ((tmp - UIText_WidthTable[UIText_Charset][UIText_GetCharIndex(printedChar)]) * .5 + 0.5);
+        }
+        if (text->bpp == 4) {
+            UIText_PrintChar32(text, posX, *y, printedChar);
+        } else {
+            UIText_PrintChar16(text, posX, *y, printedChar);
+        }
+        if (D_803A6A0C_87A1BC != NULL && !UIText_DelayDisabled) {
+            D_803A6A0C_87A1BC(printedChar);
+        }
+    SKIP_PRINTING:
+        i = UIText_PrintDelay;
+        while (i > 0 && !UIText_DelayDisabled) {
+            i--;
+            ohWait(1);
+        }
+
+        if (D_8037EACC_85227C & 1) {
+            switch (printedChar) {
+                case ' ':
+                    tmp = UIText_Charset != 0 ? 4 : 2;
+                    *x += tmp;
+                    break;
+                case '\\a':
+                case '\\b':
+                case '\\c':
+                case '\\d':
+                case '\\f':
+                case '\\l':
+                case '\\m':
+                case '\\r':
+                case '\\s':
+                case '\\u':
+                case '\\z':
+                    *x += UIText_Charset != 0 ? 13 : 9;
+                    break;
+                default:
+                    *x += UIText_WidthTable[UIText_Charset][UIText_GetCharIndex(printedChar)] + 1;
+                    break;
+            }
+        } else {
+            *x += UIText_Charset != 0 ? 9 : 6;
+        }
+
+        if (*x > text->width - UIText_HorizontalInterval) {
+        NEXT_LINE:
+            *x = 0;
+        } else {
+            goto END;
+        }
+
+        *y += UIText_VerticalInterval;
+        if (*y > text->height - UIText_GlyphSize[UIText_Charset] - UIText_ShadowOffset) {
+            *y = 0;
+        }
+
+    END:
+        ptr++;
+    }
+
+    UIText_DelayDisabled = false;
+}
+#else
+/*
+ * Two bytes per character, except plain ASCII, which is drawn with the full-width glyphs: the
+ * pointer steps back one byte for those.
+ */
 void UIText_PrintString(UIText* text, s32* x, s32* y, char* str) {
     s32 printedChar;
     u8* ptr = str;
@@ -621,6 +939,7 @@ void UIText_PrintString(UIText* text, s32* x, s32* y, char* str) {
 
     UIText_DelayDisabled = false;
 }
+#endif
 
 void UIText_PrintAsciiString(UIText* text, s32* x, s32* y, u8* str) {
     s32 printedChar;
@@ -629,8 +948,14 @@ void UIText_PrintAsciiString(UIText* text, s32* x, s32* y, u8* str) {
     while (*ptr) {
         s32 c = ptr[0];
 
+        /* PAL prints the byte itself, US the full-width glyph for the ASCII character */
+#ifdef VERSION_PAL
+        if (ptr[0] > 0x20 && ptr[0] < 0xFD) {
+            printedChar = ptr[0];
+#else
         if (c > 0x20 && c < 0x7F) {
             printedChar = ((((u8*) UIText_AsciiTable)[(c - 0x21) * 2] << 8) & 0xFF00) | (((u8*) UIText_AsciiTable)[(c - 0x21) * 2 + 1] & 0xFF);
+#endif
             if (text->bpp == 4) {
                 UIText_PrintChar32(text, *x, *y, printedChar);
             } else {

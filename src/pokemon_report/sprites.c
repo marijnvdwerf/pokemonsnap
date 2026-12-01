@@ -1,9 +1,10 @@
 #include <common.h>
 #include <PR/sp.h>
+#include "lang.h"
 
 #include "build/assets/pokemon_report/report_bg.png.inc.h"
 static u8 aligner_0[] = { 0, 0, 0, 0 };
-#include "build/assets/pokemon_report/report_title.png.inc.h"
+#include IMG_REPORT_TITLE
 static u8 aligner_1[] = { 0, 0, 0, 0 };
 #include "build/assets/pokemon_report/report_silhouette.png.inc.h"
 static u8 aligner_2[] = { 0, 0, 0, 0 };
@@ -15,7 +16,7 @@ static u8 aligner_4[] = { 0, 0, 0, 0 };
 static u8 aligner_5[] = { 0, 0, 0, 0 };
 #include "build/assets/pokemon_report/report_best_shot_right.png.inc.h"
 static u8 aligner_5b[] = { 0, 0, 0, 0 };
-#include "build/assets/pokemon_report/report_best_shot_top.png.inc.h"
+#include IMG_REPORT_BEST_SHOT_TOP
 static u8 aligner_6[] = { 0, 0, 0, 0 };
 #include "build/assets/pokemon_report/report_best_shot_bottom.png.inc.h"
 static u8 aligner_6b[] = { 0, 0, 0, 0 };

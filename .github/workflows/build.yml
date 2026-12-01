@@ -49,12 +49,12 @@ jobs:
         run: cargo install pigment64
 
       - name: Get the dependency
-        run: cp /orig/* .
+        run: cp /orig/pokemonsnap.z64 versions/${{ matrix.version }}/baserom.z64
 
       - name: Setup
         run: |
           uv run ./configure.py --setup
-          uv run ./configure.py
+          uv run ./configure.py ${{ matrix.version }}
 
       - name: Build
         run: bash -o pipefail -c 'ninja 2>&1 | tee build_log.txt'

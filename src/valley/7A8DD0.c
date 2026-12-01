@@ -393,9 +393,19 @@ void func_802D0754_7A9CE4(s32 arg0) {
         case 0x42:
             soundID = SOUND_ID_162;
             break;
+#ifdef VERSION_PAL
+        case 0x4C:
+            soundID = SOUND_ID_172;
+            break;
+#endif
         case 0x51:
             soundID = SOUND_ID_174;
             break;
+#ifdef VERSION_PAL
+        case 0x53:
+            soundID = SOUND_ID_175;
+            break;
+#endif
     }
     if (soundID != 0) {
         auPlaySoundWithParams(soundID, 0x7FFF, 0x40, 0.75f, 0);

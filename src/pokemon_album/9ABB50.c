@@ -6,25 +6,25 @@ s32 D_80208B90_9D2DE0 = false;
 s32 album_SelectedPhoto = 0;
 
 UIButton album_CoverButtonsDef[] = {
-    { BUTTON_OPEN, "ひらく" },
+    { BUTTON_OPEN, US_PAL("ひらく", "\xA4\xD2\xA4\xE9\xA4\xAF") },
     { BUTTON_SPLITTER, NULL },
-    { BUTTON_GO_TO_LAB, "けんきゅうじょへ" },
+    { BUTTON_GO_TO_LAB, US_PAL("けんきゅうじょへ", "\xA4\xB1\xA4\xF3\xA4\xAD\xA4\xE5\xA4\xA6\xA4\xB8\xA4\xE7\xA4\xD8") },
     { BUTTON_NONE, NULL },
 };
 UIButton album_AlbumButtonsDef[] = {
-    { BUTTON_ENLARGE, "みる" },
-    { BUTTON_ARRANGE, "いれかえ" },
-    { BUTTON_DELETE, "けす" },
+    { BUTTON_ENLARGE, US_PAL("みる", "\xA4\xDF\xA4\xEB") },
+    { BUTTON_ARRANGE, US_PAL("いれかえ", "\xA4\xA4\xA4\xEC\xA4\xAB\xA4\xA8") },
+    { BUTTON_DELETE, US_PAL("けす", "\xA4\xB1\xA4\xB9") },
     { BUTTON_SPLITTER, NULL },
-    { BUTTON_RETURN_TO_COVER, "ひょうしへ" },
+    { BUTTON_RETURN_TO_COVER, US_PAL("ひょうしへ", "\xA4\xD2\xA4\xE7\xA4\xA6\xA4\xB7\xA4\xD8") },
     { BUTTON_NONE, NULL },
 };
 UIButton album_PhotoButtonsDef[] = {
-    { BUTTON_CHECK, "くわしく" },
-    { BUTTON_COMMENT, "コメント" },
-    { BUTTON_DELETE, "けす" },
+    { BUTTON_CHECK, US_PAL("くわしく", "\xA4\xAF\xA4\xEF\xA4\xB7\xA4\xAF") },
+    { BUTTON_COMMENT, US_PAL("コメント", "\xA5\xB3\xA5\xE1\xA5\xF3\xA5\xC8") },
+    { BUTTON_DELETE, US_PAL("けす", "\xA4\xB1\xA4\xB9") },
     { BUTTON_SPLITTER, NULL },
-    { BUTTON_RETURN, "もどる" },
+    { BUTTON_RETURN, US_PAL("もどる", "\xA4\xE2\xA4\xC9\xA4\xEB") },
     { BUTTON_NONE, NULL },
 };
 
@@ -215,6 +215,31 @@ s32 album_EditComment(UnkStruct800BEDF8* input, s32* column, s32* row) {
         return 0;
     }
     func_801E3880_9ADAD0();
+#ifdef VERSION_PAL
+    /* The pages do not fill the keyboard: skip the empty rows to the bottom row and back */
+    if (input->pressedButtons & STICK_SLOW_DOWN) {
+        if (*row == 19) {
+            *row = 0;
+        } else if (album_GetCharGridId() == 0 && *row >= 13) {
+            *row = 19;
+        } else if (album_GetCharGridId() == 1 && *row >= 15) {
+            *row = 19;
+        } else {
+            (*row)++;
+        }
+    }
+    if (input->pressedButtons & STICK_SLOW_UP) {
+        if (*row == 0) {
+            *row = 19;
+        } else if (*row == 19 && album_GetCharGridId() == 0) {
+            *row = 13;
+        } else if (*row == 19 && album_GetCharGridId() == 1) {
+            *row = 15;
+        } else {
+            (*row)--;
+        }
+    }
+#else
     if (input->pressedButtons & STICK_SLOW_DOWN) {
         if (*row < 19) {
             (*row)++;
@@ -229,6 +254,7 @@ s32 album_EditComment(UnkStruct800BEDF8* input, s32* column, s32* row) {
             *row = 19;
         }
     }
+#endif
     if (input->pressedButtons & STICK_SLOW_RIGHT) {
         if (*row < 19) {
             if (*column < 4) {
@@ -236,7 +262,7 @@ s32 album_EditComment(UnkStruct800BEDF8* input, s32* column, s32* row) {
             } else {
                 *column = 0;
             }
-        } else if (*column < 2) {
+        } else if (*column < ALBUM_KEYBOARD_LAST_KEY) {
             (*column)++;
         } else {
             *column = 0;
@@ -252,7 +278,7 @@ s32 album_EditComment(UnkStruct800BEDF8* input, s32* column, s32* row) {
         } else if (*column > 0) {
             *column -= 1;
         } else {
-            *column = 2;
+            *column = ALBUM_KEYBOARD_LAST_KEY;
         }
     }
 
@@ -274,6 +300,24 @@ s32 album_EditComment(UnkStruct800BEDF8* input, s32* column, s32* row) {
         D_80208C30_9D2E80 = *row;
         auPlaySound(SOUND_ID_65);
         func_801DE998_9A8BE8(false);
+#ifdef VERSION_PAL
+        /* ▲▼ is wider than the arrows */
+        switch (*column) {
+            case 0:
+            case 1:
+                FocusMark_SetTargetSize(4, 5);
+                FocusMark_SetTargetPos((*column * 13) + 25, (*row * 10) + 22);
+                break;
+            case 2:
+                FocusMark_SetTargetSize(8, 5);
+                FocusMark_SetTargetPos((*column * 13) + 25, (*row * 10) + 22);
+                break;
+            case 3:
+            default:
+                FocusMark_SetTargetSize(13, 5);
+                FocusMark_SetTargetPos(68, (*row * 10) + 22);
+        }
+#else
         if (*column < 2) {
             FocusMark_SetTargetSize(4, 5);
             FocusMark_SetTargetPos((*column * 13) + 25, (*row * 10) + 22);
@@ -281,6 +325,7 @@ s32 album_EditComment(UnkStruct800BEDF8* input, s32* column, s32* row) {
             FocusMark_SetTargetSize(13, 5);
             FocusMark_SetTargetPos(68, (*row * 10) + 22);
         }
+#endif
         func_801DEA4C_9A8C9C(false, *column, *row);
     }
     return 0;
@@ -555,8 +600,21 @@ s32 album_UpdateAlbumPage(void) {
                     break;
                 }
 
+#ifdef VERSION_PAL
+                /* Z turns the page; going back to the shorter first page, a cursor below its last row moves up to it */
+                if (input->pressedButtons & Z_TRIG) {
+                    auPlaySound(SOUND_ID_75);
+                    if (album_GetCharGridId() == 1 && gridRow >= 14 && gridRow < 19) {
+                        gridRow = 13;
+                    }
+                    album_SwitchCharacterGridPage(1);
+                    func_801DEA4C_9A8C9C(false, gridColumn, gridRow);
+                    break;
+                }
+
+#endif
                 if (input->pressedButtons & A_BUTTON) {
-                    if (gridColumn >= 2 && gridRow == 19) {
+                    if (gridColumn >= ALBUM_KEYBOARD_LAST_KEY && gridRow == 19) {
                         auPlaySound(SOUND_ID_66);
                         FocusMark_Show(false);
                         album_SwitchCharacterGridPage(6);
@@ -572,7 +630,7 @@ s32 album_UpdateAlbumPage(void) {
                         func_801DEA4C_9A8C9C(false, gridColumn, gridRow);
                     }
                     if (album_GetCursorPos() >= 31) {
-                        gridColumn = 2;
+                        gridColumn = ALBUM_KEYBOARD_LAST_KEY;
                         gridRow = 19;
                     }
                     break;

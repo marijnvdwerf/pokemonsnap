@@ -118,6 +118,10 @@ void func_800E6D64_A0E2F4(void) {
     sobj->sprite.attr = SP_TEXSHUF | SP_TRANSPARENT;
 }
 
+/* How far the screen position can be adjusted, in each direction; PAL allows less up and down */
+#define SCREEN_ADJUST_MAX_X 12
+#define SCREEN_ADJUST_MAX_Y US_PAL(12, 9)
+
 void func_800E6F68_A0E4F8(void) {
     UNUSED s32 pad;
     UnkStruct800BEDF8* temp_v0_2;
@@ -173,16 +177,16 @@ void func_800E6F68_A0E4F8(void) {
             leftRightCur++;
         }
 
-        if (leftRightCur < -12) {
-            leftRightCur = -12;
-        } else if (leftRightCur > 12) {
-            leftRightCur = 12;
+        if (leftRightCur < -SCREEN_ADJUST_MAX_X) {
+            leftRightCur = -SCREEN_ADJUST_MAX_X;
+        } else if (leftRightCur > SCREEN_ADJUST_MAX_X) {
+            leftRightCur = SCREEN_ADJUST_MAX_X;
         }
 
-        if (topBottomCur < -12) {
-            topBottomCur = -12;
-        } else if (topBottomCur > 12) {
-            topBottomCur = 12;
+        if (topBottomCur < -SCREEN_ADJUST_MAX_Y) {
+            topBottomCur = -SCREEN_ADJUST_MAX_Y;
+        } else if (topBottomCur > SCREEN_ADJUST_MAX_Y) {
+            topBottomCur = SCREEN_ADJUST_MAX_Y;
         }
         viSetScreenOffsets(leftRightCur, leftRightCur, topBottomCur, topBottomCur);
         ohWait(1);

@@ -3,12 +3,61 @@
 #include "sys/vi.h"
 #include "sys/gtl.h"
 #include "../window/window.h"
+#include "lang.h"
 
 extern Sprite new_game_card_sprite; // card
 extern Sprite new_game_bg_sprite;   // background
 
+/*
+ * The keyboard for the name, five characters to a row. PAL has two pages of Latin-1 letters
+ * and symbols, each ended by an empty string. US still has the Japanese pages (hiragana,
+ * katakana, full-width letters) before the one page it shows: full-width letters and symbols.
+ */
 // clang-format off
 char* D_800E2FF0[] = {
+#ifdef VERSION_PAL
+    "A", "B", "C", "D", "E",
+    "F", "G", "H", "I", "J",
+    "K", "L", "M", "N", "O",
+    "P", "Q", "R", "S", "T",
+    "U", "V", "W", "X", "Y",
+    "Z", " ", " ", " ", " ",
+    "a", "b", "c", "d", "e",
+    "f", "g", "h", "i", "j",
+    "k", "l", "m", "n", "o",
+    "p", "q", "r", "s", "t",
+    "u", "v", "w", "x", "y",
+    "z", " ", " ", " ", " ",
+    "0", "1", "2", "3", "4",
+    "5", "6", "7", "8", "9",
+    " ", " ", " ", " ", " ",
+    " ", " ", " ", " ", " ",
+    " ", " ", " ", " ", " ",
+    " ", " ", " ", " ", " ",
+    " ", " ", " ", " ", " ",
+    "\0",
+
+    "Á", "À", "Â", "Ä", "É",
+    "È", "Í", "Ì", "Ó", "Ò",
+    "Ô", "Ö", "Ú", "Ù", "Ü",
+    "Ç", "Ñ", "á", "à", "â",
+    "ä", "é", "è", "ê", "ë",
+    "í", "ì", "î", "ï", "ó",
+    "ò", "ô", "ö", "ú", "ù",
+    "ü", "ç", "ñ", "ß", "º",
+    "ª", "¡", "¿", " ", " ",
+    CHAR_PK, CHAR_MN, CHAR_PILCROW, "$", "~",
+    "!", "?", "@", "#", "%",
+    "&", "+", "-", "=", "_",
+    "/", "'", "\"", ":", ";",
+    ".", ",", "*", "(", ")",
+    "<", ">", "[", "]", " ",
+    CHAR_MALE, CHAR_FEMALE, " ", " ", " ",
+    " ", " ", " ", " ", " ",
+    " ", " ", " ", " ", " ",
+    " ", " ", " ", " ", " ",
+    "\0",
+#else
     "あ", "い", "う", "え", "お",
     "か", "き", "く", "け", "こ",
     "さ", "し", "す", "せ", "そ",
@@ -25,7 +74,7 @@ char* D_800E2FF0[] = {
     "ば", "び", "ぶ", "べ", "ぼ",
     "ぱ", "ぴ", "ぷ", "ぺ", "ぽ",
     "ぁ", "ぃ", "ぅ", "ぇ", "ぉ",
-    "っ", "ゃ", "ゅ", "ょ", "\xA1\xDD",
+    "っ", "ゃ", "ゅ", "ょ", "−",
     "ア", "イ", "ウ", "エ", "オ",
     "カ", "キ", "ク", "ケ", "コ",
     "サ", "シ", "ス", "セ", "ソ",
@@ -42,7 +91,7 @@ char* D_800E2FF0[] = {
     "バ", "ビ", "ブ", "ベ", "ボ",
     "パ", "ピ", "プ", "ペ", "ポ",
     "ァ", "ィ", "ゥ", "ェ", "ォ",
-    "ッ", "ャ", "ュ", "ョ", "\xA1\xDD",
+    "ッ", "ャ", "ュ", "ョ", "−",
 
     "Ａ", "Ｂ", "Ｃ", "Ｄ", "Ｅ",
     "Ｆ", "Ｇ", "Ｈ", "Ｉ", "Ｊ",
@@ -59,7 +108,7 @@ char* D_800E2FF0[] = {
     "０", "１", "２", "３", "４",
     "５", "６", "７", "８", "９",
     "！", "？", "、", "。", "・",
-    "\xA1\xDD", "\xA1\xC1", "　", "　", "　",
+    "−", "〜", "　", "　", "　",
     "　", "　", "　", "　", "　",
 
     "Ａ", "Ｂ", "Ｃ", "Ｄ", "Ｅ",
@@ -75,17 +124,23 @@ char* D_800E2FF0[] = {
     "ｙ", "ｚ", "０", "１", "２",
     "３", "４", "５", "６", "７",
     "８", "９", "†", "‡", "¶",
-    "\xA1\xC1", "！", "？", "＠", "＃",
+    "〜", "！", "？", "＠", "＃",
     "％", "＆", "＊", "（", "）",
     "＿", "＋", "＝", "ー", "’",
     "”", "；", "：", "／", "＄",
     "．", "，", "＜", "＞", "♂",
     "♀", "［", "］", "ε", "　",
     "\0",
+#endif
 };
 // clang-format on
 
+/* The keys under the keyboard: delete, space, (PAL: switch the page,) and done */
+#ifdef VERSION_PAL
+char* D_800E356C[] = { CHAR_LEFT, CHAR_RIGHT, CHAR_UP CHAR_DOWN, "    OK", "\0" };
+#else
 char* D_800E356C[] = { "←", "→", "　", "End" };
+#endif
 
 ScreenSettings menu_new_game_video_settings = {
     D_803B5000,    /* fb1 */
@@ -128,9 +183,27 @@ void func_800E18A0_A5CC50(SObj* arg0, u8 color) {
     arg0->sprite.blue = color;
 }
 
-char** func_800E18B4_A5CC64(s32 arg0) {
+/* The characters of a page of the keyboard */
+#ifdef VERSION_PAL
+char** func_800E18B4_A5CC64(s8 arg0) {
+    char** table;
+
+    switch (arg0) {
+        case 0:
+            table = D_800E2FF0;
+            break;
+        case 1:
+        default:
+            table = &D_800E2FF0[96];
+            break;
+    }
+    return table;
+}
+#else
+char** func_800E18B4_A5CC64(s8 arg0) {
     return &D_800E2FF0[255];
 }
+#endif
 
 void func_800E18C4_A5CC74(void) {
 }
@@ -180,9 +253,7 @@ void func_800E1A0C_A5CDBC(void) {
     UIText_SetShadowOffset(1);
     UIText_SetSpacing(-1, 3);
     UIElement_SetFont(id, FONT_12);
-    UIElement_PrintText(id, "Enter your name on the card.\n"
-                            "Choose with the Control Stick\n"
-                            "and select with the \\a Button!");
+    UIElement_PrintText(id, TEXT_NEW_GAME_INSTRUCTIONS);
 
     // character grid
     for (i = 0; i < ARRAY_COUNT(D_801180C0); i++) {
@@ -234,6 +305,33 @@ void func_800E1CF8_A5D0A8(s8 arg0) {
     temp_s1 = 0;
     func_8036D4B4_840C64(1, 0);
 
+#ifdef VERSION_PAL
+    /* A page, and the row of keys, end at an empty string */
+    for (i = 0; i < ARRAY_COUNT(D_801180C0) - 1; i++) {
+        temp_s2 = D_801180C0[i];
+        for (j = 0; j < 5; j++) {
+            if (*temp_s4[temp_s1] == '\0') {
+                break;
+            }
+            UIElement_SetTextPos(temp_s2, j * 13, 0);
+            UIElement_PrintText(temp_s2, temp_s4[temp_s1++]);
+        }
+        if (*temp_s4[temp_s1] == '\0') {
+            break;
+        }
+    }
+
+    func_8036D4B4_840C64(1, 1);
+    temp_s1 = 0;
+    temp_s2 = D_801180C0[ARRAY_COUNT(D_801180C0) - 1];
+    for (j = 0; j < 4; j++) {
+        if (*D_800E356C[temp_s1] == '\0') {
+            break;
+        }
+        UIElement_SetTextPos(temp_s2, j * 13, 0);
+        UIElement_PrintText(temp_s2, D_800E356C[temp_s1++]);
+    }
+#else
     for (i = 0; i < ARRAY_COUNT(D_801180C0) - 1; i++) {
         temp_s2 = D_801180C0[i];
         for (j = 0; j < 5; j++) {
@@ -249,6 +347,7 @@ void func_800E1CF8_A5D0A8(s8 arg0) {
         UIElement_SetTextPos(temp_s2, j * 13, 0);
         UIElement_PrintText(temp_s2, D_800E356C[temp_s1++]);
     }
+#endif
 }
 
 void func_800E1E94_A5D244(void) {

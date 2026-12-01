@@ -9,13 +9,13 @@ extern u8 gate_tex2_png[];
 
 extern Gfx gate_part0[];
 
-#include "assets/world/gate/model.vtx.inc.c"
+#include "assets/world/gate/model_ntsc.vtx.inc.c"
 #include "assets/world/gate/first.gfx.inc.c"
-#include "assets/world/gate/part0.gfx.inc.c"
-#include "assets/world/gate/part1.gfx.inc.c"
-#include "assets/world/gate/part3.gfx.inc.c"
-#include "assets/world/gate/last.gfx.inc.c"
-#include "assets/world/gate/part2.gfx.inc.c"
+#include "assets/world/gate/part0_ntsc.gfx.inc.c"
+#include "assets/world/gate/part1_ntsc.gfx.inc.c"
+#include "assets/world/gate/part3_ntsc.gfx.inc.c"
+#include "assets/world/gate/last_ntsc.gfx.inc.c"
+#include "assets/world/gate/part2_ntsc.gfx.inc.c"
 
 DObjPayloadTypeC gate_gfxdata[] = {
     { 0, gate_first },

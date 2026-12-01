@@ -3,6 +3,12 @@
 
 #include "../window/window.h"
 
+/*
+ * The comment keyboard: rows of five characters, and a bottom row (19) of keys:
+ * ←, →, and End. PAL has a ▲▼ key to turn the page before its OK.
+ */
+#define ALBUM_KEYBOARD_LAST_KEY US_PAL(2, 3)
+
 enum AlbumPages {
     ALBUM_MAIN_PAGE = 0,
     ALBUM_PAGE_SELECT_PHOTO_TO_VIEW = 1,
@@ -28,6 +34,9 @@ void func_801DE998_9A8BE8(bool);
 void func_801DEA4C_9A8C9C(bool, s32 column, s32 row);
 void func_801DF744_9A9994(s32, s32);
 void album_SwitchCharacterGridPage(u32);
+#ifdef VERSION_PAL
+u8 album_GetCharGridId(void);
+#endif
 void album_DeleteCharInComment(void);
 void album_PressedCharacterInGrid(s32, s32);
 void album_CreateCoverPage(void);

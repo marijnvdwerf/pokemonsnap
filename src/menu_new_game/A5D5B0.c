@@ -3,6 +3,29 @@
 
 extern Sprite new_game_cursor_sprite; // cursor
 
+/*
+ * A name is up to 7 characters. US writes them in full-width EUC-JP, two bytes each;
+ * PAL has one-byte Latin-1 letters.
+ */
+#define NAME_CHAR_SIZE US_PAL(2, 1)
+#define NAME_MAX_SIZE (7 * NAME_CHAR_SIZE)
+/* The blank character: an empty place on the keyboard, and what the space key types */
+#define NAME_SPACE US_PAL("　", " ")
+
+/*
+ * The keys in the row under the keyboard. PAL's keyboard has two pages of letters
+ * and a key to switch between them.
+ */
+#define KEY_ROW 19
+#define KEY_DELETE 0
+#define KEY_SPACE 1
+#ifdef VERSION_PAL
+#define KEY_PAGE 2
+#define KEY_END 3
+#else
+#define KEY_END 2
+#endif
+
 // BSS
 extern UIElement* D_80118110;
 extern UIElement* D_80118114;
@@ -10,7 +33,7 @@ static s32 menu_new_game_CursorX;
 static s32 menu_new_game_CursorY;
 static s32 D_80168128;
 static s8 D_8016812C;
-static char D_80168130[16];
+static char D_80168130[NAME_MAX_SIZE + NAME_CHAR_SIZE];
 static u8 D_80168140[3];
 static u8 D_80168143;
 static u8 D_80168144;
@@ -20,26 +43,45 @@ static u8 D_8016814C;
 void func_800E2800_A5DBB0(void);
 void func_800E2758_A5DB08(void);
 void func_800E28C0_A5DC70(void);
-u8** func_800E18B4_A5CC64(s32 arg0);
+u8** func_800E18B4_A5CC64(s8 arg0);
 
 void func_800E2200_A5D5B0(void) {
-    if (menu_new_game_CursorY < 19) {
+    if (menu_new_game_CursorY < KEY_ROW) {
         FocusMark_SetTargetSize(4, 5);
         FocusMark_SetTargetPos(menu_new_game_CursorX * 13 + 25, menu_new_game_CursorY * 10 + 22);
         return;
     }
-    if (menu_new_game_CursorX < 2) {
+#ifdef VERSION_PAL
+    switch (menu_new_game_CursorX) {
+        case KEY_DELETE:
+        case KEY_SPACE:
+            FocusMark_SetTargetSize(4, 5);
+            FocusMark_SetTargetPos(menu_new_game_CursorX * 13 + 25, menu_new_game_CursorY * 10 + 22);
+            break;
+        case KEY_PAGE:
+            FocusMark_SetTargetSize(8, 5);
+            FocusMark_SetTargetPos(menu_new_game_CursorX * 13 + 25, menu_new_game_CursorY * 10 + 22);
+            break;
+        default:
+        case KEY_END:
+            FocusMark_SetTargetSize(15, 5);
+            FocusMark_SetTargetPos(69, menu_new_game_CursorY * 10 + 22);
+            break;
+    }
+#else
+    if (menu_new_game_CursorX < KEY_END) {
         FocusMark_SetTargetSize(4, 5);
         FocusMark_SetTargetPos(menu_new_game_CursorX * 13 + 25, menu_new_game_CursorY * 10 + 22);
         return;
     }
     FocusMark_SetTargetSize(15, 5);
     FocusMark_SetTargetPos(63, menu_new_game_CursorY * 10 + 22);
+#endif
 }
 
 void func_800E2314_A5D6C4(void) {
-    menu_new_game_CursorX = 2;
-    menu_new_game_CursorY = 19;
+    menu_new_game_CursorX = KEY_END;
+    menu_new_game_CursorY = KEY_ROW;
     func_800E2200_A5D5B0();
     auPlaySound(SOUND_ID_65);
 }
@@ -65,15 +107,28 @@ void func_800E23B0_A5D760(void) {
 }
 
 void func_800E23E0_A5D790(s32 buttons) {
-    if (menu_new_game_CursorY < 19) {
+    if (menu_new_game_CursorY < KEY_ROW) {
         if (buttons & 0x10000) {
             menu_new_game_CursorY--;
             if (menu_new_game_CursorY < 0) {
-                menu_new_game_CursorY = 19;
+                menu_new_game_CursorY = KEY_ROW;
             }
         }
         if (buttons & 0x20000) {
+#ifdef VERSION_PAL
+            /* The pages are shorter than the keyboard: down from a page's last row goes to the keys */
+            if (menu_new_game_CursorY == KEY_ROW) {
+                menu_new_game_CursorY = 0;
+            } else if (D_8016812C == 0 && menu_new_game_CursorY >= 13) {
+                menu_new_game_CursorY = KEY_ROW;
+            } else if (D_8016812C == 1 && menu_new_game_CursorY >= 15) {
+                menu_new_game_CursorY = KEY_ROW;
+            } else {
+                menu_new_game_CursorY++;
+            }
+#else
             menu_new_game_CursorY++;
+#endif
         }
         if (buttons & 0x80000) {
             menu_new_game_CursorX--;
@@ -85,16 +140,45 @@ void func_800E23E0_A5D790(s32 buttons) {
             menu_new_game_CursorX++;
             menu_new_game_CursorX %= 5;
         }
-        if (menu_new_game_CursorY >= 19) {
+        if (menu_new_game_CursorY >= KEY_ROW) {
             D_80168128 = menu_new_game_CursorX;
+            /* The key under the cursor's column */
+#ifdef VERSION_PAL
+            switch (menu_new_game_CursorX) {
+                case 0:
+                    menu_new_game_CursorX = KEY_DELETE;
+                    break;
+                case 1:
+                    menu_new_game_CursorX = KEY_SPACE;
+                    break;
+                case 2:
+                case 3:
+                    menu_new_game_CursorX = KEY_PAGE;
+                    break;
+                case 4:
+                default:
+                    menu_new_game_CursorX = KEY_END;
+                    break;
+            }
+#else
             menu_new_game_CursorX = menu_new_game_CursorX / 3;
+#endif
             auPlaySound(SOUND_ID_65);
         } else {
             auPlaySound(69);
         }
     } else {
         if (buttons & 0x10000) {
+#ifdef VERSION_PAL
+            /* Up to the last row of the page */
+            if (D_8016812C == 0) {
+                menu_new_game_CursorY = 13;
+            } else {
+                menu_new_game_CursorY = 15;
+            }
+#else
             menu_new_game_CursorY--;
+#endif
         }
         if (buttons & 0x20000) {
             menu_new_game_CursorY++;
@@ -108,11 +192,11 @@ void func_800E23E0_A5D790(s32 buttons) {
         }
         if (buttons & 0x40000) {
             menu_new_game_CursorX++;
-            if (menu_new_game_CursorX >= 3) {
-                menu_new_game_CursorX = 2;
+            if (menu_new_game_CursorX > KEY_END) {
+                menu_new_game_CursorX = KEY_END;
             }
         }
-        if (menu_new_game_CursorY < 19) {
+        if (menu_new_game_CursorY < KEY_ROW) {
             menu_new_game_CursorX = D_80168128;
             auPlaySound(69);
         } else {
@@ -126,14 +210,24 @@ void func_800E2590_A5D940(UnkStruct800BEDF8* arg0) {
     func_800E2200_A5D5B0();
 }
 
+#ifdef VERSION_PAL
+/* Switches the keyboard to its other page */
+void func_800E25B8_A5D968(UnkStruct800BEDF8* arg0) {
+    D_8016812C += 1;
+    D_8016812C %= 2;
+    func_800E1CF8_A5D0A8(D_8016812C);
+    auPlaySound(SOUND_ID_75);
+}
+#else
 void func_800E25B8_A5D968(void) {
 }
+#endif
 
 void func_800E25C0_A5D970(void) {
     u8* src;
     u8* dst;
 
-    if (D_80168143 >= 14) {
+    if (D_80168143 >= NAME_MAX_SIZE) {
         func_800E2314_A5D6C4();
         return;
     }
@@ -147,22 +241,36 @@ void func_800E25C0_A5D970(void) {
     UIElement_Draw(D_80118110);
     UIElement_SetTextPos(D_80118110, 0, 0);
     UIElement_PrintText(D_80118110, D_80168130);
-    if (D_80168143 < 14) {
-        D_80168143 += 2;
+    if (D_80168143 < NAME_MAX_SIZE) {
+        D_80168143 += NAME_CHAR_SIZE;
     }
-    if (D_80168143 == 14) {
+#ifdef VERSION_PAL
+    if (D_80168143 >= NAME_MAX_SIZE) {
         func_800E2314_A5D6C4();
     }
+#else
+    if (D_80168143 == NAME_MAX_SIZE) {
+        func_800E2314_A5D6C4();
+    }
+#endif
 }
 
 void func_800E26A0_A5DA50(void) {
     switch (menu_new_game_CursorX) {
-        case 0:
+        case KEY_DELETE:
             func_800E2800_A5DBB0();
             break;
-        case 1:
+        case KEY_SPACE:
             func_800E2758_A5DB08();
             break;
+#ifdef VERSION_PAL
+        case KEY_PAGE:
+            D_8016812C += 1;
+            D_8016812C %= 2;
+            func_800E1CF8_A5D0A8(D_8016812C);
+            auPlaySound(SOUND_ID_75);
+            break;
+#endif
         default:
             func_800E28C0_A5DC70();
             D_80168144 = 2;
@@ -171,7 +279,7 @@ void func_800E26A0_A5DA50(void) {
 }
 
 void func_800E270C_A5DABC(void) {
-    if (menu_new_game_CursorY < 19) {
+    if (menu_new_game_CursorY < KEY_ROW) {
         func_800E25C0_A5D970();
         auPlaySound(66);
     } else {
@@ -180,9 +288,9 @@ void func_800E270C_A5DABC(void) {
 }
 
 void func_800E2758_A5DB08(void) {
-    u8 sp24[] = "　";
+    u8 sp24[] = NAME_SPACE;
 
-    if (D_80168143 < 14) {
+    if (D_80168143 < NAME_MAX_SIZE) {
         u8* src = sp24;
         u8* dst = &D_80168130[D_80168143];
 
@@ -191,13 +299,27 @@ void func_800E2758_A5DB08(void) {
         while (*src != 0) {
             *dst++ = *src++;
         }
-        D_80168143 += 2;
+        D_80168143 += NAME_CHAR_SIZE;
     } else {
         func_800E2314_A5D6C4();
     }
 }
 
+/* Deletes the last character */
 void func_800E2800_A5DBB0(void) {
+#ifdef VERSION_PAL
+    u8 idx = D_80168143;
+
+    if (idx == 0) {
+        D_80168130[idx] = 0;
+        D_80168130[idx + 0] = 0;
+        func_800E2314_A5D6C4();
+    } else {
+        D_80168130[idx - 1] = 0;
+        D_80168143 = idx - 1;
+        auPlaySound(74);
+    }
+#else
     if (D_80168143 == 0) {
         D_80168130[D_80168143] = 0;
         D_80168130[D_80168143 + 1] = 0;
@@ -207,14 +329,15 @@ void func_800E2800_A5DBB0(void) {
         D_80168130[--D_80168143] = 0;
         auPlaySound(74);
     }
+#endif
     UIElement_Draw(D_80118110);
     UIElement_SetTextPos(D_80118110, 0, 0);
     UIElement_PrintText(D_80118110, D_80168130);
 }
 
 void func_800E28C0_A5DC70(void) {
-    u8 sp44[] = "Ｔｏｄｄ";
-    u8 sp34[] = "　　　　　　　";
+    u8 sp44[] = US_PAL("Ｔｏｄｄ", "Todd");
+    u8 sp34[] = US_PAL("　　　　　　　", "       ");
     u8* sp30;
     u8* sp2C;
     u8* sp28;
@@ -253,9 +376,9 @@ void func_800E28C0_A5DC70(void) {
 
 s32 func_800E2A24_A5DDD4(char* arg0) {
     u8 i = 0;
-    char sp4[] = "　";
+    char sp4[] = NAME_SPACE;
 
-    while (i < 3) {
+    while (i < ARRAY_COUNT(sp4)) {
         if (sp4[i++] != *arg0++) {
             return 0;
         }
@@ -272,8 +395,8 @@ void func_800E2A84_A5DE34(char* arg0) {
     sp1A = UIText_GetStringWidth(D_80168130) + 203;
     unk_48 = D_80168148->data.sobj;
     SET_SPRITE_POS(unk_48->sprite, sp1A, 64);
-    if (D_80168143 >= 14 || menu_new_game_CursorY >= 19) {
-        if (D_80168143 < 14) {
+    if (D_80168143 >= NAME_MAX_SIZE || menu_new_game_CursorY >= KEY_ROW) {
+        if (D_80168143 < NAME_MAX_SIZE) {
             D_8016814C = 1;
         } else {
             D_8016814C = 0;
@@ -369,6 +492,16 @@ void func_800E2ED0_A5E280(void) {
         if (temp_v1 & 0xF0000) {
             func_800E2590_A5D940(temp_v0);
             func_800E2A84_A5DE34(D_80168140);
+#ifdef VERSION_PAL
+        } else if (temp_v1 & 0x2000) {
+            /* Z switches the page, and moves the cursor onto the shorter one */
+            if (D_8016812C == 1 && menu_new_game_CursorY >= 14 && menu_new_game_CursorY < KEY_ROW) {
+                menu_new_game_CursorY = 13;
+            }
+            func_800E25B8_A5D968(temp_v0);
+            func_800E2A84_A5DE34(D_80168140);
+            func_800E2200_A5D5B0();
+#endif
         } else if (temp_v1 & 0x4000) {
             func_800E2800_A5DBB0();
             func_800E2A84_A5DE34(D_80168140);
