@@ -8891,7 +8891,7 @@ segments:
     name: jigglypuff/anim/material/anim_7
   - start: auto
     type: c
-    name: jynx/textures_pal
+    name: jynx_new/textures
   - start: auto
     type: c
     name: jynx/anim/model/anim_0
@@ -10149,8 +10149,8 @@ segments:
       name: anim_7
   - start: 0x25F090
     type: .data
-    name: jynx/textures_pal
-    dir: jynx
+    name: jynx_new/textures
+    dir: jynx_new
     subsegments:
     - - 0x25F090
     - start: 0x25F098
@@ -10748,7 +10748,7 @@ segments:
     name: jigglypuff/model_hd
   - start: auto
     type: c
-    name: jynx/model_hd_pal
+    name: jynx_new/model_hd
   - start: auto
     type: c
     name: weepinbell/model_hd
@@ -11237,91 +11237,91 @@ segments:
       name: hd_part12_draw
   - start: 0x290080
     type: .data
-    name: jynx/model_hd_pal
-    dir: jynx
+    name: jynx_new/model_hd
+    dir: jynx_new
     linker_section_order: .rodata
     subsegments:
     - start: 0x290158
       type: vtx
-      name: hd_model_pal
+      name: hd_model
     - start: 0x291D08
       type: gfx
       name: hd_first
     - start: 0x291D38
       type: gfx
-      name: hd_part0_draw_pal
+      name: hd_part0_draw
     - start: 0x292430
       type: gfx
-      name: hd_part1_pre_pal
+      name: hd_part1_pre
     - start: 0x292460
       type: gfx
-      name: hd_part1_draw_pal
+      name: hd_part1_draw
     - start: 0x2925E0
       type: gfx
-      name: hd_part2_draw_pal
+      name: hd_part2_draw
     - start: 0x292728
       type: gfx
-      name: hd_part3_pre_pal
+      name: hd_part3_pre
     - start: 0x292750
       type: gfx
-      name: hd_part3_draw_pal
+      name: hd_part3_draw
     - start: 0x2927E8
       type: gfx
       name: hd_part4_draw
     - start: 0x292888
       type: gfx
-      name: hd_part5_pre_pal
+      name: hd_part5_pre
     - start: 0x2928D0
       type: gfx
-      name: hd_part5_draw_pal
+      name: hd_part5_draw
     - start: 0x292970
       type: gfx
-      name: hd_part6_pre_pal
+      name: hd_part6_pre
     - start: 0x292990
       type: gfx
-      name: hd_part6_draw_pal
+      name: hd_part6_draw
     - start: 0x2929F0
       type: gfx
-      name: hd_part7_pre_pal
+      name: hd_part7_pre
     - start: 0x292A10
       type: gfx
-      name: hd_part7_draw_pal
+      name: hd_part7_draw
     - start: 0x292A98
       type: gfx
-      name: hd_part8_pre_pal
+      name: hd_part8_pre
     - start: 0x292AE0
       type: gfx
-      name: hd_part8_draw_pal
+      name: hd_part8_draw
     - start: 0x292B98
       type: gfx
-      name: hd_part9_pre_pal
+      name: hd_part9_pre
     - start: 0x292BB8
       type: gfx
-      name: hd_part9_draw_pal
+      name: hd_part9_draw
     - start: 0x292C40
       type: gfx
-      name: hd_part10_pre_pal
+      name: hd_part10_pre
     - start: 0x292C60
       type: gfx
-      name: hd_part10_draw_pal
+      name: hd_part10_draw
     - start: 0x292CE8
       type: gfx
-      name: hd_part11_draw_pal
+      name: hd_part11_draw
     - start: 0x292DB8
       type: gfx
       name: hd_part12_draw
     - start: 0x292E58
       type: gfx
-      name: hd_part13_draw_pal
+      name: hd_part13_draw
     - start: 0x292F18
       type: gfx
       name: hd_part14_draw
     - start: 0x292FF0
       type: gfx
-      name: hd_part15_draw_pal
+      name: hd_part15_draw
     - start: 0x293088
       type: gfx
-      name: hd_part16_draw_pal
+      name: hd_part16_draw
     - start: 0x293128
       type: gfx
       name: hd_part17_draw
@@ -27265,7 +27265,7 @@ segments:
     name: jigglypuff/model
   - start: auto
     type: c
-    name: jynx/model_pal
+    name: jynx_new/model
   - start: auto
     type: c
     name: victreebel/model
@@ -28576,253 +28576,253 @@ segments:
       name: last
   - start: 0x6B3B00
     type: .data
-    name: jynx/model_pal
-    dir: jynx
+    name: jynx_new/model
+    dir: jynx_new
     linker_section_order: .rodata
     subsegments:
     - start: 0x6B3BD8
       type: vtx
-      name: model_pal
+      name: model
     - start: 0x6B5AF8
       type: gfx
       name: first
     - start: 0x6B5B28
       type: gfx
-      name: part0_draw_near_pal
+      name: part0_draw_near
     - start: 0x6B5F90
       type: gfx
-      name: part0_draw_far_pal
+      name: part0_draw_far
     - start: 0x6B62B0
       type: gfx
       name: part0_draw
     - start: 0x6B62E0
       type: gfx
-      name: part1_pre_near_pal
+      name: part1_pre_near
     - start: 0x6B6338
       type: gfx
-      name: part1_pre_far_pal
+      name: part1_pre_far
     - start: 0x6B6368
       type: gfx
       name: part1_pre
     - start: 0x6B6390
       type: gfx
-      name: part1_draw_near_pal
+      name: part1_draw_near
     - start: 0x6B64F0
       type: gfx
-      name: part1_draw_far_pal
+      name: part1_draw_far
     - start: 0x6B6628
       type: gfx
       name: part1_draw
     - start: 0x6B6650
       type: gfx
-      name: part2_draw_near_pal
+      name: part2_draw_near
     - start: 0x6B6768
       type: gfx
-      name: part2_draw_far_pal
+      name: part2_draw_far
     - start: 0x6B6850
       type: gfx
       name: part2_draw
     - start: 0x6B6878
       type: gfx
-      name: part3_pre_near_pal
+      name: part3_pre_near
     - start: 0x6B68A0
       type: gfx
-      name: part3_pre_far_pal
+      name: part3_pre_far
     - start: 0x6B68C8
       type: gfx
       name: part3_pre
     - start: 0x6B68F0
       type: gfx
-      name: part3_draw_near_pal
+      name: part3_draw_near
     - start: 0x6B6988
       type: gfx
-      name: part3_draw_far_pal
+      name: part3_draw_far
     - start: 0x6B6A08
       type: gfx
       name: part3_draw
     - start: 0x6B6A30
       type: gfx
-      name: part4_draw_near_pal
+      name: part4_draw_near
     - start: 0x6B6A80
       type: gfx
-      name: part4_draw_far_pal
+      name: part4_draw_far
     - start: 0x6B6AB8
       type: gfx
       name: part4_draw
     - start: 0x6B6AE0
       type: gfx
-      name: part5_pre_near_pal
+      name: part5_pre_near
     - start: 0x6B6B30
       type: gfx
-      name: part5_pre_far_pal
+      name: part5_pre_far
     - start: 0x6B6B78
       type: gfx
       name: part5_pre
     - start: 0x6B6BA0
       type: gfx
-      name: part5_draw_near_pal
+      name: part5_draw_near
     - start: 0x6B6C40
       type: gfx
-      name: part5_draw_far_pal
+      name: part5_draw_far
     - start: 0x6B6CB0
       type: gfx
       name: part5_draw
     - start: 0x6B6CD8
       type: gfx
-      name: part6_pre_near_pal
+      name: part6_pre_near
     - start: 0x6B6D00
       type: gfx
-      name: part6_pre_far_pal
+      name: part6_pre_far
     - start: 0x6B6D28
       type: gfx
       name: part6_pre
     - start: 0x6B6D50
       type: gfx
-      name: part6_draw_near_pal
+      name: part6_draw_near
     - start: 0x6B6DC0
       type: gfx
-      name: part6_draw_far_pal
+      name: part6_draw_far
     - start: 0x6B6E00
       type: gfx
       name: part6_draw
     - start: 0x6B6E28
       type: gfx
-      name: part7_pre_near_pal
+      name: part7_pre_near
     - start: 0x6B6E50
       type: gfx
-      name: part7_pre_far_pal
+      name: part7_pre_far
     - start: 0x6B6E78
       type: gfx
       name: part7_pre
     - start: 0x6B6EA0
       type: gfx
-      name: part7_draw_near_pal
+      name: part7_draw_near
     - start: 0x6B6F10
       type: gfx
-      name: part7_draw_far_pal
+      name: part7_draw_far
     - start: 0x6B6F58
       type: gfx
       name: part7_draw
     - start: 0x6B6F80
       type: gfx
-      name: part8_pre_near_pal
+      name: part8_pre_near
     - start: 0x6B6FD0
       type: gfx
-      name: part8_pre_far_pal
+      name: part8_pre_far
     - start: 0x6B7028
       type: gfx
       name: part8_pre
     - start: 0x6B7050
       type: gfx
-      name: part8_draw_near_pal
+      name: part8_draw_near
     - start: 0x6B70F0
       type: gfx
-      name: part8_draw_far_pal
+      name: part8_draw_far
     - start: 0x6B7160
       type: gfx
       name: part8_draw
     - start: 0x6B7188
       type: gfx
-      name: part9_pre_near_pal
+      name: part9_pre_near
     - start: 0x6B71B0
       type: gfx
-      name: part9_pre_far_pal
+      name: part9_pre_far
     - start: 0x6B71D8
       type: gfx
       name: part9_pre
     - start: 0x6B7200
       type: gfx
-      name: part9_draw_near_pal
+      name: part9_draw_near
     - start: 0x6B7268
       type: gfx
-      name: part9_draw_far_pal
+      name: part9_draw_far
     - start: 0x6B72A8
       type: gfx
       name: part9_draw
     - start: 0x6B72D0
       type: gfx
-      name: part10_pre_near_pal
+      name: part10_pre_near
     - start: 0x6B72F8
       type: gfx
-      name: part10_pre_far_pal
+      name: part10_pre_far
     - start: 0x6B7320
       type: gfx
       name: part10_pre
     - start: 0x6B7348
       type: gfx
-      name: part10_draw_near_pal
+      name: part10_draw_near
     - start: 0x6B73B8
       type: gfx
-      name: part10_draw_far_pal
+      name: part10_draw_far
     - start: 0x6B7400
       type: gfx
       name: part10_draw
     - start: 0x6B7428
       type: gfx
-      name: part11_draw_near_pal
+      name: part11_draw_near
     - start: 0x6B7500
       type: gfx
-      name: part11_draw_far_pal
+      name: part11_draw_far
     - start: 0x6B7588
       type: gfx
       name: part11_draw
     - start: 0x6B75B0
       type: gfx
-      name: part12_draw_near_pal
+      name: part12_draw_near
     - start: 0x6B7638
       type: gfx
-      name: part12_draw_far_pal
+      name: part12_draw_far
     - start: 0x6B7680
       type: gfx
       name: part12_draw
     - start: 0x6B76A8
       type: gfx
-      name: part13_draw_near_pal
+      name: part13_draw_near
     - start: 0x6B7740
       type: gfx
-      name: part13_draw_far_pal
+      name: part13_draw_far
     - start: 0x6B77B8
       type: gfx
       name: part13_draw
     - start: 0x6B77E0
       type: gfx
-      name: part14_draw_near_pal
+      name: part14_draw_near
     - start: 0x6B7878
       type: gfx
-      name: part14_draw_far_pal
+      name: part14_draw_far
     - start: 0x6B78F0
       type: gfx
       name: part14_draw
     - start: 0x6B7918
       type: gfx
-      name: part15_draw_near_pal
+      name: part15_draw_near
     - start: 0x6B7998
       type: gfx
-      name: part15_draw_far_pal
+      name: part15_draw_far
     - start: 0x6B79D8
       type: gfx
       name: part15_draw
     - start: 0x6B7A00
       type: gfx
-      name: part16_draw_near_pal
+      name: part16_draw_near
     - start: 0x6B7A78
       type: gfx
-      name: part16_draw_far_pal
+      name: part16_draw_far
     - start: 0x6B7AD0
       type: gfx
       name: part16_draw
     - start: 0x6B7AF8
       type: gfx
-      name: part17_draw_near_pal
+      name: part17_draw_near
     - start: 0x6B7B90
       type: gfx
-      name: part17_draw_far_pal
+      name: part17_draw_far
     - start: 0x6B7C08
       type: gfx
       name: part17_draw
     - start: 0x6B7C30
       type: gfx
-      name: last_pal
+      name: last
   - start: 0x6B80C0
     type: .data
     name: victreebel/model

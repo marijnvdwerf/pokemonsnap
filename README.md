@@ -54,7 +54,7 @@ What belongs to one version:
   - `JP_ELSE(jp, others)`: Japan against all others
   - `NTSC_PAL(ntsc, pal)`: the television standard. Europe and Australia are PAL (`VIDEO_PAL`)
 - Code that differs: `#ifdef VERSION_JP`, `#ifdef VIDEO_PAL`, `#ifdef LANG_IT`, ... around whole statements or functions.
-- A file that differs as a whole has a variant next to it (`model_pal.c`), and the version's `splat.yaml` lists that one. A file only one version has (`rental_screen/main.c`) is only in that version's `splat.yaml`.
+- A file that differs as a whole has a variant next to it (`world/gate/model_pal.c`), and the version's `splat.yaml` lists that one. Jynx, whose model was redesigned for Europe, has a folder for each design: `cave/jynx_old` and `cave/jynx_new`, in `src/` and in `assets/`; what both share (the animations) is in `cave/jynx`. A file only one version has (`rental_screen/main.c`) is only in that version's `splat.yaml`.
 
 ### Text
 

@@ -63,12 +63,12 @@ Texture jynx_hd_part1_mat0 = {
     1.0,
     NULL,
     0xA1,
-    G_IM_FMT_RGBA,
-    G_IM_SIZ_16b,
-    0,
-    0,
-    0,
-    0,
+    G_IM_FMT_CI,
+    G_IM_SIZ_4b,
+    32,
+    32,
+    32,
+    32,
     0.0,
     0.0,
     0.0,
@@ -94,34 +94,34 @@ Texture* jynx_hd_part1_mat[] = {
     NULL,
 };
 
-#include "assets/cave/jynx/hd_model_pal.vtx.inc.c"
-#include "assets/cave/jynx/hd_first.gfx.inc.c"
-#include "assets/cave/jynx/hd_part0_draw_pal.gfx.inc.c"
-#include "assets/cave/jynx/hd_part1_pre_pal.gfx.inc.c"
-#include "assets/cave/jynx/hd_part1_draw_pal.gfx.inc.c"
-#include "assets/cave/jynx/hd_part2_draw_pal.gfx.inc.c"
-#include "assets/cave/jynx/hd_part3_pre_pal.gfx.inc.c"
-#include "assets/cave/jynx/hd_part3_draw_pal.gfx.inc.c"
-#include "assets/cave/jynx/hd_part4_draw.gfx.inc.c"
-#include "assets/cave/jynx/hd_part5_pre_pal.gfx.inc.c"
-#include "assets/cave/jynx/hd_part5_draw_pal.gfx.inc.c"
-#include "assets/cave/jynx/hd_part6_pre_pal.gfx.inc.c"
-#include "assets/cave/jynx/hd_part6_draw_pal.gfx.inc.c"
-#include "assets/cave/jynx/hd_part7_pre_pal.gfx.inc.c"
-#include "assets/cave/jynx/hd_part7_draw_pal.gfx.inc.c"
-#include "assets/cave/jynx/hd_part8_pre_pal.gfx.inc.c"
-#include "assets/cave/jynx/hd_part8_draw_pal.gfx.inc.c"
-#include "assets/cave/jynx/hd_part9_pre_pal.gfx.inc.c"
-#include "assets/cave/jynx/hd_part9_draw_pal.gfx.inc.c"
-#include "assets/cave/jynx/hd_part10_pre_pal.gfx.inc.c"
-#include "assets/cave/jynx/hd_part10_draw_pal.gfx.inc.c"
-#include "assets/cave/jynx/hd_part11_draw_pal.gfx.inc.c"
-#include "assets/cave/jynx/hd_part12_draw.gfx.inc.c"
-#include "assets/cave/jynx/hd_part13_draw_pal.gfx.inc.c"
-#include "assets/cave/jynx/hd_part14_draw.gfx.inc.c"
-#include "assets/cave/jynx/hd_part15_draw_pal.gfx.inc.c"
-#include "assets/cave/jynx/hd_part16_draw_pal.gfx.inc.c"
-#include "assets/cave/jynx/hd_part17_draw.gfx.inc.c"
+#include "assets/cave/jynx_old/hd_model.vtx.inc.c"
+#include "assets/cave/jynx_old/hd_first.gfx.inc.c"
+#include "assets/cave/jynx_old/hd_part0_draw.gfx.inc.c"
+#include "assets/cave/jynx_old/hd_part1_pre.gfx.inc.c"
+#include "assets/cave/jynx_old/hd_part1_draw.gfx.inc.c"
+#include "assets/cave/jynx_old/hd_part2_draw.gfx.inc.c"
+#include "assets/cave/jynx_old/hd_part3_pre.gfx.inc.c"
+#include "assets/cave/jynx_old/hd_part3_draw.gfx.inc.c"
+#include "assets/cave/jynx_old/hd_part4_draw.gfx.inc.c"
+#include "assets/cave/jynx_old/hd_part5_pre.gfx.inc.c"
+#include "assets/cave/jynx_old/hd_part5_draw.gfx.inc.c"
+#include "assets/cave/jynx_old/hd_part6_pre.gfx.inc.c"
+#include "assets/cave/jynx_old/hd_part6_draw.gfx.inc.c"
+#include "assets/cave/jynx_old/hd_part7_pre.gfx.inc.c"
+#include "assets/cave/jynx_old/hd_part7_draw.gfx.inc.c"
+#include "assets/cave/jynx_old/hd_part8_pre.gfx.inc.c"
+#include "assets/cave/jynx_old/hd_part8_draw.gfx.inc.c"
+#include "assets/cave/jynx_old/hd_part9_pre.gfx.inc.c"
+#include "assets/cave/jynx_old/hd_part9_draw.gfx.inc.c"
+#include "assets/cave/jynx_old/hd_part10_pre.gfx.inc.c"
+#include "assets/cave/jynx_old/hd_part10_draw.gfx.inc.c"
+#include "assets/cave/jynx_old/hd_part11_draw.gfx.inc.c"
+#include "assets/cave/jynx_old/hd_part12_draw.gfx.inc.c"
+#include "assets/cave/jynx_old/hd_part13_draw.gfx.inc.c"
+#include "assets/cave/jynx_old/hd_part14_draw.gfx.inc.c"
+#include "assets/cave/jynx_old/hd_part15_draw.gfx.inc.c"
+#include "assets/cave/jynx_old/hd_part16_draw.gfx.inc.c"
+#include "assets/cave/jynx_old/hd_part17_draw.gfx.inc.c"
 
 DObjPayloadTypeI jynx_hd_gfxdata[] = {
     { NULL, jynx_hd_first },
