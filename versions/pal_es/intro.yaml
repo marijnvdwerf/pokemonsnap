@@ -91,11 +91,21 @@ segments:
       - [auto, c, sprites/intro_yes]
       - [auto, c, sprites/intro_button_gallery]
       - [auto, c, sprites/intro_no_controller]
-      - [auto, c, fx]
-      - [auto, c, world]
-      - [auto, c, mew]
-      - [auto, c, unk]
-      - [auto, c, todd]
+      - [auto, c, fx/model]
+      - [auto, c, fx/anim/model/anim_0]
+      - [auto, c, fx/anim/material/anim_0]
+      - [auto, c, world/model]
+      - [auto, c, world/anim/model/anim_0]
+      - [auto, c, world/anim/material/anim_0]
+      - [auto, c, mew/model]
+      - [auto, c, mew/anim/model/anim_0]
+      - [auto, c, mew/anim/material/anim_0]
+      - [auto, c, unk/model]
+      - [auto, c, unk/anim/model/anim_0]
+      - [auto, c, todd/model]
+      - [auto, c, todd/anim/model/anim_0]
+      - [auto, c, todd/anim/material/anim_0]
+      - [auto, c, todd/camera_anim]
       - start: 0x0
         type: .data
         name: sprites/intro_background
@@ -423,7 +433,7 @@ segments:
         - {start: 0x99B40, type: snap_sprite, name: intro_no_controller_es, symbol: intro_no_controller, dir: sprites, header_rom: 0x9C228}
       - start: 0x9C270
         type: .data
-        name: fx
+        name: fx/model
         dir: fx
         subsegments:
         - [0x9C278, i4, tex_8034FB28, 64, 64]
@@ -454,11 +464,21 @@ segments:
         - [0xA5FB0, gfx, part1_draw]
         - [0xA6078, gfx, part2_draw]
         - [0xA6140, data] # intro_fx gfxdata + model
-        - [0xA6280, snap_model_anim, intro_fx_modelanim]
-        - [0xA6420, snap_material_anim, intro_fx_matanim]
+      - start: 0xA6280
+        type: .data
+        name: fx/anim/model/anim_0
+        dir: fx/anim/model
+        subsegments:
+        - [0xA6280, snap_model_anim, anim_0]
+      - start: 0xA6420
+        type: .data
+        name: fx/anim/material/anim_0
+        dir: fx/anim/material
+        subsegments:
+        - [0xA6420, snap_material_anim, anim_0]
       - start: 0xA69F0
         type: .data
-        name: world
+        name: world/model
         dir: world
         subsegments:
         - [0xA69F8, ci8, tex_8035A2A8, 128, 96]
@@ -701,11 +721,21 @@ segments:
         - [0xCB198, gfx, part147_draw]
         - [0xCB2F8, gfx, part148_draw]
         - [0xCB458, data] # intro_world gfxdata + model
-        - {start: 0xCE4B0, type: snap_model_anim, name: intro_world_modelanim, entries: 226}
-        - [0xD1E50, snap_material_anim, intro_world_matanim]
+      - start: 0xCE4B0
+        type: .data
+        name: world/anim/model/anim_0
+        dir: world/anim/model
+        subsegments:
+        - {start: 0xCE4B0, type: snap_model_anim, name: anim_0, entries: 226}
+      - start: 0xD1E50
+        type: .data
+        name: world/anim/material/anim_0
+        dir: world/anim/material
+        subsegments:
+        - [0xD1E50, snap_material_anim, anim_0]
       - start: 0xD2570
         type: .data
-        name: mew
+        name: mew/model
         dir: mew
         subsegments:
         - [0xD2578, rgba16, tex_80385E28, 32, 64]
@@ -797,20 +827,35 @@ segments:
         - [0xDB888, gfx, part30_draw]
         - [0xDB998, gfx, part31_draw]
         - [0xDBA30, data] # intro_mew gfxdata + model
-        - [0xDC110, snap_model_anim, intro_mew_modelanim]
-        - [0xE0230, snap_material_anim, intro_mew_matanim]
+      - start: 0xDC110
+        type: .data
+        name: mew/anim/model/anim_0
+        dir: mew/anim/model
+        subsegments:
+        - [0xDC110, snap_model_anim, anim_0]
+      - start: 0xE0230
+        type: .data
+        name: mew/anim/material/anim_0
+        dir: mew/anim/material
+        subsegments:
+        - [0xE0230, snap_material_anim, anim_0]
       - start: 0xE0340
         type: .data
-        name: unk
+        name: unk/model
         dir: unk
         subsegments:
         - [0xE0340, vtx, model]
         - [0xE0400, gfx, part0_draw]
         - [0xE0480, data] # intro_unk model
-        - [0xE0510, snap_model_anim, intro_unk_modelanim]
+      - start: 0xE0510
+        type: .data
+        name: unk/anim/model/anim_0
+        dir: unk/anim/model
+        subsegments:
+        - [0xE0510, snap_model_anim, anim_0]
       - start: 0xE0B00
         type: .data
-        name: todd
+        name: todd/model
         dir: todd
         subsegments:
         - [0xE0B08, i8, tex_803943B8, 32, 32]
@@ -920,6 +965,17 @@ segments:
         - [0xEDA30, gfx, part24_draw]
         - [0xEDB90, gfx, part0_draw]
         - [0xEDC28, data] # intro_todd gfxdata + model
-        - [0xEE330, snap_model_anim, intro_todd_modelanim]
-        - [0xF46E0, snap_material_anim, intro_todd_matanim]
+      - start: 0xEE330
+        type: .data
+        name: todd/anim/model/anim_0
+        dir: todd/anim/model
+        subsegments:
+        - [0xEE330, snap_model_anim, anim_0]
+      - start: 0xF46E0
+        type: .data
+        name: todd/anim/material/anim_0
+        dir: todd/anim/material
+        subsegments:
+        - [0xF46E0, snap_material_anim, anim_0]
+      - [0xF4820, .data, todd/camera_anim]
   - [0xF4EC0]

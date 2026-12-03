@@ -49,11 +49,19 @@ u8 intro_todd_tex_803968C0_png[] = {
 };
 __ALIGNER
 u8 intro_todd_tex_803970C8_png[] = {
+#ifdef VERSION_GATEWAY
+#include "assets/intro/todd/tex_803970C8_gateway.png.bin.c"
+#else
 #include "assets/intro/todd/tex_803970C8.png.bin.c"
+#endif
 };
 __ALIGNER
 u8 intro_todd_tex_803972D0_pal[] = {
+#ifdef VERSION_GATEWAY
+#include "assets/intro/todd/tex_803970C8_gateway.pal.bin.c"
+#else
 #include "assets/intro/todd/tex_803970C8.pal.bin.c"
+#endif
 };
 __ALIGNER
 u8 intro_todd_tex_803972F8_png[] = {
@@ -250,9 +258,17 @@ Texture* intro_todd_part16_mat[] = {
 #include "assets/intro/todd/part7_draw.gfx.inc.c"
 #include "assets/intro/todd/part8_draw.gfx.inc.c"
 #include "assets/intro/todd/part9_draw.gfx.inc.c"
+#ifdef VERSION_GATEWAY
+#include "assets/intro/todd/part10_draw_gateway.gfx.inc.c"
+#else
 #include "assets/intro/todd/part10_draw.gfx.inc.c"
+#endif
 #include "assets/intro/todd/part11_draw.gfx.inc.c"
+#ifdef VERSION_GATEWAY
+#include "assets/intro/todd/part12_draw_gateway.gfx.inc.c"
+#else
 #include "assets/intro/todd/part12_draw.gfx.inc.c"
+#endif
 #include "assets/intro/todd/part13_draw.gfx.inc.c"
 #include "assets/intro/todd/part14_pre.gfx.inc.c"
 #include "assets/intro/todd/part14_draw.gfx.inc.c"
@@ -260,11 +276,19 @@ Texture* intro_todd_part16_mat[] = {
 #include "assets/intro/todd/part16_draw.gfx.inc.c"
 #include "assets/intro/todd/part17_draw.gfx.inc.c"
 #include "assets/intro/todd/part18_pre.gfx.inc.c"
+#ifdef VERSION_GATEWAY
+#include "assets/intro/todd/part18_draw_gateway.gfx.inc.c"
+#else
 #include "assets/intro/todd/part18_draw.gfx.inc.c"
+#endif
 #include "assets/intro/todd/part19_draw.gfx.inc.c"
 #include "assets/intro/todd/part20_draw.gfx.inc.c"
 #include "assets/intro/todd/part21_pre.gfx.inc.c"
+#ifdef VERSION_GATEWAY
+#include "assets/intro/todd/part21_draw_gateway.gfx.inc.c"
+#else
 #include "assets/intro/todd/part21_draw.gfx.inc.c"
+#endif
 #include "assets/intro/todd/part22_draw.gfx.inc.c"
 #include "assets/intro/todd/part23_draw.gfx.inc.c"
 #include "assets/intro/todd/part24_draw.gfx.inc.c"
@@ -323,6 +347,146 @@ DObjPayloadTypeJ intro_todd_gfxdata[] = {
     { 4, NULL, NULL },
 };
 
+/* Gateway 64 has the parts in other places */
+#ifdef VERSION_GATEWAY
+UnkEC64Arg3 intro_todd_model[] = {
+    { 0,
+      NULL,
+      { 1.7254409790039062, -3.000000106112566e-06, 199.89125061035156 },
+      { 0.0, 0.0, 0.0 },
+      { 0.10000000149011612, 0.10000000149011612, 0.10000000149011612 } },
+    { 1,
+      &intro_todd_gfxdata[0],
+      { -5.63303279876709, -50.73057556152344, -179.89356994628906 },
+      { 0.037025999277830124, -0.00041099998634308577, 0.016457000747323036 },
+      { 1.0, 1.0, 1.758842945098877 } },
+    { 1,
+      &intro_todd_gfxdata[2],
+      { 0.0, 392.1098937988281, 0.0 },
+      { 1.9999999949504854e-06, 0.0, 0.0 },
+      { 1.0, 1.0, 1.0 } },
+    { 2,
+      &intro_todd_gfxdata[4],
+      { -41.961341857910156, -49.614356994628906, 9.999999747378752e-06 },
+      { 0.0, 0.0, -0.0872659981250763 },
+      { 1.0, 1.0, 1.0 } },
+    { 3,
+      &intro_todd_gfxdata[6],
+      { 0.43309900164604187, -187.7835693359375, -0.6122589707374573 },
+      { 0.0, 0.0, 0.0 },
+      { 1.0, 1.0, 1.0 } },
+    { 4,
+      &intro_todd_gfxdata[8],
+      { -1.9728260040283203, -142.23458862304688, -4.2660698890686035 },
+      { 0.0, -0.17453299462795258, 0.0 },
+      { 1.0, 1.0, 1.0 } },
+    { 5,
+      &intro_todd_gfxdata[10],
+      { 3.000000106112566e-06, -28.058757781982422, 69.23961639404297 },
+      { 0.0, 0.0, 0.0 },
+      { 1.0, 1.0, 1.0 } },
+    { 2,
+      &intro_todd_gfxdata[12],
+      { 41.961341857910156, -49.614356994628906, 1.8999999156221747e-05 },
+      { -0.005288000218570232, -0.0011500000255182385, 0.07757200300693512 },
+      { 1.0, 1.0, 1.0 } },
+    { 3,
+      &intro_todd_gfxdata[14],
+      { 0.06271599978208542, -187.9726104736328, -0.3705019950866699 },
+      { -0.008798999711871147, -0.00017600000137463212, 0.0014590000500902534 },
+      { 1.0, 1.0, 1.0 } },
+    { 4,
+      &intro_todd_gfxdata[16],
+      { 0.28245100378990173, -144.48953247070312, 0.022638000547885895 },
+      { -0.001512999995611608, 0.17321699857711792, 0.016445999965071678 },
+      { 1.0, 1.0, 1.0 } },
+    { 5,
+      &intro_todd_gfxdata[18],
+      { 2.9999999242136255e-05, -28.134071350097656, 69.23815155029297 },
+      { 0.019109999760985374, 0.0, 0.0 },
+      { 1.0, 1.0, 1.0 } },
+    { 2,
+      &intro_todd_gfxdata[20],
+      { 0.0, -31.17966651916504, 0.0 },
+      { -0.052981000393629074, 0.06294599920511246, -0.002346999943256378 },
+      { 1.0, 1.0, 1.0 } },
+    { 3,
+      &intro_todd_gfxdata[22],
+      { -1.3991559743881226, 1.9704339504241943, -0.1974489986896515 },
+      { 0.18073900043964386, 0.21486100554466248, 0.03896300122141838 },
+      { 1.0, 1.0, 1.0 } },
+    { 4,
+      &intro_todd_gfxdata[24],
+      { -60.482479095458984, 229.06594848632812, -27.295133590698242 },
+      { -0.03999999910593033, 0.0, 0.0 },
+      { 1.0, 1.0, 1.0 } },
+    { 5,
+      &intro_todd_gfxdata[26],
+      { 97.3902359008789, -239.16688537597656, -46.750701904296875 },
+      { 1.1231789588928223, 1.008802056312561, 1.0740950107574463 },
+      { 0.7672780156135559, 0.9269999861717224, 0.9269999861717224 } },
+    { 4,
+      &intro_todd_gfxdata[28],
+      { -0.8693130016326904, 221.93698120117188, -9.698667526245117 },
+      { -0.07819099724292755, -0.065591000020504, 0.0 },
+      { 1.0204399824142456, 1.0204399824142456, 1.0204399824142456 } },
+    { 5,
+      &intro_todd_gfxdata[30],
+      { 7.000000096013537e-06, 29.728031158447266, 10.49966812133789 },
+      { -0.1522040069103241, 0.39389899373054504, 0.007404999807476997 },
+      { 1.243710994720459, 1.2448110580444336, 1.2239179611206055 } },
+    { 6,
+      &intro_todd_gfxdata[32],
+      { -6.000000212225132e-06, 12.090492248535156, 0.12142699956893921 },
+      { 0.0, 0.0, 0.0 },
+      { 0.9399999976158142, 0.9045590162277222, 1.0 } },
+    { 7,
+      &intro_todd_gfxdata[34],
+      { 3.000000106112566e-06, -27.932310104370117, -0.9715880155563354 },
+      { 0.05235999822616577, 0.0, 0.0 },
+      { 0.8691999912261963, 0.8969770073890686, 0.8170480132102966 } },
+    { 4,
+      &intro_todd_gfxdata[36],
+      { 85.98593139648438, 189.9503173828125, -18.118667602539062 },
+      { 0.0185100007802248, -0.2618040144443512, 0.30220600962638855 },
+      { 1.0, 1.0, 1.0 } },
+    { 5,
+      &intro_todd_gfxdata[38],
+      { 2.994083881378174, -144.59776306152344, 0.00016700000560376793 },
+      { -0.2946229875087738, -0.13951300084590912, -0.13024799525737762 },
+      { 1.0, 1.0, 1.0 } },
+    { 6,
+      &intro_todd_gfxdata[40],
+      { 0.13589900732040405, -90.44389343261719, 3.126966953277588 },
+      { -0.03738800063729286, -0.010479999706149101, -0.007100999820977449 },
+      { 1.0, 1.0, 1.0 } },
+    { 4,
+      &intro_todd_gfxdata[42],
+      { -85.38592529296875, 192.4813232421875, -17.039676666259766 },
+      { 0.06202799826860428, 0.0, -0.26179900765419006 },
+      { 1.0, 1.0, 1.0 } },
+    { 5,
+      &intro_todd_gfxdata[44],
+      { -3.5445570945739746, -147.24331665039062, -1.4018770456314087 },
+      { -0.541051983833313, 0.0, 0.0 },
+      { 1.0, 1.0, 1.0 } },
+    { 6,
+      &intro_todd_gfxdata[46],
+      { -0.1513960063457489, -90.44723510742188, -0.3824709951877594 },
+      { 0.26179900765419006, 0.0, 0.0 },
+      { 1.0, 1.0, 1.0 } },
+    { 7,
+      &intro_todd_gfxdata[48],
+      { 18.780000686645508, -36.06999969482422, 8.850000381469727 },
+      { 0.6981319785118103, -1.0471980571746826, -1.2217299938201904 },
+      { 1.0, 1.0, 1.0 } },
+    { 18,
+      NULL,
+      { 0.0, 0.0, 0.0 },
+      { 0.0, 0.0, 0.0 },
+      { 0.0, 0.0, 0.0 } },
+};
+#else
 UnkEC64Arg3 intro_todd_model[] = {
     { 0,
       NULL,
@@ -460,10 +624,4 @@ UnkEC64Arg3 intro_todd_model[] = {
       { 0.0, 0.0, 0.0 },
       { 0.0, 0.0, 0.0 } },
 };
-
-u8 pad_1[] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
-#include "assets/intro/todd/intro_todd_modelanim.modelanim.inc.c"
-u8 pad_2[] = { 0, 0, 0, 0 };
-#include "assets/intro/todd/intro_todd_matanim.matanim.inc.c"
-u8 pad_3[] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
-#include "intro_todd_camera_anim.inc.c"
+#endif

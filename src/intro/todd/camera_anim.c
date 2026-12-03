@@ -3,10 +3,6 @@
 
 #include <anim_script.h>
 
-AnimLine2 intro_todd_camera_anim;
-static AnimLine0 intro_todd_camera_anim_0;
-static AnimLine0 intro_todd_camera_anim_1;
-
 asBegin_2_ns(intro_todd_camera_anim)
     asSetWithRateBlock_2f(0, POSX, -187.0633087158203f, 0.46832841634750366f);
     asSetWithRate_2(346, POSX, -0.15000000596046448f, 0.5156835913658142f);

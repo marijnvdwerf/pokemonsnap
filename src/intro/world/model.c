@@ -661,6 +661,160 @@ Texture* intro_world_part220_mat[] = {
     NULL,
 };
 
+#ifdef VERSION_GATEWAY
+#include "assets/intro/world/model_gateway.vtx.inc.c"
+#include "assets/intro/world/part0_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part2_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part3_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part7_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part8_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part9_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part10_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part11_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part12_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part13_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part14_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part15_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part16_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part17_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part18_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part19_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part20_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part21_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part22_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part23_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part24_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part25_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part26_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part27_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part28_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part29_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part30_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part31_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part32_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part33_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part34_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part35_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part36_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part37_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part38_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part39_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part40_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part41_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part42_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part43_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part44_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part45_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part46_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part47_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part48_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part49_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part50_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part51_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part52_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part53_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part54_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part55_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part56_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part57_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part58_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part59_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part60_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part61_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part62_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part63_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part64_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part65_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part66_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part67_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part68_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part69_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part70_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part71_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part72_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part73_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part74_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part75_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part76_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part77_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part78_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part79_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part80_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part81_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part82_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part83_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part84_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part85_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part86_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part87_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part88_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part89_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part90_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part91_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part92_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part93_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part94_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part95_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part96_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part97_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part98_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part99_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part100_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part101_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part102_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part103_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part104_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part105_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part106_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part107_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part108_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part109_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part110_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part111_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part112_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part113_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part114_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part115_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part116_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part117_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part118_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part119_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part120_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part121_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part122_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part123_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part124_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part125_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part126_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part127_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part128_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part144_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part145_draw.gfx.inc.c"
+#include "assets/intro/world/part146_draw.gfx.inc.c"
+#include "assets/intro/world/part1_draw.gfx.inc.c"
+#include "assets/intro/world/first.gfx.inc.c"
+#include "assets/intro/world/part4_draw.gfx.inc.c"
+#include "assets/intro/world/part5_draw.gfx.inc.c"
+#include "assets/intro/world/part6_draw.gfx.inc.c"
+#include "assets/intro/world/part129_draw.gfx.inc.c"
+#include "assets/intro/world/part130_draw.gfx.inc.c"
+#include "assets/intro/world/part131_draw.gfx.inc.c"
+#include "assets/intro/world/part132_draw.gfx.inc.c"
+#include "assets/intro/world/part133_draw.gfx.inc.c"
+#include "assets/intro/world/part134_draw.gfx.inc.c"
+#include "assets/intro/world/part135_draw.gfx.inc.c"
+#include "assets/intro/world/part136_draw.gfx.inc.c"
+#include "assets/intro/world/part137_draw.gfx.inc.c"
+#include "assets/intro/world/part138_draw.gfx.inc.c"
+#include "assets/intro/world/part139_draw.gfx.inc.c"
+#include "assets/intro/world/part140_draw.gfx.inc.c"
+#include "assets/intro/world/part141_draw.gfx.inc.c"
+#include "assets/intro/world/part142_draw.gfx.inc.c"
+#include "assets/intro/world/part143_draw.gfx.inc.c"
+#include "assets/intro/world/last_gateway.gfx.inc.c"
+#include "assets/intro/world/part147_draw_gateway.gfx.inc.c"
+#include "assets/intro/world/part148_draw_gateway.gfx.inc.c"
+#else
 #include "assets/intro/world/model.vtx.inc.c"
 #include "assets/intro/world/part0_draw.gfx.inc.c"
 #include "assets/intro/world/part2_draw.gfx.inc.c"
@@ -813,6 +967,7 @@ Texture* intro_world_part220_mat[] = {
 #include "assets/intro/world/last.gfx.inc.c"
 #include "assets/intro/world/part147_draw.gfx.inc.c"
 #include "assets/intro/world/part148_draw.gfx.inc.c"
+#endif
 
 DObjPayloadTypeC intro_world_gfxdata[] = {
     { 0, intro_world_part0_draw },
@@ -1126,11 +1281,19 @@ UnkEC64Arg3 intro_world_model[] = {
       { -4763.46337890625, 1083.781005859375, -475.1292724609375 },
       { 0.0, 0.0023189999628812075, 0.0 },
       { 1.0, 1.0, 1.0 } },
+#ifdef VERSION_GATEWAY
+    { 2,
+      &intro_world_gfxdata[0],
+      { 3301.794921875, -35.30019760131836, 5066.7265625 },
+      { 0.0, 1.6568139791488647, 0.0 },
+      { 1.2455999851226807, 1.2455999851226807, 2.096967935562134 } },
+#else
     { 2,
       &intro_world_gfxdata[0],
       { 5336.3662109375, 3139.43603515625, 3364.69775390625 },
       { 1.0795960426330566, 2.479602098464966, 1.0685360431671143 },
       { 2.5227138996124268, 6.0, 4.246990203857422 } },
+#endif
     { 2,
       &intro_world_gfxdata[2],
       { 560.216552734375, -699.7195434570312, 179.04534912109375 },
@@ -1146,11 +1309,19 @@ UnkEC64Arg3 intro_world_model[] = {
       { 1336.304443359375, -1170.48828125, 511.185302734375 },
       { 0.19238300621509552, -3.0535669326782227, -0.5375840067863464 },
       { 0.8333330154418945, 0.8333330154418945, 0.8333330154418945 } },
+#ifdef VERSION_GATEWAY
+    { 1,
+      NULL,
+      { 7.023709774017334, 827.0499267578125, 2950.815185546875 },
+      { 1.570796012878418, -3.053972005844116, 0.0 },
+      { 6.868055820465088, 3.1612820625305176, 10.581998825073242 } },
+#else
     { 1,
       NULL,
       { 435.5012512207031, 851.0987548828125, 2171.82763671875 },
       { 1.570796012878418, -2.849998950958252, 0.0 },
       { 7.670575141906738, 2.623863935470581, 12.85927677154541 } },
+#endif
     { 2,
       &intro_world_gfxdata[8],
       { -35.742950439453125, -94.5855712890625, -29.000038146972656 },
@@ -1426,11 +1597,19 @@ UnkEC64Arg3 intro_world_model[] = {
       { 0.0, 0.0, 0.0 },
       { 0.0, 0.0, 0.0 },
       { 1.0, 1.0, 1.0 } },
+#ifdef VERSION_GATEWAY
+    { 2,
+      NULL,
+      { 1550.0, 200.0, 1450.0 },
+      { 0.0, -3.281219005584717, 0.0 },
+      { 1.0, 1.0, 1.0 } },
+#else
     { 2,
       NULL,
       { 1487.3233642578125, 111.00003814697266, 2340.10888671875 },
       { 0.0, -3.281219005584717, 0.0 },
       { 1.0, 1.0, 1.0 } },
+#endif
     { 3,
       NULL,
       { 0.0, 0.0, 0.0 },
@@ -1596,11 +1775,19 @@ UnkEC64Arg3 intro_world_model[] = {
       { 0.0, 0.0, 0.0 },
       { 0.0, 0.0, 0.0 },
       { 1.0, 1.0, 1.0 } },
+#ifdef VERSION_GATEWAY
+    { 2,
+      NULL,
+      { 350.0, 203.75997924804688, 1550.0 },
+      { 0.0, 2.2200000286102295, 0.0 },
+      { 1.2000000476837158, 1.2000000476837158, 1.2000000476837158 } },
+#else
     { 2,
       NULL,
       { 455.8416442871094, 143.61373901367188, 2680.91650390625 },
       { 0.0, 3.2584710121154785, 0.0 },
       { 1.2000000476837158, 1.2000000476837158, 1.2000000476837158 } },
+#endif
     { 3,
       NULL,
       { 0.0, 0.0, 0.0 },
@@ -1856,11 +2043,19 @@ UnkEC64Arg3 intro_world_model[] = {
       { 0.0, 0.0, 0.0 },
       { 0.0, 0.0, 0.0 },
       { 1.0, 1.0, 1.0 } },
+#ifdef VERSION_GATEWAY
+    { 2,
+      NULL,
+      { 1717.1546630859375, 96.19708251953125, 1957.605712890625 },
+      { 0.0, -0.20889699459075928, 0.0 },
+      { 1.5199999809265137, 1.5199999809265137, 1.5199999809265137 } },
+#else
     { 2,
       NULL,
       { 1799.1142578125, 200.0, 1728.913330078125 },
       { 0.0, -0.24175100028514862, 0.0 },
       { 1.5199999809265137, 1.5199999809265137, 1.5199999809265137 } },
+#endif
     { 3,
       NULL,
       { 0.0, 0.0, 0.0 },
@@ -2176,11 +2371,19 @@ UnkEC64Arg3 intro_world_model[] = {
       { -36.29056930541992, 33.99998474121094, 607.2356567382812 },
       { 0.0, 0.029999999329447746, 0.0 },
       { 1.0, 1.0, 1.0 } },
+#ifdef VERSION_GATEWAY
+    { 1,
+      &intro_world_gfxdata[282],
+      { -116.8875732421875, -166.0, -707.0 },
+      { 0.0, 0.0, 0.0 },
+      { 1.600000023841858, 3.4000000953674316, 1.0 } },
+#else
     { 1,
       &intro_world_gfxdata[282],
       { -584.3999633789062, -166.0, -707.0000610351562 },
       { 0.0, 0.0, 0.0 },
       { 1.600000023841858, 3.4000000953674316, 1.0 } },
+#endif
     { 1,
       NULL,
       { -1178.29443359375, 253.7619171142578, 852.141357421875 },
@@ -2206,11 +2409,19 @@ UnkEC64Arg3 intro_world_model[] = {
       { 40.50606918334961, -2.519679069519043, 11.743035316467285 },
       { 0.0, 0.0, 0.0 },
       { 1.0, 1.0, 1.0 } },
+#ifdef VERSION_GATEWAY
+    { 1,
+      NULL,
+      { 474.076416015625, -223.6429901123047, 1597.485595703125 },
+      { 0.0, 3.3399999141693115, 0.0 },
+      { 1.0, 1.0, 1.0 } },
+#else
     { 1,
       NULL,
       { 474.076416015625, -223.6429443359375, 1597.4852294921875 },
       { 0.0, 3.3399999141693115, 0.0 },
       { 1.0, 1.0, 1.0 } },
+#endif
     { 2,
       &intro_world_gfxdata[288],
       { -0.030422000214457512, -2.6343579292297363, 0.11711099743843079 },
@@ -2226,21 +2437,37 @@ UnkEC64Arg3 intro_world_model[] = {
       { 2033.578125, 71.38604736328125, 845.2943725585938 },
       { -1.8059990406036377, 0.8019999861717224, 0.0 },
       { 1.0, 1.0, 1.0 } },
+#ifdef VERSION_GATEWAY
+    { 1,
+      NULL,
+      { -178.4375, 130.04200744628906, -32.624671936035156 },
+      { 1.6583809852600098, 0.0, -1.570796012878418 },
+      { 0.7189599871635437, 0.31968000531196594, 0.8274279832839966 } },
+#else
     { 1,
       NULL,
       { -316.4622497558594, 126.4100341796875, -87.71956634521484 },
       { 1.0566350221633911, 0.0, -1.570796012878418 },
       { 0.7189599871635437, 0.31968000531196594, 0.8274279832839966 } },
+#endif
     { 2,
       &intro_world_gfxdata[294],
       { 0.0, 0.0, 0.0 },
       { 0.0, 0.0, 0.0 },
       { 1.0, 1.0, 1.0 } },
+#ifdef VERSION_GATEWAY
+    { 1,
+      NULL,
+      { -189.65980529785156, 114.69974517822266, 18.25900650024414 },
+      { 1.6321899890899658, 0.015050999820232391, -1.547942042350769 },
+      { 0.7189599871635437, 0.31968000531196594, 0.827430009841919 } },
+#else
     { 1,
       NULL,
       { -230.6291046142578, 121.08807373046875, 3.293536901473999 },
       { 1.1748019456863403, 0.04097200185060501, -1.547942042350769 },
       { 0.7189599871635437, 0.31968000531196594, 0.8274279832839966 } },
+#endif
     { 2,
       &intro_world_gfxdata[296],
       { 0.0, 0.0, 0.0 },
@@ -2252,8 +2479,3 @@ UnkEC64Arg3 intro_world_model[] = {
       { 0.0, 0.0, 0.0 },
       { 0.0, 0.0, 0.0 } },
 };
-
-static u8 pad_0[] = { 0, 0, 0, 0 };
-#include "assets/intro/world/intro_world_modelanim.modelanim.inc.c"
-static u8 pad_1[] = { 0, 0, 0, 0 };
-#include "assets/intro/world/intro_world_matanim.matanim.inc.c"

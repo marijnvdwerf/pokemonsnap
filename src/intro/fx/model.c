@@ -1,6 +1,13 @@
 #include "common.h"
 #include "sys/anim.h"
 
+/* The primitive colour of the three materials */
+#ifdef VERSION_GATEWAY
+#define FX_PRIM_COLOR { 0, 102, 255, 255 }
+#else
+#define FX_PRIM_COLOR { 255, 255, 255, 0 }
+#endif
+
 extern Texture* intro_fx_part1_mat[];
 extern Texture* intro_fx_part2_mat[];
 extern Texture* intro_fx_part3_mat[];
@@ -95,7 +102,7 @@ Texture intro_fx_part1_mat0 = {
     0.0,
     { 0, 0, 0, 0 },
     8709,
-    { 255, 255, 255, 0 },
+    FX_PRIM_COLOR,
     0,
     0,
     0,
@@ -148,7 +155,7 @@ Texture intro_fx_part2_mat0 = {
     0.0,
     { 0, 0, 0, 0 },
     139781,
-    { 255, 255, 255, 0 },
+    FX_PRIM_COLOR,
     0,
     0,
     0,
@@ -197,7 +204,7 @@ Texture intro_fx_part3_mat0 = {
     0.0,
     { 0, 0, 0, 0 },
     139781,
-    { 255, 255, 255, 0 },
+    FX_PRIM_COLOR,
     0,
     0,
     0,
@@ -227,10 +234,17 @@ Texture* intro_fx_part3_mat[] = {
     NULL,
 };
 
+#ifdef VERSION_GATEWAY
+#include "assets/intro/fx/model.vtx.inc.c"
+#include "assets/intro/fx/part0_draw_gateway.gfx.inc.c"
+#include "assets/intro/fx/part1_draw_gateway.gfx.inc.c"
+#include "assets/intro/fx/part2_draw_gateway.gfx.inc.c"
+#else
 #include "assets/intro/fx/model.vtx.inc.c"
 #include "assets/intro/fx/part0_draw.gfx.inc.c"
 #include "assets/intro/fx/part1_draw.gfx.inc.c"
 #include "assets/intro/fx/part2_draw.gfx.inc.c"
+#endif
 
 DObjPayloadTypeC intro_fx_gfxdata[] = {
     { 1, intro_fx_part0_draw },
@@ -242,11 +256,19 @@ DObjPayloadTypeC intro_fx_gfxdata[] = {
 };
 
 UnkEC64Arg3 intro_fx_model[] = {
+#ifdef VERSION_GATEWAY
+    { 0,
+      NULL,
+      { 2.549999952316284, 109.87815856933594, 236.70001220703125 },
+      { 0.0, 0.0, 0.0 },
+      { 0.07000000029802322, 0.07000000029802322, 0.07000000029802322 } },
+#else
     { 0,
       NULL,
       { -323.335205078125, 2976.75, 236.70001220703125 },
       { 0.0, 0.0, 0.0 },
       { 0.07000000029802322, 0.07000000029802322, 0.07000000029802322 } },
+#endif
     { 32769,
       &intro_fx_gfxdata[0],
       { 9.999999974752427e-07, -9.999999974752427e-07, 9.999999974752427e-07 },
@@ -273,10 +295,3 @@ UnkEC64Arg3 intro_fx_model[] = {
       { 0.0, 0.0, 0.0 },
       { 0.0, 0.0, 0.0 } },
 };
-
-static u8 pad_0[] = { 0, 0, 0, 0, 0, 0, 0, 0 };
-
-#include "assets/intro/fx/intro_fx_modelanim.modelanim.inc.c"
-
-static u8 pad_1[] = { 0, 0, 0, 0, 0, 0, 0, 0 };
-#include "assets/intro/fx/intro_fx_matanim.matanim.inc.c"

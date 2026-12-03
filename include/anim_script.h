@@ -170,6 +170,7 @@ typedef struct AnimLinePtr2 {
 #define asBegin_18(script) static AnimLine18 script =
 #define asBegin_I1(script) static AnimLineI1 script =
 #define asBegin_ptr(script) static AnimLinePtr script =
+#define asBegin_1_ns(script) AnimLine1 script =
 #define asBegin_2_ns(script) AnimLine2 script =
 #define asBegin_ptr2_ns(script) AnimLinePtr2 script =
 

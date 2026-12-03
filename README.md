@@ -78,7 +78,9 @@ An overlay's own symbol addresses are in `versions/<version>/symbol_addrs_<overl
 
 A vpk0 segment without a config of its own is not built from source: its unpacked contents are extracted to `assets/` and compressed again as they are.
 
-In the intro every sprite is an object of its own (`src/intro/sprites/`). Gateway has other models in its intro than the other versions; those are still data there (`asm/gateway/data/intro/models.data.s`).
+In the intro every sprite is an object of its own (`src/intro/sprites/`), and so is every model and each of its animations (`src/intro/todd/model.c`, `todd/anim/model/anim_0.c`), like the models of the levels.
+
+Gateway has the same intro models in another state: other world geometry, part positions, some animations, one texture and a colour. Its extracted files that differ are next to the others' with a `_gateway` suffix, and the model sources pick them with `#ifdef VERSION_GATEWAY`. An animation that differs as a whole is a file of its own (`anim_0_gateway.c`) that Gateway's `intro.yaml` lists.
 
 ### Text
 
