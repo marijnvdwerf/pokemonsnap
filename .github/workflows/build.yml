@@ -6,14 +6,20 @@ on:
 
 jobs:
   build:
-    # This is a *private* build container.
-    container: ghcr.io/ethteck/pokemonsnap-build:main
+    name: ${{ matrix.version }}
 
-    runs-on: ubuntu-latest
+    # A pull request from a branch of this repository is already built by its push
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
+
+    # Ubuntu 26.04 no longer has the binutils-mips-linux-gnu package
+    runs-on: ubuntu-24.04
 
     strategy:
       fail-fast: false
       matrix:
+        # Each version is built on its own, from only its own ROM.
+        # A version needs a secret with the Google Drive file id of its ROM:
+        # ROM_GDRIVE_ID_<VERSION>, e.g. ROM_GDRIVE_ID_PAL_DE.
         version:
           - us
 
@@ -24,7 +30,8 @@ jobs:
 
       - name: Install system dependencies
         run: |
-          apt-get install -y binutils-mips-linux-gnu ninja-build
+          sudo apt-get update
+          sudo apt-get install -y binutils-mips-linux-gnu ninja-build
 
       - name: Install uv
         uses: astral-sh/setup-uv@v7
@@ -33,9 +40,6 @@ jobs:
 
       - name: Install Python dependencies
         run: uv sync
-
-      - name: Setup Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
 
       - name: Cache pigment64
         id: cache-pigment64
@@ -48,8 +52,16 @@ jobs:
         if: steps.cache-pigment64.outputs.cache-hit != 'true'
         run: cargo install pigment64
 
-      - name: Get the dependency
-        run: cp /orig/pokemonsnap.z64 versions/${{ matrix.version }}/baserom.z64
+      - name: Download the ROM
+        env:
+          # ROM_GDRIVE_ID is the US ROM, from before there were other versions
+          ROM_GDRIVE_ID: ${{ secrets[format('ROM_GDRIVE_ID_{0}', matrix.version)] || (matrix.version == 'us' && secrets.ROM_GDRIVE_ID) || '' }}
+        run: |
+          if [ -z "$ROM_GDRIVE_ID" ]; then
+            echo "::error::No ROM for ${{ matrix.version }}: the secret ROM_GDRIVE_ID_${{ matrix.version }} is not set (pull requests from forks cannot read secrets)"
+            exit 1
+          fi
+          uvx gdown "$ROM_GDRIVE_ID" -O versions/${{ matrix.version }}/baserom.z64
 
       - name: Setup
         run: |
@@ -60,6 +72,7 @@ jobs:
         run: bash -o pipefail -c 'ninja 2>&1 | tee build_log.txt'
 
       - name: Upload build_log artifact
+        if: always()
         uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.version }}_build_log
