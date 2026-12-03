@@ -194,9 +194,6 @@ class N64SegSnap_sprite(Segment):
             )
             return False
 
-        if self.rom_start == 0xA9D3E0:
-            header.width = 320
-
         # Parse all bitmap structs
         bitmaps = []
         bm_vram = header.bitmap
