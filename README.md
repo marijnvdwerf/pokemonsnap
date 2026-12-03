@@ -56,6 +56,30 @@ What belongs to one version:
 - Code that differs: `#ifdef VERSION_JP`, `#ifdef VIDEO_PAL`, `#ifdef LANG_IT`, ... around whole statements or functions.
 - A file that differs as a whole has a variant next to it (`world/gate/model_pal.c`), and the version's `splat.yaml` lists that one. Jynx, whose model was redesigned for Europe, has a folder for each design: `cave/jynx_old` and `cave/jynx_new`, in `src/` and in `assets/`; what both share (the animations) is in `cave/jynx`. A file only one version has (`rental_screen/main.c`) is only in that version's `splat.yaml`.
 
+### Overlays
+
+Three parts of the game are kept compressed in the ROM (vpk0) and unpacked to a fixed address when they are needed:
+
+| Overlay | Contents | Unpacked to |
+|---|---|---|
+| `intro` | The title screen and options: 65 sprites, and the models of the intro scene | `VPK_VRAM` (`0x802B5000`) |
+| `n64_logo` | The N64 logo shown when the game starts | `VPK_VRAM` |
+| `illegal_copy_check` | A routine that is run when a level starts | `0x80200000` |
+
+Each is built from source, as a small ROM of its own:
+
+1. `versions/<version>/<overlay>.yaml` is its splat config, for its unpacked contents. `vram` is the address it is unpacked to.
+2. Its C is compiled and linked at that address: `build/<version>/<overlay>.elf`.
+3. The contents of that are compressed, and put in the ROM by the vpk0 segment `<overlay>_vpk0` of `splat.yaml`.
+
+The object that holds the compressed overlay also defines the overlay's global symbols at their unpacked addresses. So the game's code refers to what is in an overlay by name (`extern Sprite intro_logo_sprite;`), and the address follows from the link.
+
+An overlay's own symbol addresses are in `versions/<version>/symbol_addrs_<overlay>.txt`; what the overlays refer to outside themselves is in `undefined_syms_overlays.txt`.
+
+A vpk0 segment without a config of its own is not built from source: its unpacked contents are extracted to `assets/` and compressed again as they are.
+
+In the intro every sprite is an object of its own (`src/intro/sprites/`). Gateway has other models in its intro than the other versions; those are still data there (`asm/gateway/data/intro/models.data.s`).
+
 ### Text
 
 Translated text is not in the C. Each language has its headers in `include/lang/<language>/`, one per part of the game, and they all define the same names; `#include "lang.h"` gives a file the ones of the language being built.
@@ -94,6 +118,6 @@ A version whose image is the same as another language's uses that file (the Germ
   symbol: camera_check_title    # the C names stay camera_check_title_*
 ```
 
-Top-level blobs (`padding`, `main_menu_vpk0`, `audio/sbk`) keep their name, because it is also their linker symbol, and go to a folder instead: `dir: de` puts them in `assets/de/`.
+Top-level blobs (`padding`, `intro_vpk0`, `audio/sbk`) keep their name, because it is also their linker symbol, and go to a folder instead: `dir: de` puts them in `assets/de/`.
 
 `configure.py` stops with a list when a version extracts something else over another version's file.

@@ -9,6 +9,7 @@
 #include "lang/french/credits.h"
 #include "lang/french/end_level.h"
 #include "lang/french/gallery.h"
+#include "lang/french/intro.h"
 #include "lang/french/main_menu.h"
 #include "lang/french/menu_new_game.h"
 #include "lang/french/oaks_lab.h"

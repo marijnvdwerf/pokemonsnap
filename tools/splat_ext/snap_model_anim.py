@@ -11,6 +11,11 @@ class N64SegSnap_model_anim(SnapAnimSegmentCommon):
         return ("ROTX", "ROTY", "ROTZ", "PATH_PARAM", "POSX", "POSY", "POSZ", "SCALEX", "SCALEY", "SCALEZ")[index]
     
     def get_header_length(self, data, vram_base):
+        # entries: the number of parts, for a header whose length cannot be told from
+        # its first pointer
+        if isinstance(self.yaml, dict) and "entries" in self.yaml:
+            return self.yaml["entries"] * 4
+
         pointer, offset = 0, 0
         while pointer == 0:
             pointer, offset = unpack_from(">I", data, offset)[0], offset + 4

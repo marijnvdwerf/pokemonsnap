@@ -1,0 +1,7 @@
+/* What the overlays (versions/<version>/intro.yaml, ...) refer to outside themselves */
+
+/* Segment 0xE: the matrices of the object being drawn */
+D_0E000000 = 0xE000000;
+D_0E000008 = 0xE000008;
+D_0E000010 = 0xE000010;
+D_0E000018 = 0xE000018;

@@ -170,6 +170,7 @@ typedef struct AnimLinePtr2 {
 #define asBegin_18(script) static AnimLine18 script =
 #define asBegin_I1(script) static AnimLineI1 script =
 #define asBegin_ptr(script) static AnimLinePtr script =
+#define asBegin_2_ns(script) AnimLine2 script =
 #define asBegin_ptr2_ns(script) AnimLinePtr2 script =
 
 #define asSetBlock_1(n, param1, val1) static AnimLine1 __ANIMLINENAME = { ((ANIM_CMD_SET_VALUE_LAST << 25) | ((param1) << 15) | n), { val1 } }
@@ -666,6 +667,7 @@ typedef struct AnimLinePtr2 {
     }
 #define asSetExtraAfterBlock_2(n, param1, r1, g1, b1, a1, param2, r2, g2, b2, a2) static AnimLineI2 __ANIMLINENAME = { ((ANIM_CMD_SET_EXTRA_VALUE_AFTER_LAST << 25) | ((param1 | param2) << 15) | n), { (r1 << 24) | (g1 << 16) | (b1 << 8) | a1, (r2 << 24) | (g2 << 16) | (b2 << 8) | a2 } }
 
+#define asSetExtraAfter_1(n, param1, r1, g1, b1, a1) static AnimLineI1 __ANIMLINENAME = { ((ANIM_CMD_SET_EXTRA_VALUE_AFTER << 25) | ((param1) << 15) | n), { (r1 << 24) | (g1 << 16) | (b1 << 8) | a1 } }
 #define asSetExtraAfter_1f(n, param1, r1, g1, b1, a1)                      \
     {                                                                      \
         ((ANIM_CMD_SET_EXTRA_VALUE_AFTER << 25) | ((param1) << 15) | n), { \

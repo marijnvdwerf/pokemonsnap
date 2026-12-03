@@ -9,6 +9,7 @@
 #include "lang/german/credits.h"
 #include "lang/german/end_level.h"
 #include "lang/german/gallery.h"
+#include "lang/german/intro.h"
 #include "lang/german/main_menu.h"
 #include "lang/german/menu_new_game.h"
 #include "lang/german/oaks_lab.h"

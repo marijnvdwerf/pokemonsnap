@@ -9,6 +9,7 @@
 #include "lang/spanish/credits.h"
 #include "lang/spanish/end_level.h"
 #include "lang/spanish/gallery.h"
+#include "lang/spanish/intro.h"
 #include "lang/spanish/main_menu.h"
 #include "lang/spanish/menu_new_game.h"
 #include "lang/spanish/oaks_lab.h"

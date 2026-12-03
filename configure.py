@@ -107,6 +107,7 @@ LIBULTRA_AS_CMD = f"{IDO_53_CC} -G 0 -non_shared -fullwarn -verbose -Wab,-r4300_
 PIGMENT64 = "pigment64"
 BIN2C = TOOLS_DIR / "bin2c.py"
 MKSPRITE = TOOLS_DIR / "mksprite.py"
+VPK0_OBJ = TOOLS_DIR / "build" / "elf_to_vpk0_obj.py"
 
 
 # What each version defines for its C: its region (the code base it is built from) and its
@@ -133,6 +134,14 @@ def version_defines(version: str) -> str:
 def available_versions() -> List[str]:
     """Versions that have a splat config, in versions/<name>/splat.yaml"""
     return sorted(p.parent.name for p in VERSIONS_DIR.glob("*/splat.yaml"))
+
+
+def version_overlays(version: str) -> List[str]:
+    """The overlays of a version that are built from source. The game keeps these compressed
+    in the ROM (a vpk0 segment, <name>_vpk0 in splat.yaml) and unpacks them to a fixed
+    address. Each has a splat config of its own, versions/<version>/<name>.yaml, for its
+    unpacked contents."""
+    return sorted(p.stem for p in (VERSIONS_DIR / version).glob("*.yaml") if p.name != "splat.yaml")
 
 
 def baserom(version: str) -> Path:
@@ -309,7 +318,7 @@ def write_rules(ninja: ninja_syntax.Writer, use_ccache: bool):
     ninja.rule(
         "ld",
         description="link $out",
-        command=f"{CROSS_LD} -T undefined_syms.txt -T build/$ver/undefined_syms_auto.txt -Map $mapfile -T $in -o $out",
+        command=f"{CROSS_LD} -T $undefined_syms -T $undefined_syms_auto -Map $mapfile -T $in -o $out",
     )
 
     ninja.rule(
@@ -355,6 +364,12 @@ def write_rules(ninja: ninja_syntax.Writer, use_ccache: bool):
     )
 
     ninja.rule(
+        "vpk0_obj",
+        description="vpk0_obj $out",
+        command=f"{sys.executable} {VPK0_OBJ} $in -o $out --cross {CROSS}",
+    )
+
+    ninja.rule(
         "mksprite",
         description="mksprite $in",
         command=f"{sys.executable} {MKSPRITE} $src_png -f $fmt --tile-width $tile_w --tile-height $tile_h --aligner $aligner_mode --name $sprite_name $sprite_flags -o $out",
@@ -362,15 +377,18 @@ def write_rules(ninja: ninja_syntax.Writer, use_ccache: bool):
 
 
 
-def collect_edges(version: str, linker_entries: List[LinkerEntry]) -> List[dict]:
+def collect_edges(version: str, overlay: Union[str, None], linker_entries: List[LinkerEntry]) -> List[dict]:
     """The build edges for one version, as plain dicts so they can be merged with the
-    other versions' edges (shared asset conversions appear once per version)."""
+    other versions' edges (shared asset conversions appear once per version).
+    With overlay, the edges for that overlay of the version instead of for its ROM."""
     edges: List[dict] = []
     built_objects: Set[Path] = set()
     img_incs = []
-    rom_bytes = baserom(version).read_bytes()
+    rom_bytes = splat.util.options.opts.target_path.read_bytes()
     build_dir = f"build/{version}"
     ver_vars = {"ver": version, "verdefs": version_defines(version)}
+    overlays = version_overlays(version)
+    img_incs_target = f"img_incs_{version}_{overlay}" if overlay else f"img_incs_{version}"
 
     def build(
         object_paths: Union[Path, List[Path]],
@@ -387,7 +405,7 @@ def collect_edges(version: str, linker_entries: List[LinkerEntry]) -> List[dict]
         if task == "cc":
             # The converted images have to exist before the C that includes them is
             # compiled; which ones a file really includes comes from its depfile.
-            order_only = [f"img_incs_{version}"]
+            order_only = [img_incs_target]
             implicit = [str(IDOCC)]
 
         variables = {k: str(v) for k, v in variables.items()}
@@ -475,6 +493,8 @@ def collect_edges(version: str, linker_entries: List[LinkerEntry]) -> List[dict]
                         sprite_flags += " --overlap"
                     if seg.sp_x != 0 or seg.sp_y != 0:
                         sprite_flags += f" --x {seg.sp_x} --y {seg.sp_y}"
+                    if seg.header_width != seg.image_width:
+                        sprite_flags += f" --width {seg.header_width}"
                     if seg.sp_color != 0xFFFFFFFF:
                         sprite_flags += f" --color {seg.sp_color:08X}"
                     src_png = seg.out_path()
@@ -483,6 +503,7 @@ def collect_edges(version: str, linker_entries: List[LinkerEntry]) -> List[dict]
                         inc_path,
                         [src_png],
                         "mksprite",
+                        implicit=[str(MKSPRITE), str(TOOLS_DIR / "rgb2c.py")],
                         variables={
                             "src_png": str(src_png),
                             "fmt": seg.format_name,
@@ -680,6 +701,16 @@ def collect_edges(version: str, linker_entries: List[LinkerEntry]) -> List[dict]
             elif seg.get_linker_section() == ".text":
                 # Only build the .text section file for a textbin with siblings
                 build(entry.object_path, entry.src_paths, "as")
+        elif seg.type == "vpk0" and seg.name.removesuffix("_vpk0") in overlays:
+            # Built from source (see the overlay edges below): the object holds the
+            # compressed overlay and defines the overlay's symbols at their addresses
+            name = seg.name.removesuffix("_vpk0")
+            build(
+                entry.object_path,
+                [Path(f"{build_dir}/{name}.elf"), Path(f"{build_dir}/{name}.vpk0")],
+                "vpk0_obj",
+                implicit=[str(VPK0_OBJ)],
+            )
         elif seg.type == "vpk0":
             compressed = entry.object_path.with_suffix(".vpk0")
             build(compressed, entry.src_paths, "vpk0_compress")
@@ -699,6 +730,28 @@ def collect_edges(version: str, linker_entries: List[LinkerEntry]) -> List[dict]
             print(f"ERROR: Unsupported build segment type {seg.type}")
             sys.exit(1)
 
+    edges.append(dict(outputs=[img_incs_target], rule="phony", inputs=img_incs))
+
+    if overlay:
+        # Link the overlay at the address it is loaded to, then compress its contents
+        elf_path = f"{build_dir}/{overlay}.elf"
+        edges.append(
+            dict(
+                outputs=[elf_path],
+                rule="ld",
+                inputs=[f"{build_dir}/{overlay}.ld"],
+                implicit=sorted(str(obj) for obj in built_objects),
+                variables={
+                    "mapfile": f"{build_dir}/{overlay}.map",
+                    "undefined_syms": "undefined_syms_overlays.txt",
+                    "undefined_syms_auto": f"{build_dir}/undefined_syms_auto_{overlay}.txt",
+                },
+            )
+        )
+        edges.append(dict(outputs=[f"{build_dir}/{overlay}.bin"], rule="elf", inputs=[elf_path]))
+        edges.append(dict(outputs=[f"{build_dir}/{overlay}.vpk0"], rule="vpk0_compress", inputs=[f"{build_dir}/{overlay}.bin"]))
+        return edges
+
     elf_path = f"{build_dir}/{BASENAME}.elf"
     z64_path = f"{build_dir}/{BASENAME}.z64"
     ok_path = f"{build_dir}/{BASENAME}.ok"
@@ -709,7 +762,11 @@ def collect_edges(version: str, linker_entries: List[LinkerEntry]) -> List[dict]
             rule="ld",
             inputs=[f"{build_dir}/{BASENAME}.ld"],
             implicit=sorted(str(obj) for obj in built_objects),
-            variables={"mapfile": f"{build_dir}/{BASENAME}.map", **ver_vars},
+            variables={
+                "mapfile": f"{build_dir}/{BASENAME}.map",
+                "undefined_syms": "undefined_syms.txt",
+                "undefined_syms_auto": f"{build_dir}/undefined_syms_auto.txt",
+            },
         )
     )
     edges.append(dict(outputs=[z64_path], rule="z64", inputs=[elf_path]))
@@ -721,26 +778,30 @@ def collect_edges(version: str, linker_entries: List[LinkerEntry]) -> List[dict]
             implicit=[z64_path],
         )
     )
-    edges.append(dict(outputs=[f"img_incs_{version}"], rule="phony", inputs=img_incs))
     edges.append(dict(outputs=[version], rule="phony", inputs=[ok_path]))
 
     return edges
 
 
-def split_version(args) -> List[dict]:
-    """Run splat for one version and return its build edges. Runs in its own process:
-    splat keeps its state in module globals, so it can only handle one config per process."""
-    version, disassemble_all = args
+def split_version(args) -> Union[List[dict], int]:
+    """Run splat for one version, or for one of its overlays, and return the build edges.
+    Runs in its own process: splat keeps its state in module globals, so it can only handle
+    one config per process."""
+    version, overlay, disassemble_all = args
     # No splat cache: a cached segment is not scanned, which loses the symbols it refers
     # to. configure_version() skips the whole split instead when nothing changed.
-    split.main(
-        [VERSIONS_DIR / version / "splat.yaml"],
-        modes=["all"],
-        verbose=False,
-        use_cache=False,
-        disassemble_all=disassemble_all,
-    )
-    return collect_edges(version, split.linker_writer.entries)
+    try:
+        split.main(
+            [VERSIONS_DIR / version / f"{overlay or 'splat'}.yaml"],
+            modes=["all"],
+            verbose=False,
+            use_cache=False,
+            disassemble_all=disassemble_all,
+        )
+    except SystemExit as e:
+        # splat reports an error by exiting, which a pool would wait on forever
+        return e.code or 1
+    return collect_edges(version, overlay, split.linker_writer.entries)
 
 
 def generated_files(version: str) -> List[Path]:
@@ -780,10 +841,16 @@ def configure_version(version: str, disassemble_all: bool) -> List[dict]:
     print(f"== {version}")
     before = snapshot(version)
 
-    # One fresh process per version (see split_version)
+    # One fresh process per config (see split_version). The ROM comes first: splitting it
+    # unpacks the overlays, which is what their own configs split.
     ctx = multiprocessing.get_context("spawn")
-    with ctx.Pool(1) as pool:
-        edges = pool.map(split_version, [(version, disassemble_all)])[0]
+    edges = []
+    for overlay in [None] + version_overlays(version):
+        with ctx.Pool(1) as pool:
+            result = pool.map(split_version, [(version, overlay, disassemble_all)])[0]
+        if isinstance(result, int):
+            sys.exit(result)
+        edges += result
 
     # splat rewrites every file. Find the ones whose content changed, and give the others
     # their old timestamp back so ninja does not rebuild them.

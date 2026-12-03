@@ -1,0 +1,925 @@
+# The title screen, the options and the intro: sprites, and the models of the intro scene.
+# It is built like a small ROM of its own: linked at the address the game unpacks it to,
+# then compressed and put in the ROM by the vpk0 segment intro_vpk0 of splat.yaml.
+options:
+  basename: intro
+  compiler: IDO
+  platform: n64
+  base_path: ../..
+  target_path: assets/station/intro_vpk0.bin
+  extensions_path: tools/splat_ext
+  asm_path: asm/station
+  build_path: build/station
+  ld_script_path: build/station/intro.ld
+  ld_symbol_header_path: build/station/include/ld_addrs_intro.h
+  undefined_syms_auto_path: build/station/undefined_syms_auto_intro.txt
+  undefined_funcs_auto_path: build/station/undefined_funcs_auto_intro.txt
+  symbol_addrs_path: versions/station/symbol_addrs_intro.txt
+  create_undefined_funcs_auto: false
+  subalign: 16
+segments:
+  - name: intro
+    dir: intro
+    type: code
+    start: 0x0
+    vram: 0x802B5000
+    subsegments:
+      # Every sprite is an object of its own; an image with text in it has a file for
+      # each language (include/lang/<language>/intro.h says which one the C includes)
+      - [auto, c, sprites/intro_background]
+      - [auto, c, sprites/intro_logo_letter_0]
+      - [auto, c, sprites/intro_logo_letter_1]
+      - [auto, c, sprites/intro_logo_letter_2]
+      - [auto, c, sprites/intro_logo_letter_3]
+      - [auto, c, sprites/intro_logo_letter_4]
+      - [auto, c, sprites/intro_logo_letter_5]
+      - [auto, c, sprites/intro_logo_letter_6]
+      - [auto, c, sprites/intro_logo_snap]
+      - [auto, c, sprites/intro_logo_silhouette]
+      - [auto, c, sprites/intro_logo]
+      - [auto, c, sprites/intro_press_start]
+      - [auto, c, sprites/intro_start_game]
+      - [auto, c, sprites/intro_button_options]
+      - [auto, c, sprites/intro_copyright]
+      - [auto, c, sprites/intro_hal]
+      - [auto, c, sprites/intro_nintendo]
+      - [auto, c, sprites/intro_jack_and_beans]
+      - [auto, c, sprites/intro_pikachu_0]
+      - [auto, c, sprites/intro_pikachu_1]
+      - [auto, c, sprites/intro_pikachu_2]
+      - [auto, c, sprites/intro_pikachu_3]
+      - [auto, c, sprites/intro_zero_one_0]
+      - [auto, c, sprites/intro_zero_one_1]
+      - [auto, c, sprites/intro_zero_one_2]
+      - [auto, c, sprites/intro_line_v]
+      - [auto, c, sprites/intro_line_h]
+      - [auto, c, sprites/intro_help_stick]
+      - [auto, c, sprites/intro_help_stick_normal]
+      - [auto, c, sprites/intro_help_stick_reverse]
+      - [auto, c, sprites/intro_help_z_hold]
+      - [auto, c, sprites/intro_help_z_switch]
+      - [auto, c, sprites/intro_help_z]
+      - [auto, c, sprites/intro_help_return]
+      - [auto, c, sprites/intro_help_screen]
+      - [auto, c, sprites/intro_help_screen_adjust]
+      - [auto, c, sprites/intro_help_sound_mono]
+      - [auto, c, sprites/intro_help_sound]
+      - [auto, c, sprites/intro_help_sound_stereo]
+      - [auto, c, sprites/intro_option_stick]
+      - [auto, c, sprites/intro_option_z]
+      - [auto, c, sprites/intro_option_return]
+      - [auto, c, sprites/intro_option_dots]
+      - [auto, c, sprites/intro_option_screen]
+      - [auto, c, sprites/intro_option_sound]
+      - [auto, c, sprites/intro_ok_cancel]
+      - [auto, c, sprites/intro_options_title]
+      - [auto, c, sprites/intro_value_hold]
+      - [auto, c, sprites/intro_value_mono]
+      - [auto, c, sprites/intro_value_normal]
+      - [auto, c, sprites/intro_value_reverse]
+      - [auto, c, sprites/intro_value_stereo]
+      - [auto, c, sprites/intro_value_switch]
+      - [auto, c, sprites/intro_frame_3x190]
+      - [auto, c, sprites/intro_frame_31x2]
+      - [auto, c, sprites/intro_frame_272x3]
+      - [auto, c, sprites/intro_frame_2x30]
+      - [auto, c, sprites/intro_frame_2x28]
+      - [auto, c, sprites/intro_new_game_warning]
+      - [auto, c, sprites/intro_button_new_game]
+      - [auto, c, sprites/intro_no]
+      - [auto, c, sprites/intro_button_continue]
+      - [auto, c, sprites/intro_yes]
+      - [auto, c, sprites/intro_button_gallery]
+      - [auto, c, sprites/intro_no_controller]
+      - [auto, c, fx]
+      - [auto, c, world]
+      - [auto, c, mew]
+      - [auto, c, unk]
+      - [auto, c, todd]
+      - start: 0x0
+        type: .data
+        name: sprites/intro_background
+        subsegments:
+        - {start: 0x0, type: snap_sprite, name: intro_background, dir: sprites, header_rom: 0x25BC0}
+      - start: 0x25C10
+        type: .data
+        name: sprites/intro_logo_letter_0
+        subsegments:
+        - {start: 0x25C10, type: snap_sprite, name: intro_logo_letter_0_en, symbol: intro_logo_letter_0, dir: sprites, header_rom: 0x26328}
+      - start: 0x26370
+        type: .data
+        name: sprites/intro_logo_letter_1
+        subsegments:
+        - {start: 0x26370, type: snap_sprite, name: intro_logo_letter_1_en, symbol: intro_logo_letter_1, dir: sprites, header_rom: 0x26588}
+      - start: 0x265D0
+        type: .data
+        name: sprites/intro_logo_letter_2
+        subsegments:
+        - {start: 0x265D0, type: snap_sprite, name: intro_logo_letter_2_en, symbol: intro_logo_letter_2, dir: sprites, header_rom: 0x26CE8}
+      - start: 0x26D30
+        type: .data
+        name: sprites/intro_logo_letter_3
+        subsegments:
+        - {start: 0x26D30, type: snap_sprite, name: intro_logo_letter_3_en, symbol: intro_logo_letter_3, dir: sprites, header_rom: 0x271A8}
+      - start: 0x271F0
+        type: .data
+        name: sprites/intro_logo_letter_4
+        subsegments:
+        - {start: 0x271F0, type: snap_sprite, name: intro_logo_letter_4_en, symbol: intro_logo_letter_4, dir: sprites, header_rom: 0x27718}
+      - start: 0x27760
+        type: .data
+        name: sprites/intro_logo_letter_5
+        subsegments:
+        - {start: 0x27760, type: snap_sprite, name: intro_logo_letter_5_en, symbol: intro_logo_letter_5, dir: sprites, header_rom: 0x27978}
+      - start: 0x279C0
+        type: .data
+        name: sprites/intro_logo_letter_6
+        subsegments:
+        - {start: 0x279C0, type: snap_sprite, name: intro_logo_letter_6_en, symbol: intro_logo_letter_6, dir: sprites, header_rom: 0x27E88}
+      - start: 0x27ED0
+        type: .data
+        name: sprites/intro_logo_snap
+        subsegments:
+        - {start: 0x27ED0, type: snap_sprite, name: intro_logo_snap_en, symbol: intro_logo_snap, dir: sprites, header_rom: 0x2AAB0}
+      - start: 0x2AB00
+        type: .data
+        name: sprites/intro_logo_silhouette
+        subsegments:
+        - {start: 0x2AB00, type: snap_sprite, name: intro_logo_silhouette_en, symbol: intro_logo_silhouette, dir: sprites, header_rom: 0x33DD0}
+      - start: 0x33E20
+        type: .data
+        name: sprites/intro_logo
+        subsegments:
+        - {start: 0x33E20, type: snap_sprite, name: intro_logo_en, symbol: intro_logo, dir: sprites, header_rom: 0x3D0F0}
+      - start: 0x3D140
+        type: .data
+        name: sprites/intro_press_start
+        subsegments:
+        - {start: 0x3D140, type: snap_sprite, name: intro_press_start_en, symbol: intro_press_start, dir: sprites, header_rom: 0x3F828}
+      - start: 0x3F870
+        type: .data
+        name: sprites/intro_start_game
+        subsegments:
+        - {start: 0x3F870, type: snap_sprite, name: intro_start_game, dir: sprites, header_rom: 0x40B90}
+      - start: 0x40BE0
+        type: .data
+        name: sprites/intro_button_options
+        subsegments:
+        - {start: 0x40BE0, type: snap_sprite, name: intro_button_options_en, symbol: intro_button_options, dir: sprites, header_rom: 0x41490}
+      - start: 0x414E0
+        type: .data
+        name: sprites/intro_copyright
+        subsegments:
+        - {start: 0x414E0, type: snap_sprite, name: intro_copyright_ntsc, symbol: intro_copyright, dir: sprites, header_rom: 0x432C8}
+      - start: 0x43310
+        type: .data
+        name: sprites/intro_hal
+        subsegments:
+        - {start: 0x43310, type: snap_sprite, name: intro_hal, dir: sprites, header_rom: 0x501F0}
+      - start: 0x50240
+        type: .data
+        name: sprites/intro_nintendo
+        subsegments:
+        - {start: 0x50240, type: snap_sprite, name: intro_nintendo, dir: sprites, header_rom: 0x522A0}
+      - start: 0x522F0
+        type: .data
+        name: sprites/intro_jack_and_beans
+        subsegments:
+        - {start: 0x522F0, type: snap_sprite, name: intro_jack_and_beans, dir: sprites, header_rom: 0x53A00}
+      - start: 0x53A50
+        type: .data
+        name: sprites/intro_pikachu_0
+        subsegments:
+        - {start: 0x53A50, type: snap_sprite, name: intro_pikachu_0, dir: sprites, header_rom: 0x54770}
+      - start: 0x547C0
+        type: .data
+        name: sprites/intro_pikachu_1
+        subsegments:
+        - {start: 0x547C0, type: snap_sprite, name: intro_pikachu_1, dir: sprites, header_rom: 0x554E0}
+      - start: 0x55530
+        type: .data
+        name: sprites/intro_pikachu_2
+        subsegments:
+        - {start: 0x55530, type: snap_sprite, name: intro_pikachu_2, dir: sprites, header_rom: 0x56250}
+      - start: 0x562A0
+        type: .data
+        name: sprites/intro_pikachu_3
+        subsegments:
+        - {start: 0x562A0, type: snap_sprite, name: intro_pikachu_3, dir: sprites, header_rom: 0x56FC0}
+      - start: 0x57010
+        type: .data
+        name: sprites/intro_zero_one_0
+        subsegments:
+        - {start: 0x57010, type: snap_sprite, name: intro_zero_one_0, dir: sprites, header_rom: 0x59020}
+      - start: 0x59070
+        type: .data
+        name: sprites/intro_zero_one_1
+        subsegments:
+        - {start: 0x59070, type: snap_sprite, name: intro_zero_one_1, dir: sprites, header_rom: 0x5B080}
+      - start: 0x5B0D0
+        type: .data
+        name: sprites/intro_zero_one_2
+        subsegments:
+        - {start: 0x5B0D0, type: snap_sprite, name: intro_zero_one_2, dir: sprites, header_rom: 0x5D0E0}
+      - start: 0x5D130
+        type: .data
+        name: sprites/intro_line_v
+        subsegments:
+        - {start: 0x5D130, type: snap_sprite, name: intro_line_v, dir: sprites, header_rom: 0x5D238}
+      - start: 0x5D280
+        type: .data
+        name: sprites/intro_line_h
+        subsegments:
+        - {start: 0x5D280, type: snap_sprite, name: intro_line_h, dir: sprites, header_rom: 0x5D8E0}
+      - start: 0x5D930
+        type: .data
+        name: sprites/intro_help_stick
+        subsegments:
+        - {start: 0x5D930, type: snap_sprite, name: intro_help_stick_en, symbol: intro_help_stick, dir: sprites, header_rom: 0x61230}
+      - start: 0x61280
+        type: .data
+        name: sprites/intro_help_stick_normal
+        subsegments:
+        - {start: 0x61280, type: snap_sprite, name: intro_help_stick_normal_en, symbol: intro_help_stick_normal, dir: sprites, header_rom: 0x64B80}
+      - start: 0x64BD0
+        type: .data
+        name: sprites/intro_help_stick_reverse
+        subsegments:
+        - {start: 0x64BD0, type: snap_sprite, name: intro_help_stick_reverse_en, symbol: intro_help_stick_reverse, dir: sprites, header_rom: 0x684D0}
+      - start: 0x68520
+        type: .data
+        name: sprites/intro_help_z_hold
+        subsegments:
+        - {start: 0x68520, type: snap_sprite, name: intro_help_z_hold_en, symbol: intro_help_z_hold, dir: sprites, header_rom: 0x6BE20}
+      - start: 0x6BE70
+        type: .data
+        name: sprites/intro_help_z_switch
+        subsegments:
+        - {start: 0x6BE70, type: snap_sprite, name: intro_help_z_switch_en, symbol: intro_help_z_switch, dir: sprites, header_rom: 0x6F770}
+      - start: 0x6F7C0
+        type: .data
+        name: sprites/intro_help_z
+        subsegments:
+        - {start: 0x6F7C0, type: snap_sprite, name: intro_help_z_en, symbol: intro_help_z, dir: sprites, header_rom: 0x730C0}
+      - start: 0x73110
+        type: .data
+        name: sprites/intro_help_return
+        subsegments:
+        - {start: 0x73110, type: snap_sprite, name: intro_help_return_en_ntsc, symbol: intro_help_return, dir: sprites, header_rom: 0x76A10}
+      - start: 0x76A60
+        type: .data
+        name: sprites/intro_help_screen
+        subsegments:
+        - {start: 0x76A60, type: snap_sprite, name: intro_help_screen_en, symbol: intro_help_screen, dir: sprites, header_rom: 0x7A360}
+      - start: 0x7A3B0
+        type: .data
+        name: sprites/intro_help_screen_adjust
+        subsegments:
+        - {start: 0x7A3B0, type: snap_sprite, name: intro_help_screen_adjust_en, symbol: intro_help_screen_adjust, dir: sprites, header_rom: 0x7DCB0}
+      - start: 0x7DD00
+        type: .data
+        name: sprites/intro_help_sound_mono
+        subsegments:
+        - {start: 0x7DD00, type: snap_sprite, name: intro_help_sound_mono_en, symbol: intro_help_sound_mono, dir: sprites, header_rom: 0x81600}
+      - start: 0x81650
+        type: .data
+        name: sprites/intro_help_sound
+        subsegments:
+        - {start: 0x81650, type: snap_sprite, name: intro_help_sound_en, symbol: intro_help_sound, dir: sprites, header_rom: 0x84F50}
+      - start: 0x84FA0
+        type: .data
+        name: sprites/intro_help_sound_stereo
+        subsegments:
+        - {start: 0x84FA0, type: snap_sprite, name: intro_help_sound_stereo_en, symbol: intro_help_sound_stereo, dir: sprites, header_rom: 0x888A0}
+      - start: 0x888F0
+        type: .data
+        name: sprites/intro_option_stick
+        subsegments:
+        - {start: 0x888F0, type: snap_sprite, name: intro_option_stick_en, symbol: intro_option_stick, dir: sprites, header_rom: 0x89210}
+      - start: 0x89260
+        type: .data
+        name: sprites/intro_option_z
+        subsegments:
+        - {start: 0x89260, type: snap_sprite, name: intro_option_z_en, symbol: intro_option_z, dir: sprites, header_rom: 0x89938}
+      - start: 0x89980
+        type: .data
+        name: sprites/intro_option_return
+        subsegments:
+        - {start: 0x89980, type: snap_sprite, name: intro_option_return_en, symbol: intro_option_return, dir: sprites, header_rom: 0x89CD0}
+      - start: 0x89D20
+        type: .data
+        name: sprites/intro_option_dots
+        subsegments:
+        - {start: 0x89D20, type: snap_sprite, name: intro_option_dots, dir: sprites, header_rom: 0x89D70}
+      - start: 0x89DC0
+        type: .data
+        name: sprites/intro_option_screen
+        subsegments:
+        - {start: 0x89DC0, type: snap_sprite, name: intro_option_screen_en, symbol: intro_option_screen, dir: sprites, header_rom: 0x8A498}
+      - start: 0x8A4E0
+        type: .data
+        name: sprites/intro_option_sound
+        subsegments:
+        - {start: 0x8A4E0, type: snap_sprite, name: intro_option_sound_en, symbol: intro_option_sound, dir: sprites, header_rom: 0x8ABB8}
+      - start: 0x8AC00
+        type: .data
+        name: sprites/intro_ok_cancel
+        subsegments:
+        - {start: 0x8AC00, type: snap_sprite, name: intro_ok_cancel_en, symbol: intro_ok_cancel, dir: sprites, header_rom: 0x8C160}
+      - start: 0x8C1B0
+        type: .data
+        name: sprites/intro_options_title
+        subsegments:
+        - {start: 0x8C1B0, type: snap_sprite, name: intro_options_title_en, symbol: intro_options_title, dir: sprites, header_rom: 0x8C790}
+      - start: 0x8C7E0
+        type: .data
+        name: sprites/intro_value_hold
+        subsegments:
+        - {start: 0x8C7E0, type: snap_sprite, name: intro_value_hold_en, symbol: intro_value_hold, dir: sprites, header_rom: 0x8CC70}
+      - start: 0x8CCC0
+        type: .data
+        name: sprites/intro_value_mono
+        subsegments:
+        - {start: 0x8CCC0, type: snap_sprite, name: intro_value_mono_en, symbol: intro_value_mono, dir: sprites, header_rom: 0x8D150}
+      - start: 0x8D1A0
+        type: .data
+        name: sprites/intro_value_normal
+        subsegments:
+        - {start: 0x8D1A0, type: snap_sprite, name: intro_value_normal_en, symbol: intro_value_normal, dir: sprites, header_rom: 0x8D630}
+      - start: 0x8D680
+        type: .data
+        name: sprites/intro_value_reverse
+        subsegments:
+        - {start: 0x8D680, type: snap_sprite, name: intro_value_reverse_en, symbol: intro_value_reverse, dir: sprites, header_rom: 0x8DB10}
+      - start: 0x8DB60
+        type: .data
+        name: sprites/intro_value_stereo
+        subsegments:
+        - {start: 0x8DB60, type: snap_sprite, name: intro_value_stereo_en, symbol: intro_value_stereo, dir: sprites, header_rom: 0x8DFF0}
+      - start: 0x8E040
+        type: .data
+        name: sprites/intro_value_switch
+        subsegments:
+        - {start: 0x8E040, type: snap_sprite, name: intro_value_switch_en, symbol: intro_value_switch, dir: sprites, header_rom: 0x8E4D0}
+      - start: 0x8E520
+        type: .data
+        name: sprites/intro_frame_3x190
+        subsegments:
+        - {start: 0x8E520, type: snap_sprite, name: intro_frame_3x190, dir: sprites, header_rom: 0x8EB28}
+      - start: 0x8EB70
+        type: .data
+        name: sprites/intro_frame_31x2
+        subsegments:
+        - {start: 0x8EB70, type: snap_sprite, name: intro_frame_31x2, dir: sprites, header_rom: 0x8EC08}
+      - start: 0x8EC50
+        type: .data
+        name: sprites/intro_frame_272x3
+        subsegments:
+        - {start: 0x8EC50, type: snap_sprite, name: intro_frame_272x3, dir: sprites, header_rom: 0x8F388}
+      - start: 0x8F3D0
+        type: .data
+        name: sprites/intro_frame_2x30
+        subsegments:
+        - {start: 0x8F3D0, type: snap_sprite, name: intro_frame_2x30, dir: sprites, header_rom: 0x8F4D8}
+      - start: 0x8F520
+        type: .data
+        name: sprites/intro_frame_2x28
+        subsegments:
+        - {start: 0x8F520, type: snap_sprite, name: intro_frame_2x28, dir: sprites, header_rom: 0x8F618}
+      - start: 0x8F660
+        type: .data
+        name: sprites/intro_new_game_warning
+        subsegments:
+        - {start: 0x8F660, type: snap_sprite, name: intro_new_game_warning_en, symbol: intro_new_game_warning, dir: sprites, header_rom: 0x96020}
+      - start: 0x96070
+        type: .data
+        name: sprites/intro_button_new_game
+        subsegments:
+        - {start: 0x96070, type: snap_sprite, name: intro_button_new_game_en, symbol: intro_button_new_game, dir: sprites, header_rom: 0x96920}
+      - start: 0x96970
+        type: .data
+        name: sprites/intro_no
+        subsegments:
+        - {start: 0x96970, type: snap_sprite, name: intro_no_en, symbol: intro_no, dir: sprites, header_rom: 0x96BB8}
+      - start: 0x96C00
+        type: .data
+        name: sprites/intro_button_continue
+        subsegments:
+        - {start: 0x96C00, type: snap_sprite, name: intro_button_continue_en, symbol: intro_button_continue, dir: sprites, header_rom: 0x974B0}
+      - start: 0x97500
+        type: .data
+        name: sprites/intro_yes
+        subsegments:
+        - {start: 0x97500, type: snap_sprite, name: intro_yes_en, symbol: intro_yes, dir: sprites, header_rom: 0x97710}
+      - start: 0x97760
+        type: .data
+        name: sprites/intro_button_gallery
+        subsegments:
+        - {start: 0x97760, type: snap_sprite, name: intro_button_gallery_station, symbol: intro_button_gallery, dir: sprites, header_rom: 0x984B0}
+      - start: 0x98500
+        type: .data
+        name: sprites/intro_no_controller
+        subsegments:
+        - {start: 0x98500, type: snap_sprite, name: intro_no_controller_en_ntsc, symbol: intro_no_controller, dir: sprites, header_rom: 0x9ABE8}
+      - start: 0x9AC30
+        type: .data
+        name: fx
+        dir: fx
+        subsegments:
+        - [0x9AC38, i4, tex_8034FB28, 64, 64]
+        - [0x9B438]
+        - [0x9B440, i4, tex_80350330, 64, 64]
+        - [0x9BC40]
+        - [0x9BC48, i4, tex_80350B38, 64, 64]
+        - [0x9C448]
+        - [0x9C450, i8, tex_80351340, 64, 64]
+        - [0x9D450]
+        - [0x9D458, i8, tex_80352348, 64, 64]
+        - [0x9E458]
+        - [0x9E460, i8, tex_80353350, 64, 64]
+        - [0x9F460]
+        - [0x9F468, i8, tex_80354358, 64, 64]
+        - [0xA0468]
+        - [0xA0470, i8, tex_80355360, 64, 64]
+        - [0xA1470]
+        - [0xA1478, i8, tex_80356368, 64, 64]
+        - [0xA2478]
+        - [0xA2480, i8, tex_80357370, 64, 64]
+        - [0xA3480]
+        - [0xA3488, i8, tex_80358378, 64, 64]
+        - [0xA4488]
+        - [0xA4488, data] # intro_fx materials + texture structs
+        - [0xA4650, vtx, model]
+        - [0xA4890, gfx, part0_draw]
+        - [0xA4970, gfx, part1_draw]
+        - [0xA4A38, gfx, part2_draw]
+        - [0xA4B00, data] # intro_fx gfxdata + model
+        - [0xA4C40, snap_model_anim, intro_fx_modelanim]
+        - [0xA4DE0, snap_material_anim, intro_fx_matanim]
+      - start: 0xA53B0
+        type: .data
+        name: world
+        dir: world
+        subsegments:
+        - [0xA53B8, ci8, tex_8035A2A8, 128, 96]
+        - [0xA83B8]
+        - [0xA83C0, palette, tex_8035A2A8]
+        - [0xA8400]
+        - [0xA8408, ia16, tex_8035D2F8, 32, 64]
+        - [0xA9408]
+        - [0xA9410, ci4, tex_8035E300, 64, 32]
+        - [0xA9810]
+        - [0xA9818, palette, tex_8035E300]
+        - [0xA9838]
+        - [0xA9840, ia16, tex_8035E730, 32, 64]
+        - [0xAA840]
+        - [0xAA848, ci4, tex_8035F738, 32, 32]
+        - [0xAAA48]
+        - [0xAAA50, palette, tex_8035F738]
+        - [0xAAA70]
+        - [0xAAA78, ci4, tex_8035F968, 64, 64]
+        - [0xAB278]
+        - [0xAB280, palette, tex_8035F968]
+        - [0xAB2A0]
+        - [0xAB2A8, ia16, tex_80360198, 32, 32]
+        - [0xABAA8]
+        - [0xABAB0, i8, tex_803609A0, 32, 32]
+        - [0xABEB0]
+        - [0xABEB8, i8, tex_80360DA8, 128, 64]
+        - [0xADEB8]
+        - [0xADEC0, ci4, tex_80362DB0, 64, 64]
+        - [0xAE6C0]
+        - [0xAE6C8, palette, tex_80362DB0]
+        - [0xAE6E8]
+        - [0xAE6F0, ci4, tex_803635E0, 64, 64]
+        - [0xAEEF0]
+        - [0xAEEF8, palette, tex_803635E0]
+        - [0xAEF18]
+        - [0xAEF20, ci4, tex_80363E10, 64, 64]
+        - [0xAF720]
+        - [0xAF728, palette, tex_80363E10]
+        - [0xAF748]
+        - [0xAF750, ci4, tex_80364640, 64, 64]
+        - [0xAFF50]
+        - [0xAFF58, palette, tex_80364640]
+        - [0xAFF78]
+        - [0xAFF80, ci4, tex_80364E70, 64, 64]
+        - [0xB0780]
+        - [0xB0788, palette, tex_80364E70]
+        - [0xB07A8]
+        - [0xB07B0, ci4, tex_803656A0, 64, 64]
+        - [0xB0FB0]
+        - [0xB0FB8, palette, tex_803656A0]
+        - [0xB0FD8]
+        - [0xB0FE0, ci4, tex_80365ED0, 64, 32]
+        - [0xB13E0]
+        - [0xB13E8, palette, tex_80365ED0]
+        - [0xB1408]
+        - [0xB1410, ci4, tex_80366300, 64, 32]
+        - [0xB1810]
+        - [0xB1818, palette, tex_80366300]
+        - [0xB1838]
+        - [0xB1840, ci4, tex_80366730, 64, 64]
+        - [0xB2040]
+        - [0xB2048, palette, tex_80366730]
+        - [0xB2068]
+        - [0xB2070, rgba16, tex_80366F60, 32, 32]
+        - [0xB2870]
+        - [0xB2878, ci4, tex_80367768, 64, 64]
+        - [0xB3078]
+        - [0xB3080, palette, tex_80367768]
+        - [0xB30A0]
+        - [0xB30A8, ci4, tex_80367F98, 64, 64]
+        - [0xB38A8]
+        - [0xB38B0, palette, tex_80367F98]
+        - [0xB38D0]
+        - [0xB38D8, ci4, tex_803687C8, 64, 32]
+        - [0xB3CD8]
+        - [0xB3CE0, palette, tex_803687C8]
+        - [0xB3D00]
+        - [0xB3D08, ci4, tex_80368BF8, 64, 64]
+        - [0xB4508]
+        - [0xB4510, palette, tex_80368BF8]
+        - [0xB4530]
+        - [0xB4538, ci4, tex_80369428, 64, 64]
+        - [0xB4D38]
+        - [0xB4D40, palette, tex_80369428]
+        - [0xB4D60]
+        - [0xB4D68, rgba16, tex_80369C58, 32, 32]
+        - [0xB5568]
+        - [0xB5568, data] # intro_world materials + texture structs
+        - [0xB5B88, vtx, model]
+        - [0xBD9B8, gfx, part0_draw]
+        - [0xBDC40, gfx, part2_draw]
+        - [0xBDE50, gfx, part3_draw]
+        - [0xBE050, gfx, part7_draw]
+        - [0xBE168, gfx, part8_draw]
+        - [0xBE288, gfx, part9_draw]
+        - [0xBE3A8, gfx, part10_draw]
+        - [0xBE4C8, gfx, part11_draw]
+        - [0xBE5E8, gfx, part12_draw]
+        - [0xBE708, gfx, part13_draw]
+        - [0xBE828, gfx, part14_draw]
+        - [0xBE948, gfx, part15_draw]
+        - [0xBEA68, gfx, part16_draw]
+        - [0xBEB88, gfx, part17_draw]
+        - [0xBECD0, gfx, part18_draw]
+        - [0xBEDE8, gfx, part19_draw]
+        - [0xBEF08, gfx, part20_draw]
+        - [0xBF028, gfx, part21_draw]
+        - [0xBF148, gfx, part22_draw]
+        - [0xBF268, gfx, part23_draw]
+        - [0xBF388, gfx, part24_draw]
+        - [0xBF4B8, gfx, part25_draw]
+        - [0xBF5D8, gfx, part26_draw]
+        - [0xBF6F8, gfx, part27_draw]
+        - [0xBF818, gfx, part28_draw]
+        - [0xBF960, gfx, part29_draw]
+        - [0xBFA78, gfx, part30_draw]
+        - [0xBFB98, gfx, part31_draw]
+        - [0xBFCB8, gfx, part32_draw]
+        - [0xBFDD8, gfx, part33_draw]
+        - [0xBFEF8, gfx, part34_draw]
+        - [0xC0018, gfx, part35_draw]
+        - [0xC0148, gfx, part36_draw]
+        - [0xC0268, gfx, part37_draw]
+        - [0xC0388, gfx, part38_draw]
+        - [0xC04A8, gfx, part39_draw]
+        - [0xC05F0, gfx, part40_draw]
+        - [0xC0708, gfx, part41_draw]
+        - [0xC0828, gfx, part42_draw]
+        - [0xC0948, gfx, part43_draw]
+        - [0xC0A80, gfx, part44_draw]
+        - [0xC0BA0, gfx, part45_draw]
+        - [0xC0CC0, gfx, part46_draw]
+        - [0xC0DE0, gfx, part47_draw]
+        - [0xC0F00, gfx, part48_draw]
+        - [0xC1020, gfx, part49_draw]
+        - [0xC1140, gfx, part50_draw]
+        - [0xC1288, gfx, part51_draw]
+        - [0xC13A0, gfx, part52_draw]
+        - [0xC14C0, gfx, part53_draw]
+        - [0xC15E0, gfx, part54_draw]
+        - [0xC1718, gfx, part55_draw]
+        - [0xC1838, gfx, part56_draw]
+        - [0xC1958, gfx, part57_draw]
+        - [0xC1A78, gfx, part58_draw]
+        - [0xC1B98, gfx, part59_draw]
+        - [0xC1CB8, gfx, part60_draw]
+        - [0xC1DD8, gfx, part61_draw]
+        - [0xC1F20, gfx, part62_draw]
+        - [0xC2038, gfx, part63_draw]
+        - [0xC2158, gfx, part64_draw]
+        - [0xC2278, gfx, part65_draw]
+        - [0xC2398, gfx, part66_draw]
+        - [0xC24B8, gfx, part67_draw]
+        - [0xC25D8, gfx, part68_draw]
+        - [0xC26F8, gfx, part69_draw]
+        - [0xC2818, gfx, part70_draw]
+        - [0xC2938, gfx, part71_draw]
+        - [0xC2A58, gfx, part72_draw]
+        - [0xC2B78, gfx, part73_draw]
+        - [0xC2CC0, gfx, part74_draw]
+        - [0xC2DD8, gfx, part75_draw]
+        - [0xC2EF8, gfx, part76_draw]
+        - [0xC3018, gfx, part77_draw]
+        - [0xC3138, gfx, part78_draw]
+        - [0xC3258, gfx, part79_draw]
+        - [0xC3378, gfx, part80_draw]
+        - [0xC34A8, gfx, part81_draw]
+        - [0xC35C8, gfx, part82_draw]
+        - [0xC36E8, gfx, part83_draw]
+        - [0xC3808, gfx, part84_draw]
+        - [0xC3950, gfx, part85_draw]
+        - [0xC3A68, gfx, part86_draw]
+        - [0xC3B88, gfx, part87_draw]
+        - [0xC3CA8, gfx, part88_draw]
+        - [0xC3DC8, gfx, part89_draw]
+        - [0xC3EE8, gfx, part90_draw]
+        - [0xC4008, gfx, part91_draw]
+        - [0xC4138, gfx, part92_draw]
+        - [0xC4258, gfx, part93_draw]
+        - [0xC4378, gfx, part94_draw]
+        - [0xC4498, gfx, part95_draw]
+        - [0xC45E0, gfx, part96_draw]
+        - [0xC46F8, gfx, part97_draw]
+        - [0xC4820, gfx, part98_draw]
+        - [0xC4940, gfx, part99_draw]
+        - [0xC4A60, gfx, part100_draw]
+        - [0xC4B80, gfx, part101_draw]
+        - [0xC4CA0, gfx, part102_draw]
+        - [0xC4DD8, gfx, part103_draw]
+        - [0xC4EF8, gfx, part104_draw]
+        - [0xC5018, gfx, part105_draw]
+        - [0xC5138, gfx, part106_draw]
+        - [0xC5280, gfx, part107_draw]
+        - [0xC5398, gfx, part108_draw]
+        - [0xC54B8, gfx, part109_draw]
+        - [0xC55D8, gfx, part110_draw]
+        - [0xC56F8, gfx, part111_draw]
+        - [0xC5818, gfx, part112_draw]
+        - [0xC5938, gfx, part113_draw]
+        - [0xC5A68, gfx, part114_draw]
+        - [0xC5B88, gfx, part115_draw]
+        - [0xC5CA8, gfx, part116_draw]
+        - [0xC5DC8, gfx, part117_draw]
+        - [0xC5F10, gfx, part118_draw]
+        - [0xC6028, gfx, part119_draw]
+        - [0xC6148, gfx, part120_draw]
+        - [0xC6268, gfx, part121_draw]
+        - [0xC6388, gfx, part122_draw]
+        - [0xC64A8, gfx, part123_draw]
+        - [0xC65C8, gfx, part124_draw]
+        - [0xC66E8, gfx, part125_draw]
+        - [0xC6808, gfx, part126_draw]
+        - [0xC6928, gfx, part127_draw]
+        - [0xC6A48, gfx, part128_draw]
+        - [0xC6B90, gfx, part144_draw]
+        - [0xC8470, gfx, part145_draw]
+        - [0xC8848, gfx, part146_draw]
+        - [0xC8978, gfx, part1_draw]
+        - [0xC8A78, gfx, first]
+        - [0xC8AA0, gfx, part4_draw]
+        - [0xC8BF8, gfx, part5_draw]
+        - [0xC8D88, gfx, part6_draw]
+        - [0xC8F18, gfx, part129_draw]
+        - [0xC8FD0, gfx, part130_draw]
+        - [0xC9088, gfx, part131_draw]
+        - [0xC9148, gfx, part132_draw]
+        - [0xC9208, gfx, part133_draw]
+        - [0xC92C0, gfx, part134_draw]
+        - [0xC9380, gfx, part135_draw]
+        - [0xC9438, gfx, part136_draw]
+        - [0xC94F0, gfx, part137_draw]
+        - [0xC95B0, gfx, part138_draw]
+        - [0xC9670, gfx, part139_draw]
+        - [0xC9738, gfx, part140_draw]
+        - [0xC97F0, gfx, part141_draw]
+        - [0xC98C0, gfx, part142_draw]
+        - [0xC99F8, gfx, part143_draw]
+        - [0xC9B30, gfx, last]
+        - [0xC9B58, gfx, part147_draw]
+        - [0xC9CB8, gfx, part148_draw]
+        - [0xC9E18, data] # intro_world gfxdata + model
+        - {start: 0xCCE70, type: snap_model_anim, name: intro_world_modelanim, entries: 226}
+        - [0xD0810, snap_material_anim, intro_world_matanim]
+      - start: 0xD0F30
+        type: .data
+        name: mew
+        dir: mew
+        subsegments:
+        - [0xD0F38, rgba16, tex_80385E28, 32, 64]
+        - [0xD1F38]
+        - [0xD1F40, ci4, tex_80386E30, 32, 32]
+        - [0xD2140]
+        - [0xD2148, palette, tex_80386E30]
+        - [0xD2168]
+        - [0xD2170, ci4, tex_80387060, 32, 32]
+        - [0xD2370]
+        - {start: 0xD2378, type: palette, name: tex_80387060, size: 0x10}
+        - [0xD2388]
+        - [0xD2390, ci4, tex_80387280, 32, 32]
+        - [0xD2590]
+        - {start: 0xD2598, type: palette, name: tex_80387280, size: 0x18}
+        - [0xD25B0]
+        - [0xD25B8, ci8, tex_803874A8, 48, 40]
+        - [0xD2D38]
+        - [0xD2D40, palette, tex_803874A8]
+        - [0xD2F40]
+        - { start: 0xD2F48, type: ci8, name: tex_80387E38, width: 48, height: 40, palettes: tex_803874A8 }
+        - [0xD36C8]
+        - { start: 0xD36D0, type: ci8, name: tex_803885C0, width: 48, height: 40, palettes: tex_803874A8 }
+        - [0xD3E50]
+        - { start: 0xD3E58, type: ci8, name: tex_80388D48, width: 48, height: 40, palettes: tex_803874A8 }
+        - [0xD45D8]
+        - { start: 0xD45E0, type: ci8, name: tex_803894D0, width: 48, height: 40, palettes: tex_803874A8 }
+        - [0xD4D60]
+        - [0xD4D68, ci4, tex_80389C58, 32, 32]
+        - [0xD4F68]
+        - [0xD4F70, palette, tex_80389C58]
+        - [0xD4F90]
+        - [0xD4F98, ci4, tex_80389E88, 32, 64]
+        - [0xD5398]
+        - [0xD53A0, palette, tex_80389E88]
+        - [0xD53C0]
+        - [0xD53C8, ci4, tex_8038A2B8, 32, 32]
+        - [0xD55C8]
+        - [0xD55D0, palette, tex_8038A2B8]
+        - [0xD55F0]
+        - [0xD55F8, ci4, tex_8038A4E8, 32, 64]
+        - [0xD59F8]
+        - [0xD5A00, palette, tex_8038A4E8]
+        - [0xD5A20]
+        - [0xD5A28, ci4, tex_8038A918, 32, 64]
+        - [0xD5E28]
+        - [0xD5E30, palette, tex_8038A918]
+        - [0xD5E50, data] # intro_mew materials + texture structs
+        - [0xD5F70, vtx, model]
+        - [0xD7A70, gfx, part0_draw]
+        - [0xD7D88, gfx, part1_pre]
+        - [0xD7E70, gfx, part1_draw]
+        - [0xD8098, gfx, part2_pre]
+        - [0xD80F8, gfx, part2_draw]
+        - [0xD8260, gfx, part3_draw]
+        - [0xD8698, gfx, part4_pre]
+        - [0xD86C8, gfx, part4_draw]
+        - [0xD8748, gfx, part5_pre]
+        - [0xD8778, gfx, part5_draw]
+        - [0xD87F8, gfx, part6_pre]
+        - [0xD8868, gfx, part6_draw]
+        - [0xD88E8, gfx, part7_draw]
+        - [0xD8958, gfx, part8_draw]
+        - [0xD8A98, gfx, part9_pre]
+        - [0xD8B18, gfx, part9_draw]
+        - [0xD8B98, gfx, part10_draw]
+        - [0xD8C08, gfx, part11_draw]
+        - [0xD8D48, gfx, part12_pre]
+        - [0xD8E00, gfx, part12_draw]
+        - [0xD8FC8, gfx, part13_draw]
+        - [0xD9060, gfx, part14_draw]
+        - [0xD9108, gfx, part15_draw]
+        - [0xD92B0, gfx, part16_draw]
+        - [0xD9458, gfx, part17_pre]
+        - [0xD94D8, gfx, part17_draw]
+        - [0xD9698, gfx, part18_draw]
+        - [0xD9758, gfx, part19_draw]
+        - [0xD9820, gfx, part20_draw]
+        - [0xD99F0, gfx, part21_draw]
+        - [0xD9BA8, gfx, part22_pre]
+        - [0xD9BF0, gfx, part22_draw]
+        - [0xD9D00, gfx, part23_draw]
+        - [0xD9E00, gfx, part24_draw]
+        - [0xD9E80, gfx, part25_draw]
+        - [0xD9F00, gfx, part26_draw]
+        - [0xD9F70, gfx, part27_draw]
+        - [0xDA060, gfx, part28_draw]
+        - [0xDA150, gfx, part29_draw]
+        - [0xDA248, gfx, part30_draw]
+        - [0xDA358, gfx, part31_draw]
+        - [0xDA3F0, data] # intro_mew gfxdata + model
+        - [0xDAAD0, snap_model_anim, intro_mew_modelanim]
+        - [0xDEBF0, snap_material_anim, intro_mew_matanim]
+      - start: 0xDED00
+        type: .data
+        name: unk
+        dir: unk
+        subsegments:
+        - [0xDED00, vtx, model]
+        - [0xDEDC0, gfx, part0_draw]
+        - [0xDEE40, data] # intro_unk model
+        - [0xDEED0, snap_model_anim, intro_unk_modelanim]
+      - start: 0xDF4C0
+        type: .data
+        name: todd
+        dir: todd
+        subsegments:
+        - [0xDF4C8, i8, tex_803943B8, 32, 32]
+        - [0xDF8C8]
+        - [0xDF8D0, ci4, tex_803947C0, 32, 32]
+        - [0xDFAD0]
+        - {start: 0xDFAD8, type: palette, name: tex_803947C0, size: 8}
+        - [0xDFAE0]
+        - [0xDFAE8, ci4, tex_803949D8, 32, 32]
+        - [0xDFCE8]
+        - {start: 0xDFCF0, type: palette, name: tex_803949D8, size: 0x10}
+        - [0xDFD00]
+        - [0xDFD08, ci8, tex_80394BF8, 32, 32]
+        - [0xE0108]
+        - {start: 0xE0110, type: palette, name: tex_80394BF8, size: 0xA0}
+        - [0xE01B0]
+        - [0xE01B8, rgba16, tex_803950A8, 32, 32]
+        - [0xE09B8]
+        - [0xE09C0, rgba16, tex_803958B0, 32, 32]
+        - [0xE11C0]
+        - [0xE11C8, rgba16, tex_803960B8, 32, 32]
+        - [0xE19C8]
+        - [0xE19D0, rgba16, tex_803968C0, 32, 32]
+        - [0xE21D0]
+        - [0xE21D8, ci4, tex_803970C8, 32, 32]
+        - [0xE23D8]
+        - [0xE23E0, palette, tex_803970C8]
+        - [0xE2400]
+        - [0xE2408, ci4, tex_803972F8, 32, 32]
+        - [0xE2608]
+        - [0xE2610, palette, tex_803972F8]
+        - [0xE2630]
+        - [0xE2638, ci8, tex_80397528, 32, 32]
+        - [0xE2A38]
+        - [0xE2A40, palette, tex_80397528]
+        - [0xE2C40]
+        - [0xE2C48, ci8, tex_80397B38, 32, 32]
+        - [0xE3048]
+        - [0xE3050, palette, tex_80397B38]
+        - [0xE3250]
+        - [0xE3258, ci8, tex_80398148, 32, 32]
+        - [0xE3658]
+        - [0xE3660, palette, tex_80398148]
+        - [0xE3860]
+        - [0xE3868, ci4, tex_80398758, 32, 32]
+        - [0xE3A68]
+        - [0xE3A70, palette, tex_80398758]
+        - [0xE3A90]
+        - [0xE3A98, rgba16, tex_80398988, 32, 32]
+        - [0xE4298]
+        - [0xE42A0, ci8, tex_80399190, 64, 32]
+        - [0xE4AA0]
+        - [0xE4AA8, palette, tex_80399190]
+        - [0xE4CA8]
+        - { start: 0xE4CB0, type: ci8, name: tex_80399BA0, width: 64, height: 32, palettes: tex_80399190 }
+        - [0xE54B0]
+        - { start: 0xE54B8, type: ci8, name: tex_8039A3A8, width: 64, height: 32, palettes: tex_80399190 }
+        - [0xE5CB8]
+        - [0xE5CC0, ci4, tex_8039ABB0, 32, 32]
+        - [0xE5EC0]
+        - [0xE5EC8, palette, tex_8039ABB0]
+        - [0xE5EE8]
+        - [0xE5EF0, ci4, tex_8039ADE0, 32, 32]
+        - [0xE60F0]
+        - [0xE60F8, palette, tex_8039ADE0]
+        - [0xE6118]
+        - [0xE6120, ci4, tex_8039B010, 32, 32]
+        - [0xE6320]
+        - {start: 0xE6328, type: palette, name: tex_8039B010, size: 8}
+        - [0xE6330]
+        - [0xE6338, ci4, tex_8039B228, 32, 32]
+        - [0xE6538]
+        - {start: 0xE6540, type: palette, name: tex_8039B228, size: 0x10}
+        - [0xE6550]
+        - [0xE6558, rgba16, tex_8039B448, 32, 32]
+        - [0xE6D58]
+        - [0xE6D58, data] # intro_todd materials + texture structs
+        - [0xE6E50, vtx, model]
+        - [0xE9BC0, gfx, part1_draw]
+        - [0xE9CD8, gfx, part2_pre]
+        - [0xE9D20, gfx, part2_draw]
+        - [0xE9EC0, gfx, part3_draw]
+        - [0xEA078, gfx, part4_draw]
+        - [0xEA288, gfx, part5_draw]
+        - [0xEA4A8, gfx, part6_pre]
+        - [0xEA4F0, gfx, part6_draw]
+        - [0xEA690, gfx, part7_draw]
+        - [0xEA840, gfx, part8_draw]
+        - [0xEAA78, gfx, part9_draw]
+        - [0xEACA8, gfx, part10_draw]
+        - [0xEADB8, gfx, part11_draw]
+        - [0xEAFC8, gfx, part12_draw]
+        - [0xEB0E0, gfx, part13_draw]
+        - [0xEB310, gfx, part14_pre]
+        - [0xEB358, gfx, part14_draw]
+        - [0xEB458, gfx, part15_draw]
+        - [0xEB760, gfx, part16_draw]
+        - [0xEB848, gfx, part17_draw]
+        - [0xEBAD0, gfx, part18_pre]
+        - [0xEBB18, gfx, part18_draw]
+        - [0xEBCE0, gfx, part19_draw]
+        - [0xEBDE0, gfx, part20_draw]
+        - [0xEBF58, gfx, part21_pre]
+        - [0xEBFA0, gfx, part21_draw]
+        - [0xEC178, gfx, part22_draw]
+        - [0xEC278, gfx, part23_draw]
+        - [0xEC3F0, gfx, part24_draw]
+        - [0xEC550, gfx, part0_draw]
+        - [0xEC5E8, data] # intro_todd gfxdata + model
+        - [0xECCF0, snap_model_anim, intro_todd_modelanim]
+        - [0xF30A0, snap_material_anim, intro_todd_matanim]
+  - [0xF3880]

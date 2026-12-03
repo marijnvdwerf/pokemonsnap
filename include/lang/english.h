@@ -20,6 +20,7 @@
 #include "lang/english/credits.h"
 #include "lang/english/end_level.h"
 #include "lang/english/gallery.h"
+#include "lang/english/intro.h"
 #include "lang/english/main_menu.h"
 #include "lang/english/menu_new_game.h"
 #include "lang/english/oaks_lab.h"

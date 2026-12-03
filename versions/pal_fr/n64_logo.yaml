@@ -1,0 +1,34 @@
+# The N64 logo shown when the game starts.
+# It is built like a small ROM of its own: linked at the address the game unpacks it to,
+# then compressed and put in the ROM by the vpk0 segment n64_logo_vpk0 of splat.yaml.
+options:
+  basename: n64_logo
+  compiler: IDO
+  platform: n64
+  base_path: ../..
+  target_path: assets/n64_logo_vpk0.bin
+  extensions_path: tools/splat_ext
+  asm_path: asm/pal_fr
+  build_path: build/pal_fr
+  ld_script_path: build/pal_fr/n64_logo.ld
+  ld_symbol_header_path: build/pal_fr/include/ld_addrs_n64_logo.h
+  undefined_syms_auto_path: build/pal_fr/undefined_syms_auto_n64_logo.txt
+  undefined_funcs_auto_path: build/pal_fr/undefined_funcs_auto_n64_logo.txt
+  create_undefined_funcs_auto: false
+  subalign: 16
+segments:
+  - name: n64_logo
+    dir: .
+    type: code
+    start: 0x0
+    vram: 0x802B5000
+    subsegments:
+      - [auto, c, n64_logo]
+      - start: 0x0
+        type: .data
+        name: n64_logo
+        dir: .
+        subsegments:
+          - { start: 0x0, type: snap_sprite, name: n64_logo, header_rom: 0x70C0 }
+      - [0x7110]
+  - [0x7110]

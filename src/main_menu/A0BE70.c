@@ -30,29 +30,29 @@ extern GObj* D_800E82A8_A0F838;
 /* A time in frames, given at 60 Hz: PAL televisions run at 50 Hz, so their counts are 5/6 of these */
 #define FRAMES(n) NTSC_PAL(n, (n) * 5 / 6)
 
-extern Sprite D_803051F0_main_menu_vpk0;
-extern Sprite D_803072A0_main_menu_vpk0;
-extern Sprite D_80308A00_main_menu_vpk0;
+extern Sprite intro_hal_sprite;
+extern Sprite intro_nintendo_sprite;
+extern Sprite intro_jack_and_beans_sprite;
 
-extern Texture** D_80359378_main_menu_vpk0;
-extern UnkEC64Arg3 D_80359A20_main_menu_vpk0;
-extern AnimCmd* D_80359B30_main_menu_vpk0;
-extern AnimCmd** D_80359CD0_main_menu_vpk0;
-extern Texture** D_8036A458_main_menu_vpk0;
-extern UnkEC64Arg3 D_8037F658_main_menu_vpk0;
-extern AnimCmd* D_80381D60_main_menu_vpk0;
-extern AnimCmd** D_80385700_main_menu_vpk0;
-extern UnkEC64Arg3 D_8038F3E0_main_menu_vpk0;
-extern Texture** D_8038AD40_main_menu_vpk0;
-extern AnimCmd* D_8038F9C0_main_menu_vpk0;
-extern AnimCmd** D_80393AE0_main_menu_vpk0;
-extern UnkEC64Arg3 D_80393D30_main_menu_vpk0;
-extern AnimCmd* D_80393DC0_main_menu_vpk0;
-extern Texture** D_8039BC48_main_menu_vpk0;
-extern UnkEC64Arg3 D_803A1730_main_menu_vpk0;
-extern AnimCmd* D_803A1BE0_main_menu_vpk0;
-extern AnimCmd** D_803A7F90_main_menu_vpk0;
-extern AnimCmd D_803A80D0_main_menu_vpk0;
+extern Texture** intro_fx_materials;
+extern UnkEC64Arg3 intro_fx_model;
+extern AnimCmd* intro_fx_modelanim;
+extern AnimCmd** intro_fx_matanim;
+extern Texture** intro_world_materials;
+extern UnkEC64Arg3 intro_world_model;
+extern AnimCmd* intro_world_modelanim;
+extern AnimCmd** intro_world_matanim;
+extern UnkEC64Arg3 intro_mew_model;
+extern Texture** intro_mew_materials;
+extern AnimCmd* intro_mew_modelanim;
+extern AnimCmd** intro_mew_matanim;
+extern UnkEC64Arg3 intro_unk_model;
+extern AnimCmd* intro_unk_modelanim;
+extern Texture** intro_todd_materials;
+extern UnkEC64Arg3 intro_todd_model;
+extern AnimCmd* intro_todd_modelanim;
+extern AnimCmd** intro_todd_matanim;
+extern AnimCmd intro_todd_camera_anim;
 
 void func_800E48E0_A0BE70(DObj* dobj, s32 arg1, f32 arg2) {
     s32 temp_f8;
@@ -128,30 +128,30 @@ void func_800E4B4C_A0C0DC(GObj* arg0) {
     unusedSpeed = 0.5f;
     unusedSpeed /= 0.8333333f;
 #endif
-    animSetCameraAnimation(cam, &D_803A80D0_main_menu_vpk0, 0.0f);
+    animSetCameraAnimation(cam, &intro_todd_camera_anim, 0.0f);
     omCreateProcess(gobj, animUpdateCameraAnimation, 1, 1);
 
-    animSetModelTreeAnimation(D_800E8300_A0F890, &D_80381D60_main_menu_vpk0, 0.0f);
+    animSetModelTreeAnimation(D_800E8300_A0F890, &intro_world_modelanim, 0.0f);
     animSetModelAnimationSpeed(D_800E8300_A0F890, speed);
-    animSetModelTreeTextureAnimation(D_800E8300_A0F890, &D_80385700_main_menu_vpk0, 0.0f);
+    animSetModelTreeTextureAnimation(D_800E8300_A0F890, &intro_world_matanim, 0.0f);
     animSetTextureAnimationSpeed(D_800E8300_A0F890, speed);
 
-    animSetModelTreeAnimation(D_800E8304_A0F894, &D_803A1BE0_main_menu_vpk0, 0.0f);
+    animSetModelTreeAnimation(D_800E8304_A0F894, &intro_todd_modelanim, 0.0f);
     animSetModelAnimationSpeed(D_800E8304_A0F894, speed);
-    animSetModelTreeTextureAnimation(D_800E8304_A0F894, &D_803A7F90_main_menu_vpk0, 0.0f);
+    animSetModelTreeTextureAnimation(D_800E8304_A0F894, &intro_todd_matanim, 0.0f);
     animSetTextureAnimationSpeed(D_800E8304_A0F894, speed);
 
-    animSetModelTreeAnimation(D_800E8308_A0F898, &D_80359B30_main_menu_vpk0, 0.0f);
+    animSetModelTreeAnimation(D_800E8308_A0F898, &intro_fx_modelanim, 0.0f);
     animSetModelAnimationSpeed(D_800E8308_A0F898, speed);
-    animSetModelTreeTextureAnimation(D_800E8308_A0F898, &D_80359CD0_main_menu_vpk0, 0.0f);
+    animSetModelTreeTextureAnimation(D_800E8308_A0F898, &intro_fx_matanim, 0.0f);
     animSetTextureAnimationSpeed(D_800E8308_A0F898, speed);
 
-    animSetModelTreeAnimation(D_800E830C_A0F89C, &D_8038F9C0_main_menu_vpk0, 0.0f);
+    animSetModelTreeAnimation(D_800E830C_A0F89C, &intro_mew_modelanim, 0.0f);
     animSetModelAnimationSpeed(D_800E830C_A0F89C, speed);
-    animSetModelTreeTextureAnimation(D_800E830C_A0F89C, &D_80393AE0_main_menu_vpk0, 0.0f);
+    animSetModelTreeTextureAnimation(D_800E830C_A0F89C, &intro_mew_matanim, 0.0f);
     animSetTextureAnimationSpeed(D_800E830C_A0F89C, speed);
 
-    animSetModelTreeAnimation(D_800E8310_A0F8A0, &D_80393DC0_main_menu_vpk0, 0.0f);
+    animSetModelTreeAnimation(D_800E8310_A0F8A0, &intro_unk_modelanim, 0.0f);
     animSetModelAnimationSpeed(D_800E8310_A0F8A0, speed);
 
     while (true) {
@@ -164,7 +164,7 @@ void func_800E4D74_A0C304(void) {
 
     gobj = D_800E8300_A0F890 = omAddGObj(0xE, ohUpdateDefault, 0, 0x80000000);
     omLinkGObjDL(gobj, renderModelTypeDFogged, 4, 0x80000000, -1);
-    anim_func_80010230(gobj, &D_8037F658_main_menu_vpk0, &D_8036A458_main_menu_vpk0, 0, 0x1C, 0, 0);
+    anim_func_80010230(gobj, &intro_world_model, &intro_world_materials, 0, 0x1C, 0, 0);
     setFogColor(120, 120, 150);
     setFogDistance(989, 1000);
     omCreateProcess(gobj, animUpdateModelTreeAnimation, 1, 1);
@@ -175,7 +175,7 @@ void func_800E4E34_A0C3C4(void) {
 
     gobj = D_800E8304_A0F894 = omAddGObj(0xE, ohUpdateDefault, 0, 0x80000000);
     omLinkGObjDL(gobj, renderModelTypeJFogged, 4, 0x80000000, -1);
-    anim_func_80010230(gobj, &D_803A1730_main_menu_vpk0, &D_8039BC48_main_menu_vpk0, 0, 0x1C, 0, 0);
+    anim_func_80010230(gobj, &intro_todd_model, &intro_todd_materials, 0, 0x1C, 0, 0);
     setFogColor(120, 120, 150);
     setFogDistance(989, 1000);
     omCreateProcess(gobj, animUpdateModelTreeAnimation, 1, 1);
@@ -186,7 +186,7 @@ void func_800E4EF4_A0C484(void) {
 
     gobj = D_800E8308_A0F898 = omAddGObj(0xE, ohUpdateDefault, 0, 0x80000000);
     omLinkGObjDL(gobj, renderModelTypeDFogged, 4, 0x80000000, -1);
-    anim_func_80010230(gobj, &D_80359A20_main_menu_vpk0, &D_80359378_main_menu_vpk0, 0, 0x1C, 0, 0);
+    anim_func_80010230(gobj, &intro_fx_model, &intro_fx_materials, 0, 0x1C, 0, 0);
     setFogColor(120, 120, 150);
     setFogDistance(989, 1000);
     omCreateProcess(gobj, animUpdateModelTreeAnimation, 1, 1);
@@ -197,7 +197,7 @@ void func_800E4FB4_A0C544(void) {
 
     gobj = D_800E830C_A0F89C = omAddGObj(0xE, ohUpdateDefault, 0, 0x80000000);
     omLinkGObjDL(gobj, renderModelTypeIFogged, 4, 0x80000000, -1);
-    anim_func_80010230(gobj, &D_8038F3E0_main_menu_vpk0, &D_8038AD40_main_menu_vpk0, 0, 0x1C, 0, 0);
+    anim_func_80010230(gobj, &intro_mew_model, &intro_mew_materials, 0, 0x1C, 0, 0);
     setFogColor(120, 120, 150);
     setFogDistance(989, 1000);
     omCreateProcess(gobj, animUpdateModelTreeAnimation, 1, 1);
@@ -208,7 +208,7 @@ void func_800E5074_A0C604(void) {
 
     gobj = D_800E8310_A0F8A0 = omAddGObj(0xE, ohUpdateDefault, 0, 0x80000000);
     omLinkGObjDL(gobj, renderModelTypeBFogged, 4, 0x80000000, -1);
-    anim_func_80010230(gobj, &D_80393D30_main_menu_vpk0, NULL, 0, 0x1C, 0, 0);
+    anim_func_80010230(gobj, &intro_unk_model, NULL, 0, 0x1C, 0, 0);
     setFogColor(120, 120, 150);
     setFogDistance(989, 1000);
     omCreateProcess(gobj, animUpdateModelTreeAnimation, 1, 1);
@@ -284,17 +284,17 @@ void func_800E5468_A0C9F8(void) {
     SObj* sobj;
 
     D_800E8318_A0F8A8 = ohCreateSprite(0x1F, ohUpdateDefault, 0, 0x80000000, renDrawSprite, 1, 0x80000000, -1,
-                                       &D_803051F0_main_menu_vpk0, 0, func_800E5370_A0C900, 1);
+                                       &intro_hal_sprite, 0, func_800E5370_A0C900, 1);
 
     sobj = D_800E8318_A0F8A8->data.sobj;
     SET_SPRITE_POS(sobj->sprite, 98, 68);
     sobj->sprite.attr = SP_TEXSHUF | SP_TRANSPARENT;
-    omGObjAddSprite(D_800E8318_A0F8A8, &D_803072A0_main_menu_vpk0);
+    omGObjAddSprite(D_800E8318_A0F8A8, &intro_nintendo_sprite);
 
     sobj = sobj->next;
     SET_SPRITE_POS(sobj->sprite, 96, 103);
     sobj->sprite.attr = SP_TEXSHUF | SP_TRANSPARENT;
-    omGObjAddSprite(D_800E8318_A0F8A8, &D_80308A00_main_menu_vpk0);
+    omGObjAddSprite(D_800E8318_A0F8A8, &intro_jack_and_beans_sprite);
 
     sobj = sobj->next;
     SET_SPRITE_POS(sobj->sprite, 71, 112);

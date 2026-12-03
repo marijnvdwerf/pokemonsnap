@@ -6,6 +6,7 @@
 #include "lang/italian/credits.h"
 #include "lang/italian/end_level.h"
 #include "lang/italian/gallery.h"
+#include "lang/italian/intro.h"
 #include "lang/italian/main_menu.h"
 #include "lang/italian/menu_new_game.h"
 #include "lang/italian/oaks_lab.h"

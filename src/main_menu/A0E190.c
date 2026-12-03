@@ -26,11 +26,11 @@ s8 D_800E8394_A0F924;
 s8 D_800E8395_A0F925;
 s8 D_800E8396_A0F926;
 
-extern Sprite D_80343B28_main_menu_vpk0;
-extern Sprite D_80343C08_main_menu_vpk0;
-extern Sprite D_80344388_main_menu_vpk0;
-extern Sprite D_803444D8_main_menu_vpk0;
-extern Sprite D_80344618_main_menu_vpk0;
+extern Sprite intro_frame_3x190_sprite;
+extern Sprite intro_frame_31x2_sprite;
+extern Sprite intro_frame_272x3_sprite;
+extern Sprite intro_frame_2x30_sprite;
+extern Sprite intro_frame_2x28_sprite;
 
 /* The options not selected are white; in Japan grey, and the selected one pulses up to white from there */
 #define OPTION_COLOR JP_ELSE(0x80, 0xFF)
@@ -85,37 +85,37 @@ void func_800E6D64_A0E2F4(void) {
     SObj* sobj;
 
     D_800E838C_A0F91C = gobj = ohCreateSprite(0xE, ohUpdateDefault, 0, 0x80000000, renDrawSprite, 1, 0x80000000, -1,
-                                              &D_80344388_main_menu_vpk0, 0, NULL, 1);
+                                              &intro_frame_272x3_sprite, 0, NULL, 1);
     sobj = gobj->data.sobj;
     SET_SPRITE_POS(sobj->sprite, 0, -3);
     sobj->sprite.attr = SP_TEXSHUF | SP_TRANSPARENT;
-    omGObjAddSprite(gobj, &D_80343B28_main_menu_vpk0);
+    omGObjAddSprite(gobj, &intro_frame_3x190_sprite);
     sobj = sobj->next;
     SET_SPRITE_POS(sobj->sprite, 0, 0);
     sobj->sprite.attr = SP_TEXSHUF | SP_TRANSPARENT;
-    omGObjAddSprite(gobj, &D_80344618_main_menu_vpk0);
+    omGObjAddSprite(gobj, &intro_frame_2x28_sprite);
     sobj = sobj->next;
     SET_SPRITE_POS(sobj->sprite, 135, -24);
     sobj->sprite.attr = SP_TEXSHUF | SP_TRANSPARENT;
-    omGObjAddSprite(gobj, &D_80343C08_main_menu_vpk0);
+    omGObjAddSprite(gobj, &intro_frame_31x2_sprite);
     sobj = sobj->next;
     SET_SPRITE_POS(sobj->sprite, -24, 95);
     sobj->sprite.attr = SP_TEXSHUF | SP_TRANSPARENT;
 
     D_800E8390_A0F920 = gobj = ohCreateSprite(0xE, ohUpdateDefault, 0, 0x80000000, renDrawSprite, 1, 0x80000000, -1,
-                                              &D_80344388_main_menu_vpk0, 0, NULL, 1);
+                                              &intro_frame_272x3_sprite, 0, NULL, 1);
     sobj = gobj->data.sobj;
     SET_SPRITE_POS(sobj->sprite, 48, 238);
     sobj->sprite.attr = SP_TEXSHUF | SP_TRANSPARENT;
-    omGObjAddSprite(gobj, &D_80343B28_main_menu_vpk0);
+    omGObjAddSprite(gobj, &intro_frame_3x190_sprite);
     sobj = sobj->next;
     SET_SPRITE_POS(sobj->sprite, 317, 48);
     sobj->sprite.attr = SP_TEXSHUF | SP_TRANSPARENT;
-    omGObjAddSprite(gobj, &D_803444D8_main_menu_vpk0);
+    omGObjAddSprite(gobj, &intro_frame_2x30_sprite);
     sobj = sobj->next;
     SET_SPRITE_POS(sobj->sprite, 183, 234);
     sobj->sprite.attr = SP_TEXSHUF | SP_TRANSPARENT;
-    omGObjAddSprite(gobj, &D_80343C08_main_menu_vpk0);
+    omGObjAddSprite(gobj, &intro_frame_31x2_sprite);
     sobj = sobj->next;
     SET_SPRITE_POS(sobj->sprite, 313, 143);
     sobj->sprite.attr = SP_TEXSHUF | SP_TRANSPARENT;

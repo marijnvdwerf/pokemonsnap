@@ -1,0 +1,28 @@
+# A small routine the game unpacks and runs when a level starts.
+# It is built like a small ROM of its own: linked at the address the game unpacks it to,
+# then compressed and put in the ROM by the vpk0 segment illegal_copy_check_vpk0 of splat.yaml.
+options:
+  basename: illegal_copy_check
+  compiler: IDO
+  platform: n64
+  base_path: ../..
+  target_path: assets/illegal_copy_check_vpk0.bin
+  extensions_path: tools/splat_ext
+  asm_path: asm/jp
+  build_path: build/jp
+  ld_script_path: build/jp/illegal_copy_check.ld
+  ld_symbol_header_path: build/jp/include/ld_addrs_illegal_copy_check.h
+  undefined_syms_auto_path: build/jp/undefined_syms_auto_illegal_copy_check.txt
+  undefined_funcs_auto_path: build/jp/undefined_funcs_auto_illegal_copy_check.txt
+  create_undefined_funcs_auto: false
+  subalign: 16
+segments:
+  - name: illegal_copy_check
+    dir: .
+    type: code
+    start: 0x0
+    vram: 0x80200000
+    subsegments:
+      - [0x0, c, illegal_copy_check]
+      - [0x50]
+  - [0x50]

@@ -235,6 +235,16 @@ class N64SegSnap_sprite(Segment):
             | header.alpha
         )
 
+        # The width the bitmaps cover. A sprite can say it is wider than that in its
+        # header: the image then only has what there are bitmaps for.
+        cols = math.ceil(header.width / self.tile_width) if self.tile_width > 0 else 1
+        rows = math.ceil(header.height / self.tile_height) if self.tile_height > 0 else 1
+        if rows * cols > len(bitmaps) and len(bitmaps) % rows == 0:
+            cols = len(bitmaps) // rows
+        self.cols = cols
+        self.header_width = int(header.width)
+        self.image_width = min(self.header_width, sum(b.width for b in bitmaps[:cols])) or self.header_width
+
         aligners = set()
         for bitmap in bitmaps:
             buf_rom = self._resolve_rom(bitmap.buf)
@@ -277,7 +287,7 @@ class N64SegSnap_sprite(Segment):
                 header.bitmap, in_segment=True, type="data", define=True
             )
             sym.given_name = self.bitmaps_name
-        cols = math.ceil(header.width / self.tile_width) if self.tile_width > 0 else 1
+        cols = self.cols
         for i, bitmap in enumerate(bitmaps):
             row = i // cols
             col = i % cols
@@ -286,7 +296,7 @@ class N64SegSnap_sprite(Segment):
             )
             sym.given_name = f"{self.sprite_name}_bm{row}_{col}"
 
-        canvas = np.zeros((header.height, header.width, png_bpp), dtype=np.uint8)
+        canvas = np.zeros((header.height, self.image_width, png_bpp), dtype=np.uint8)
 
         palette = None
         if header.LUT:
@@ -315,11 +325,11 @@ class N64SegSnap_sprite(Segment):
             ] = pixels[0 : bitmap.actual_height, 0 : bitmap.width]
 
             canvas_x += bitmap.width
-            if canvas_x >= header.width:
+            if canvas_x >= self.image_width:
                 canvas_x = 0
                 canvas_y += bitmap.actual_height
 
-        canvas_img = img_class(bytearray(), header.width, header.height)
+        canvas_img = img_class(bytearray(), self.image_width, header.height)
         if palette:
             canvas_img.set_palette(palette)
 

@@ -37302,7 +37302,6 @@ segments:
   vram: 0x800E1DA0
   exclusive_ram_id: level
   prioritized_segments:
-  - main_menu_vpk0_bss
   - app_level
   bss_size: 0x000100
   subsegments:
@@ -37346,22 +37345,8 @@ segments:
     name: A0E190
     vram: 0x800E89E0
 - start: 0xA09FB0
-  type: code
-  name: main_menu_vpk0_bss
-  dir: main_menu_vpk0
-  vram: 0x802B5000
-  bss_size: 0x0F3770
-  exclusive_ram_id: vpk0
-  symbol_name_format: $VRAM_main_menu_vpk0
-  align: 0x000010
-  symbol_name_format_no_rom: $VRAM_main_menu_vpk0
-  subsegments:
-  - type: bss
-    name: main_menu_vpk0_bss
-    vram: 0x802B5000
-- start: 0xA09FB0
   type: vpk0
-  name: main_menu_vpk0
+  name: intro_vpk0
   dir: it
   align: 0x000010
 - - 0xA592DE
@@ -37510,8 +37495,6 @@ segments:
   name: intro_code
   vram: 0x800E1DA0
   exclusive_ram_id: level
-  prioritized_segments:
-  - intro_code_vpk0_bss
   bss_size: 0x000010
   subsegments:
   - start: 0xA9CBD0
@@ -37525,22 +37508,8 @@ segments:
     name: AA0650
     vram: 0x800E2310
 - start: 0xA9D140
-  type: code
-  name: intro_code_vpk0_bss
-  dir: intro_code_vpk0
-  vram: 0x802B5000
-  bss_size: 0x007110
-  exclusive_ram_id: vpk0
-  symbol_name_format: $VRAM_intro_code_vpk0
-  align: 0x000010
-  symbol_name_format_no_rom: $VRAM_intro_code_vpk0
-  subsegments:
-  - type: bss
-    name: intro_code_vpk0_bss
-    vram: 0x802B5000
-- start: 0xA9D140
   type: vpk0
-  name: intro_code_vpk0
+  name: n64_logo_vpk0
   align: 0x000010
 - - 0xA9DE93
 - start: 0xA9DEA0
@@ -37548,8 +37517,6 @@ segments:
   name: unk_segment_AA18E0
   vram: 0x801DCE80
   exclusive_ram_id: level
-  prioritized_segments:
-  - unk_segment_AA18E0_vpk0_bss
   bss_size: 0x000020
   subsegments:
   - start: 0xA9DEA0
@@ -37571,22 +37538,8 @@ segments:
     name: AA18E0
     vram: 0x801E5BB0
 - start: 0xAA6BD0
-  type: code
-  name: unk_segment_AA18E0_vpk0_bss
-  dir: unk_segment_AA18E0_vpk0
-  vram: 0x802B5000
-  bss_size: 0x000050
-  exclusive_ram_id: vpk0
-  symbol_name_format: $VRAM_unk_segment_AA18E0_vpk0
-  align: 0x000010
-  symbol_name_format_no_rom: $VRAM_unk_segment_AA18E0_vpk0
-  subsegments:
-  - type: bss
-    name: unk_segment_AA18E0_vpk0_bss
-    vram: 0x802B5000
-- start: 0xAA6BD0
   type: vpk0
-  name: unk_segment_AA18E0_vpk0
+  name: illegal_copy_check_vpk0
   align: 0x000010
 - - 0xAA6C1B
 - start: 0xAA6C20

@@ -6,6 +6,7 @@
 #include "lang/japanese/credits.h"
 #include "lang/japanese/end_level.h"
 #include "lang/japanese/gallery.h"
+#include "lang/japanese/intro.h"
 #include "lang/japanese/main_menu.h"
 #include "lang/japanese/menu_new_game.h"
 #include "lang/japanese/oaks_lab.h"

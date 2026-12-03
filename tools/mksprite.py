@@ -278,8 +278,9 @@ def build_sprite_tiles(
                 y = row * tile_h
                 actual_w = min(tile_w, img_w - x)
                 actual_h = min(tile_h, img_h - y)
-                # Round to 64-bit row alignment: 4 texels for 2bpp, 8 for 1bpp
-                align = 8 // bpp
+                # Round to 64-bit row alignment: 4 texels for 2bpp, 8 for 1bpp.
+                # rgba32 is loaded as two 16-bit halves, so it rounds like 2bpp.
+                align = 8 // min(bpp, 2)
                 padded_w = (actual_w + align - 1) // align * align
 
                 tile_png = tmpdir / f"tile_{row}_{col}.png"
@@ -356,6 +357,11 @@ def main():
     parser.add_argument("--scale", action=argparse.BooleanOptionalAction, default=False)
     parser.add_argument(
         "--overlap", action=argparse.BooleanOptionalAction, default=False
+    )
+    parser.add_argument(
+        "--width",
+        type=int,
+        help="Sprite width in its header, when that is not the width of the image",
     )
     parser.add_argument("--x", type=int, default=0, help="Sprite X position")
     parser.add_argument("--y", type=int, default=0, help="Sprite Y position")
@@ -441,7 +447,7 @@ def main():
         f"    {args.x}, {args.y},                          /* Position: x, y */"
     )
     out_lines.append(
-        f"    {sprite.img_w}, {sprite.img_h},                      /* Sprite size in texels (x, y) */"
+        f"    {args.width or sprite.img_w}, {sprite.img_h},                      /* Sprite size in texels (x, y) */"
     )
     out_lines.append("    1.0, 1.0,                      /* Sprite Scale: x, y */")
     out_lines.append(

@@ -1,0 +1,421 @@
+# The title screen, the options and the intro: sprites, and the models of the intro scene.
+# It is built like a small ROM of its own: linked at the address the game unpacks it to,
+# then compressed and put in the ROM by the vpk0 segment intro_vpk0 of splat.yaml.
+options:
+  basename: intro
+  compiler: IDO
+  platform: n64
+  base_path: ../..
+  target_path: assets/gateway/intro_vpk0.bin
+  extensions_path: tools/splat_ext
+  asm_path: asm/gateway
+  build_path: build/gateway
+  ld_script_path: build/gateway/intro.ld
+  ld_symbol_header_path: build/gateway/include/ld_addrs_intro.h
+  undefined_syms_auto_path: build/gateway/undefined_syms_auto_intro.txt
+  undefined_funcs_auto_path: build/gateway/undefined_funcs_auto_intro.txt
+  symbol_addrs_path: versions/gateway/symbol_addrs_intro.txt
+  create_undefined_funcs_auto: false
+  subalign: 16
+segments:
+  - name: intro
+    dir: intro
+    type: code
+    start: 0x0
+    vram: 0x802B5000
+    subsegments:
+      # Every sprite is an object of its own; an image with text in it has a file for
+      # each language (include/lang/<language>/intro.h says which one the C includes)
+      - [auto, c, sprites/intro_background]
+      - [auto, c, sprites/intro_logo_letter_0]
+      - [auto, c, sprites/intro_logo_letter_1]
+      - [auto, c, sprites/intro_logo_letter_2]
+      - [auto, c, sprites/intro_logo_letter_3]
+      - [auto, c, sprites/intro_logo_letter_4]
+      - [auto, c, sprites/intro_logo_letter_5]
+      - [auto, c, sprites/intro_logo_letter_6]
+      - [auto, c, sprites/intro_logo_snap]
+      - [auto, c, sprites/intro_logo_silhouette]
+      - [auto, c, sprites/intro_logo]
+      - [auto, c, sprites/intro_press_start]
+      - [auto, c, sprites/intro_start_game]
+      - [auto, c, sprites/intro_button_options]
+      - [auto, c, sprites/intro_copyright]
+      - [auto, c, sprites/intro_hal]
+      - [auto, c, sprites/intro_nintendo]
+      - [auto, c, sprites/intro_jack_and_beans]
+      - [auto, c, sprites/intro_pikachu_0]
+      - [auto, c, sprites/intro_pikachu_1]
+      - [auto, c, sprites/intro_pikachu_2]
+      - [auto, c, sprites/intro_pikachu_3]
+      - [auto, c, sprites/intro_zero_one_0]
+      - [auto, c, sprites/intro_zero_one_1]
+      - [auto, c, sprites/intro_zero_one_2]
+      - [auto, c, sprites/intro_line_v]
+      - [auto, c, sprites/intro_line_h]
+      - [auto, c, sprites/intro_help_stick]
+      - [auto, c, sprites/intro_help_stick_normal]
+      - [auto, c, sprites/intro_help_stick_reverse]
+      - [auto, c, sprites/intro_help_z_hold]
+      - [auto, c, sprites/intro_help_z_switch]
+      - [auto, c, sprites/intro_help_z]
+      - [auto, c, sprites/intro_help_return]
+      - [auto, c, sprites/intro_help_screen]
+      - [auto, c, sprites/intro_help_screen_adjust]
+      - [auto, c, sprites/intro_help_sound_mono]
+      - [auto, c, sprites/intro_help_sound]
+      - [auto, c, sprites/intro_help_sound_stereo]
+      - [auto, c, sprites/intro_option_stick]
+      - [auto, c, sprites/intro_option_z]
+      - [auto, c, sprites/intro_option_return]
+      - [auto, c, sprites/intro_option_dots]
+      - [auto, c, sprites/intro_option_screen]
+      - [auto, c, sprites/intro_option_sound]
+      - [auto, c, sprites/intro_ok_cancel]
+      - [auto, c, sprites/intro_options_title]
+      - [auto, c, sprites/intro_value_hold]
+      - [auto, c, sprites/intro_value_mono]
+      - [auto, c, sprites/intro_value_normal]
+      - [auto, c, sprites/intro_value_reverse]
+      - [auto, c, sprites/intro_value_stereo]
+      - [auto, c, sprites/intro_value_switch]
+      - [auto, c, sprites/intro_frame_3x190]
+      - [auto, c, sprites/intro_frame_31x2]
+      - [auto, c, sprites/intro_frame_272x3]
+      - [auto, c, sprites/intro_frame_2x30]
+      - [auto, c, sprites/intro_frame_2x28]
+      - [auto, c, sprites/intro_new_game_warning]
+      - [auto, c, sprites/intro_button_new_game]
+      - [auto, c, sprites/intro_no]
+      - [auto, c, sprites/intro_button_continue]
+      - [auto, c, sprites/intro_yes]
+      - [auto, c, sprites/intro_button_gallery]
+      - [auto, c, sprites/intro_no_controller]
+      - start: 0x0
+        type: .data
+        name: sprites/intro_background
+        subsegments:
+        - {start: 0x0, type: snap_sprite, name: intro_background, dir: sprites, header_rom: 0x25BC0}
+      - start: 0x25C10
+        type: .data
+        name: sprites/intro_logo_letter_0
+        subsegments:
+        - {start: 0x25C10, type: snap_sprite, name: intro_logo_letter_0_en, symbol: intro_logo_letter_0, dir: sprites, header_rom: 0x26328}
+      - start: 0x26370
+        type: .data
+        name: sprites/intro_logo_letter_1
+        subsegments:
+        - {start: 0x26370, type: snap_sprite, name: intro_logo_letter_1_en, symbol: intro_logo_letter_1, dir: sprites, header_rom: 0x26588}
+      - start: 0x265D0
+        type: .data
+        name: sprites/intro_logo_letter_2
+        subsegments:
+        - {start: 0x265D0, type: snap_sprite, name: intro_logo_letter_2_en, symbol: intro_logo_letter_2, dir: sprites, header_rom: 0x26CE8}
+      - start: 0x26D30
+        type: .data
+        name: sprites/intro_logo_letter_3
+        subsegments:
+        - {start: 0x26D30, type: snap_sprite, name: intro_logo_letter_3_en, symbol: intro_logo_letter_3, dir: sprites, header_rom: 0x271A8}
+      - start: 0x271F0
+        type: .data
+        name: sprites/intro_logo_letter_4
+        subsegments:
+        - {start: 0x271F0, type: snap_sprite, name: intro_logo_letter_4_en, symbol: intro_logo_letter_4, dir: sprites, header_rom: 0x27718}
+      - start: 0x27760
+        type: .data
+        name: sprites/intro_logo_letter_5
+        subsegments:
+        - {start: 0x27760, type: snap_sprite, name: intro_logo_letter_5_en, symbol: intro_logo_letter_5, dir: sprites, header_rom: 0x27978}
+      - start: 0x279C0
+        type: .data
+        name: sprites/intro_logo_letter_6
+        subsegments:
+        - {start: 0x279C0, type: snap_sprite, name: intro_logo_letter_6_en, symbol: intro_logo_letter_6, dir: sprites, header_rom: 0x27E88}
+      - start: 0x27ED0
+        type: .data
+        name: sprites/intro_logo_snap
+        subsegments:
+        - {start: 0x27ED0, type: snap_sprite, name: intro_logo_snap_en, symbol: intro_logo_snap, dir: sprites, header_rom: 0x2AAB0}
+      - start: 0x2AB00
+        type: .data
+        name: sprites/intro_logo_silhouette
+        subsegments:
+        - {start: 0x2AB00, type: snap_sprite, name: intro_logo_silhouette_en, symbol: intro_logo_silhouette, dir: sprites, header_rom: 0x33DD0}
+      - start: 0x33E20
+        type: .data
+        name: sprites/intro_logo
+        subsegments:
+        - {start: 0x33E20, type: snap_sprite, name: intro_logo_en, symbol: intro_logo, dir: sprites, header_rom: 0x3D0F0}
+      - start: 0x3D140
+        type: .data
+        name: sprites/intro_press_start
+        subsegments:
+        - {start: 0x3D140, type: snap_sprite, name: intro_press_start_en, symbol: intro_press_start, dir: sprites, header_rom: 0x3F828}
+      - start: 0x3F870
+        type: .data
+        name: sprites/intro_start_game
+        subsegments:
+        - {start: 0x3F870, type: snap_sprite, name: intro_start_game, dir: sprites, header_rom: 0x40B90}
+      - start: 0x40BE0
+        type: .data
+        name: sprites/intro_button_options
+        subsegments:
+        - {start: 0x40BE0, type: snap_sprite, name: intro_button_options_en, symbol: intro_button_options, dir: sprites, header_rom: 0x41490}
+      - start: 0x414E0
+        type: .data
+        name: sprites/intro_copyright
+        subsegments:
+        - {start: 0x414E0, type: snap_sprite, name: intro_copyright_ntsc, symbol: intro_copyright, dir: sprites, header_rom: 0x432C8}
+      - start: 0x43310
+        type: .data
+        name: sprites/intro_hal
+        subsegments:
+        - {start: 0x43310, type: snap_sprite, name: intro_hal, dir: sprites, header_rom: 0x501F0}
+      - start: 0x50240
+        type: .data
+        name: sprites/intro_nintendo
+        subsegments:
+        - {start: 0x50240, type: snap_sprite, name: intro_nintendo, dir: sprites, header_rom: 0x522A0}
+      - start: 0x522F0
+        type: .data
+        name: sprites/intro_jack_and_beans
+        subsegments:
+        - {start: 0x522F0, type: snap_sprite, name: intro_jack_and_beans, dir: sprites, header_rom: 0x53A00}
+      - start: 0x53A50
+        type: .data
+        name: sprites/intro_pikachu_0
+        subsegments:
+        - {start: 0x53A50, type: snap_sprite, name: intro_pikachu_0, dir: sprites, header_rom: 0x54770}
+      - start: 0x547C0
+        type: .data
+        name: sprites/intro_pikachu_1
+        subsegments:
+        - {start: 0x547C0, type: snap_sprite, name: intro_pikachu_1, dir: sprites, header_rom: 0x554E0}
+      - start: 0x55530
+        type: .data
+        name: sprites/intro_pikachu_2
+        subsegments:
+        - {start: 0x55530, type: snap_sprite, name: intro_pikachu_2, dir: sprites, header_rom: 0x56250}
+      - start: 0x562A0
+        type: .data
+        name: sprites/intro_pikachu_3
+        subsegments:
+        - {start: 0x562A0, type: snap_sprite, name: intro_pikachu_3, dir: sprites, header_rom: 0x56FC0}
+      - start: 0x57010
+        type: .data
+        name: sprites/intro_zero_one_0
+        subsegments:
+        - {start: 0x57010, type: snap_sprite, name: intro_zero_one_0, dir: sprites, header_rom: 0x59020}
+      - start: 0x59070
+        type: .data
+        name: sprites/intro_zero_one_1
+        subsegments:
+        - {start: 0x59070, type: snap_sprite, name: intro_zero_one_1, dir: sprites, header_rom: 0x5B080}
+      - start: 0x5B0D0
+        type: .data
+        name: sprites/intro_zero_one_2
+        subsegments:
+        - {start: 0x5B0D0, type: snap_sprite, name: intro_zero_one_2, dir: sprites, header_rom: 0x5D0E0}
+      - start: 0x5D130
+        type: .data
+        name: sprites/intro_line_v
+        subsegments:
+        - {start: 0x5D130, type: snap_sprite, name: intro_line_v, dir: sprites, header_rom: 0x5D238}
+      - start: 0x5D280
+        type: .data
+        name: sprites/intro_line_h
+        subsegments:
+        - {start: 0x5D280, type: snap_sprite, name: intro_line_h, dir: sprites, header_rom: 0x5D8E0}
+      - start: 0x5D930
+        type: .data
+        name: sprites/intro_help_stick
+        subsegments:
+        - {start: 0x5D930, type: snap_sprite, name: intro_help_stick_en, symbol: intro_help_stick, dir: sprites, header_rom: 0x61230}
+      - start: 0x61280
+        type: .data
+        name: sprites/intro_help_stick_normal
+        subsegments:
+        - {start: 0x61280, type: snap_sprite, name: intro_help_stick_normal_en, symbol: intro_help_stick_normal, dir: sprites, header_rom: 0x64B80}
+      - start: 0x64BD0
+        type: .data
+        name: sprites/intro_help_stick_reverse
+        subsegments:
+        - {start: 0x64BD0, type: snap_sprite, name: intro_help_stick_reverse_en, symbol: intro_help_stick_reverse, dir: sprites, header_rom: 0x684D0}
+      - start: 0x68520
+        type: .data
+        name: sprites/intro_help_z_hold
+        subsegments:
+        - {start: 0x68520, type: snap_sprite, name: intro_help_z_hold_en, symbol: intro_help_z_hold, dir: sprites, header_rom: 0x6BE20}
+      - start: 0x6BE70
+        type: .data
+        name: sprites/intro_help_z_switch
+        subsegments:
+        - {start: 0x6BE70, type: snap_sprite, name: intro_help_z_switch_en, symbol: intro_help_z_switch, dir: sprites, header_rom: 0x6F770}
+      - start: 0x6F7C0
+        type: .data
+        name: sprites/intro_help_z
+        subsegments:
+        - {start: 0x6F7C0, type: snap_sprite, name: intro_help_z_en, symbol: intro_help_z, dir: sprites, header_rom: 0x730C0}
+      - start: 0x73110
+        type: .data
+        name: sprites/intro_help_return
+        subsegments:
+        - {start: 0x73110, type: snap_sprite, name: intro_help_return_en_pal, symbol: intro_help_return, dir: sprites, header_rom: 0x76A10}
+      - start: 0x76A60
+        type: .data
+        name: sprites/intro_help_screen
+        subsegments:
+        - {start: 0x76A60, type: snap_sprite, name: intro_help_screen_en, symbol: intro_help_screen, dir: sprites, header_rom: 0x7A360}
+      - start: 0x7A3B0
+        type: .data
+        name: sprites/intro_help_screen_adjust
+        subsegments:
+        - {start: 0x7A3B0, type: snap_sprite, name: intro_help_screen_adjust_en, symbol: intro_help_screen_adjust, dir: sprites, header_rom: 0x7DCB0}
+      - start: 0x7DD00
+        type: .data
+        name: sprites/intro_help_sound_mono
+        subsegments:
+        - {start: 0x7DD00, type: snap_sprite, name: intro_help_sound_mono_en, symbol: intro_help_sound_mono, dir: sprites, header_rom: 0x81600}
+      - start: 0x81650
+        type: .data
+        name: sprites/intro_help_sound
+        subsegments:
+        - {start: 0x81650, type: snap_sprite, name: intro_help_sound_en, symbol: intro_help_sound, dir: sprites, header_rom: 0x84F50}
+      - start: 0x84FA0
+        type: .data
+        name: sprites/intro_help_sound_stereo
+        subsegments:
+        - {start: 0x84FA0, type: snap_sprite, name: intro_help_sound_stereo_en, symbol: intro_help_sound_stereo, dir: sprites, header_rom: 0x888A0}
+      - start: 0x888F0
+        type: .data
+        name: sprites/intro_option_stick
+        subsegments:
+        - {start: 0x888F0, type: snap_sprite, name: intro_option_stick_en, symbol: intro_option_stick, dir: sprites, header_rom: 0x89210}
+      - start: 0x89260
+        type: .data
+        name: sprites/intro_option_z
+        subsegments:
+        - {start: 0x89260, type: snap_sprite, name: intro_option_z_en, symbol: intro_option_z, dir: sprites, header_rom: 0x89938}
+      - start: 0x89980
+        type: .data
+        name: sprites/intro_option_return
+        subsegments:
+        - {start: 0x89980, type: snap_sprite, name: intro_option_return_en, symbol: intro_option_return, dir: sprites, header_rom: 0x89CD0}
+      - start: 0x89D20
+        type: .data
+        name: sprites/intro_option_dots
+        subsegments:
+        - {start: 0x89D20, type: snap_sprite, name: intro_option_dots, dir: sprites, header_rom: 0x89D70}
+      - start: 0x89DC0
+        type: .data
+        name: sprites/intro_option_screen
+        subsegments:
+        - {start: 0x89DC0, type: snap_sprite, name: intro_option_screen_en, symbol: intro_option_screen, dir: sprites, header_rom: 0x8A498}
+      - start: 0x8A4E0
+        type: .data
+        name: sprites/intro_option_sound
+        subsegments:
+        - {start: 0x8A4E0, type: snap_sprite, name: intro_option_sound_en, symbol: intro_option_sound, dir: sprites, header_rom: 0x8ABB8}
+      - start: 0x8AC00
+        type: .data
+        name: sprites/intro_ok_cancel
+        subsegments:
+        - {start: 0x8AC00, type: snap_sprite, name: intro_ok_cancel_en, symbol: intro_ok_cancel, dir: sprites, header_rom: 0x8C160}
+      - start: 0x8C1B0
+        type: .data
+        name: sprites/intro_options_title
+        subsegments:
+        - {start: 0x8C1B0, type: snap_sprite, name: intro_options_title_en, symbol: intro_options_title, dir: sprites, header_rom: 0x8C790}
+      - start: 0x8C7E0
+        type: .data
+        name: sprites/intro_value_hold
+        subsegments:
+        - {start: 0x8C7E0, type: snap_sprite, name: intro_value_hold_en, symbol: intro_value_hold, dir: sprites, header_rom: 0x8CC70}
+      - start: 0x8CCC0
+        type: .data
+        name: sprites/intro_value_mono
+        subsegments:
+        - {start: 0x8CCC0, type: snap_sprite, name: intro_value_mono_en, symbol: intro_value_mono, dir: sprites, header_rom: 0x8D150}
+      - start: 0x8D1A0
+        type: .data
+        name: sprites/intro_value_normal
+        subsegments:
+        - {start: 0x8D1A0, type: snap_sprite, name: intro_value_normal_en, symbol: intro_value_normal, dir: sprites, header_rom: 0x8D630}
+      - start: 0x8D680
+        type: .data
+        name: sprites/intro_value_reverse
+        subsegments:
+        - {start: 0x8D680, type: snap_sprite, name: intro_value_reverse_en, symbol: intro_value_reverse, dir: sprites, header_rom: 0x8DB10}
+      - start: 0x8DB60
+        type: .data
+        name: sprites/intro_value_stereo
+        subsegments:
+        - {start: 0x8DB60, type: snap_sprite, name: intro_value_stereo_en, symbol: intro_value_stereo, dir: sprites, header_rom: 0x8DFF0}
+      - start: 0x8E040
+        type: .data
+        name: sprites/intro_value_switch
+        subsegments:
+        - {start: 0x8E040, type: snap_sprite, name: intro_value_switch_en, symbol: intro_value_switch, dir: sprites, header_rom: 0x8E4D0}
+      - start: 0x8E520
+        type: .data
+        name: sprites/intro_frame_3x190
+        subsegments:
+        - {start: 0x8E520, type: snap_sprite, name: intro_frame_3x190, dir: sprites, header_rom: 0x8EB28}
+      - start: 0x8EB70
+        type: .data
+        name: sprites/intro_frame_31x2
+        subsegments:
+        - {start: 0x8EB70, type: snap_sprite, name: intro_frame_31x2, dir: sprites, header_rom: 0x8EC08}
+      - start: 0x8EC50
+        type: .data
+        name: sprites/intro_frame_272x3
+        subsegments:
+        - {start: 0x8EC50, type: snap_sprite, name: intro_frame_272x3, dir: sprites, header_rom: 0x8F388}
+      - start: 0x8F3D0
+        type: .data
+        name: sprites/intro_frame_2x30
+        subsegments:
+        - {start: 0x8F3D0, type: snap_sprite, name: intro_frame_2x30, dir: sprites, header_rom: 0x8F4D8}
+      - start: 0x8F520
+        type: .data
+        name: sprites/intro_frame_2x28
+        subsegments:
+        - {start: 0x8F520, type: snap_sprite, name: intro_frame_2x28, dir: sprites, header_rom: 0x8F618}
+      - start: 0x8F660
+        type: .data
+        name: sprites/intro_new_game_warning
+        subsegments:
+        - {start: 0x8F660, type: snap_sprite, name: intro_new_game_warning_en, symbol: intro_new_game_warning, dir: sprites, header_rom: 0x96020}
+      - start: 0x96070
+        type: .data
+        name: sprites/intro_button_new_game
+        subsegments:
+        - {start: 0x96070, type: snap_sprite, name: intro_button_new_game_en, symbol: intro_button_new_game, dir: sprites, header_rom: 0x96920}
+      - start: 0x96970
+        type: .data
+        name: sprites/intro_no
+        subsegments:
+        - {start: 0x96970, type: snap_sprite, name: intro_no_en, symbol: intro_no, dir: sprites, header_rom: 0x96BB8}
+      - start: 0x96C00
+        type: .data
+        name: sprites/intro_button_continue
+        subsegments:
+        - {start: 0x96C00, type: snap_sprite, name: intro_button_continue_en, symbol: intro_button_continue, dir: sprites, header_rom: 0x974B0}
+      - start: 0x97500
+        type: .data
+        name: sprites/intro_yes
+        subsegments:
+        - {start: 0x97500, type: snap_sprite, name: intro_yes_en, symbol: intro_yes, dir: sprites, header_rom: 0x97710}
+      - start: 0x97760
+        type: .data
+        name: sprites/intro_button_gallery
+        subsegments:
+        - {start: 0x97760, type: snap_sprite, name: intro_button_gallery_en, symbol: intro_button_gallery, dir: sprites, header_rom: 0x983A0}
+      - start: 0x983F0
+        type: .data
+        name: sprites/intro_no_controller
+        subsegments:
+        - {start: 0x983F0, type: snap_sprite, name: intro_no_controller_en_ntsc, symbol: intro_no_controller, dir: sprites, header_rom: 0x9AAD8}
+      # Gateway has other models than the other versions, not written as C yet
+      - [0x9AB20, data, models]
+  - [0xF3600]
